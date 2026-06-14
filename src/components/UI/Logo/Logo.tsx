@@ -20,7 +20,7 @@ const Logo = ({ className = '', priority = false }: LogoProps) => {
         src={isDark ? '/images/logo/logo-full-dark.png' : '/images/logo/logo-full.png'}
         alt="Rene Krajnc"
         width={140}
-        height={36}
+        height={48}
         className={classNames(styles.desktopLogo, className)}
         priority={priority}
       />
