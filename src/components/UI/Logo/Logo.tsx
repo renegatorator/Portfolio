@@ -20,7 +20,7 @@ const Logo = ({ className = '', priority = false }: LogoProps) => {
         src={isDark ? '/images/logo/logo-full-dark.png' : '/images/logo/logo-full.png'}
         alt="Rene Krajnc"
         width={140}
-        height={48}
+        height={36}
         className={classNames(styles.desktopLogo, className)}
         priority={priority}
       />
@@ -29,7 +29,7 @@ const Logo = ({ className = '', priority = false }: LogoProps) => {
         src={isDark ? '/images/logo/logo-initials-dark.png' : '/images/logo/logo-initials.png'}
         alt="Rene Krajnc"
         width={40}
-        height={27}
+        height={28}
         className={`${styles.mobileLogo} ${className}`}
         priority={priority}
       />

@@ -27,7 +27,8 @@
   "nav": {
     "about": "About",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "languageSelector": "Language"
   },
   "theme": {
     "switchToLight": "Light theme",

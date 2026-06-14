@@ -93,7 +93,11 @@ const nextConfig: NextConfig = {
 
   // Performance optimizations
   poweredByHeader: false,
-  generateEtags: false,
+  // Source maps let Lighthouse report accurate bundle insights and let you
+  // debug minified production errors. Safe to enable for a public portfolio.
+  productionBrowserSourceMaps: true,
+  // generateEtags defaults to true — ETags enable 304 Not Modified responses
+  // on repeat visits. Disabling them forces full HTML downloads every time.
 
   // Experimental features (optional)
   // experimental: {

@@ -1,5 +1,6 @@
 import '../styles/globals.css';
 
+import { CacheProvider, type EmotionCache } from '@emotion/react';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import type { AppProps } from 'next/app';
@@ -11,7 +12,16 @@ import CookieConsentBanner from '@/components/UI/CookieConsentBanner';
 import { i18nConfig } from '@/constants/i18n';
 import { CookieConsentProvider } from '@/context/CookieConsentContext';
 import { ThemeProviderCustom } from '@/context/ThemeContext';
+import createEmotionCache from '@/utils/createEmotionCache';
 import { useMuiTheme } from '@/utils/hooks/useMuiTheme';
+
+// Shared client-side cache — one instance for the whole browser session.
+const clientSideEmotionCache = createEmotionCache();
+
+interface MyAppProps extends AppProps {
+  /** Provided by _document.tsx during SSR; falls back to clientSideEmotionCache on the client. */
+  emotionCache?: EmotionCache;
+}
 
 const AppWithTheme = ({ Component, pageProps, router, ...rest }: AppProps) => {
   const muiTheme = useMuiTheme();
@@ -34,12 +44,14 @@ const AppWithTheme = ({ Component, pageProps, router, ...rest }: AppProps) => {
   );
 };
 
-const MyApp = (props: AppProps) => (
-  <ThemeProviderCustom>
-    <CookieConsentProvider>
-      <AppWithTheme {...props} />
-    </CookieConsentProvider>
-  </ThemeProviderCustom>
+const MyApp = ({ emotionCache = clientSideEmotionCache, ...props }: MyAppProps) => (
+  <CacheProvider value={emotionCache}>
+    <ThemeProviderCustom>
+      <CookieConsentProvider>
+        <AppWithTheme {...props} />
+      </CookieConsentProvider>
+    </ThemeProviderCustom>
+  </CacheProvider>
 );
 
 export default appWithTranslation(MyApp, i18nConfig);

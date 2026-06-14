@@ -52,7 +52,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
                 src={project.logoLight}
                 alt={project.title}
                 width={220}
-                height={52}
+                height={48}
                 className={`${classes.logo} ${classes.logoLight}`}
                 priority
               />
@@ -60,7 +60,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
                 src={project.logoDark}
                 alt={project.title}
                 width={220}
-                height={52}
+                height={48}
                 className={`${classes.logo} ${classes.logoDark}`}
                 priority
               />
