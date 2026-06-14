@@ -55,16 +55,20 @@ const HeroSection = () => {
       className={classes.heroSection}
     >
       <div className={classes.heroGrid}>
-        <Reveal direction="left" className={classes.heroPortraitWrap}>
+        {/* Not wrapped in <Reveal> — the image must be visible in the initial
+            paint so Chrome records LCP the moment image bytes arrive.
+            The slide-in is a pure CSS animation that never starts at opacity:0. */}
+        <div className={classes.heroPortraitWrap}>
           <Image
             src="/images/rene-anime.png"
             alt={reneKrajnc}
             width={340}
             height={420}
             priority
+            sizes="(max-width: 768px) 200px, 340px"
             className={classes.heroPortrait}
           />
-        </Reveal>
+        </div>
 
         <div className={classes.heroContent}>
           <Reveal>

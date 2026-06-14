@@ -42,10 +42,23 @@
   }
 }
 
+// Pure-CSS entrance — plays immediately without a JS gate so the image is
+// never invisible. animation-fill-mode: both starts the element translated
+// before the animation begins (but never at opacity 0).
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 .heroPortraitWrap {
   position: relative;
   width: fit-content;
   margin: 0 auto;
+  animation: slideInLeft 600ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .heroPortrait {
@@ -155,6 +168,10 @@
 @include reduced-motion {
   .heroSection::before,
   .heroSection::after {
+    animation: none;
+  }
+
+  .heroPortraitWrap {
     animation: none;
   }
 }

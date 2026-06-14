@@ -61,7 +61,7 @@
 
   // Selected item styling with better contrast
   &:global(.Mui-selected) {
-    background-color: var(--primary);
+    background-color: var(--primary) !important;
     color: var(--primary-text);
     font-weight: 500;
 

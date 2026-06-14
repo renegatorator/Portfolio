@@ -18,7 +18,7 @@ const languages = SUPPORTED_LOCALES.map((code) => ({
 
 const LanguageSwitcher = () => {
   const router = useRouter();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   const handleChange = (event: SelectChangeEvent) => {
     const locale = event.target.value;
@@ -38,6 +38,7 @@ const LanguageSwitcher = () => {
           displayEmpty
           IconComponent={ExpandMore}
           className={styles.select}
+          inputProps={{ 'aria-label': t('nav.languageSelector') }}
           MenuProps={{
             PaperProps: {
               style: {
