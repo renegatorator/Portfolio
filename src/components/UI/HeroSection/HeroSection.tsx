@@ -62,10 +62,10 @@ const HeroSection = () => {
           <Image
             src="/images/rene-anime.png"
             alt={reneKrajnc}
-            width={340}
-            height={420}
+            width={425}
+            height={438}
             priority
-            sizes="(max-width: 768px) 200px, 340px"
+            sizes="(max-width: 768px) 300px, 340px"
             className={classes.heroPortrait}
           />
         </div>

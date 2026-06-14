@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.4.5]
+
+### Fixed
+
+- **Hero portrait layout shift (CLS)**: Corrected the `next/image` `width`/`height` props on the hero portrait from `340×420` to `425×438` to match the actual intrinsic PNG dimensions. With `height: auto`, the browser was reserving ~370 px of height at initial paint then collapsing to ~309 px once the image loaded (~61 px shift), triggering Cumulative Layout Shift. Updated `sizes` from `200px` to `300px` for the mobile breakpoint to reflect the true rendered width (`min(300px, 78vw)`).
+- **Logo aspect ratio**: Corrected the desktop logo `height` prop in `Logo.tsx` from `36` to `48` to match the actual rendered dimensions, resolving an incorrect aspect ratio reservation.
+- **Background flash on first paint**: Added `html { background-color: var(--bg-secondary) }` to `globals.css` so the HTML element is painted with the correct theme background immediately — before `body` styles resolve — eliminating any flash on initial load.
+
 ## [1.4.4]
 
 ### Added
