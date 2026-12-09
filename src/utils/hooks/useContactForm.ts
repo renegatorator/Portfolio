@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
-import { DEFAULT_LOCALE } from '@/constants/locales';
 import { ApiResult } from '@/types/api';
 import { parseJsonResponse } from '@/utils/api';
+import { resolveContactLocale } from '@/utils/contactRequest';
 
 export interface ContactFormData {
   name: string;
@@ -14,11 +14,11 @@ export interface ContactFormData {
 }
 
 interface UseContactFormOptions {
-  verifyCaptcha: () => Promise<boolean>;
+  getCaptchaToken: () => Promise<string | null>;
   clearCaptchaError: () => void;
 }
 
-export const useContactForm = ({ verifyCaptcha, clearCaptchaError }: UseContactFormOptions) => {
+export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContactFormOptions) => {
   const { i18n, t } = useTranslation();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -34,8 +34,8 @@ export const useContactForm = ({ verifyCaptcha, clearCaptchaError }: UseContactF
     setSubmitError(null);
     setSubmitSuccess(false);
 
-    const isCaptchaValid = await verifyCaptcha();
-    if (!isCaptchaValid) {
+    const captchaToken = await getCaptchaToken();
+    if (!captchaToken) {
       return;
     }
 
@@ -46,8 +46,11 @@ export const useContactForm = ({ verifyCaptcha, clearCaptchaError }: UseContactF
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          ...data,
-          locale: i18n.resolvedLanguage || i18n.language || DEFAULT_LOCALE,
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          locale: resolveContactLocale(i18n.resolvedLanguage || i18n.language),
+          captchaToken,
         }),
       });
 

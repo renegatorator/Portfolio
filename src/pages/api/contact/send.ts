@@ -1,118 +1,173 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { Resend } from 'resend';
 
-import { EmailAddresses } from '@/constants/rene';
-import ContactConfirmationEmail from '@/emails/ContactConfirmationEmail';
-import ContactInquiryEmail from '@/emails/ContactInquiryEmail';
 import { ApiResult } from '@/types/api';
+import type { ContactDeliveryResult } from '@/utils/contactDelivery';
+import { deliverContactEmails } from '@/utils/contactDelivery';
 import {
-  getEmailAssetBaseUrl,
-  getEmailConfirmationCopy,
-  getFromAddress,
-  getLocale,
-  isValidEmail,
-} from '@/utils/contactEmail';
+  ContactRequestProblem,
+  ContactRequestProblems,
+  validateContactRequest,
+} from '@/utils/contactRequest';
+import type { RecaptchaVerificationResult } from '@/utils/recaptchaVerify';
+import { verifyRecaptchaToken } from '@/utils/recaptchaVerify';
 
-type ContactRequestBody = {
-  name?: string;
-  email?: string;
-  message?: string;
-  locale?: string;
+export const GENERIC_CONTACT_FAILURE_MESSAGE =
+  'Unable to send your message right now. Please try again.';
+
+const validationResponses: Record<ContactRequestProblem, { status: number; message: string }> = {
+  [ContactRequestProblems.CONTENT_TYPE]: {
+    status: 415,
+    message: 'Content-Type must be application/json.',
+  },
+  [ContactRequestProblems.BODY]: { status: 400, message: 'Invalid request body.' },
+  [ContactRequestProblems.FIELDS]: { status: 400, message: 'Missing required fields.' },
+  [ContactRequestProblems.LENGTH]: {
+    status: 400,
+    message: 'One or more fields exceed the allowed length.',
+  },
+  [ContactRequestProblems.EMAIL]: { status: 400, message: 'Invalid email format.' },
+  [ContactRequestProblems.LOCALE]: { status: 400, message: 'Invalid locale.' },
+  [ContactRequestProblems.TOKEN_MISSING]: { status: 400, message: 'Missing CAPTCHA token.' },
+  [ContactRequestProblems.TOKEN_MALFORMED]: { status: 400, message: 'Invalid CAPTCHA token.' },
 };
 
-const MAX_NAME_LENGTH = 100;
-const MAX_EMAIL_LENGTH = 254;
-const MAX_MESSAGE_LENGTH = 5000;
+const captchaClientRejectionReasons = new Set<string>([
+  'captcha-rejected',
+  'captcha-action',
+  'captcha-hostname',
+  'captcha-score',
+]);
 
-// Strip control characters (incl. CR/LF) so a crafted name cannot tamper with the subject line.
-const sanitizeSubjectValue = (value: string): string =>
-  value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+export type ContactLogReason =
+  | ContactRequestProblem
+  | 'captcha-not-configured'
+  | 'captcha-allowlist-empty'
+  | 'captcha-token-malformed'
+  | 'captcha-provider'
+  | 'captcha-timeout'
+  | 'captcha-rejected'
+  | 'captcha-action'
+  | 'captcha-hostname'
+  | 'captcha-score'
+  | 'email-not-configured'
+  | 'email-inquiry-timeout'
+  | 'email-inquiry-provider'
+  | 'email-confirmation-timeout'
+  | 'email-confirmation-provider';
 
-const handler = async (req: NextApiRequest, res: NextApiResponse<ApiResult>) => {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    res.status(405).json({ success: false, message: 'Method not allowed.' });
-    return;
+export type ContactSendDependencies = {
+  verifyCaptcha: (token: string) => Promise<RecaptchaVerificationResult>;
+  deliverContact: (
+    submission: Parameters<typeof deliverContactEmails>[0],
+  ) => Promise<ContactDeliveryResult>;
+  logFailure: (reason: ContactLogReason) => void;
+};
+
+type ContactResponse = {
+  setHeader: (name: string, value: string) => void;
+  status: (statusCode: number) => { json: (body: ApiResult) => void };
+};
+
+const defaultLogFailure = (reason: ContactLogReason) => {
+  console.error('contact_send_failed', reason);
+};
+
+const sendFailure = (
+  res: ContactResponse,
+  status: number,
+  message: string,
+  reason: ContactLogReason,
+  logFailure: (reason: ContactLogReason) => void,
+) => {
+  logFailure(reason);
+  res.status(status).json({ success: false, message });
+};
+
+const deliveryLogReason = (
+  result: Extract<ContactDeliveryResult, { ok: false }>,
+): ContactLogReason => {
+  if (result.reason === 'not-configured') {
+    return 'email-not-configured';
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-
-  if (!apiKey) {
-    res.status(500).json({ success: false, message: 'Missing RESEND_API_KEY.' });
-    return;
+  if (result.stage === 'confirmation') {
+    return result.reason === 'timeout'
+      ? 'email-confirmation-timeout'
+      : 'email-confirmation-provider';
   }
 
-  const { name, email, locale, message } = req.body as ContactRequestBody;
+  return result.reason === 'timeout' ? 'email-inquiry-timeout' : 'email-inquiry-provider';
+};
 
-  const safeName = typeof name === 'string' ? name.trim() : '';
-  const safeEmail = typeof email === 'string' ? email.trim() : '';
-  const safeMessage = typeof message === 'string' ? message.trim() : '';
-
-  if (!safeName || !safeEmail || !safeMessage) {
-    res.status(400).json({ success: false, message: 'Missing required fields.' });
-    return;
+const captchaFailureStatus = (reason: ContactLogReason): number => {
+  if (reason === 'captcha-token-malformed') {
+    return 400;
   }
 
-  if (
-    safeName.length > MAX_NAME_LENGTH ||
-    safeEmail.length > MAX_EMAIL_LENGTH ||
-    safeMessage.length > MAX_MESSAGE_LENGTH
-  ) {
-    res
-      .status(400)
-      .json({ success: false, message: 'One or more fields exceed the allowed length.' });
-    return;
+  if (captchaClientRejectionReasons.has(reason)) {
+    return 403;
   }
 
-  if (!isValidEmail(safeEmail)) {
-    res.status(400).json({ success: false, message: 'Invalid email format.' });
-    return;
-  }
+  return 503;
+};
 
-  const resolvedLocale = getLocale(locale);
-  const confirmationCopy = await getEmailConfirmationCopy(resolvedLocale);
-  const resend = new Resend(apiKey);
+export const createContactHandler = (dependencies?: Partial<ContactSendDependencies>) => {
+  const verifyCaptcha = dependencies?.verifyCaptcha ?? verifyRecaptchaToken;
+  const deliverContact = dependencies?.deliverContact ?? deliverContactEmails;
+  const logFailure = dependencies?.logFailure ?? defaultLogFailure;
 
-  const logoUrl = `${getEmailAssetBaseUrl()}/images/logo/logo-full-email.png`;
+  return async (req: Pick<NextApiRequest, 'method' | 'headers' | 'body'>, res: ContactResponse) => {
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      res.status(405).json({ success: false, message: 'Method not allowed.' });
+      return;
+    }
 
-  const from = getFromAddress();
-
-  try {
-    await resend.emails.send({
-      from,
-      to: [EmailAddresses.INFO],
-      subject: `New contact form message from ${sanitizeSubjectValue(safeName)}`,
-      replyTo: safeEmail,
-      react: ContactInquiryEmail({
-        logoUrl,
-        name: safeName,
-        email: safeEmail,
-        message: safeMessage,
-      }),
+    const validation = validateContactRequest({
+      contentType: req.headers['content-type'],
+      body: req.body,
     });
 
-    await resend.emails.send({
-      from,
-      to: [safeEmail],
-      subject: confirmationCopy.subject,
-      replyTo: EmailAddresses.INFO,
-      react: ContactConfirmationEmail({
-        body: confirmationCopy.body,
-        greeting: confirmationCopy.greeting,
-        heading: confirmationCopy.heading,
-        logoUrl,
-        name: safeName,
-        outro: confirmationCopy.outro,
-        preview: confirmationCopy.preview,
-        signature: confirmationCopy.signature,
-      }),
-    });
+    if (!validation.ok) {
+      const response = validationResponses[validation.problem];
+      if (validation.problem === ContactRequestProblems.CONTENT_TYPE) {
+        res.setHeader('Accept', 'application/json');
+      }
+      sendFailure(res, response.status, response.message, validation.problem, logFailure);
+      return;
+    }
+
+    const captcha = await verifyCaptcha(validation.captchaToken);
+    if (!captcha.ok) {
+      const message =
+        captcha.reason === 'captcha-token-malformed'
+          ? validationResponses[ContactRequestProblems.TOKEN_MALFORMED].message
+          : GENERIC_CONTACT_FAILURE_MESSAGE;
+      sendFailure(res, captchaFailureStatus(captcha.reason), message, captcha.reason, logFailure);
+      return;
+    }
+
+    // P1-04 applies durable limits and idempotency here, before either email is sent.
+    const delivery = await deliverContact(validation.submission);
+    if (!delivery.ok) {
+      const status = delivery.reason === 'not-configured' ? 503 : 502;
+      sendFailure(
+        res,
+        status,
+        GENERIC_CONTACT_FAILURE_MESSAGE,
+        deliveryLogReason(delivery),
+        logFailure,
+      );
+      return;
+    }
 
     res.status(200).json({ success: true });
-  } catch {
-    res.status(500).json({ success: false, message: 'Failed to send emails.' });
-  }
+  };
 };
+
+const contactHandler = createContactHandler();
+
+const handler = (req: NextApiRequest, res: NextApiResponse<ApiResult>) => contactHandler(req, res);
 
 export const config = {
   api: {
