@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
 import { RecaptchaAction } from '@/constants/recaptcha';
-import { ApiResult, SiteKeyResponse } from '@/types/api';
+import { SiteKeyResponse } from '@/types/api';
 import { parseJsonResponse } from '@/utils/api';
 
 interface UseRecaptchaV3Options {
@@ -70,10 +70,10 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
     setCaptchaErrorType(null);
   };
 
-  const verifyCaptcha = async (): Promise<boolean> => {
+  const getCaptchaToken = async (): Promise<string | null> => {
     if (!siteKey || !captchaReady || !window.grecaptcha) {
       setCaptchaErrorType('load');
-      return false;
+      return null;
     }
 
     try {
@@ -82,36 +82,16 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
       });
 
       const token = await window.grecaptcha.execute(siteKey, { action });
-
       if (!token) {
         setCaptchaErrorType('verify');
-        return false;
+        return null;
       }
 
-      const verificationResponse = await fetch(ApiRoutes.RECAPTCHA_VERIFY, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ token, action }),
-      });
-
-      if (!verificationResponse.ok) {
-        setCaptchaErrorType('verify');
-        return false;
-      }
-
-      const verificationData = await parseJsonResponse<ApiResult>(verificationResponse);
-
-      if (!verificationData?.success) {
-        setCaptchaErrorType('verify');
-        return false;
-      }
-
-      return true;
+      setCaptchaErrorType(null);
+      return token;
     } catch {
       setCaptchaErrorType('verify');
-      return false;
+      return null;
     }
   };
 
@@ -122,6 +102,6 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
     handleScriptLoad,
     handleScriptError,
     clearCaptchaError,
-    verifyCaptcha,
+    getCaptchaToken,
   };
 };

@@ -26,14 +26,14 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
     handleScriptError,
     handleScriptLoad,
     siteKey,
-    verifyCaptcha,
+    getCaptchaToken,
   } = useRecaptchaV3({
     action: RecaptchaActions.CONTACT_FORM_SUBMIT,
   });
 
   const { errors, handleSubmit, isSubmitting, onSubmit, register, submitError, submitSuccess } =
     useContactForm({
-      verifyCaptcha,
+      getCaptchaToken,
       clearCaptchaError,
     });
 

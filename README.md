@@ -195,6 +195,8 @@ RECAPTCHA_SITE_KEY=your_recaptcha_site_key
 RECAPTCHA_SECRET_KEY=your_recaptcha_secret_key
 # Optional: reCAPTCHA v3 score threshold (defaults to 0.5 if omitted/invalid)
 RECAPTCHA_MIN_SCORE=0.5
+# Comma-separated hostnames reCAPTCHA v3 may report. Local: localhost. Production: renekrajnc.com.
+RECAPTCHA_ALLOWED_HOSTNAMES=localhost
 
 # Resend (Contact emails)
 RESEND_API_KEY=your_resend_api_key
@@ -210,7 +212,8 @@ For production deployment on Vercel:
 
 1. Go to **Project Settings** → **Environment Variables**
 2. Add `NEXT_PUBLIC_SITE_URL` with your production domain
-3. Redeploy the application
+3. Add `RECAPTCHA_ALLOWED_HOSTNAMES` as `renekrajnc.com` for production. Local development uses `localhost`. Verification fails closed until a hostname can be evaluated.
+4. Redeploy the application
 
 ---
 

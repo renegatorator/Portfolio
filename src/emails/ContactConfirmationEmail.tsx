@@ -23,7 +23,6 @@ import {
 
 interface ContactConfirmationEmailProps {
   logoUrl: string;
-  name: string;
   preview: string;
   heading: string;
   greeting: string;
@@ -37,7 +36,6 @@ const ContactConfirmationEmail = ({
   greeting,
   heading,
   logoUrl,
-  name,
   outro,
   preview,
   signature,
@@ -54,7 +52,7 @@ const ContactConfirmationEmail = ({
 
           <Heading style={headingStyle}>{heading}</Heading>
 
-          <Text style={paragraph}>{greeting.replace('{{name}}', name)}</Text>
+          <Text style={paragraph}>{greeting}</Text>
           <Text style={paragraph}>{body}</Text>
 
           <Hr style={divider} />
