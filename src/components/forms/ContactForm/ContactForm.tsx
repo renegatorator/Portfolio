@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import Script from 'next/script';
 import { Trans, useTranslation } from 'next-i18next';
 
-import { EMAIL_PATTERN } from '@/constants/formRules';
+import { isSingleContactEmail } from '@/constants/formRules';
 import { RecaptchaActions } from '@/constants/recaptcha';
 import { useContactForm } from '@/utils/hooks/useContactForm';
 import { useRecaptchaV3 } from '@/utils/hooks/useRecaptchaV3';
@@ -82,7 +82,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
           helperText={
             errors.email?.type === 'required'
               ? t('contact.validation.emailRequired')
-              : errors.email?.type === 'pattern'
+              : errors.email
                 ? t('contact.validation.emailInvalid')
                 : ''
           }
@@ -96,7 +96,10 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
               ),
             },
           }}
-          {...register('email', { required: true, pattern: EMAIL_PATTERN })}
+          {...register('email', {
+            required: true,
+            validate: (value) => isSingleContactEmail(value.trim()),
+          })}
         />
 
         <TextField

@@ -1,0 +1,20 @@
+const blocked = [
+  'CONTACT_ABUSE_HASH_SECRET',
+  'EMAIL_ASSET_BASE_URL',
+  'KV_REST_API_TOKEN',
+  'KV_REST_API_URL',
+  'NEXT_PUBLIC_SITE_URL',
+  'RECAPTCHA_ALLOWED_HOSTNAMES',
+  'RECAPTCHA_MIN_SCORE',
+  'RECAPTCHA_SECRET_KEY',
+  'RECAPTCHA_SITE_KEY',
+  'RESEND_API_KEY',
+  'RESEND_FROM_EMAIL',
+  'RESEND_FROM_NAME',
+  'UPSTASH_REDIS_REST_TOKEN',
+  'UPSTASH_REDIS_REST_URL',
+] as const;
+
+for (const name of blocked) {
+  Reflect.deleteProperty(process.env, name);
+}

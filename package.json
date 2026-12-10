@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "tsc": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node tests/run-security-tests.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -44,8 +45,10 @@
     "eslint-config-next": "16.2.6",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-unused-imports": "^4.3.0",
+    "fengari": "^0.1.4",
     "prettier": "^3.8.1",
     "sass": "^1.97.3",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },
   "overrides": {
