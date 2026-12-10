@@ -54,10 +54,12 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
         }),
       });
 
-      const result = await parseJsonResponse<ApiResult>(response);
+      const result = await parseJsonResponse<ApiResult & { code?: string }>(response);
 
       if (!response.ok || !result?.success) {
-        setSubmitError(t('contact.sendError'));
+        setSubmitError(
+          result?.code === 'rate-limited' ? t('contact.rateLimitError') : t('contact.sendError'),
+        );
         return;
       }
 

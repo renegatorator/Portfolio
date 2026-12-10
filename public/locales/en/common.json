@@ -253,6 +253,7 @@
     "sending": "Sending...",
     "sendSuccess": "Thank you for your message. We will contact you soon.",
     "sendError": "Unable to send your message right now. Please try again.",
+    "rateLimitError": "Too many requests. Please try again later.",
     "socialMedia": {
       "title": "Connect with me",
       "description": "Follow me on social media for updates on my latest projects and thoughts on web development."

@@ -206,6 +206,12 @@ RESEND_FROM_EMAIL=Rene Krajnc <onboarding@resend.dev>
 RESEND_FROM_NAME=Rene Info
 # Optional: public base URL for assets in emails (do not use localhost)
 EMAIL_ASSET_BASE_URL=https://renekrajnc.com
+
+# Contact abuse protection. Mail is not sent until all three are set for that environment.
+# One free-tier Upstash Redis primary. These are server-only.
+UPSTASH_REDIS_REST_URL=https://your-database.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_rest_token
+CONTACT_ABUSE_HASH_SECRET=replace-with-a-random-32-byte-secret
 ```
 
 For production deployment on Vercel:
@@ -213,7 +219,8 @@ For production deployment on Vercel:
 1. Go to **Project Settings** → **Environment Variables**
 2. Add `NEXT_PUBLIC_SITE_URL` with your production domain
 3. Add `RECAPTCHA_ALLOWED_HOSTNAMES` as `renekrajnc.com` for production. Local development uses `localhost`. Verification fails closed until a hostname can be evaluated.
-4. Redeploy the application
+4. Add `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `CONTACT_ABUSE_HASH_SECRET` for Production, Preview, and local development. The free tier includes one database. Use that same database in every environment. The route prefixes keys with `production`, `preview`, or `development`, so those counters stay separate. The contact route sends no mail while any of the three is missing.
+5. Redeploy the application
 
 ---
 

@@ -27,17 +27,34 @@ export type ContactEmailPayload = {
   react: ReactElement;
 };
 
-export type ContactEmailClient = {
-  send: (payload: ContactEmailPayload) => Promise<{ data?: unknown; error: unknown }>;
+export type ContactEmailSendOptions = {
+  idempotencyKey: string;
 };
 
-export type ContactDeliveryResult =
-  | { ok: true }
-  | {
-      ok: false;
-      stage: 'configuration' | 'inquiry' | 'confirmation';
-      reason: 'not-configured' | 'timeout' | 'provider';
-    };
+export type ContactEmailClient = {
+  send: (
+    payload: ContactEmailPayload,
+    options: ContactEmailSendOptions,
+  ) => Promise<{ data?: unknown; error: unknown }>;
+};
+
+export const ContactDeliveryStatuses = {
+  SENT: 'sent',
+  FAILED: 'failed',
+  UNCERTAIN: 'uncertain',
+  SKIPPED: 'skipped',
+} as const;
+
+export type ContactDeliveryStatus =
+  (typeof ContactDeliveryStatuses)[keyof typeof ContactDeliveryStatuses];
+
+export type ContactDeliveryReport = {
+  inquiry: ContactDeliveryStatus;
+  confirmation: ContactDeliveryStatus;
+};
+
+export const hasContactEmailTransport = (env: NodeJS.ProcessEnv = process.env): boolean =>
+  Boolean(env.RESEND_API_KEY?.trim());
 
 export const buildContactEmailPayloads = async (
   submission: ValidatedContactSubmission,
@@ -83,31 +100,57 @@ const createResendClient = (apiKey: string): ContactEmailClient => {
   const resend = new Resend(apiKey);
 
   return {
-    send: (payload) =>
-      resend.emails.send({
-        from: payload.from,
-        to: [...payload.to],
-        subject: payload.subject,
-        replyTo: payload.replyTo,
-        react: payload.react,
-      }),
+    send: (payload, options) =>
+      resend.emails.send(
+        {
+          from: payload.from,
+          to: [...payload.to],
+          subject: payload.subject,
+          replyTo: payload.replyTo,
+          react: payload.react,
+        },
+        { idempotencyKey: options.idempotencyKey },
+      ),
   };
+};
+
+const providerStatus = (error: unknown): ContactDeliveryStatus => {
+  if (!isRecord(error) || typeof error.name !== 'string') {
+    return ContactDeliveryStatuses.FAILED;
+  }
+
+  if (
+    error.name === 'concurrent_idempotent_requests' ||
+    error.name === 'invalid_idempotent_request'
+  ) {
+    return ContactDeliveryStatuses.UNCERTAIN;
+  }
+
+  return ContactDeliveryStatuses.FAILED;
 };
 
 const sendPayload = async (
   client: ContactEmailClient,
   payload: ContactEmailPayload,
+  idempotencyKey: string,
   timeoutMs: number,
-): Promise<{ ok: true } | { ok: false; reason: 'timeout' | 'provider' }> => {
+): Promise<ContactDeliveryStatus> => {
+  if (!idempotencyKey) {
+    return ContactDeliveryStatuses.FAILED;
+  }
+
   let timer: ReturnType<typeof setTimeout> | undefined;
   const operation = client
-    .send({
-      from: payload.from,
-      to: payload.to,
-      subject: payload.subject,
-      replyTo: payload.replyTo,
-      react: payload.react,
-    })
+    .send(
+      {
+        from: payload.from,
+        to: payload.to,
+        subject: payload.subject,
+        replyTo: payload.replyTo,
+        react: payload.react,
+      },
+      { idempotencyKey },
+    )
     .then(
       (result) => result,
       () => ({ error: true }),
@@ -120,14 +163,14 @@ const sendPayload = async (
   try {
     const result = await Promise.race([operation, timeout]);
     if (result.error === DELIVERY_TIMEOUT) {
-      return { ok: false, reason: 'timeout' };
+      return ContactDeliveryStatuses.UNCERTAIN;
     }
 
     if (result.error != null || !isRecord(result.data)) {
-      return { ok: false, reason: 'provider' };
+      return providerStatus(result.error);
     }
 
-    return { ok: true };
+    return ContactDeliveryStatuses.SENT;
   } finally {
     if (timer) {
       clearTimeout(timer);
@@ -137,35 +180,57 @@ const sendPayload = async (
 
 export const deliverContactEmails = async (
   submission: ValidatedContactSubmission,
-  options?: {
+  options: {
+    inquiryKey: string;
+    confirmationKey: string;
+    sendInquiry: boolean;
+    sendConfirmation: boolean;
     env?: NodeJS.ProcessEnv;
     client?: ContactEmailClient;
     timeoutMs?: number;
   },
-): Promise<ContactDeliveryResult> => {
-  const env = options?.env ?? process.env;
-  const timeoutMs = options?.timeoutMs ?? CONTACT_EMAIL_TIMEOUT_MS;
-  let client = options?.client;
+): Promise<ContactDeliveryReport> => {
+  const env = options.env ?? process.env;
+  const timeoutMs = options.timeoutMs ?? CONTACT_EMAIL_TIMEOUT_MS;
+  let client = options.client;
 
   if (!client) {
     const apiKey = env.RESEND_API_KEY?.trim();
     if (!apiKey) {
-      return { ok: false, stage: 'configuration', reason: 'not-configured' };
+      return {
+        inquiry: options.sendInquiry
+          ? ContactDeliveryStatuses.FAILED
+          : ContactDeliveryStatuses.SKIPPED,
+        confirmation: options.sendConfirmation
+          ? ContactDeliveryStatuses.FAILED
+          : ContactDeliveryStatuses.SKIPPED,
+      };
     }
 
     client = createResendClient(apiKey);
   }
+
   const payloads = await buildContactEmailPayloads(submission, env);
+  const inquiry = options.sendInquiry
+    ? await sendPayload(client, payloads.inquiry, options.inquiryKey, timeoutMs)
+    : ContactDeliveryStatuses.SKIPPED;
 
-  const inquiry = await sendPayload(client, payloads.inquiry, timeoutMs);
-  if (!inquiry.ok) {
-    return { ok: false, stage: 'inquiry', reason: inquiry.reason };
+  if (options.sendInquiry && inquiry !== ContactDeliveryStatuses.SENT) {
+    return { inquiry, confirmation: ContactDeliveryStatuses.SKIPPED };
   }
 
-  const confirmation = await sendPayload(client, payloads.confirmation, timeoutMs);
-  if (!confirmation.ok) {
-    return { ok: false, stage: 'confirmation', reason: confirmation.reason };
+  if (!options.sendConfirmation) {
+    return { inquiry: ContactDeliveryStatuses.SENT, confirmation: ContactDeliveryStatuses.SKIPPED };
   }
 
-  return { ok: true };
+  const confirmation = await sendPayload(
+    client,
+    payloads.confirmation,
+    options.confirmationKey,
+    timeoutMs,
+  );
+  return {
+    inquiry: options.sendInquiry ? inquiry : ContactDeliveryStatuses.SENT,
+    confirmation,
+  };
 };

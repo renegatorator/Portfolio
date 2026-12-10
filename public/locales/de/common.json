@@ -253,6 +253,7 @@
     "sending": "Wird gesendet...",
     "sendSuccess": "Vielen Dank für Ihre Nachricht. Wir melden uns bald bei Ihnen.",
     "sendError": "Ihre Nachricht konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "rateLimitError": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
     "socialMedia": {
       "title": "Verbinden Sie sich mit mir",
       "description": "Folgen Sie mir in sozialen Medien für Updates zu meinen neuesten Projekten und Gedanken zur Web-Entwicklung."
