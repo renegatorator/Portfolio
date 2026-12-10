@@ -256,6 +256,7 @@
     "sending": "Pošiljanje...",
     "sendSuccess": "Hvala za vaše sporočilo. Kontaktirali vas bomo kmalu.",
     "sendError": "Trenutno vašega sporočila ni mogoče poslati. Poskusite znova.",
+    "rateLimitError": "Preveč zahtevkov. Poskusite znova pozneje.",
     "socialMedia": {
       "title": "Povežite se z mano",
       "description": "Sledite mi na družbenih omrežjih za posodobitve mojih najnovejših projektov in misli o spletnem razvoju."
