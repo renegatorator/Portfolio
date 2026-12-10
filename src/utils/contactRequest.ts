@@ -1,4 +1,4 @@
-import { EMAIL_PATTERN } from '@/constants/formRules';
+import { isSingleContactEmail } from '@/constants/formRules';
 import { DEFAULT_LOCALE, Locale, SUPPORTED_LOCALES } from '@/constants/locales';
 
 export const ContactFieldLimits = {
@@ -37,7 +37,6 @@ export type ContactRequestValidation =
   | { ok: true; submission: ValidatedContactSubmission; captchaToken: string }
   | { ok: false; problem: ContactRequestProblem };
 
-const EMAIL_HEADER_RISK = /[\u0000-\u001f\u007f\u2028\u2029<>]/;
 const TOKEN_WHITESPACE_OR_CONTROL = /[\u0000-\u001f\u007f\u2028\u2029\s]/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -118,7 +117,7 @@ export const validateContactRequest = (input: {
     return { ok: false, problem: ContactRequestProblems.LENGTH };
   }
 
-  if (!EMAIL_PATTERN.test(email) || EMAIL_HEADER_RISK.test(email)) {
+  if (!isSingleContactEmail(email)) {
     return { ok: false, problem: ContactRequestProblems.EMAIL };
   }
 

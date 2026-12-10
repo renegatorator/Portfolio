@@ -1,5 +1,6 @@
 import { createHmac, randomUUID } from 'node:crypto';
 
+import { isSingleContactEmail } from '@/constants/formRules';
 import type { Locale } from '@/constants/locales';
 import type { ContactAbuseEnvironment } from '@/server/contact/contactAbuseConfig';
 import type { ValidatedContactSubmission } from '@/utils/contactRequest';
@@ -133,18 +134,12 @@ export const resolveContactSource = (
 
 export const normalizeContactEmail = (email: string): string | null => {
   const trimmed = email.trim().normalize('NFC');
+  if (!isSingleContactEmail(trimmed)) {
+    return null;
+  }
+
   const at = trimmed.lastIndexOf('@');
-  if (at <= 0 || at !== trimmed.indexOf('@') || at === trimmed.length - 1) {
-    return null;
-  }
-
-  const local = trimmed.slice(0, at);
-  const domain = trimmed.slice(at + 1).toLowerCase();
-  if (!local || !domain.includes('.') || domain.startsWith('.') || domain.endsWith('.')) {
-    return null;
-  }
-
-  return `${local}@${domain}`;
+  return `${trimmed.slice(0, at)}@${trimmed.slice(at + 1).toLowerCase()}`;
 };
 
 export const createContactFingerprints = (

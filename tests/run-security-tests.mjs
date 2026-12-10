@@ -1,0 +1,65 @@
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const suite = path.join(repoRoot, 'tests', 'contact-security', 'suite.test.ts');
+
+const allowed = new Set([
+  'path',
+  'pathext',
+  'systemroot',
+  'windir',
+  'comspec',
+  'temp',
+  'tmp',
+  'tmpdir',
+  'userprofile',
+  'appdata',
+  'localappdata',
+  'homedrive',
+  'homepath',
+  'home',
+  'programfiles',
+  'programfiles(x86)',
+  'commonprogramfiles',
+  'commonprogramfiles(x86)',
+  'processor_architecture',
+  'systemdrive',
+  'lang',
+  'lc_all',
+]);
+
+const env = {};
+for (const name of allowed) {
+  const variants = [name, name.toUpperCase()];
+  for (const key of variants) {
+    const value = process.env[key];
+    if (typeof value === 'string' && value && !env[key]) {
+      env[key] = value;
+    }
+  }
+}
+
+const child = spawn(
+  process.execPath,
+  ['--import', 'tsx', '--test', '--test-reporter', 'spec', suite],
+  {
+    cwd: repoRoot,
+    env,
+    stdio: 'inherit',
+  },
+);
+
+child.on('exit', (code, signal) => {
+  if (signal) {
+    process.kill(process.pid, signal);
+    return;
+  }
+
+  process.exit(code ?? 1);
+});
+
+child.on('error', () => {
+  process.exit(1);
+});

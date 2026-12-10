@@ -147,7 +147,10 @@ npm run start        # Start production server
 npm run lint         # Run ESLint
 npm run format       # Format code with Prettier
 npm run tsc          # TypeScript type checking
+npm test             # Contact security regression tests
 ```
+
+`npm test` does not read `.env.local` and does not call Upstash, Google, or Resend. Details are in [tests/contact-security/README.md](tests/contact-security/README.md).
 
 ---
 

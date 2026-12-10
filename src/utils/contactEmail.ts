@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { EMAIL_PATTERN } from '@/constants/formRules';
+import { isSingleContactEmail } from '@/constants/formRules';
 import { DEFAULT_LOCALE, Locale, SUPPORTED_LOCALES } from '@/constants/locales';
 import { EmailAddresses } from '@/constants/rene';
 import { SITE_URL } from '@/constants/site';
@@ -92,7 +92,7 @@ export const getLocale = (locale?: string): Locale => {
   return DEFAULT_LOCALE;
 };
 
-export const isValidEmail = (email: string) => EMAIL_PATTERN.test(email);
+export const isValidEmail = (email: string) => isSingleContactEmail(email.trim());
 
 export const getEmailAssetBaseUrl = (env: NodeJS.ProcessEnv = process.env) => {
   const configuredBaseUrl = env.EMAIL_ASSET_BASE_URL || env.NEXT_PUBLIC_SITE_URL;
