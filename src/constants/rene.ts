@@ -102,6 +102,13 @@ export const workExperiences: WorkExperience[] = [
     tech: ['React', 'Next.js', 'TypeScript'],
   },
   {
+    id: 'opteryx',
+    company: 'Opteryx',
+    startDate: '07/2026',
+    current: true,
+    tech: ['React', 'Next.js', 'TypeScript'],
+  },
+  {
     id: 'equaleyes',
     company: 'Equaleyes',
     companyUrl: 'https://equaleyes.com/',

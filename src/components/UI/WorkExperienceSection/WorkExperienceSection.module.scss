@@ -109,6 +109,22 @@
   pointer-events: none;
 }
 
+.avatar:has([data-mark='monogram']) {
+  width: 56px;
+  height: 39px;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.avatarImg[data-mark='monogram'] {
+  width: 56px;
+  height: 39px;
+  border-radius: 0;
+  opacity: 1;
+  object-fit: contain;
+}
+
 .avatarCurrent {
   box-shadow:
     0 0 0 3px primary-mix(25%),
