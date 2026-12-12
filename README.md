@@ -149,9 +149,12 @@ npm run lint         # Run ESLint
 npm run format       # Format code with Prettier
 npm run tsc          # TypeScript type checking
 npm test             # Contact security regression tests
+npm run test:smoke   # Playwright smoke tests on a local server
 ```
 
 `npm test` does not read `.env.local` and does not call Upstash, Google, or Resend. Details are in [tests/contact-security/README.md](tests/contact-security/README.md).
+
+`npm run test:smoke` installs Chromium if needed, builds an allowlisted copy with no environment file, and opens the public pages on that local server. An empty contact submit is not posted. The command does not call Upstash, Resend, reCAPTCHA, or Vercel. The GitHub Actions workflow does not run it yet.
 
 ---
 
