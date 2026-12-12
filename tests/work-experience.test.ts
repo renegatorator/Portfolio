@@ -91,15 +91,15 @@ describe('published experience facts', () => {
     ]);
     assert.equal(
       english.equaleyes.highlights[2],
-      'Mentored one student through a mandatory company internship while employed full time. Under that guidance the student completed a project, graduated, and continued working at Equaleyes',
+      'Mentored one student through a mandatory company internship while employed full time. Under that guidance the student completed a project, graduated, and continued working at Equaleyes.',
     );
     assert.equal(
       slovenian.equaleyes.highlights[2],
-      'Med polno zaposlitvijo mentoriral enega študenta pri obveznem praktičnem izobraževanju. Pod tem vodstvom je študent izdelal projekt, diplomiral in nato nadaljeval z delom pri Equaleyes',
+      'Med polno zaposlitvijo mentoriral enega študenta pri obveznem praktičnem izobraževanju. Pod tem vodstvom je študent izdelal projekt, diplomiral in nato nadaljeval z delom pri Equaleyes.',
     );
     assert.equal(
       german.equaleyes.highlights[2],
-      'Während der Vollzeitbeschäftigung einen Studierenden durch ein Pflichtpraktikum im Unternehmen begleitet. Unter dieser Anleitung hat der Studierende ein Projekt umgesetzt, das Studium abgeschlossen und danach weiter bei Equaleyes gearbeitet',
+      'Während der Vollzeitbeschäftigung einen Studierenden durch ein Pflichtpraktikum im Unternehmen begleitet. Unter dieser Anleitung hat der Studierende ein Projekt umgesetzt, das Studium abgeschlossen und danach weiter bei Equaleyes gearbeitet.',
     );
 
     const mentoring = [
