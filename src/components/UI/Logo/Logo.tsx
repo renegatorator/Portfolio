@@ -10,6 +10,9 @@ interface LogoProps {
   priority?: boolean;
 }
 
+export const rkMonogramSrc = (isDark: boolean): string =>
+  isDark ? '/images/logo/logo-initials-dark.png' : '/images/logo/logo-initials.png';
+
 const Logo = ({ className = '', priority = false }: LogoProps) => {
   const { isDark } = useTheme();
 
@@ -26,7 +29,7 @@ const Logo = ({ className = '', priority = false }: LogoProps) => {
       />
       {/* Mobile: Initials logo */}
       <Image
-        src={isDark ? '/images/logo/logo-initials-dark.png' : '/images/logo/logo-initials.png'}
+        src={rkMonogramSrc(isDark)}
         alt="Rene Krajnc"
         width={40}
         height={28}

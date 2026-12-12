@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { workExperiences } from '@/constants/rene';
+import { formatMonthYear } from '@/utils/format';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const readExperience = (locale: string) => {
+  const file = path.join(repoRoot, 'public', 'locales', locale, 'common.json');
+  const common = JSON.parse(readFileSync(file, 'utf8')) as {
+    workExperience: {
+      experiences: Record<
+        string,
+        { company: string; role: string; location: string; highlights: string[] }
+      >;
+    };
+  };
+  return common.workExperience.experiences;
+};
+
+describe('experience month formatting', () => {
+  test('formats July 2026 in English, Slovenian, and German', () => {
+    assert.equal(formatMonthYear('en', '07/2026'), 'July 2026');
+    assert.equal(formatMonthYear('sl', '07/2026'), 'julij 2026');
+    assert.equal(formatMonthYear('de', '07/2026'), 'Juli 2026');
+  });
+
+  test('formats the other stored experience months', () => {
+    assert.equal(formatMonthYear('en', '08/2026'), 'August 2026');
+    assert.equal(formatMonthYear('en', '08/2023'), 'August 2023');
+    assert.equal(formatMonthYear('sl', '01/2022'), 'januar 2022');
+    assert.equal(formatMonthYear('de', '12/2021'), 'Dezember 2021');
+    assert.equal(formatMonthYear('en', '09/2019'), 'September 2019');
+  });
+
+  test('leaves an unusable value unchanged', () => {
+    assert.equal(formatMonthYear('en', '2026-07'), '2026-07');
+    assert.equal(formatMonthYear('en', '13/2026'), '13/2026');
+  });
+});
+
+describe('published experience facts', () => {
+  test('lists consulting first and keeps the July to August 2026 overlap', () => {
+    assert.deepEqual(
+      workExperiences.map((experience) => experience.id),
+      ['consulting', 'equaleyes', 'margento', 'direct4me'],
+    );
+
+    const [consulting, equaleyes, margento, direct4me] = workExperiences;
+    assert.equal(consulting.current, true);
+    assert.equal(consulting.startDate, '07/2026');
+    assert.equal(consulting.companyUrl, undefined);
+    assert.equal(consulting.logo, undefined);
+    assert.equal(equaleyes.current, undefined);
+    assert.equal(equaleyes.startDate, '08/2023');
+    assert.equal(equaleyes.endDate, '08/2026');
+    assert.equal(margento.startDate, '01/2022');
+    assert.equal(margento.endDate, '08/2023');
+    assert.equal(direct4me.startDate, '09/2019');
+    assert.equal(direct4me.endDate, '12/2021');
+    assert.deepEqual(direct4me.tech, ['React', 'JavaScript', 'REST APIs', 'DotNetNuke']);
+    assert.equal(
+      workExperiences.some(
+        (experience) => experience.id !== 'direct4me' && experience.tech.includes('DotNetNuke'),
+      ),
+      false,
+    );
+  });
+
+  test('keeps the approved consulting copy and a past-tense Equaleyes mentoring bullet', () => {
+    const english = readExperience('en');
+    const slovenian = readExperience('sl');
+    const german = readExperience('de');
+
+    assert.deepEqual(Object.keys(english), ['consulting', 'equaleyes', 'margento', 'direct4me']);
+    assert.deepEqual(Object.keys(slovenian), Object.keys(english));
+    assert.deepEqual(Object.keys(german), Object.keys(english));
+    assert.equal(english.consulting.role, 'Senior Frontend Engineer');
+    assert.equal(english.consulting.company, 'Independent Consulting');
+    assert.deepEqual(english.consulting.highlights, [
+      'Own frontend architecture, technical decisions, and feature delivery for a US-based technology company.',
+      'Serve as the sole frontend engineer on the projects in this engagement.',
+      'Modernize existing applications and improve maintainability, consistency, and engineering standards.',
+      'Turn complex requirements into structured implementation plans and deliver the frontend work.',
+      'Collaborate with backend engineers and stakeholders through the development lifecycle.',
+      'Use AI-augmented engineering workflows to deliver efficiently, with human review and accountability for the result.',
+    ]);
+    assert.equal(
+      english.equaleyes.highlights[2],
+      'Mentored junior developers, conducted code reviews, and drove frontend best practices',
+    );
+    assert.equal(
+      slovenian.equaleyes.highlights[2],
+      'Mentoriral mlajše razvijalce, izvajal preglede kode in spodbujal dobre frontend prakse',
+    );
+    assert.equal(
+      german.equaleyes.highlights[2],
+      'Junior-Entwickler mentoriert, Code-Reviews durchgeführt und Frontend-Best-Practices vorangetrieben',
+    );
+
+    const published = JSON.stringify({ english, slovenian, german }).toLowerCase();
+    assert.equal(published.includes('biotech'), false);
+    assert.equal(published.includes('biotechnolog'), false);
+  });
+});

@@ -437,17 +437,32 @@
     "downloadCv": "Lebenslauf herunterladen",
     "overviewTitle": "Karriere\u00fcbersicht",
     "experiences": {
+      "consulting": {
+        "company": "Unabhängige Beratung",
+        "role": "Senior Frontend Engineer",
+        "location": "Remote · US-amerikanisches Technologieunternehmen",
+        "highlights": [
+          "Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen für ein US-amerikanisches Technologieunternehmen verantworten.",
+          "Als einziger Frontend Engineer an den Projekten in diesem Engagement arbeiten.",
+          "Bestehende Anwendungen modernisieren und Wartbarkeit, Konsistenz und Engineering-Standards verbessern.",
+          "Komplexe Anforderungen in strukturierte Umsetzungspläne überführen und die Frontend-Arbeit liefern.",
+          "Mit Backend-Entwicklern und Stakeholdern über den gesamten Entwicklungszyklus zusammenarbeiten.",
+          "KI-gestützte Engineering-Workflows für eine effiziente Lieferung nutzen, mit menschlicher Prüfung und Verantwortung für das Ergebnis."
+        ]
+      },
       "equaleyes": {
+        "company": "Equaleyes",
         "role": "Senior Frontend Engineer",
         "location": "Maribor, Slowenien",
         "highlights": [
-          "Entwicklung des Frontends (React, Next.js, TypeScript) für moderne Webprodukte",
-          "Entwicklung skalierbarer Webanwendungen mit React, Next.js, TypeScript und React Query",
-          "Mentoring von Junior-Entwicklern, Code-Reviews und Förderung von Frontend-Best-Practices",
-          "Beitrag zu Architekturentscheidungen für produktionsreife Web-Apps mit hohem Traffic"
+          "Frontend (React, Next.js, TypeScript) für moderne Webprodukte entwickelt",
+          "Skalierbare Webanwendungen mit React, Next.js, TypeScript und React Query entwickelt",
+          "Junior-Entwickler mentoriert, Code-Reviews durchgeführt und Frontend-Best-Practices vorangetrieben",
+          "Zu Architekturentscheidungen für produktionsreife Web-Apps mit hohem Traffic beigetragen"
         ]
       },
       "margento": {
+        "company": "Margento",
         "role": "Software Engineer",
         "location": "Maribor, Slowenien",
         "highlights": [
@@ -458,6 +473,7 @@
         ]
       },
       "direct4me": {
+        "company": "Direct4.me",
         "role": "Frontend Entwickler",
         "location": "Maribor, Slowenien",
         "highlights": [

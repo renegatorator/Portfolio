@@ -1,12 +1,13 @@
 import { faCalendar, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Chip, Typography } from '@mui/material';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 
 import { WorkExperience } from '@/constants/rene';
+import { formatMonthYear } from '@/utils/format';
 
+import ExperienceMark from '../ExperienceMark';
 import classes from './WorkExperienceCard.module.scss';
 
 interface WorkExperienceCardProps {
@@ -14,9 +15,10 @@ interface WorkExperienceCardProps {
 }
 
 const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id, company, companyUrl, logo, startDate, endDate, tech, current } = experience;
 
+  const companyLabel = t(`workExperience.experiences.${id}.company`, { defaultValue: company });
   const role = t(`workExperience.experiences.${id}.role`);
   const location = t(`workExperience.experiences.${id}.location`);
   const translatedHighlights = t(`workExperience.experiences.${id}.highlights`, {
@@ -24,16 +26,25 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
     defaultValue: [],
   });
   const highlights = Array.isArray(translatedHighlights) ? translatedHighlights : [];
+  const formatExperienceDate = (value: string) => formatMonthYear(i18n.language, value);
   const period = current
-    ? `${startDate} – ${t('workExperience.present')}`
-    : `${startDate} – ${endDate ?? t('workExperience.present')}`;
+    ? `${formatExperienceDate(startDate)} – ${t('workExperience.present')}`
+    : `${formatExperienceDate(startDate)} – ${
+        endDate ? formatExperienceDate(endDate) : t('workExperience.present')
+      }`;
 
   return (
     <article className={classes.card}>
       <div className={classes.header}>
         <div className={classes.headerLeft}>
           <div className={classes.companyRow}>
-            <Image src={logo} alt={company} width={40} height={40} className={classes.logoCard} />
+            <ExperienceMark
+              logo={logo}
+              company={companyLabel}
+              width={40}
+              height={40}
+              className={classes.logoCard}
+            />
             {companyUrl ? (
               <Link
                 href={companyUrl}
@@ -42,12 +53,12 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
                 className={classes.companyLink}
               >
                 <Typography variant="overline" component="span" className={classes.company}>
-                  {company}
+                  {companyLabel}
                 </Typography>
               </Link>
             ) : (
               <Typography variant="overline" component="span" className={classes.company}>
-                {company}
+                {companyLabel}
               </Typography>
             )}
           </div>

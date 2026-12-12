@@ -1,11 +1,11 @@
 import { Typography } from '@mui/material';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 
 import DownloadCV from '@/components/UI/DownloadCV/DownloadCV';
 import Reveal from '@/components/UI/Reveal/Reveal';
 import { workExperiences } from '@/constants/rene';
 
+import ExperienceMark from './ExperienceMark';
 import WorkExperienceCard from './WorkExperienceCard/WorkExperienceCard';
 import classes from './WorkExperienceSection.module.scss';
 
@@ -40,9 +40,11 @@ const WorkExperienceSection = ({ experienceYears }: WorkExperienceSectionProps) 
                 className={`${classes.avatar} ${experience.current ? classes.avatarCurrent : ''}`}
               >
                 {experience.current && <div className={classes.avatarRing} />}
-                <Image
-                  src={experience.logo}
-                  alt={experience.company}
+                <ExperienceMark
+                  logo={experience.logo}
+                  company={t(`workExperience.experiences.${experience.id}.company`, {
+                    defaultValue: experience.company,
+                  })}
                   width={56}
                   height={56}
                   className={classes.avatarImg}
