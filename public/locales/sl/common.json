@@ -22,7 +22,11 @@
     "about": "O meni",
     "projects": "Projekti",
     "contact": "Kontakt",
-    "languageSelector": "Jezik"
+    "languageSelector": "Jezik",
+    "skip": "Preskoči na glavno vsebino",
+    "openMenu": "Odpri meni",
+    "closeMenu": "Zapri meni",
+    "menu": "Meni"
   },
   "theme": {
     "switchToLight": "Svetla tema",

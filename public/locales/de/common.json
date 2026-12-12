@@ -22,7 +22,11 @@
     "about": "Über mich",
     "projects": "Projekte",
     "contact": "Kontakt",
-    "languageSelector": "Sprache"
+    "languageSelector": "Sprache",
+    "skip": "Zum Hauptinhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "menu": "Menü"
   },
   "theme": {
     "switchToLight": "Helles Thema",

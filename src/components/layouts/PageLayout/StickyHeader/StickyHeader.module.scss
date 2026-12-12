@@ -36,9 +36,15 @@
     text-decoration: none;
     transition: all $transition-base;
     position: relative;
+    border-radius: $border-radius-xs;
 
     &:hover {
       transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
     }
   }
 }
@@ -59,8 +65,16 @@
   font-weight: 500;
   transition: all $transition-base;
   position: relative;
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 4px;
   border-radius: $border-radius-xs;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 
   &:hover {
     color: var(--primary);
@@ -115,7 +129,9 @@
 }
 
 .mobileNavLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 16px 24px;
   color: var(--text-primary);
   text-decoration: none;
@@ -123,6 +139,11 @@
   transition: all $transition-base;
   position: relative;
   margin: 4px 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
 
   &:hover {
     background: var(--hover-primary);
@@ -182,8 +203,15 @@
   font-size: 1.5rem;
   cursor: pointer;
   padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
   transition: all $transition-base;
   border-radius: $border-radius-sm;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 
   &:hover {
     color: var(--primary);
@@ -249,6 +277,13 @@
   }
 }
 
+.menuTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .closeButton {
   background: none;
   border: none;
@@ -256,12 +291,41 @@
   font-size: 1.25rem;
   cursor: pointer;
   padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
   transition: all $transition-base;
   border-radius: $border-radius-xs;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 
   &:hover {
     color: var(--primary);
     background: var(--hover-primary);
     transform: scale(1.1);
+  }
+}
+
+@include reduced-motion {
+  .stickyHeader,
+  .brand a,
+  .navLink,
+  .mobileNavLink,
+  .mobileMenuButton,
+  .closeButton {
+    transition: none;
+  }
+
+  .mobileOverlay,
+  .mobileSidebar {
+    animation: none;
+  }
+
+  .brand a:hover,
+  .mobileMenuButton:hover,
+  .closeButton:hover {
+    transform: none;
   }
 }

@@ -26,34 +26,22 @@ export const useScreenshotCarousel = ({ total, initialIndex }: UseScreenshotCaro
 
   const goTo = useCallback(
     (index: number) => {
-      if (stateRef.current.total === 0) return;
-      if (stateRef.current.isAnimating) return;
+      if (stateRef.current.total === 0) return false;
+      if (stateRef.current.isAnimating) return false;
       const clamped = ((index % total) + total) % total;
-      if (clamped === stateRef.current.currentIndex) return;
-      setIsAnimating(true);
+      if (clamped === stateRef.current.currentIndex) return false;
       setCurrentIndex(clamped);
-      if (animTimeoutRef.current) clearTimeout(animTimeoutRef.current);
-      animTimeoutRef.current = setTimeout(() => setIsAnimating(false), 340);
+      const reduceMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        setIsAnimating(true);
+        if (animTimeoutRef.current) clearTimeout(animTimeoutRef.current);
+        animTimeoutRef.current = setTimeout(() => setIsAnimating(false), 340);
+      }
+      return true;
     },
     [total],
-  );
-
-  const prev = useCallback(() => goTo(stateRef.current.currentIndex - 1), [goTo]);
-  const next = useCallback(() => goTo(stateRef.current.currentIndex + 1), [goTo]);
-
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (lightboxIndex !== null) return;
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        prev();
-      }
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        next();
-      }
-    },
-    [lightboxIndex, next, prev],
   );
 
   const openLightbox = useCallback((idx: number) => {
@@ -110,7 +98,6 @@ export const useScreenshotCarousel = ({ total, initialIndex }: UseScreenshotCaro
   return {
     currentIndex,
     lightboxIndex,
-    handleKeyDown,
     openLightbox,
     closeLightbox,
     handleManualGoTo: goTo,

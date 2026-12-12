@@ -166,6 +166,10 @@
 @mixin pulse-glow($duration: 2.8s) {
   animation: pulseGlow $duration ease-in-out infinite;
 
+  @include reduced-motion {
+    animation: none;
+  }
+
   @at-root {
     @keyframes pulseGlow {
       0%,

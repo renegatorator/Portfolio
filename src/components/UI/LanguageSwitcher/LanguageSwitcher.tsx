@@ -16,7 +16,11 @@ const languages = SUPPORTED_LOCALES.map((code) => ({
   Flag: FLAG_COMPONENTS[code],
 }));
 
-const LanguageSwitcher = () => {
+interface LanguageSwitcherProps {
+  disableMenuPortal?: boolean;
+}
+
+const LanguageSwitcher = ({ disableMenuPortal = false }: LanguageSwitcherProps) => {
   const router = useRouter();
   const { i18n, t } = useTranslation();
 
@@ -40,6 +44,7 @@ const LanguageSwitcher = () => {
           className={styles.select}
           inputProps={{ 'aria-label': t('nav.languageSelector') }}
           MenuProps={{
+            disablePortal: disableMenuPortal,
             PaperProps: {
               style: {
                 maxHeight: 200,

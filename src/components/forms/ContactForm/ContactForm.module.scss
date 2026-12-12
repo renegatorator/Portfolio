@@ -1,6 +1,7 @@
 @use '@/styles' as *;
 
 .container {
+  position: relative;
   max-width: 400px;
   width: 100%;
   display: flex;
@@ -17,9 +18,21 @@
     max-width: 100%;
   }
 
-  h3 {
+  h2 {
     letter-spacing: -0.01em;
   }
+}
+
+.liveRegion {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .input,
@@ -51,7 +64,9 @@
   color: var(--text-primary);
 }
 
-.container button {
+.container button,
+.submit {
+  min-height: 44px;
   padding: 12px;
   background: var(--primary);
   color: var(--primary-text);
@@ -63,15 +78,33 @@
     box-shadow $transition-fast;
   font-weight: 700;
   text-transform: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+  }
 }
 
 :global([data-theme='dark']) .container button {
   color: var(--bg-primary);
 }
 
-.container button:hover {
+.container button:hover,
+.submit:hover {
   transform: translateY(-2px);
   box-shadow: $shadow-glow-primary;
+}
+
+@include reduced-motion {
+  .container button,
+  .submit {
+    transition: none;
+  }
+
+  .container button:hover,
+  .submit:hover {
+    transform: none;
+  }
 }
 
 .captchaContainer {

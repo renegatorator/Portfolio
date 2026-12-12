@@ -1,6 +1,6 @@
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { FieldErrors, useForm } from 'react-hook-form';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
 import { ApiResult } from '@/types/api';
@@ -22,15 +22,45 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
   const { i18n, t } = useTranslation();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [fieldErrorAlert, setFieldErrorAlert] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>();
 
+  const onInvalid = (formErrors: FieldErrors<ContactFormData>) => {
+    const parts: string[] = [];
+
+    if (formErrors.name) {
+      parts.push(t('contact.validation.nameRequired'));
+    }
+    if (formErrors.email?.type === 'required') {
+      parts.push(t('contact.validation.emailRequired'));
+    } else if (formErrors.email) {
+      parts.push(t('contact.validation.emailInvalid'));
+    }
+    if (formErrors.message) {
+      parts.push(t('contact.validation.messageRequired'));
+    }
+
+    const text = parts.join('. ');
+    setFieldErrorAlert((current) => (current === text ? `${text}.` : text));
+
+    if (formErrors.name) {
+      setFocus('name');
+    } else if (formErrors.email) {
+      setFocus('email');
+    } else if (formErrors.message) {
+      setFocus('message');
+    }
+  };
+
   const onSubmit = async (data: ContactFormData) => {
+    setFieldErrorAlert(null);
     setSubmitError(null);
     setSubmitSuccess(false);
 
@@ -73,8 +103,10 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
 
   return {
     errors,
+    fieldErrorAlert,
     handleSubmit,
     isSubmitting,
+    onInvalid,
     onSubmit,
     register,
     submitError,
