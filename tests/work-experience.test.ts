@@ -91,16 +91,28 @@ describe('published experience facts', () => {
     ]);
     assert.equal(
       english.equaleyes.highlights[2],
-      'Mentored junior developers, conducted code reviews, and drove frontend best practices',
+      'Mentored one student through a mandatory company internship while employed full time. Under that guidance the student completed a project, graduated, and continued working at Equaleyes',
     );
     assert.equal(
       slovenian.equaleyes.highlights[2],
-      'Mentoriral mlajše razvijalce, izvajal preglede kode in spodbujal dobre frontend prakse',
+      'Med polno zaposlitvijo mentoriral enega študenta pri obveznem praktičnem izobraževanju. Pod tem vodstvom je študent izdelal projekt, diplomiral in nato nadaljeval z delom pri Equaleyes',
     );
     assert.equal(
       german.equaleyes.highlights[2],
-      'Junior-Entwickler mentoriert, Code-Reviews durchgeführt und Frontend-Best-Practices vorangetrieben',
+      'Während der Vollzeitbeschäftigung einen Studierenden durch ein Pflichtpraktikum im Unternehmen begleitet. Unter dieser Anleitung hat der Studierende ein Projekt umgesetzt, das Studium abgeschlossen und danach weiter bei Equaleyes gearbeitet',
     );
+
+    const mentoring = [
+      english.equaleyes.highlights[2],
+      slovenian.equaleyes.highlights[2],
+      german.equaleyes.highlights[2],
+    ].join('\n');
+    assert.equal(/junior developers|code reviews|frontend best practices/i.test(mentoring), false);
+    assert.equal(mentoring.includes('mlajše razvijalce'), false);
+    assert.equal(mentoring.includes('preglede kode'), false);
+    assert.equal(mentoring.includes('Junior-Entwickler'), false);
+    assert.equal(mentoring.includes('Code-Reviews'), false);
+    assert.equal(mentoring.includes('Frontend-Best-Practices'), false);
 
     const published = JSON.stringify({ english, slovenian, german }).toLowerCase();
     assert.equal(published.includes('biotech'), false);
