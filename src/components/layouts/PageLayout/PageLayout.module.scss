@@ -3,7 +3,7 @@
 .container {
   min-height: 100vh;
   font-family: 'Segoe UI', Arial, sans-serif;
-  // Base color lives on the fixed TechBackground layer so the canvas shows through.
+  // Base color lives on the fixed static field so that field shows through.
   background: transparent;
   color: var(--text-primary);
   padding-top: $header-height;

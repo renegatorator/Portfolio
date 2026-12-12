@@ -10,6 +10,7 @@ const positioningCopy = path.join(repoRoot, 'tests', 'positioning-copy.test.ts')
 const skillGroups = path.join(repoRoot, 'tests', 'skill-groups.test.ts');
 const metadataSocial = path.join(repoRoot, 'tests', 'metadata-social.test.ts');
 const opsTrackerFraming = path.join(repoRoot, 'tests', 'ops-tracker-framing.test.ts');
+const staticBackground = path.join(repoRoot, 'tests', 'static-background.test.ts');
 
 const allowed = new Set([
   'path',
@@ -62,6 +63,7 @@ const child = spawn(
     skillGroups,
     metadataSocial,
     opsTrackerFraming,
+    staticBackground,
   ],
   {
     cwd: repoRoot,
