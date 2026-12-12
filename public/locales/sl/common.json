@@ -428,6 +428,15 @@
       "cookies": "Nastavitve piškotkov"
     }
   },
+  "notFound": {
+    "title": "Stran ne obstaja",
+    "sentence": "Ta naslov ni del spletnega mesta.",
+    "home": "Nazaj na domačo stran",
+    "seo": {
+      "title": "Stran ne obstaja | Rene Krajnc",
+      "description": "Ta naslov ni del spletnega mesta."
+    }
+  },
   "comingSoon": {
     "title": "Prihaja kmalu",
     "description": "Ta spletna stran je v izdelavi. Prosimo, preverite kmalu za posodobitve.",

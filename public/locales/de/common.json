@@ -425,6 +425,15 @@
       "cookies": "Cookie-Einstellungen"
     }
   },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "sentence": "Diese Adresse gehört nicht zur Website.",
+    "home": "Zur Startseite",
+    "seo": {
+      "title": "Seite nicht gefunden | Rene Krajnc",
+      "description": "Diese Adresse gehört nicht zur Website."
+    }
+  },
   "comingSoon": {
     "title": "Demnächst verfügbar",
     "description": "Diese Website befindet sich im Aufbau. Bitte schauen Sie bald wieder vorbei für Updates.",
