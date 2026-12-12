@@ -675,3 +675,85 @@ test('the about block groups skills and the contact band shows the email', async
     await home.context.close();
   }
 });
+
+const openPath = async (path: string, width: number, height: number) => {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: 'reduce',
+  });
+
+  await context.addInitScript(() => {
+    localStorage.setItem('theme', 'dark');
+    localStorage.setItem('cookie-consent-v1', 'accepted');
+  });
+
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}${path}`, { waitUntil: 'load' });
+
+  return { context, page };
+};
+
+test('projects lead with the overview and the carousel stays put', async () => {
+  const projects = await openPath('/projects', 1280, 900);
+
+  try {
+    await projects.page.waitForSelector('canvas', { timeout: 20_000 });
+    assert.equal((await projects.page.locator('canvas').count()) > 0, true);
+    const text = await projects.page.locator('main').evaluate((node) => node.textContent ?? '');
+    const overview = text.indexOf('personal demonstration, not a product with customers');
+    const decisions = text.indexOf('Challenges & Decisions');
+    assert.ok(overview >= 0 && decisions > overview);
+
+    const gallery = projects.page.getByRole('region', { name: 'Screenshot gallery' });
+    assert.equal(await gallery.count(), 1);
+    const decisionsBox = await projects.page
+      .getByRole('heading', { name: 'Challenges & Decisions' })
+      .boundingBox();
+    const galleryBox = await gallery.boundingBox();
+    assert.ok(decisionsBox && galleryBox && decisionsBox.y < galleryBox.y);
+    assert.equal(await projects.page.getByRole('heading', { name: 'Key Features' }).count(), 0);
+    assert.equal(text.includes('Per-project Kanban board powered by @dnd-kit'), false);
+
+    const before = await gallery
+      .locator('[aria-current="true"]')
+      .first()
+      .getAttribute('aria-label');
+    await projects.page.waitForTimeout(5600);
+    assert.equal(
+      await gallery.locator('[aria-current="true"]').first().getAttribute('aria-label'),
+      before,
+    );
+  } finally {
+    await projects.context.close();
+  }
+});
+
+test('the contact page shows the email in the first person and fits near 480px', async () => {
+  const contact = await openPath('/contact', 480, 900);
+
+  try {
+    const text = await contact.page.locator('main').innerText();
+    assert.match(text, /Open to future collaborations/);
+    assert.match(text, /write to me by email/);
+    assert.equal(text.includes('We will'), false);
+    assert.equal(text.includes('immediately'), false);
+    assert.equal(await contact.page.getByText('info@renekrajnc.com').count(), 1);
+    assert.match(
+      (await contact.page.getByRole('link', { name: 'GitHub' }).getAttribute('href')) ?? '',
+      /github\.com/,
+    );
+    assert.match(
+      (await contact.page.getByRole('link', { name: 'LinkedIn' }).getAttribute('href')) ?? '',
+      /linkedin\.com/,
+    );
+    assert.equal(await contact.page.getByRole('link', { name: 'Download CV' }).count(), 1);
+    assert.equal(await contact.page.locator('img[alt="Portrait of Rene Krajnc"]').count(), 1);
+    assert.equal(await contact.page.locator('a[href*="facebook"]').count(), 0);
+    const overflow = await contact.page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+    );
+    assert.equal(overflow, true);
+  } finally {
+    await contact.context.close();
+  }
+});

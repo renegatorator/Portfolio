@@ -27,9 +27,7 @@ const ScreenshotCarousel = ({
   const {
     currentIndex,
     lightboxIndex,
-    setPaused,
     handleKeyDown,
-    handleBlur,
     openLightbox,
     closeLightbox,
     handleManualGoTo,
@@ -50,10 +48,6 @@ const ScreenshotCarousel = ({
       aria-live="off"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={handleBlur}
     >
       <div className={classes.viewport}>
         <div

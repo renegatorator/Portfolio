@@ -7,9 +7,9 @@ import ContactForm from '@/components/forms/ContactForm/ContactForm';
 import AvailabilityChip from '@/components/UI/AvailabilityChip/AvailabilityChip';
 import DownloadCV from '@/components/UI/DownloadCV/DownloadCV';
 import Reveal from '@/components/UI/Reveal/Reveal';
-import SocialMediaLinks from '@/components/UI/SocialMediaLinks/SocialMediaLinks';
-import { reneKrajnc } from '@/constants/rene';
+import { EmailAddresses } from '@/constants/rene';
 import { Routes } from '@/constants/routes';
+import { SocialUrls } from '@/constants/social';
 
 import PageLayout from '../PageLayout/PageLayout';
 import classes from './ContactPage.module.scss';
@@ -54,9 +54,10 @@ const ContactPage = () => {
                 <div className={classes.profileBlock}>
                   <Image
                     src="/images/rene-profile.jpg"
-                    alt={reneKrajnc}
-                    width={132}
-                    height={132}
+                    alt={t('hero.portraitAlt')}
+                    width={708}
+                    height={593}
+                    sizes="132px"
                     className={classes.profileImage}
                   />
                   <div className={classes.profileCopy}>
@@ -69,7 +70,17 @@ const ContactPage = () => {
                   </div>
                 </div>
 
-                <SocialMediaLinks compact />
+                <a className={classes.email} href={`mailto:${EmailAddresses.INFO}`}>
+                  {EmailAddresses.INFO}
+                </a>
+                <div className={classes.links}>
+                  <a href={SocialUrls.GITHUB} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                  <a href={SocialUrls.LINKEDIN} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </div>
                 <DownloadCV variant="outlined" />
               </aside>
             </Reveal>

@@ -72,11 +72,12 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-width: 400px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 
   @include mq(xs) {
     align-items: center;
-    min-width: unset;
   }
 }
 
@@ -118,11 +119,29 @@
   }
 }
 
+.email {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+
+  a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
 .profileCopy {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 400px;
+  max-width: 100%;
 
   p {
     color: var(--text-secondary);
