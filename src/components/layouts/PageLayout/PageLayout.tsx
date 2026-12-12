@@ -14,9 +14,18 @@ import StickyHeader from './StickyHeader/StickyHeader';
 interface PageLayoutProps {
   children: ReactNode;
   route?: Route;
+  documentTitle?: string;
+  documentDescription?: string;
+  unlisted?: boolean;
 }
 
-const PageLayout = ({ children, route = Routes.LANDING_PAGE }: PageLayoutProps) => {
+const PageLayout = ({
+  children,
+  route = Routes.LANDING_PAGE,
+  documentTitle,
+  documentDescription,
+  unlisted = false,
+}: PageLayoutProps) => {
   const { t } = useTranslation();
   const router = useRouter();
   const { openPreferences } = useCookieConsent();
@@ -29,7 +38,12 @@ const PageLayout = ({ children, route = Routes.LANDING_PAGE }: PageLayoutProps) 
 
   return (
     <div className={classes.container}>
-      <PageHead route={route} />
+      <PageHead
+        route={unlisted ? undefined : route}
+        documentTitle={documentTitle}
+        documentDescription={documentDescription}
+        unlisted={unlisted}
+      />
       <a className={classes.skipLink} href="#main">
         {t('nav.skip')}
       </a>

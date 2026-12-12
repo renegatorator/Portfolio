@@ -408,6 +408,15 @@
       "cookies": "Cookie preferences"
     }
   },
+  "notFound": {
+    "title": "Page not found",
+    "sentence": "This address is not part of the site.",
+    "home": "Back to the homepage",
+    "seo": {
+      "title": "Page not found | Rene Krajnc",
+      "description": "This address is not part of the site."
+    }
+  },
   "workExperience": {
     "title": "Work Experience",
     "subtitle": "Delivering production-ready frontend solutions with React, Next.js and TypeScript for {{count}}+ years.",

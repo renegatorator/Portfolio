@@ -411,6 +411,15 @@
       "cookies": "Nastavitve piškotkov"
     }
   },
+  "notFound": {
+    "title": "Stran ne obstaja",
+    "sentence": "Ta naslov ni del spletnega mesta.",
+    "home": "Nazaj na domačo stran",
+    "seo": {
+      "title": "Stran ne obstaja | Rene Krajnc",
+      "description": "Ta naslov ni del spletnega mesta."
+    }
+  },
   "workExperience": {
     "title": "Delovne izkušnje",
     "subtitle": "{{count}}+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
