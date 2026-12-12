@@ -6,10 +6,7 @@ import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 
 import Reveal from '@/components/UI/Reveal/Reveal';
-import ScreenshotCarousel from '@/components/UI/ScreenshotCarousel/ScreenshotCarousel';
 import { Project, ProjectStatus } from '@/constants/projects';
-import { ProjectStatCopy } from '@/types/projects';
-import { getTranslationArray, getTranslationObject } from '@/utils/translations';
 
 import classes from './ProjectShowcase.module.scss';
 
@@ -28,19 +25,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
 
   const { labelKey: statusLabelKey, className: statusClass } = statusConfig[project.status];
 
-  const featuredIndex = project.screenshots.findIndex((s) => s.src === project.featuredImage);
-  const initialIndex = featuredIndex >= 0 ? featuredIndex : 0;
-
-  const demoHost = project.demoUrl
-    ? project.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-    : undefined;
-
   const pk = project.projectKey;
-  const stats = Array.isArray(project.stats) ? project.stats : [];
-  const keyProps = getTranslationArray<string>(
-    t(`projects.data.${pk}.keyProps`, { returnObjects: true }),
-  );
-  const hasStats = stats.length > 0;
 
   return (
     <div className={classes.hero}>
@@ -132,58 +117,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
               {t('projects.page.ctaTrust')}
             </Typography>
           </Reveal>
-
-          {hasStats && (
-            <Reveal delayMs={200}>
-              <div className={classes.statsGrid}>
-                {stats.map((stat) => {
-                  const copy = getTranslationObject<ProjectStatCopy>(
-                    t(`projects.data.${pk}.stats.${stat.statKey}`, { returnObjects: true }),
-                  );
-                  return (
-                    <div key={stat.statKey} className={classes.statCard}>
-                      <div className={classes.statIcon}>
-                        <FontAwesomeIcon icon={stat.icon} />
-                      </div>
-                      <div className={classes.statBody}>
-                        <Typography variant="h6" component="span" className={classes.statValue}>
-                          {copy.value}
-                        </Typography>
-                        <Typography
-                          variant="caption"
-                          component="span"
-                          className={classes.statLabel}
-                        >
-                          {copy.label}
-                        </Typography>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </Reveal>
-          )}
-
-          {keyProps.length > 0 && (
-            <Reveal delayMs={260}>
-              <div className={classes.keyProps}>
-                {keyProps.map((prop, i) => (
-                  <span key={i} className={classes.keyProp}>
-                    {prop}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          )}
         </div>
-
-        <Reveal delayMs={80} className={classes.heroRight}>
-          <ScreenshotCarousel
-            screenshots={project.screenshots}
-            initialIndex={initialIndex}
-            urlBase={demoHost}
-          />
-        </Reveal>
       </div>
     </div>
   );

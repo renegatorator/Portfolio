@@ -265,7 +265,7 @@
     "captchaVerifyError": "CAPTCHA preverjanje ni uspelo. Poskusite znova.",
     "captchaLoadError": "CAPTCHA ni bilo mogoče naložiti. Poskusite znova kasneje.",
     "sending": "Pošiljanje...",
-    "sendSuccess": "Hvala za vaše sporočilo. Kontaktirali vas bomo kmalu.",
+    "sendSuccess": "Hvala za vaše sporočilo. Odgovoril bom.",
     "sendError": "Trenutno vašega sporočila ni mogoče poslati. Poskusite znova.",
     "rateLimitError": "Preveč zahtevkov. Poskusite znova pozneje.",
     "socialMedia": {

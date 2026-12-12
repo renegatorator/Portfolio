@@ -262,7 +262,7 @@
     "captchaVerifyError": "CAPTCHA verification failed. Please try again.",
     "captchaLoadError": "Unable to load CAPTCHA. Please try again later.",
     "sending": "Sending...",
-    "sendSuccess": "Thank you for your message. We will contact you soon.",
+    "sendSuccess": "Thank you for your message. I will reply.",
     "sendError": "Unable to send your message right now. Please try again.",
     "rateLimitError": "Too many requests. Please try again later.",
     "socialMedia": {
