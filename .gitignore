@@ -45,3 +45,6 @@ next-env.d.ts
 # local planning and owner-run checks
 /website-implementation-plan.md
 /p1-04-live-redis-verify.mjs
+
+# local screenshots (repo root only)
+/tmp/
