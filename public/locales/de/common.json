@@ -46,6 +46,13 @@
     "military": "Der Militärdienst hat mir Disziplin, klare Kommunikation und ruhige Ausführung unter Druck vermittelt.",
     "methodology": "KI-Coding-Agenten begleiten die Arbeit von der Repository-Analyse und Planung bis zur Umsetzung und Prüfung. Der Ablauf ist strukturierter Kontext, schrittweise Lieferung und Review. Die Entscheidungen und der Code bleiben bei mir. Cursor und ChatGPT sind Werkzeuge in diesem Ablauf, nicht das Angebot.",
     "techStack": "Tech Stack",
+    "skillGroups": {
+      "core": "Kern",
+      "ui": "Oberfläche",
+      "integration": "Integration",
+      "delivery": "Lieferung",
+      "supporting": "Ergänzende Werkzeuge"
+    },
     "skills": "Fähigkeiten",
     "highlights": {
       "experience": "Produktionserfahrung",

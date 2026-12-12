@@ -46,6 +46,13 @@
     "military": "Vojaška služba me je naučila discipline, jasne komunikacije in mirne izvedbe pod pritiskom.",
     "methodology": "Kodni agenti z umetno inteligenco spremljajo delo od analize repozitorija in načrtovanja do izvedbe in preverjanja. Postopek je strukturiran kontekst, postopna dostava in pregled. Odločitve in koda ostanejo pri meni. Cursor in ChatGPT sta orodji v tem postopku, ne ponudba.",
     "techStack": "Tech Stack",
+    "skillGroups": {
+      "core": "Jedro",
+      "ui": "Vmesnik",
+      "integration": "Integracija",
+      "delivery": "Dostava",
+      "supporting": "Podporna orodja"
+    },
     "skills": "Spretnosti",
     "highlights": {
       "experience": "Produkcijske izkušnje",
