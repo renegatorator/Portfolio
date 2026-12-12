@@ -64,19 +64,26 @@ export type WorkExperience = {
   id: string;
   company: string;
   companyUrl?: string;
-  logo: string;
+  logo?: string;
   startDate: string;
   tech: string[];
 } & (CurrentRole | PastRole);
 
 export const workExperiences: WorkExperience[] = [
   {
+    id: 'consulting',
+    company: 'Independent Consulting',
+    startDate: '07/2026',
+    current: true,
+    tech: ['React', 'Next.js', 'TypeScript'],
+  },
+  {
     id: 'equaleyes',
     company: 'Equaleyes',
     companyUrl: 'https://equaleyes.com/',
     logo: '/images/eq.png',
     startDate: '08/2023',
-    current: true,
+    endDate: '08/2026',
     tech: ['React', 'Next.js', 'TypeScript', 'React Query'],
   },
   {

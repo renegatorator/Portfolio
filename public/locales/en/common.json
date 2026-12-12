@@ -437,17 +437,32 @@
     "downloadCv": "Download CV",
     "overviewTitle": "Career Overview",
     "experiences": {
+      "consulting": {
+        "company": "Independent Consulting",
+        "role": "Senior Frontend Engineer",
+        "location": "Remote · US-based technology company",
+        "highlights": [
+          "Own frontend architecture, technical decisions, and feature delivery for a US-based technology company.",
+          "Serve as the sole frontend engineer on the projects in this engagement.",
+          "Modernize existing applications and improve maintainability, consistency, and engineering standards.",
+          "Turn complex requirements into structured implementation plans and deliver the frontend work.",
+          "Collaborate with backend engineers and stakeholders through the development lifecycle.",
+          "Use AI-augmented engineering workflows to deliver efficiently, with human review and accountability for the result."
+        ]
+      },
       "equaleyes": {
+        "company": "Equaleyes",
         "role": "Senior Frontend Engineer",
         "location": "Maribor, Slovenia",
         "highlights": [
-          "Build the frontend (React, Next.js, TypeScript) for modern web products",
-          "Build scalable web apps with React, Next.js, TypeScript and React Query",
-          "Mentor junior developers, conduct code reviews and drive frontend best practices",
-          "Contribute to architectural decisions for production-grade, high-traffic web apps"
+          "Built the frontend (React, Next.js, TypeScript) for modern web products",
+          "Built scalable web apps with React, Next.js, TypeScript and React Query",
+          "Mentored junior developers, conducted code reviews, and drove frontend best practices",
+          "Contributed to architectural decisions for production-grade, high-traffic web apps"
         ]
       },
       "margento": {
+        "company": "Margento",
         "role": "Software Engineer",
         "location": "Maribor, Slovenia",
         "highlights": [
@@ -458,6 +473,7 @@
         ]
       },
       "direct4me": {
+        "company": "Direct4.me",
         "role": "Frontend Developer",
         "location": "Maribor, Slovenia",
         "highlights": [

@@ -436,17 +436,32 @@
     "downloadCv": "Prenesi CV",
     "overviewTitle": "Karierni pregled",
     "experiences": {
+      "consulting": {
+        "company": "Neodvisno svetovanje",
+        "role": "Višji Frontend Inženir",
+        "location": "Na daljavo · tehnološko podjetje s sedežem v ZDA",
+        "highlights": [
+          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti za tehnološko podjetje s sedežem v ZDA.",
+          "Na projektih v tem sodelovanju delujem kot edini frontend inženir.",
+          "Posodabljam obstoječe aplikacije ter izboljšujem vzdrževanost, doslednost in inženirske standarde.",
+          "Kompleksne zahteve pretvarjam v strukturirane načrte implementacije in dostavim frontend delo.",
+          "Sodelujem z backend inženirji in deležniki skozi razvojni cikel.",
+          "Uporabljam z umetno inteligenco podprte inženirske poteke za učinkovito dostavo, s človeškim pregledom in odgovornostjo za rezultat."
+        ]
+      },
       "equaleyes": {
+        "company": "Equaleyes",
         "role": "Višji Frontend Inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
-          "Razvijam frontend (React, Next.js, TypeScript) za sodobne spletne produkte",
-          "Gradim razširljive spletne aplikacije z React, Next.js, TypeScript in React Query",
-          "Mentoriram mlajše razvijalce, izvajam preglede kode in spodbujam dobre prakse",
-          "Prispevam k arhitekturnim odločitvam za produkcijsko pripravljene, prometno obremenjene spletne aplikacije"
+          "Razvijal frontend (React, Next.js, TypeScript) za sodobne spletne produkte",
+          "Gradil razširljive spletne aplikacije z React, Next.js, TypeScript in React Query",
+          "Mentoriral mlajše razvijalce, izvajal preglede kode in spodbujal dobre frontend prakse",
+          "Prispeval k arhitekturnim odločitvam za produkcijsko pripravljene, prometno obremenjene spletne aplikacije"
         ]
       },
       "margento": {
+        "company": "Margento",
         "role": "Software Inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
@@ -457,6 +472,7 @@
         ]
       },
       "direct4me": {
+        "company": "Direct4.me",
         "role": "Frontend Razvijalec",
         "location": "Maribor, Slovenija",
         "highlights": [
