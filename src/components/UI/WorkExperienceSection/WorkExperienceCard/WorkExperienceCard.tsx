@@ -34,7 +34,7 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
       }`;
 
   return (
-    <article className={classes.card}>
+    <article className={`${classes.card} ${current ? classes.cardCurrent : classes.cardEarlier}`}>
       <div className={classes.header}>
         <div className={classes.headerLeft}>
           <div className={classes.companyRow}>

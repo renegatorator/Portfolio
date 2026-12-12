@@ -13,6 +13,7 @@ const opsTrackerFraming = path.join(repoRoot, 'tests', 'ops-tracker-framing.test
 const technicalBackground = path.join(repoRoot, 'tests', 'technical-background.test.ts');
 const homepageOrder = path.join(repoRoot, 'tests', 'homepage-order.test.ts');
 const heroSection = path.join(repoRoot, 'tests', 'hero-section.test.ts');
+const sectionPresentation = path.join(repoRoot, 'tests', 'section-presentation.test.ts');
 
 const allowed = new Set([
   'path',
@@ -68,6 +69,7 @@ const child = spawn(
     technicalBackground,
     homepageOrder,
     heroSection,
+    sectionPresentation,
   ],
   {
     cwd: repoRoot,

@@ -546,3 +546,90 @@ test('a phone shows the name, title, support, and primary action before the phot
     }
   }
 });
+
+test('capabilities, role headings, and selected work stay distinct and short', async () => {
+  const home = await openHome('dark', true);
+
+  try {
+    const capabilities = home.page.locator('section').filter({
+      has: home.page.getByRole('heading', { name: 'Capabilities', exact: true }),
+    });
+    const capabilityTitles = await capabilities
+      .locator('h3')
+      .evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? '').trim()));
+    assert.deepEqual(capabilityTitles, [
+      'Frontend Architecture',
+      'Engineering Ownership',
+      'Engineering Quality',
+      'AI-Augmented Engineering',
+    ]);
+    assert.equal(new Set(capabilityTitles).size, capabilityTitles.length);
+
+    const capabilityBoxes = await capabilities.locator('article').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return { x: box.x, y: box.y };
+      }),
+    );
+    assert.equal(capabilityBoxes.length, 4);
+    assert.ok(
+      capabilityBoxes.every((box) => Math.abs(box.y - capabilityBoxes[0].y) < 8),
+      'desktop capabilities are not one row',
+    );
+
+    const experience = home.page.locator('section').filter({
+      has: home.page.getByRole('heading', { name: 'Work Experience', exact: true }),
+    });
+    const headingCounts = await experience
+      .locator('article')
+      .evaluateAll((nodes) => nodes.map((node) => node.querySelectorAll('h3').length));
+    assert.deepEqual(headingCounts, [1, 1, 1, 1, 1]);
+    const experienceText = await experience.evaluate((element) => element.textContent ?? '');
+    const companies = [
+      'Independent Consulting',
+      'Opteryx',
+      'Equaleyes',
+      'Margento',
+      'Direct4.me',
+    ].map((name) => experienceText.indexOf(name));
+    assert.deepEqual(
+      companies,
+      [...companies].sort((left, right) => left - right),
+    );
+    assert.equal(
+      companies.every((index) => index >= 0),
+      true,
+    );
+
+    const selected = home.page.locator('section').filter({
+      has: home.page.getByRole('heading', { name: 'Selected work', exact: true }),
+    });
+    const selectedText = await selected.innerText();
+    assert.equal(await selected.locator('h3').count(), 1);
+    assert.equal(await selected.locator('img').count(), 1);
+    assert.equal(selectedText.includes('not a product with customers'), false);
+    assert.equal(selectedText.includes('Key Features'), false);
+    assert.equal(selectedText.includes('Challenges'), false);
+    const projects = selected.getByRole('link', { name: 'Projects' });
+    assert.match((await projects.getAttribute('href')) ?? '', /\/projects$/);
+  } finally {
+    await home.context.close();
+  }
+
+  const phone = await openHero('dark', 390, 844);
+
+  try {
+    const stacked = await phone.page
+      .locator('section')
+      .filter({ has: phone.page.getByRole('heading', { name: 'Capabilities', exact: true }) })
+      .locator('article')
+      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().y));
+    assert.equal(stacked.length, 4);
+    assert.ok(
+      stacked.every((top, index) => index === 0 || top > stacked[index - 1]),
+      `capabilities did not stack: ${stacked.join(', ')}`,
+    );
+  } finally {
+    await phone.context.close();
+  }
+});
