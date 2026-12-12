@@ -85,13 +85,13 @@
     "three": "Project Three - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
-        "tagline": "Production-grade Jira-like issue tracker — demonstrating scalable Next.js architecture with Supabase, RBAC, and real-world engineering patterns.",
+        "tagline": "A demonstration issue tracker that shows Next.js architecture with Supabase, role-based access, and the engineering patterns used to build it.",
         "keyProps": [
           "Server Components + React Query hybrid data model",
           "RBAC enforced at DB level via Supabase RLS",
           "Handles large datasets with TanStack Virtual"
         ],
-        "description": "Ops Tracker is a <highlight>full-stack</highlight> project management and issue tracking application demonstrating <highlight>production-level</highlight> frontend architecture backed by a real <highlight>Supabase</highlight> (PostgreSQL) database. It covers authentication, <highlight>role-based access control</highlight>, <highlight>Kanban boards</highlight>, project-scoped issues, <highlight>full audit trails</highlight>, <highlight>transactional email</highlight>, and <highlight>internationalisation</highlight> across three languages — everything a real <highlight>B2B SaaS</highlight> requires.",
+        "description": "Ops Tracker is a <highlight>demonstration</highlight> issue tracker. It shows <highlight>full-stack</highlight> frontend work on a <highlight>Supabase</highlight> (PostgreSQL) database, including authentication, <highlight>role-based access control</highlight>, <highlight>Kanban boards</highlight>, project-scoped issues, <highlight>audit trails</highlight>, <highlight>transactional email</highlight>, and <highlight>internationalisation</highlight> in English, German, and Slovenian. It is a personal demonstration, not a product with customers.",
         "highlights": [
           {
             "title": "Next.js 16 App Router",
@@ -155,10 +155,10 @@
             "tradeoff": "Two data layers raise the mental-model overhead — every feature has to decide where its data lives — but first paint stays fast and the UI never feels static."
           },
           "auditLog": {
-            "challengeShort": "Full traceability without coupling",
-            "challenge": "B2B SaaS needs full traceability: who did what, when, and to which entity — without coupling that bookkeeping to feature code.",
+            "challengeShort": "Trace changes without coupling",
+            "challenge": "A trace of who changed what, when, and on which entity has to stay out of feature code.",
             "solution": "An append-only PostgreSQL audit_logs table is written from a single, typed audit service. Action keys are a literal union, so every mutation has to declare its intent at the type level.",
-            "tradeoff": "Write amplification and storage growth are real, but the audit trail is the source of truth for compliance, debugging, and the in-app activity timelines."
+            "tradeoff": "Write amplification and storage growth are real, but the audit trail supports debugging and the in-app activity timelines."
           },
           "monorepoFeatures": {
             "challengeShort": "Flat folders collapse at scale",
@@ -202,7 +202,7 @@
       }
     },
     "page": {
-      "description": "A selection of full-stack and frontend projects built to production standard — demonstrating architecture, performance, and attention to detail.",
+      "description": "Selected frontend and full-stack work, including a demonstration issue tracker.",
       "viewOnGithub": "View on GitHub",
       "liveDemo": "Live Demo",
       "openSource": "Open Source",
@@ -212,7 +212,7 @@
       "decisionsTitle": "Challenges & Decisions",
       "decisionsSubtitle": "Key architectural challenges, trade-offs, and decisions made while building {{project}}.",
       "stats": "Quick Facts",
-      "ctaTrust": "Includes E2E tests, production-ready patterns, and a real Supabase backend.",
+      "ctaTrust": "Includes end-to-end tests and a Supabase backend. This is a demonstration, not a product with customers.",
       "techStack": "Tech Stack",
       "keyFeatures": "Key Features",
       "screenshots": "Screenshots",
