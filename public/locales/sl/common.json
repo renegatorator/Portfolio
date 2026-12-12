@@ -1,5 +1,4 @@
 {
-  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Neodvisni svetovalec",
   "availability": "Odprt za prihodnje sodelovanje",
   "availabilityShort": "Odprt za prihodnje sodelovanje",
@@ -51,12 +50,6 @@
       "delivery": "Dostava",
       "supporting": "Podporna orodja"
     },
-    "skills": "Spretnosti",
-    "highlights": {
-      "experience": "Produkcijske izkušnje",
-      "specialization": "Frontend specialist",
-      "methodology": "Agilne & Moderne prakse"
-    },
     "capabilities": {
       "architecture": {
         "title": "Frontend arhitektura",
@@ -81,9 +74,6 @@
   },
   "projects": {
     "title": "Projekti",
-    "one": "Projekt Ena - Lorem ipsum dolor sit amet.",
-    "two": "Projekt Dva - Pellentesque euismod nisi eu consectetur.",
-    "three": "Projekt Tri - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
         "tagline": "Demonstracijski sledilnik težav, ki pokaže Next.js arhitekturo s Supabase, nadzorom dostopa na osnovi vlog in inženirskimi vzorci, uporabljenimi pri izdelavi.",
@@ -210,16 +200,12 @@
       "viewOnGithub": "Poglej na GitHubu",
       "liveDemo": "Demo",
       "openSource": "Odprtokodna",
-      "about": "O projektu",
       "engineeringHighlights": "Inženirski poudarki",
       "architectureSnapshot": "Arhitekturni pregled",
       "decisionsTitle": "Izzivi & odločitve",
       "decisionsSubtitle": "Ključni arhitekturni izzivi, kompromisi in odločitve, sprejete pri gradnji projekta {{project}}.",
-      "stats": "Hitra dejstva",
       "ctaTrust": "Vključuje end-to-end teste in Supabase zaledje. To je demonstracija, ne izdelek s strankami.",
       "techStack": "Tech Stack",
-      "keyFeatures": "Ključne funkcije",
-      "screenshots": "Posnetki zaslona",
       "decision": {
         "challenge": "Izziv",
         "solution": "Rešitev",
@@ -232,8 +218,6 @@
       },
       "carousel": {
         "galleryLabel": "Galerija posnetkov zaslona",
-        "previous": "Prejšnji posnetek zaslona",
-        "next": "Naslednji posnetek zaslona",
         "navigationLabel": "Navigacija po posnetkih zaslona",
         "slideLabel": "posnetek zaslona {{current}} od {{total}}",
         "goToLabel": "Pojdi na posnetek zaslona {{index}}",
@@ -415,7 +399,6 @@
       "title": "Cenimo vašo zasebnost",
       "body": "Stran uporablja nujno potrebne piškotke za shranjevanje vaših nastavitev. Google reCAPTCHA je vedno aktiven na kontaktni strani za zaščito pred spamom. Podrobnosti so v <privacyLink>politiki zasebnosti</privacyLink>.",
       "accept": "Razumem",
-      "learnMore": "Več informacij",
       "ariaLabel": "Soglasje za piškotke"
     }
   },
@@ -437,28 +420,11 @@
       "description": "Ta naslov ni del spletnega mesta."
     }
   },
-  "comingSoon": {
-    "title": "Prihaja kmalu",
-    "description": "Ta spletna stran je v izdelavi. Prosimo, preverite kmalu za posodobitve.",
-    "features": {
-      "modernTech": "Posodobitev Spletnih Tehnologij",
-      "performance": "Optimiziracija za Učinkovitost",
-      "construction": "V Izdelavi"
-    },
-    "progress": "Razvoj v Teku",
-    "seo": {
-      "title": "Prihaja kmalu | Rene Krajnc",
-      "description": "Kmalu na voljo - Rene Krajnc - Frontend razvijalec"
-    }
-  },
-  "showMore": "Prikaži več",
-  "showLess": "Prikaži manj",
   "workExperience": {
     "title": "Delovne izkušnje",
     "subtitle": "{{count}}+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
     "present": "Trenutno",
     "downloadCv": "Prenesi CV",
-    "overviewTitle": "Karierni pregled",
     "experiences": {
       "consulting": {
         "company": "Neodvisno svetovanje",

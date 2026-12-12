@@ -1,5 +1,4 @@
 {
-  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Unabhängiger Berater",
   "availability": "Offen für zukünftige Zusammenarbeit",
   "availabilityShort": "Offen für zukünftige Zusammenarbeit",
@@ -51,12 +50,6 @@
       "delivery": "Lieferung",
       "supporting": "Ergänzende Werkzeuge"
     },
-    "skills": "Fähigkeiten",
-    "highlights": {
-      "experience": "Produktionserfahrung",
-      "specialization": "Frontend Spezialist",
-      "methodology": "Agile & Moderne Praktiken"
-    },
     "capabilities": {
       "architecture": {
         "title": "Frontend-Architektur",
@@ -81,9 +74,6 @@
   },
   "projects": {
     "title": "Projekte",
-    "one": "Projekt Eins - Lorem ipsum dolor sit amet.",
-    "two": "Projekt Zwei - Pellentesque euismod nisi eu consectetur.",
-    "three": "Projekt Drei - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
         "tagline": "Ein Demonstrations-Issue-Tracker, der Next.js-Architektur mit Supabase, rollenbasierter Zugriffskontrolle und den verwendeten Engineering-Mustern zeigt.",
@@ -207,16 +197,12 @@
       "viewOnGithub": "Auf GitHub ansehen",
       "liveDemo": "Live Demo",
       "openSource": "Open Source",
-      "about": "Über das Projekt",
       "engineeringHighlights": "Engineering Highlights",
       "architectureSnapshot": "Architektur-Überblick",
       "decisionsTitle": "Herausforderungen & Entscheidungen",
       "decisionsSubtitle": "Wichtige architektonische Herausforderungen, Trade-offs und Entscheidungen beim Bau von {{project}}.",
-      "stats": "Schnelle Fakten",
       "ctaTrust": "Enthält End-to-End-Tests und ein Supabase-Backend. Das ist eine Demonstration, kein Produkt mit Kunden.",
       "techStack": "Tech Stack",
-      "keyFeatures": "Hauptfunktionen",
-      "screenshots": "Screenshots",
       "decision": {
         "challenge": "Herausforderung",
         "solution": "Lösung",
@@ -229,8 +215,6 @@
       },
       "carousel": {
         "galleryLabel": "Screenshot-Galerie",
-        "previous": "Vorheriger Screenshot",
-        "next": "Nächster Screenshot",
         "navigationLabel": "Screenshot-Navigation",
         "slideLabel": "Screenshot {{current}} von {{total}}",
         "goToLabel": "Zu Screenshot {{index}} gehen",
@@ -412,7 +396,6 @@
       "title": "Ihre Privatsphäre ist uns wichtig",
       "body": "Diese Website verwendet unbedingt notwendige Cookies zur Speicherung Ihrer Einstellungen. Google reCAPTCHA ist auf der Kontaktseite stets aktiv, um vor Spam zu schützen. Details finden Sie in der <privacyLink>Datenschutzerklärung</privacyLink>.",
       "accept": "Verstanden",
-      "learnMore": "Mehr erfahren",
       "ariaLabel": "Cookie-Zustimmung"
     }
   },
@@ -434,32 +417,11 @@
       "description": "Diese Adresse gehört nicht zur Website."
     }
   },
-  "comingSoon": {
-    "title": "Demnächst verfügbar",
-    "description": "Diese Website befindet sich im Aufbau. Bitte schauen Sie bald wieder vorbei für Updates.",
-    "features": {
-      "modernTech": "Web-Technologien Aktualisierung",
-      "performance": "Leistungsoptimierung",
-      "construction": "Im Aufbau"
-    },
-    "progress": "Entwicklung läuft",
-    "contact": {
-      "message": "In der Zwischenzeit können Sie sich gerne melden:",
-      "button": "Kontakt aufnehmen"
-    },
-    "seo": {
-      "title": "Demnächst verfügbar | Rene Krajnc",
-      "description": "Demnächst verfügbar - Rene Krajnc - Frontend Entwickler"
-    }
-  },
-  "showMore": "Mehr anzeigen",
-  "showLess": "Weniger anzeigen",
   "workExperience": {
     "title": "Berufserfahrung",
     "subtitle": "Seit {{count}}+ Jahren produktionsreife Frontend-Lösungen mit React, Next.js und TypeScript.",
     "present": "Aktuell",
     "downloadCv": "Lebenslauf herunterladen",
-    "overviewTitle": "Karriere\u00fcbersicht",
     "experiences": {
       "consulting": {
         "company": "Unabhängige Beratung",
