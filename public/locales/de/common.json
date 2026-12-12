@@ -265,9 +265,9 @@
     }
   },
   "privacy": {
-    "chip": "DSGVO-konform",
+    "chip": "Personenbezogene Daten",
     "title": "Datenschutzerklärung",
-    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt — in verständlicher Sprache und im Einklang mit der EU-Datenschutz-Grundverordnung (DSGVO).",
+    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt, in verständlicher Sprache.",
     "lastUpdated": "Zuletzt aktualisiert: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Auf dieser Seite",
@@ -302,7 +302,7 @@
           "Kontaktformulardaten: Name, E-Mail-Adresse und Nachricht, die Sie über das Kontaktformular übermitteln.",
           "Kommunikationsinhalte: jegliche weitere Korrespondenz, die Sie uns per E-Mail zukommen lassen.",
           "Technische Daten: IP-Adresse, Browser-Kennung (User Agent), Referrer und Zeitstempel, die vom Hosting-Anbieter in den Zugriffs- und Sicherheitsprotokollen erfasst werden.",
-          "Missbrauchssignale: ein reCAPTCHA-Token und der von Google zurückgegebene Score, der zur Abwehr automatisierter Formularübermittlungen dient.",
+          "Missbrauchssignale: ein reCAPTCHA-v3-Token, den der Server vor dem Versand einer E-Mail zum Kontaktformular bei Google prüft.",
           "Präferenzdaten: das von Ihnen gewählte Theme (hell oder dunkel), lokal in Ihrem Browser gespeichert; diese Information verlässt Ihr Gerät nie."
         ]
       },
@@ -310,27 +310,27 @@
         "title": "Zwecke und Rechtsgrundlagen",
         "body": "Wir verarbeiten Ihre personenbezogenen Daten nur für klar definierte Zwecke und nur, wenn eine gültige Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO vorliegt:",
         "bullets": [
-          "Zur Beantwortung Ihrer per Kontaktformular gesendeten Anfrage — Rechtsgrundlage: vorvertragliche bzw. vertragliche Maßnahmen sowie unser berechtigtes Interesse an der Beantwortung von Nachrichten (Art. 6 Abs. 1 lit. b und f DSGVO).",
-          "Zum Schutz des Kontaktformulars vor Spam und Missbrauch mittels Google reCAPTCHA — Rechtsgrundlage: unser berechtigtes Interesse an der Sicherheit des Kontaktformulars und der Verhinderung automatisierten Missbrauchs (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Zur Sicherstellung der Verfügbarkeit und Sicherheit der Website (Serverprotokolle, Rate-Limiting, Missbrauchserkennung) — Rechtsgrundlage: unser berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Zur Beantwortung Ihrer über das Kontaktformular gesendeten Anfrage und zum Versand einer Bestätigungs-E-Mail an die von Ihnen angegebene Adresse. Die Bestätigung verwendet einen festen Text. Sie enthält weder Ihren Namen noch Ihre Nachricht und belegt nicht, dass Sie über diese Adresse verfügen — Rechtsgrundlage: vorvertragliche bzw. vertragliche Maßnahmen sowie unser berechtigtes Interesse an der Beantwortung von Nachrichten (Art. 6 Abs. 1 lit. b und f DSGVO).",
+          "Zum Schutz des Kontaktformulars vor Spam und Missbrauch. Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail zum Kontaktformular gesendet wird. Schlägt diese Prüfung fehl, wird keine E-Mail gesendet — Rechtsgrundlage: unser berechtigtes Interesse an der Sicherheit des Kontaktformulars und der Verhinderung automatisierten Missbrauchs (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Zur Sicherstellung der Verfügbarkeit und Sicherheit der Website (Serverprotokolle) — Rechtsgrundlage: unser berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
           "Zum Merken Ihrer Theme-Auswahl — diese Information wird lokal gespeichert und stellt aus Sicht der DSGVO keine Verarbeitung personenbezogener Daten durch uns dar, beruht jedoch auf einem unbedingt erforderlichen technischen Mechanismus.",
           "Zur Erfüllung rechtlicher Pflichten wie der Reaktion auf bestätigte Betroffenenanfragen oder rechtmäßige Behördenanfragen — Rechtsgrundlage: rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO)."
         ]
       },
       "cookies": {
         "title": "Cookies und ähnliche Technologien",
-        "body": "Die Website verwendet eine minimale Anzahl an Cookies und Local-Storage-Einträgen. Wir setzen weder Werbe-Cookies noch seitenübergreifendes Tracking oder Verhaltensprofiling ein.",
+        "body": "Die Website speichert Ihr Theme und den Vermerk zum Cookie-Hinweis im localStorage. Wir setzen weder Werbe-Cookies noch seitenübergreifendes Tracking oder Verhaltensprofiling ein.",
         "bullets": [
           "Unbedingt erforderlich: ein »theme«-Wert im localStorage Ihres Browsers, damit die Website Ihre hell/dunkel-Auswahl behält. Eine Einwilligung ist hierfür nicht erforderlich, da dies unbedingt notwendig ist, um den von Ihnen angeforderten Dienst bereitzustellen.",
-          "Sicherheit (immer aktiv): Google reCAPTCHA v3 ist auf der Kontaktseite stets geladen, um Menschen von Bots zu unterscheiden und automatisierte Formularübermittlungen zu verhindern.",
-          "Einwilligungsverwaltung: ein kleiner Eintrag »cookie-consent-v1« im localStorage Ihres Browsers hält fest, dass Sie über unsere Cookie-Nutzung informiert wurden. Sie können dies jederzeit über den Link »Cookie-Einstellungen« im Footer aufrufen."
+          "Sicherheit (immer aktiv): Google reCAPTCHA v3 wird auf der Kontaktseite geladen, unabhängig davon, ob Sie den Cookie-Hinweis bestätigt haben. Der Hinweis schaltet dieses Laden weder ein noch aus.",
+          "Hinweisvermerk: ein kleiner Eintrag »cookie-consent-v1« im localStorage Ihres Browsers hält fest, dass Sie den Cookie-Hinweis bestätigt haben. Der Link »Cookie-Einstellungen« im Footer öffnet diesen Hinweis erneut. Der Hinweis lädt und blockiert keine Skripte."
         ]
       },
       "third-parties": {
         "title": "Dienstleister und Empfänger",
         "body": "Wir verkaufen personenbezogene Daten nicht. Wir geben sie ausschließlich an eine kleine Zahl vertrauenswürdiger Dienstleister weiter, die als Auftragsverarbeiter in unserem Auftrag tätig sind und jeweils durch einen Auftragsverarbeitungsvertrag gebunden sind:",
         "bullets": [
-          "Resend (Resend, Inc., USA) — Versand transaktionaler E-Mails für Kontaktformularnachrichten. Siehe <resendLink>Datenschutzerklärung von Resend</resendLink>.",
+          "Resend (Resend, Inc., USA) — übermittelt die Kontaktformularanfrage an den Betreiber der Website und die Bestätigungs-E-Mail an die von Ihnen angegebene Adresse. Die Bestätigung verwendet einen festen Text und enthält weder Ihren Namen noch Ihre Nachricht. Siehe <resendLink>Datenschutzerklärung von Resend</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — Schutz vor Bots und Missbrauch im Kontaktformular, stets aktiv. Siehe <googleLink>Datenschutzerklärung von Google</googleLink>.",
           "Vercel (Vercel Inc., USA) — Hosting, Content-Auslieferung und Serverprotokollierung. Siehe <vercelLink>Datenschutzerklärung von Vercel</vercelLink>."
         ]
@@ -346,7 +346,7 @@
           "Kontaktformularnachrichten und zugehörige E-Mail-Korrespondenz: bis zu 12 Monate nach dem letzten Austausch, sofern keine fortlaufende Geschäftsbeziehung oder gesetzliche Pflicht eine längere Aufbewahrung erfordert.",
           "Server-Zugriffs- und Sicherheitsprotokolle: bis zu 30 Tage, danach werden sie vom Hosting-Anbieter gelöscht oder anonymisiert.",
           "reCAPTCHA-Auswertungen: werden von Google gemäß deren Datenschutzerklärung aufbewahrt; den Roh-Token speichern wir nach der Prüfung nicht.",
-          "Cookie-Einwilligungsdatensatz: wird lokal in Ihrem Browser gespeichert, bis Sie ihn löschen oder Ihre Auswahl ändern."
+          "Vermerk zum Cookie-Hinweis: wird lokal in Ihrem Browser gespeichert, bis Sie ihn löschen."
         ]
       },
       "your-rights": {
@@ -370,7 +370,7 @@
           "Der gesamte Datenverkehr zur Website ist per TLS (HTTPS) verschlüsselt.",
           "Eine strikte Content Security Policy, HSTS und weitere Sicherheits-Header sind auf Framework-Ebene konfiguriert.",
           "Geheimnisse wie API-Schlüssel werden in Umgebungsvariablen der Hosting-Plattform gespeichert und sind dem Browser niemals zugänglich.",
-          "Google reCAPTCHA v3 schützt das Kontaktformular vor automatisiertem Missbrauch.",
+          "Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail zum Kontaktformular gesendet wird. Schlägt diese Prüfung fehl, wird keine E-Mail gesendet.",
           "Über die Website werden weder Zahlungsdaten noch besondere Kategorien personenbezogener Daten noch staatliche Identifikationsnummern erhoben."
         ]
       },
@@ -389,7 +389,7 @@
     },
     "seo": {
       "title": "Datenschutzerklärung | Rene Krajnc",
-      "description": "Datenschutzerklärung für renekrajnc.com — welche personenbezogenen Daten erhoben werden, warum, an wen sie weitergegeben werden und wie Ihre Rechte nach der DSGVO gewahrt werden."
+      "description": "Datenschutzerklärung für renekrajnc.com — welche personenbezogenen Daten erhoben werden, warum und an wen sie weitergegeben werden."
     }
   },
   "cookies": {

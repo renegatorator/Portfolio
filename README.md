@@ -22,10 +22,10 @@
 
 ### ✉️ **Contact & Email**
 
-- reCAPTCHA v3 protection on contact form submissions
-- Resend integration for transactional email delivery
-- Branded React Email templates for inquiry and confirmation emails
-- Localized confirmation emails based on submitter language
+- The contact send route checks reCAPTCHA v3 on the server before any email is sent
+- Resend delivers the inquiry to the site owner and a confirmation email to the submitted address
+- Branded React Email templates for the inquiry and the confirmation
+- Confirmation emails use fixed text in the submitter's language and do not include the submitted name or message
 
 ### 🎨 **Theme System**
 
@@ -43,12 +43,13 @@
 - Host-based `www` → apex 308 redirect so all crawler traffic resolves to a single canonical origin
 - Perfect score on securityheaders.com
 
-### 📜 **Privacy & Compliance**
+### 📜 **Privacy**
 
-- GDPR-aligned `/privacy` policy page with full EN / SL / DE translations
-- Cookie consent banner with equal-prominence Accept / Reject buttons (EDPB-aligned)
-- Google reCAPTCHA loaded only after the visitor grants consent — no third-party cookies set on page load
-- Persistent consent state (`localStorage`, `cookie-consent-v1`) and a "Cookie preferences" footer link to revisit the choice
+- Privacy page in English, Slovenian, and German
+- Cookie notice with one acknowledgment button. It does not load or block scripts, and it has no Reject button
+- Theme and the notice flag are stored in the browser (`localStorage` keys `theme` and `cookie-consent-v1`)
+- Google reCAPTCHA v3 loads on the contact page whether or not the visitor has acknowledged the notice
+- The footer "Cookie preferences" link opens the notice again
 
 ### 🎯 **Performance**
 
@@ -85,7 +86,7 @@
 
 - [React Hook Form 7.54.2](https://react-hook-form.com/)
 - Client-side validation
-- Google reCAPTCHA v3 server-side verification
+- Google reCAPTCHA v3 checked on the server inside the contact send route before email is sent
 
 ### **Email Delivery**
 
