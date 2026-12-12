@@ -74,7 +74,7 @@
 
 body {
   padding-right: 0 !important;
-  /* Match the static field so any viewport seam is invisible. */
+  /* Match TechBackground fallback so any viewport seam is invisible. */
   background: var(--bg-secondary);
   color: var(--text-primary);
   transition:
