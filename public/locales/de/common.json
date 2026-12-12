@@ -454,14 +454,24 @@
       "consulting": {
         "company": "Unabhängige Beratung",
         "role": "Senior Frontend Engineer",
-        "location": "Remote · Opteryx, San Francisco",
+        "location": "Remote",
         "highlights": [
-          "Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen für Opteryx, ein Startup in San Francisco, verantworten.",
-          "Als einziger Frontend Engineer an den Projekten in diesem Engagement arbeiten.",
+          "Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen verantworten.",
           "Bestehende Anwendungen modernisieren und Wartbarkeit, Konsistenz und Engineering-Standards verbessern.",
           "Komplexe Anforderungen in strukturierte Umsetzungspläne überführen und die Frontend-Arbeit liefern.",
           "Mit Backend-Entwicklern und Stakeholdern über den gesamten Entwicklungszyklus zusammenarbeiten.",
           "KI-gestützte Engineering-Workflows für eine effiziente Lieferung nutzen, mit menschlicher Prüfung und Verantwortung für das Ergebnis.",
+          "Für weitere Auftraggeber offen bleiben."
+        ]
+      },
+      "opteryx": {
+        "company": "Opteryx",
+        "role": "Senior Frontend Engineer",
+        "location": "San Francisco",
+        "highlights": [
+          "Mit diesem Startup in San Francisco als Senior Frontend Engineer und unabhängiger Berater zusammenarbeiten.",
+          "Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen in diesem Engagement verantworten.",
+          "Als einziger Frontend Engineer an den Projekten in diesem Engagement arbeiten.",
           "Für weitere Auftraggeber offen bleiben."
         ]
       },

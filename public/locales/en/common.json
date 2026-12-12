@@ -454,14 +454,24 @@
       "consulting": {
         "company": "Independent Consulting",
         "role": "Senior Frontend Engineer",
-        "location": "Remote · Opteryx, San Francisco",
+        "location": "Remote",
         "highlights": [
-          "Own frontend architecture, technical decisions, and feature delivery for Opteryx, a San Francisco startup.",
-          "Serve as the sole frontend engineer on the projects in this engagement.",
+          "Own frontend architecture, technical decisions, and feature delivery.",
           "Modernize existing applications and improve maintainability, consistency, and engineering standards.",
           "Turn complex requirements into structured implementation plans and deliver the frontend work.",
           "Collaborate with backend engineers and stakeholders through the development lifecycle.",
           "Use AI-augmented engineering workflows to deliver efficiently, with human review and accountability for the result.",
+          "Remain open to other clients."
+        ]
+      },
+      "opteryx": {
+        "company": "Opteryx",
+        "role": "Senior Frontend Engineer",
+        "location": "San Francisco",
+        "highlights": [
+          "Work with this San Francisco startup as a senior frontend engineer and independent consultant.",
+          "Own frontend architecture, technical decisions, and feature delivery for this engagement.",
+          "Serve as the sole frontend engineer on the projects in this engagement.",
           "Remain open to other clients."
         ]
       },

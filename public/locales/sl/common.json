@@ -453,14 +453,24 @@
       "consulting": {
         "company": "Neodvisno svetovanje",
         "role": "Višji Frontend Inženir",
-        "location": "Na daljavo · Opteryx, San Francisco",
+        "location": "Na daljavo",
         "highlights": [
-          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti za Opteryx, zagonsko podjetje v San Franciscu.",
-          "Na projektih v tem sodelovanju delujem kot edini frontend inženir.",
+          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti.",
           "Posodabljam obstoječe aplikacije ter izboljšujem vzdrževanost, doslednost in inženirske standarde.",
           "Kompleksne zahteve pretvarjam v strukturirane načrte implementacije in dostavim frontend delo.",
           "Sodelujem z backend inženirji in deležniki skozi razvojni cikel.",
           "Uporabljam z umetno inteligenco podprte inženirske poteke za učinkovito dostavo, s človeškim pregledom in odgovornostjo za rezultat.",
+          "Ostajam odprt tudi za druge naročnike."
+        ]
+      },
+      "opteryx": {
+        "company": "Opteryx",
+        "role": "Višji Frontend Inženir",
+        "location": "San Francisco",
+        "highlights": [
+          "Sodelujem s tem zagonskim podjetjem v San Franciscu kot višji frontend inženir in neodvisni svetovalec.",
+          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti v tem sodelovanju.",
+          "Na projektih v tem sodelovanju delujem kot edini frontend inženir.",
           "Ostajam odprt tudi za druge naročnike."
         ]
       },
