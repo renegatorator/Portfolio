@@ -324,14 +324,19 @@ test('consulting and Opteryx use round marks and Opteryx stays next', async () =
         (await opteryx.locator('img').first().getAttribute('src')) ?? '',
         /opteryx\.png/,
       );
-      assert.match(await opteryx.innerText(), /San Francisco/);
-      assert.match(await opteryx.innerText(), /independent consultant/i);
-      assert.match(await opteryx.innerText(), /other clients/i);
+      const opteryxText = await opteryx.innerText();
+      assert.match(opteryxText, /San Francisco/);
+      assert.match(opteryxText, /July 2026/);
+      assert.match(opteryxText, /independent consultant/i);
+      assert.match(opteryxText, /frontend architecture/i);
+      assert.equal(/other clients/i.test(opteryxText), false);
+      assert.equal(/sole frontend/i.test(opteryxText), false);
 
       const consulting = experience
         .locator('article')
         .filter({ hasText: 'Independent Consulting' })
         .first();
+      assert.match(await consulting.innerText(), /other clients/i);
       assert.match(
         (await consulting.locator('img').first().getAttribute('src')) ?? '',
         /consulting-rk\.png/,
