@@ -7,12 +7,13 @@ import { useTheme } from '@/utils/hooks/useTheme';
 const ThemeToggle = () => {
   const { isDark, toggleTheme } = useTheme();
   const { t } = useTranslation();
+  const label = isDark ? t('theme.switchToLight') : t('theme.switchToDark');
 
   return (
-    <Tooltip title={isDark ? t('theme.switchToLight') : t('theme.switchToDark')} placement="bottom">
+    <Tooltip title={label} describeChild={false}>
       <IconButton
         onClick={toggleTheme}
-        aria-label="Toggle theme"
+        aria-label={label}
         sx={{
           color: 'var(--text-primary)',
           backgroundColor: 'var(--bg-primary)',
@@ -24,14 +25,25 @@ const ThemeToggle = () => {
           },
           '&:focus': {
             outline: 'none',
-            borderColor: 'var(--primary)',
           },
-          transition: 'all 0.2s ease-in-out',
-          width: 40,
-          height: 40,
+          '&:focus-visible': {
+            outline: '2px solid var(--primary)',
+            outlineOffset: '2px',
+          },
+          transition:
+            'background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out',
+          '@media (prefers-reduced-motion: reduce)': {
+            transition: 'none',
+          },
+          width: 44,
+          height: 44,
         }}
       >
-        {isDark ? <LightMode sx={{ fontSize: 20 }} /> : <DarkMode sx={{ fontSize: 20 }} />}
+        {isDark ? (
+          <LightMode sx={{ fontSize: 20 }} aria-hidden="true" />
+        ) : (
+          <DarkMode sx={{ fontSize: 20 }} aria-hidden="true" />
+        )}
       </IconButton>
     </Tooltip>
   );

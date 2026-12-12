@@ -118,7 +118,7 @@
 }
 
 .title {
-  @include text-gradient;
+  color: var(--text-primary);
   font-size: clamp(1.75rem, 3vw, 2.25rem) !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
@@ -143,6 +143,9 @@
 // ─── Logo ─────────────────────────────────────────────────────────────────────
 
 .logoWrap {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
   line-height: 0;
 }
 

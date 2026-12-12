@@ -22,7 +22,11 @@
     "about": "About",
     "projects": "Projects",
     "contact": "Contact",
-    "languageSelector": "Language"
+    "languageSelector": "Language",
+    "skip": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu"
   },
   "theme": {
     "switchToLight": "Light theme",

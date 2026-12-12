@@ -32,7 +32,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
       <div className={classes.heroHeader}>
         <Reveal>
           {project.logoLight && project.logoDark ? (
-            <div className={classes.logoWrap}>
+            <h2 className={classes.logoWrap}>
               <Image
                 src={project.logoLight}
                 alt={project.title}
@@ -49,7 +49,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
                 className={`${classes.logo} ${classes.logoDark}`}
                 priority
               />
-            </div>
+            </h2>
           ) : (
             <Typography variant="h2" component="h2" className={classes.title}>
               {project.title}
