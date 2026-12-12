@@ -1,4 +1,4 @@
-import { Typography } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -27,9 +27,15 @@ const ContactBand = () => {
         {EmailAddresses.INFO}
       </a>
       <div className={classes.actions}>
-        <Link href={Routes.CONTACT} locale={router.locale} className={classes.link}>
+        <Button
+          component={Link}
+          href={Routes.CONTACT}
+          locale={router.locale}
+          variant="contained"
+          className={classes.contactButton}
+        >
           {t('nav.contact')}
-        </Link>
+        </Button>
         <a
           className={classes.link}
           href={SocialUrls.LINKEDIN}
@@ -38,7 +44,7 @@ const ContactBand = () => {
         >
           LinkedIn
         </a>
-        <DownloadCV variant="outlined" />
+        <DownloadCV variant="text" className={classes.link} />
       </div>
     </Section>
   );

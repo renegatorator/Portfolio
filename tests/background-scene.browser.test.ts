@@ -633,3 +633,45 @@ test('capabilities, role headings, and selected work stay distinct and short', a
     await phone.context.close();
   }
 });
+
+test('the about block groups skills and the contact band shows the email', async () => {
+  const home = await openHome('dark', true);
+
+  try {
+    await sceneFacts(home.page);
+
+    const about = home.page.locator('section').filter({
+      has: home.page.getByRole('heading', { name: 'About Me', exact: true }),
+    });
+    const aboutText = await about.innerText();
+    assert.match(aboutText, /senior frontend engineer and independent consultant/i);
+    assert.match(aboutText, /Military service taught me/);
+    assert.match(aboutText, /AI coding agents/);
+    assert.equal(aboutText.includes('years of service'), false);
+
+    const groups = await about
+      .locator('h4')
+      .evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? '').trim()));
+    assert.deepEqual(groups, ['Core', 'Interface', 'Integration', 'Delivery', 'Supporting tools']);
+    assert.equal(aboutText.split('React').length, 2);
+
+    const contact = home.page.locator('section').filter({
+      has: home.page.getByRole('heading', { name: 'Contact', exact: true }),
+    });
+    const email = contact.getByText('info@renekrajnc.com');
+    assert.equal(await email.count(), 1);
+    assert.equal(await contact.locator('form, input, textarea').count(), 0);
+
+    const contactLink = contact.getByRole('link', { name: 'Contact' });
+    assert.equal(await contactLink.evaluate((element) => element.tagName), 'A');
+    assert.match((await contactLink.getAttribute('href')) ?? '', /\/contact$/);
+    assert.match(
+      (await contact.getByRole('link', { name: 'LinkedIn' }).getAttribute('href')) ?? '',
+      /linkedin\.com/,
+    );
+    assert.equal(await contact.getByRole('link', { name: 'Download CV' }).count(), 1);
+    assert.equal(await home.page.locator('a[href*="facebook"]').count(), 0);
+  } finally {
+    await home.context.close();
+  }
+});
