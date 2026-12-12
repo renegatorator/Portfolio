@@ -10,19 +10,12 @@
       "contact": "Stopite v stik",
       "projects": "Ogled izbranega dela"
     },
-    "stats": {
-      "experience": {
-        "value": "{{count}}+",
-        "label": "Let izkušenj"
-      },
-      "seniority": {
-        "value": "Senior",
-        "label": "Frontend nivo"
-      },
-      "specialization": {
-        "value": "Svetovanje",
-        "label": "Trenutni fokus"
-      }
+    "stack": "React / Next.js / TypeScript",
+    "portraitAlt": "Portret Rene Krajnca",
+    "proof": {
+      "years": "{{count}}+ let izkušenj",
+      "product": "Izkušnje z B2B produkti",
+      "collaboration": "Mednarodno sodelovanje z ekipami v ZDA in Evropi"
     }
   },
   "nav": {

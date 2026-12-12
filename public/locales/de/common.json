@@ -10,19 +10,12 @@
       "contact": "Kontakt aufnehmen",
       "projects": "Ausgewählte Arbeiten ansehen"
     },
-    "stats": {
-      "experience": {
-        "value": "{{count}}+",
-        "label": "Jahre Erfahrung"
-      },
-      "seniority": {
-        "value": "Senior",
-        "label": "Frontend Niveau"
-      },
-      "specialization": {
-        "value": "Beratung",
-        "label": "Aktueller Fokus"
-      }
+    "stack": "React / Next.js / TypeScript",
+    "portraitAlt": "Porträt von Rene Krajnc",
+    "proof": {
+      "years": "{{count}}+ Jahre Erfahrung",
+      "product": "Erfahrung mit B2B-Produkten",
+      "collaboration": "Internationale Zusammenarbeit mit Teams in den USA und Europa"
     }
   },
   "nav": {
