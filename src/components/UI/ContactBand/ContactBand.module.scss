@@ -21,7 +21,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
+  gap: 12px 20px;
+}
+
+.contactButton {
+  min-height: 44px;
+  border-radius: $border-radius-pill;
+  text-transform: none;
+  font-weight: 700;
 }
 
 .link {

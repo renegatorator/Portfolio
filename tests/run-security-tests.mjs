@@ -14,6 +14,7 @@ const technicalBackground = path.join(repoRoot, 'tests', 'technical-background.t
 const homepageOrder = path.join(repoRoot, 'tests', 'homepage-order.test.ts');
 const heroSection = path.join(repoRoot, 'tests', 'hero-section.test.ts');
 const sectionPresentation = path.join(repoRoot, 'tests', 'section-presentation.test.ts');
+const aboutContact = path.join(repoRoot, 'tests', 'about-contact.test.ts');
 
 const allowed = new Set([
   'path',
@@ -70,6 +71,7 @@ const child = spawn(
     homepageOrder,
     heroSection,
     sectionPresentation,
+    aboutContact,
   ],
   {
     cwd: repoRoot,
