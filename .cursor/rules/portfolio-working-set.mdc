@@ -23,20 +23,23 @@ The local website implementation plan stays out of git. Read the current issue e
 
 ## Local-only files
 
-Never stage these. Do not add them to `.gitignore` or `.git/info/exclude`, and do not change git config.
+Never stage these. Do not change git config.
 
-- `website-implementation-plan.md`
+`.gitignore` lists `website-implementation-plan.md` and `p1-04-live-redis-verify.mjs`.
+
+Do not add the other local-only files to `.gitignore` or `.git/info/exclude`:
+
 - `website-audit-and-improvement-proposal.md`
 - `src/components/UI/TestSearch/` and its contents
-- `p1-04-live-redis-verify.mjs`
 - `.env` files, private keys, `.npmrc`, and `.netrc`
 
 ```bash
 # BAD
-git add website-implementation-plan.md src/components/UI/TestSearch
+git add -f website-implementation-plan.md
+git add src/components/UI/TestSearch
 
 # GOOD
-git add .cursor/rules/portfolio-working-set.mdc
+git add .cursor/rules/portfolio-working-set.mdc .gitignore
 ```
 
 ## Verification
