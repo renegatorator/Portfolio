@@ -85,13 +85,13 @@
     "three": "Projekt Drei - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
-        "tagline": "Produktionsreifer Issue-Tracker im Jira-Stil — demonstriert skalierbare Next.js-Architektur mit Supabase, RBAC und praxisnahen Engineering-Mustern.",
+        "tagline": "Ein Demonstrations-Issue-Tracker, der Next.js-Architektur mit Supabase, rollenbasierter Zugriffskontrolle und den verwendeten Engineering-Mustern zeigt.",
         "keyProps": [
           "Server Components + React Query hybrides Datenmodell",
           "RBAC auf DB-Ebene via Supabase RLS durchgesetzt",
           "Große Datensätze reibungslos mit TanStack Virtual"
         ],
-        "description": "Ops Tracker ist eine <highlight>Full-Stack</highlight>-Anwendung für Projektverwaltung und Issue-Tracking, die <highlight>produktionsreife</highlight> Frontend-Architektur auf Basis einer echten <highlight>Supabase</highlight>-Datenbank (PostgreSQL) demonstriert. Sie umfasst Authentifizierung, <highlight>rollenbasierte Zugriffskontrolle</highlight>, <highlight>Kanban-Boards</highlight>, projektbezogene Issues, <highlight>vollständige Audit-Protokolle</highlight>, <highlight>transaktionale E-Mails</highlight> und <highlight>Internationalisierung</highlight> in drei Sprachen — alles, was ein echtes <highlight>B2B-SaaS</highlight> braucht.",
+        "description": "Ops Tracker ist ein <highlight>Demonstrationsprojekt</highlight> für Issue-Tracking. Es zeigt <highlight>Full-Stack</highlight>-Frontend-Arbeit auf einer <highlight>Supabase</highlight>-Datenbank (PostgreSQL), einschließlich Authentifizierung, <highlight>rollenbasierter Zugriffskontrolle</highlight>, <highlight>Kanban-Boards</highlight>, projektbezogener Issues, <highlight>Audit-Protokollen</highlight>, <highlight>transaktionaler E-Mails</highlight> und <highlight>Internationalisierung</highlight> in Englisch, Deutsch und Slowenisch. Es ist eine persönliche Demonstration und kein Produkt mit Kunden.",
         "highlights": [
           {
             "title": "Next.js 16 App Router",
@@ -155,10 +155,10 @@
             "tradeoff": "Zwei Datenebenen erhöhen den mentalen Aufwand — jedes Feature muss entscheiden, wo seine Daten leben — aber der erste Render bleibt schnell und das UI fühlt sich nie statisch an."
           },
           "auditLog": {
-            "challengeShort": "Volle Nachvollziehbarkeit ohne Kopplung",
-            "challenge": "B2B-SaaS braucht volle Nachvollziehbarkeit: wer hat wann was an welcher Entität verändert — ohne diese Buchführung an Feature-Code zu koppeln.",
+            "challengeShort": "Änderungen nachvollziehen ohne Kopplung",
+            "challenge": "Eine Spur, wer wann was an welcher Entität geändert hat, muss außerhalb des Feature-Codes bleiben.",
             "solution": "Eine append-only PostgreSQL audit_logs Tabelle wird aus einem einzigen, typisierten Audit-Service beschrieben. Action-Keys sind eine Literal-Union, sodass jede Mutation ihre Absicht auf Typebene deklarieren muss.",
-            "tradeoff": "Schreib-Verstärkung und Speicherwachstum sind real, aber das Audit-Log ist die Quelle der Wahrheit für Compliance, Debugging und die In-App-Aktivitätszeitleisten."
+            "tradeoff": "Schreib-Verstärkung und Speicherwachstum sind real, aber das Audit-Log unterstützt Debugging und die In-App-Aktivitätszeitleisten."
           },
           "monorepoFeatures": {
             "challengeShort": "Flache Ordner kollabieren bei Skalierung",
@@ -202,7 +202,7 @@
       }
     },
     "page": {
-      "description": "Eine Auswahl an Full-Stack- und Frontend-Projekten, die nach Produktionsstandards entwickelt wurden — Architektur, Performance und Detailgenauigkeit im Fokus.",
+      "description": "Ausgewählte Frontend- und Full-Stack-Arbeiten, darunter ein Demonstrations-Issue-Tracker.",
       "viewOnGithub": "Auf GitHub ansehen",
       "liveDemo": "Live Demo",
       "openSource": "Open Source",
@@ -212,7 +212,7 @@
       "decisionsTitle": "Herausforderungen & Entscheidungen",
       "decisionsSubtitle": "Wichtige architektonische Herausforderungen, Trade-offs und Entscheidungen beim Bau von {{project}}.",
       "stats": "Schnelle Fakten",
-      "ctaTrust": "Enthält E2E-Tests, produktionsreife Muster und ein echtes Supabase-Backend.",
+      "ctaTrust": "Enthält End-to-End-Tests und ein Supabase-Backend. Das ist eine Demonstration, kein Produkt mit Kunden.",
       "techStack": "Tech Stack",
       "keyFeatures": "Hauptfunktionen",
       "screenshots": "Screenshots",
