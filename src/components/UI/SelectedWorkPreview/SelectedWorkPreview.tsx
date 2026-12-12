@@ -35,33 +35,31 @@ const SelectedWorkPreview = () => {
           {t('selectedWork.title')}
         </Typography>
       </Reveal>
-      <Reveal delayMs={80}>
-        <Typography variant="h4" component="h3">
-          {project.title}
-        </Typography>
-        <Typography variant="body1" component="p" className={classes.summary}>
-          {t('projects.data.opsTracker.tagline')}
-        </Typography>
-      </Reveal>
-      {shot && (
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={1440}
-          height={900}
-          sizes="(max-width: 768px) 100vw, 960px"
-          className={classes.shot}
-        />
-      )}
-      <ul className={classes.points}>
-        {engineeringPoints.map((point) => (
-          <li key={point}>
-            <Typography variant="body2" component="span">
-              {point}
-            </Typography>
-          </li>
-        ))}
-      </ul>
+      <div className={classes.layout}>
+        <div className={classes.copy}>
+          <Typography variant="h4" component="h3">
+            {project.title}
+          </Typography>
+          <Typography variant="body1" component="p" className={classes.summary}>
+            {t('projects.data.opsTracker.tagline')}
+          </Typography>
+          <ul className={classes.points}>
+            {engineeringPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
+        {shot && (
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            width={1532}
+            height={871}
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className={classes.shot}
+          />
+        )}
+      </div>
       <Link href={Routes.PROJECTS} locale={router.locale} className={classes.more}>
         {t('nav.projects')}
       </Link>

@@ -1,54 +1,23 @@
+import {
+  faClipboardCheck,
+  faLayerGroup,
+  faRobot,
+  faShieldHalved,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 
-import classes from '@/components/UI/AboutSection/AboutSection.module.scss';
 import Reveal from '@/components/UI/Reveal/Reveal';
 import Section from '@/components/UI/Section/Section';
 
-const codeVisual = () => (
-  <>
-    <span className={classes.codeLine} />
-    <span className={classes.codeLine} />
-    <span className={classes.codeLine} />
-    <span className={classes.codeCursor} />
-  </>
-);
+import classes from './CapabilitySection.module.scss';
 
 const capabilityCards = [
-  {
-    key: 'architecture',
-    visualClass: classes.frontendVisual,
-    visual: codeVisual(),
-  },
-  {
-    key: 'ownership',
-    visualClass: classes.designVisual,
-    visual: (
-      <>
-        <span className={classes.uiShape} />
-        <span className={classes.uiShape} />
-        <span className={classes.uiShape} />
-        <span className={classes.uiPulse} />
-      </>
-    ),
-  },
-  {
-    key: 'quality',
-    visualClass: classes.mobileVisual,
-    visual: (
-      <>
-        <span className={classes.deviceLaptop} />
-        <span className={classes.deviceTablet} />
-        <span className={classes.devicePhone} />
-        <span className={classes.deviceDot} />
-      </>
-    ),
-  },
-  {
-    key: 'ai',
-    visualClass: classes.frontendVisual,
-    visual: codeVisual(),
-  },
+  { key: 'architecture', icon: faLayerGroup },
+  { key: 'ownership', icon: faClipboardCheck },
+  { key: 'quality', icon: faShieldHalved },
+  { key: 'ai', icon: faRobot },
 ] as const;
 
 const CapabilitySection = () => {
@@ -57,23 +26,23 @@ const CapabilitySection = () => {
   return (
     <Section gap={24} alignment="left">
       <Reveal>
-        <Typography variant="h3" component="h2" className={classes.aboutTitle}>
+        <Typography variant="h3" component="h2" className={classes.title}>
           {t('about.capabilitiesTitle')}
         </Typography>
       </Reveal>
-      <div className={classes.aboutCards}>
+      <div className={classes.grid}>
         {capabilityCards.map((card, index) => (
-          <Reveal key={card.key} delayMs={index * 120}>
-            <article className={classes.aboutCard}>
-              <div className={`${classes.aboutCardVisual} ${card.visualClass}`}>{card.visual}</div>
-              <div className={classes.aboutCardContent}>
-                <Typography variant="h4" component="h3">
-                  {t(`about.capabilities.${card.key}.title`)}
-                </Typography>
-                <Typography variant="body1" component="p">
-                  {t(`about.capabilities.${card.key}.description`)}
-                </Typography>
-              </div>
+          <Reveal key={card.key} delayMs={index * 80}>
+            <article className={classes.item}>
+              <span className={classes.icon} aria-hidden="true">
+                <FontAwesomeIcon icon={card.icon} />
+              </span>
+              <Typography variant="h4" component="h3">
+                {t(`about.capabilities.${card.key}.title`)}
+              </Typography>
+              <Typography variant="body1" component="p">
+                {t(`about.capabilities.${card.key}.description`)}
+              </Typography>
             </article>
           </Reveal>
         ))}
