@@ -34,7 +34,7 @@ const ContactPage = () => {
                 {t('contact.title')}
               </Typography>
               <Typography variant="body1" component="p" className={classes.description}>
-                {t('contact.description')}
+                {t('contact.invitation')}
               </Typography>
             </header>
           </Reveal>

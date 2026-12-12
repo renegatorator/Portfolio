@@ -6,21 +6,35 @@ import Section from '@/components/UI/Section/Section';
 
 import classes from './AboutSection.module.scss';
 
-const aboutCards = [
+const codeVisual = () => (
+  <>
+    <span className={classes.codeLine} />
+    <span className={classes.codeLine} />
+    <span className={classes.codeLine} />
+    <span className={classes.codeCursor} />
+  </>
+);
+
+const capabilityCards = [
   {
-    key: 'frontendMastery',
+    key: 'architecture',
     visualClass: classes.frontendVisual,
+    visual: codeVisual(),
+  },
+  {
+    key: 'ownership',
+    visualClass: classes.designVisual,
     visual: (
       <>
-        <span className={classes.codeLine} />
-        <span className={classes.codeLine} />
-        <span className={classes.codeLine} />
-        <span className={classes.codeCursor} />
+        <span className={classes.uiShape} />
+        <span className={classes.uiShape} />
+        <span className={classes.uiShape} />
+        <span className={classes.uiPulse} />
       </>
     ),
   },
   {
-    key: 'mobileReady',
+    key: 'quality',
     visualClass: classes.mobileVisual,
     visual: (
       <>
@@ -32,16 +46,9 @@ const aboutCards = [
     ),
   },
   {
-    key: 'designDriven',
-    visualClass: classes.designVisual,
-    visual: (
-      <>
-        <span className={classes.uiShape} />
-        <span className={classes.uiShape} />
-        <span className={classes.uiShape} />
-        <span className={classes.uiPulse} />
-      </>
-    ),
+    key: 'ai',
+    visualClass: classes.frontendVisual,
+    visual: codeVisual(),
   },
 ] as const;
 
@@ -65,18 +72,28 @@ const AboutSection = () => {
           {t('about.description')}
         </Typography>
       </Reveal>
+      <Reveal delayMs={240}>
+        <Typography variant="body1" component="p" className={classes.aboutDescription}>
+          {t('about.military')}
+        </Typography>
+      </Reveal>
+      <Reveal delayMs={280}>
+        <Typography variant="body1" component="p" className={classes.aboutDescription}>
+          {t('about.methodology')}
+        </Typography>
+      </Reveal>
 
       <div className={classes.aboutCards}>
-        {aboutCards.map((card, index) => (
+        {capabilityCards.map((card, index) => (
           <Reveal key={card.key} delayMs={index * 120}>
             <article className={classes.aboutCard}>
               <div className={`${classes.aboutCardVisual} ${card.visualClass}`}>{card.visual}</div>
               <div className={classes.aboutCardContent}>
                 <Typography variant="h4" component="h3">
-                  {t(`about.cards.${card.key}.title`)}
+                  {t(`about.capabilities.${card.key}.title`)}
                 </Typography>
                 <Typography variant="body1" component="p">
-                  {t(`about.cards.${card.key}.description`)}
+                  {t(`about.capabilities.${card.key}.description`)}
                 </Typography>
               </div>
             </article>
