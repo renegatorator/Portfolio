@@ -109,35 +109,10 @@
   pointer-events: none;
 }
 
-.avatar:has([data-mark='monogram']) {
-  width: 56px;
-  height: 39px;
-  border-radius: 0;
-  overflow: visible;
-  background: transparent;
-}
-
-.avatarImg[data-mark='monogram'] {
-  width: 56px;
-  height: 39px;
-  border-radius: 0;
-  opacity: 1;
-  object-fit: contain;
-}
-
 .avatarCurrent {
   box-shadow:
     0 0 0 3px primary-mix(25%),
     $shadow-glow-primary;
-}
-
-// Rotating dashed ring — only on current role
-.avatarRing {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px dashed primary-mix(55%);
-  animation: rotateSlow 9s linear infinite;
 }
 
 // Card wrapper
@@ -151,7 +126,6 @@
 
 @include orb-drift(driftA, -22px, 16px);
 @include orb-drift(driftB, 18px, -20px);
-@include rotate-spin(rotateSlow);
 
 // Theme overrides
 
@@ -173,8 +147,7 @@
 
 @include reduced-motion {
   .shell::before,
-  .shell::after,
-  .avatarRing {
+  .shell::after {
     animation: none;
   }
 }

@@ -289,41 +289,7 @@ test('reduced motion keeps a still frame of the same scene', async () => {
   }
 });
 
-const markStrength = (image: Raster, theme: 'light' | 'dark') => {
-  let strong = 0;
-  let faded = 0;
-
-  for (let index = 0; index < image.width * image.height; index += 1) {
-    const offset = index * 4;
-    const red = image.pixels[offset] ?? 0;
-    const green = image.pixels[offset + 1] ?? 0;
-    const blue = image.pixels[offset + 2] ?? 0;
-    const alpha = image.pixels[offset + 3] ?? 0;
-
-    if (alpha < 200) {
-      continue;
-    }
-
-    const full =
-      theme === 'dark'
-        ? red > 230 && green > 230 && blue > 230
-        : red < 30 && green < 30 && blue < 30;
-    const gray =
-      Math.abs(red - 168) < 24 && Math.abs(green - 168) < 24 && Math.abs(blue - 168) < 24;
-
-    if (full) {
-      strong += 1;
-    }
-
-    if (gray) {
-      faded += 1;
-    }
-  }
-
-  return { strong, faded };
-};
-
-test('consulting monogram is sharp and Opteryx is the next experience entry', async () => {
+test('consulting and Opteryx use round marks and Opteryx stays next', async () => {
   for (const theme of ['dark', 'light'] as const) {
     const home = await openHome(theme, true);
 
@@ -353,41 +319,31 @@ test('consulting monogram is sharp and Opteryx is the next experience entry', as
 
       const opteryx = experience.locator('article').filter({ hasText: 'Opteryx' }).first();
       assert.equal(await opteryx.locator('a').count(), 0);
-      assert.equal(await opteryx.locator('img').count(), 0);
+      assert.match(
+        (await opteryx.locator('img').first().getAttribute('src')) ?? '',
+        /opteryx\.png/,
+      );
       assert.match(await opteryx.innerText(), /San Francisco/);
       assert.match(await opteryx.innerText(), /independent consultant/i);
       assert.match(await opteryx.innerText(), /other clients/i);
 
-      const mark = experience.locator('[data-mark="monogram"]').first();
-      const box = await mark.boundingBox();
+      const consulting = experience
+        .locator('article')
+        .filter({ hasText: 'Independent Consulting' })
+        .first();
+      assert.match(
+        (await consulting.locator('img').first().getAttribute('src')) ?? '',
+        /consulting-rk\.png/,
+      );
+      assert.equal(await experience.locator('[data-mark="monogram"]').count(), 0);
+
+      const avatar = experience.locator('img[src*="consulting-rk"]').first();
+      const box = await avatar.boundingBox();
+      const radius = await avatar.evaluate((element) => getComputedStyle(element).borderRadius);
 
       assert.ok(box);
-      assert.ok(box.width / box.height > 1.2, `monogram ratio ${box.width / box.height}`);
-
-      const frame = await mark.evaluate((element) => {
-        const parent = element.parentElement;
-        const parentStyle = parent ? getComputedStyle(parent) : null;
-        const style = getComputedStyle(element);
-
-        return {
-          opacity: style.opacity,
-          radius: style.borderRadius,
-          overflow: parentStyle?.overflow ?? '',
-        };
-      });
-
-      assert.equal(frame.opacity, '1');
-      assert.equal(frame.overflow, 'visible');
-      assert.equal(frame.radius, '0px');
-
-      const shot = await mark.screenshot({
-        path: path.join(shotDir, `consulting-mark-${theme}.png`),
-        type: 'png',
-      });
-      const ink = markStrength(decodePng(shot), theme);
-
-      assert.ok(ink.strong > 40, `${theme} monogram ink ${ink.strong}`);
-      assert.ok(ink.faded < ink.strong / 4, `${theme} monogram still faded ${ink.faded}`);
+      assert.ok(Math.abs(box.width - box.height) < 2, `mark box ${box.width}x${box.height}`);
+      assert.notEqual(radius, '0px');
     } finally {
       await home.context.close();
     }

@@ -39,7 +39,6 @@ const WorkExperienceSection = ({ experienceYears }: WorkExperienceSectionProps) 
               <div
                 className={`${classes.avatar} ${experience.current ? classes.avatarCurrent : ''}`}
               >
-                {experience.current && <div className={classes.avatarRing} />}
                 <ExperienceMark
                   logo={experience.logo}
                   company={t(`workExperience.experiences.${experience.id}.company`, {
