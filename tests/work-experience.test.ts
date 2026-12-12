@@ -54,11 +54,11 @@ describe('published experience facts', () => {
     assert.equal(consulting.current, true);
     assert.equal(consulting.startDate, '07/2026');
     assert.equal(consulting.companyUrl, undefined);
-    assert.equal(consulting.logo, undefined);
     assert.equal(opteryx.current, true);
     assert.equal(opteryx.startDate, '07/2026');
     assert.equal(opteryx.companyUrl, undefined);
-    assert.equal(opteryx.logo, undefined);
+    assert.equal(opteryx.logo, '/images/opteryx.png');
+    assert.equal(consulting.logo, '/images/consulting-rk.png');
     assert.equal(opteryx.company, 'Opteryx');
     assert.equal(equaleyes.current, undefined);
     assert.equal(equaleyes.startDate, '08/2023');
@@ -163,7 +163,7 @@ describe('published experience facts', () => {
     assert.equal(published.includes('biotechnolog'), false);
   });
 
-  test('keeps the consulting monogram fully visible and at full strength', () => {
+  test('uses round image marks for consulting and Opteryx', () => {
     const mark = readFileSync(
       path.join(repoRoot, 'src/components/UI/WorkExperienceSection/ExperienceMark.tsx'),
       'utf8',
@@ -183,11 +183,11 @@ describe('published experience facts', () => {
       'utf8',
     );
 
-    assert.match(mark, /data-mark="monogram"/);
-    assert.match(mark, /tableValues="0 0 1 1"/);
-    assert.match(avatar, /\.avatar:has\(\[data-mark='monogram'\]\)[\s\S]*overflow:\s*visible/);
-    assert.match(avatar, /\.avatarImg\[data-mark='monogram'\][\s\S]*opacity:\s*1/);
-    assert.match(card, /\.logoCard\[data-mark='monogram'\][\s\S]*overflow:\s*visible/);
-    assert.match(card, /\.logoCard\[data-mark='monogram'\][\s\S]*opacity:\s*1/);
+    assert.equal(mark.includes('data-mark="monogram"'), false);
+    assert.equal(avatar.includes('avatarRing'), false);
+    assert.equal(avatar.includes("data-mark='monogram'"), false);
+    assert.match(avatar, /\.avatarImg[\s\S]*border-radius:\s*50%/);
+    assert.equal(card.includes("data-mark='monogram'"), false);
+    assert.match(card, /\.logoCard[\s\S]*border-radius:\s*50%/);
   });
 });

@@ -97,6 +97,7 @@ export const workExperiences: WorkExperience[] = [
   {
     id: 'consulting',
     company: 'Independent Consulting',
+    logo: '/images/consulting-rk.png',
     startDate: '07/2026',
     current: true,
     tech: ['React', 'Next.js', 'TypeScript'],
@@ -104,6 +105,7 @@ export const workExperiences: WorkExperience[] = [
   {
     id: 'opteryx',
     company: 'Opteryx',
+    logo: '/images/opteryx.png',
     startDate: '07/2026',
     current: true,
     tech: ['React', 'Next.js', 'TypeScript'],

@@ -34,6 +34,6 @@ describe('homepage capability, experience, and selected work presentation', () =
     assert.equal(selected.includes('Routes.PROJECTS'), true);
     assert.equal(selected.includes('width={1532}'), true);
     assert.equal(selected.includes('height={871}'), true);
-    assert.equal(mark.includes('data-mark="monogram"'), true);
+    assert.equal(mark.includes('data-mark="monogram"'), false);
   });
 });
