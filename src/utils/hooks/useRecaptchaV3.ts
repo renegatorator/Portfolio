@@ -38,6 +38,10 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
           throw new Error('Missing reCAPTCHA site key');
         }
         setSiteKey(data.siteKey);
+        if (window.grecaptcha) {
+          setCaptchaReady(true);
+          setCaptchaErrorType(null);
+        }
       } catch {
         setCaptchaErrorType('load');
       }
@@ -45,17 +49,6 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
 
     void fetchSiteKey();
   }, []);
-
-  useEffect(() => {
-    if (!siteKey) {
-      return;
-    }
-
-    if (window.grecaptcha) {
-      setCaptchaReady(true);
-      setCaptchaErrorType(null);
-    }
-  }, [siteKey]);
 
   const handleScriptLoad = () => {
     setCaptchaReady(true);
