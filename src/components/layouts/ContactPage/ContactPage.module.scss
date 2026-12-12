@@ -63,7 +63,8 @@
 }
 
 .connectCard {
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   border-radius: $border-radius-md;
   border: 1px solid;
   @include primary-border(18%);
@@ -83,6 +84,7 @@
 
 .profileBlock {
   position: relative;
+  min-width: 0;
   border-radius: $border-radius-sm;
   border: 1px solid;
   @include primary-border(16%);
@@ -105,11 +107,15 @@
 }
 
 .profileImage {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
   border-radius: $border-radius-sm;
   border: 1px solid;
   @include primary-border(32%);
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center;
   animation: float 5.4s ease-in-out infinite;
 
   @include mq(xs) {

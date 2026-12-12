@@ -676,16 +676,21 @@ test('the about block groups skills and the contact band shows the email', async
   }
 });
 
-const openPath = async (path: string, width: number, height: number) => {
+const openPath = async (
+  path: string,
+  width: number,
+  height: number,
+  theme: 'dark' | 'light' = 'dark',
+) => {
   const context = await browser.newContext({
     viewport: { width, height },
     reducedMotion: 'reduce',
   });
 
-  await context.addInitScript(() => {
-    localStorage.setItem('theme', 'dark');
+  await context.addInitScript((savedTheme) => {
+    localStorage.setItem('theme', savedTheme);
     localStorage.setItem('cookie-consent-v1', 'accepted');
-  });
+  }, theme);
 
   const page = await context.newPage();
   await page.goto(`${baseUrl}${path}`, { waitUntil: 'load' });
@@ -755,5 +760,53 @@ test('the contact page shows the email in the first person and fits near 480px',
     assert.equal(overflow, true);
   } finally {
     await contact.context.close();
+  }
+});
+
+test('the contact portrait stays inside the card on a desktop', async () => {
+  const sourceRatio = 708 / 593;
+
+  for (const theme of ['dark', 'light'] as const) {
+    for (const path of ['/contact', '/de/contact', '/sl/contact']) {
+      for (const width of [1100, 1280, 1440]) {
+        const contact = await openPath(path, width, 900, theme);
+
+        try {
+          const fit = await contact.page.evaluate(() => {
+            const image = document.querySelector('img[src*="rene-profile"]');
+            const card = image?.closest('aside');
+            if (!(image instanceof HTMLImageElement) || !card) {
+              return null;
+            }
+
+            const imageBox = image.getBoundingClientRect();
+            const cardBox = card.getBoundingClientRect();
+
+            return {
+              inside:
+                imageBox.left >= cardBox.left - 1 &&
+                imageBox.top >= cardBox.top - 1 &&
+                imageBox.right <= cardBox.right + 1 &&
+                imageBox.bottom <= cardBox.bottom + 1,
+              ratio: imageBox.width / imageBox.height,
+              width: imageBox.width,
+            };
+          });
+
+          assert.ok(fit, `${theme} ${path} ${width}`);
+          assert.equal(fit.inside, true, `${theme} ${path} ${width}`);
+          assert.ok(
+            Math.abs(fit.ratio - sourceRatio) < 0.08,
+            `${theme} ${path} ${width} ratio ${fit.ratio}`,
+          );
+          assert.ok(
+            fit.width >= 100 && fit.width <= 180,
+            `${theme} ${path} ${width} width ${fit.width}`,
+          );
+        } finally {
+          await contact.context.close();
+        }
+      }
+    }
   }
 });
