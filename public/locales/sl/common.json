@@ -268,9 +268,9 @@
     }
   },
   "privacy": {
-    "chip": "Skladno z GDPR",
+    "chip": "Osebni podatki",
     "title": "Politika zasebnosti",
-    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke — v razumljivem jeziku in skladno z evropsko Splošno uredbo o varstvu podatkov (GDPR).",
+    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, v razumljivem jeziku.",
     "lastUpdated": "Zadnja posodobitev: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Na tej strani",
@@ -305,7 +305,7 @@
           "Podatki iz kontaktnega obrazca: ime, e-poštni naslov in sporočilo, ki jih pošljete prek obrazca.",
           "Vsebina komunikacije: nadaljnja korespondenca, ki nam jo posredujete po e-pošti.",
           "Tehnični podatki: IP-naslov, uporabniški agent, referer in časovni žigi, zabeleženi v dnevnikih dostopa in varnostnih dnevnikih našega ponudnika gostovanja.",
-          "Signali proti zlorabam: žeton reCAPTCHA in ocena, ki jo vrne Google, uporabljena za blokado samodejnih oddaj obrazca.",
+          "Signali proti zlorabam: žeton reCAPTCHA v3, ki ga strežnik pri oddaji kontaktnega obrazca preveri pri Googlu, preden pošlje katero koli e-pošto.",
           "Nastavitve: izbrana tema (svetla ali temna), shranjena lokalno v vašem brskalniku; ta podatek nikoli ne zapusti vaše naprave."
         ]
       },
@@ -313,27 +313,27 @@
         "title": "Nameni in pravne podlage",
         "body": "Vaše osebne podatke obdelujemo le za jasno opredeljene namene in samo, kadar imamo veljavno pravno podlago po 6. členu (1. odstavek) GDPR:",
         "bullets": [
-          "Za odgovor na vaše povpraševanje, poslano prek kontaktnega obrazca — pravna podlaga: izvedba predpogodbenih ali pogodbenih ukrepov ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
-          "Za zaščito kontaktnega obrazca pred spamom in zlorabami z uporabo Google reCAPTCHA — pravna podlaga: naš zakoniti interes za varnost kontaktnega obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
-          "Za zagotavljanje dostopnosti in varnosti strani (strežniški dnevniki, omejevanje hitrosti, zaznavanje zlorab) — pravna podlaga: naš zakoniti interes za delovanje varne storitve (6(1)(f) GDPR).",
+          "Za odgovor na vaše povpraševanje, poslano prek kontaktnega obrazca, in za pošiljanje potrditvenega e-sporočila na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo. Ne vključuje vašega imena ali sporočila in ne pomeni, da imate dostop do tega naslova — pravna podlaga: izvedba predpogodbenih ali pogodbenih ukrepov ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
+          "Za zaščito kontaktnega obrazca pred spamom in zlorabami. Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana — pravna podlaga: naš zakoniti interes za varnost kontaktnega obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
+          "Za zagotavljanje dostopnosti in varnosti strani (strežniški dnevniki) — pravna podlaga: naš zakoniti interes za delovanje varne storitve (6(1)(f) GDPR).",
           "Za pomnjenje vaše izbrane teme — ta podatek je shranjen lokalno in z vidika GDPR ne pomeni obdelave osebnih podatkov pri nas, temveč temelji na nujno potrebnem tehničnem mehanizmu.",
           "Za izpolnjevanje pravnih obveznosti, kot je odziv na potrjene zahteve posameznikov ali zakonite zahteve organov — pravna podlaga: pravna obveznost (6(1)(c) GDPR)."
         ]
       },
       "cookies": {
         "title": "Piškotki in podobne tehnologije",
-        "body": "Stran uporablja minimalno število piškotkov in vnosov v lokalno shrambo. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
+        "body": "Stran shrani izbrano temo in zapis obvestila o piškotkih v localStorage. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
         "bullets": [
           "Nujno potrebni: vrednost »theme«, shranjena v localStorage brskalnika, da si stran zapomni vašo izbiro svetle/temne teme. Za to soglasje ni potrebno, ker je nujno za izvedbo zahtevane storitve.",
-          "Varnostni (vedno aktivni): Google reCAPTCHA v3 je vedno naložen na kontaktni strani, da razlikuje med ljudmi in roboti ter prepreči samodejne oddaje obrazca.",
-          "Upravljanje soglasja: majhen vnos »cookie-consent-v1« v localStorage brskalnika beleži, da ste bili obveščeni o naši rabi piškotkov. Svojo izbiro lahko kadarkoli pregledate prek povezave »Nastavitve piškotkov« v nogi strani."
+          "Varnost (vedno aktivno): Google reCAPTCHA v3 se na kontaktni strani naloži ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
+          "Zapis obvestila: majhen vnos »cookie-consent-v1« v localStorage brskalnika zabeleži, da ste obvestilo o piškotkih potrdili. Povezava »Nastavitve piškotkov« v nogi strani to obvestilo znova odpre. Obvestilo ne nalaga in ne blokira skript."
         ]
       },
       "third-parties": {
         "title": "Ponudniki storitev in prejemniki",
         "body": "Osebnih podatkov nikoli ne prodajamo. Delimo jih le z manjšim naborom zaupanja vrednih ponudnikov storitev, ki delujejo kot obdelovalci podatkov v našem imenu in so vezani z ustrezno pogodbo o obdelavi podatkov:",
         "bullets": [
-          "Resend (Resend, Inc., ZDA) — pošiljanje transakcijske e-pošte za sporočila iz kontaktnega obrazca. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
+          "Resend (Resend, Inc., ZDA) — dostavi povpraševanje iz kontaktnega obrazca lastniku strani in potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo in ne vključuje vašega imena ali sporočila. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, ZDA) — zaščita pred boti in zlorabami na kontaktnem obrazcu, vedno aktivna. Več: <googleLink>Googlova politika zasebnosti</googleLink>.",
           "Vercel (Vercel Inc., ZDA) — gostovanje, dostava vsebin in strežniško beleženje. Več: <vercelLink>Vercelova politika zasebnosti</vercelLink>."
         ]
@@ -349,7 +349,7 @@
           "Sporočila iz kontaktnega obrazca in povezana e-poštna korespondenca: do 12 mesecev po zadnji izmenjavi, razen če trajajoče poslovno razmerje ali pravna obveznost zahteva daljše hranjenje.",
           "Strežniški dostopovni in varnostni dnevniki: do 30 dni, nato jih ponudnik gostovanja izbriše ali anonimizira.",
           "Analize reCAPTCHA: Google jih hrani v skladu s svojo politiko zasebnosti; mi po preverbi surovega žetona ne shranjujemo.",
-          "Zapis soglasja za piškotke: shranjen lokalno v vašem brskalniku, dokler ga ne počistite ali spremenite izbire."
+          "Zapis obvestila o piškotkih: shranjen lokalno v vašem brskalniku, dokler ga ne počistite."
         ]
       },
       "your-rights": {
@@ -373,7 +373,7 @@
           "Ves promet do strani je šifriran prek TLS (HTTPS).",
           "Na ravni ogrodja so nastavljeni stroga politika varnosti vsebin (CSP), HSTS in druge varnostne glave.",
           "Skrivnosti, kot so API-ključi, so shranjene v okoljskih spremenljivkah na platformi za gostovanje in nikoli niso izpostavljene brskalniku.",
-          "Google reCAPTCHA v3 ščiti kontaktni obrazec pred avtomatiziranimi zlorabami.",
+          "Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana.",
           "Prek strani ne zbiramo plačilnih podatkov, podatkov posebnih kategorij ali državnih identifikatorjev."
         ]
       },
@@ -392,7 +392,7 @@
     },
     "seo": {
       "title": "Politika zasebnosti | Rene Krajnc",
-      "description": "Politika zasebnosti za renekrajnc.com — kateri osebni podatki se zbirajo, zakaj, komu se posredujejo in kako so spoštovane vaše pravice po GDPR."
+      "description": "Politika zasebnosti za renekrajnc.com — kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
     }
   },
   "cookies": {

@@ -265,9 +265,9 @@
     }
   },
   "privacy": {
-    "chip": "GDPR aligned",
+    "chip": "Personal data",
     "title": "Privacy Policy",
-    "lead": "How this site collects, uses, and protects your personal data — written in plain language and aligned with the EU General Data Protection Regulation (GDPR).",
+    "lead": "How this site collects, uses, and protects your personal data, written in plain language.",
     "lastUpdated": "Last updated: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "On this page",
@@ -302,7 +302,7 @@
           "Contact form data: the name, email address, and message you submit through the contact form.",
           "Communication content: any further correspondence you send to us by email.",
           "Technical data: IP address, user agent, referrer, and timestamps recorded in server access and security logs by our hosting provider.",
-          "Anti-abuse signals: a reCAPTCHA token and the score Google returns, used to block automated form submissions.",
+          "Anti-abuse signals: a reCAPTCHA v3 token that the contact send route checks with Google before any email is sent.",
           "Preference data: your selected theme (light or dark), stored locally in your browser; this never leaves your device."
         ]
       },
@@ -310,27 +310,27 @@
         "title": "Purposes and legal bases",
         "body": "We process your personal data only for clearly defined purposes and only where we have a valid legal basis under Article 6(1) GDPR:",
         "bullets": [
-          "To answer your enquiry sent via the contact form — legal basis: pre-contractual or contractual measures and our legitimate interest in responding to messages (Art. 6(1)(b) and (f) GDPR).",
-          "To protect the contact form against spam and abuse using Google reCAPTCHA — legal basis: our legitimate interest in keeping the contact form secure and preventing automated abuse (Art. 6(1)(f) GDPR).",
-          "To keep the Site available and secure (server logs, rate-limiting, abuse detection) — legal basis: our legitimate interest in operating a secure service (Art. 6(1)(f) GDPR).",
+          "To answer your inquiry sent via the contact form, and to send a confirmation email to the address you submitted. The confirmation uses fixed text. It does not include your name or your message, and it does not show that you control that address — legal basis: pre-contractual or contractual measures and our legitimate interest in responding to messages (Art. 6(1)(b) and (f) GDPR).",
+          "To protect the contact form against spam and abuse. The contact send route checks the Google reCAPTCHA v3 token on the server before any email is sent. If that check does not succeed, no email is sent — legal basis: our legitimate interest in keeping the contact form secure and preventing automated abuse (Art. 6(1)(f) GDPR).",
+          "To keep the Site available and secure (server logs) — legal basis: our legitimate interest in operating a secure service (Art. 6(1)(f) GDPR).",
           "To remember your theme preference — this is stored locally and is not a legal-basis question under GDPR because no personal data is processed by us, but it relies on a strictly necessary technical mechanism.",
           "To comply with legal obligations such as responding to verified data subject requests or lawful authority requests — legal basis: legal obligation (Art. 6(1)(c) GDPR)."
         ]
       },
       "cookies": {
         "title": "Cookies and similar technologies",
-        "body": "The Site uses a minimal number of cookies and local storage entries. We do not use advertising cookies, cross-site tracking, or behavioural profiling.",
+        "body": "The Site stores your theme and the cookie-notice record in localStorage. We do not use advertising cookies, cross-site tracking, or behavioral profiling.",
         "bullets": [
           "Strictly necessary: a 'theme' value stored in your browser's localStorage so the Site remembers your light/dark choice. No consent is required for this because it is strictly necessary to deliver the service you requested.",
-          "Security (always active): Google reCAPTCHA v3 is always loaded on the contact page to distinguish humans from bots and protect against automated form submissions.",
-          "Consent management: a small 'cookie-consent-v1' entry is stored in your browser's localStorage to record that you have acknowledged our cookie use. You can review this at any time via the 'Cookie preferences' link in the footer."
+          "Security (always active): Google reCAPTCHA v3 loads on the contact page whether or not you have acknowledged the cookie notice. The notice does not turn that script on or off.",
+          "Notice record: a small 'cookie-consent-v1' entry is stored in your browser's localStorage when you acknowledge the cookie notice. The 'Cookie preferences' link in the footer opens that notice again. The notice does not load or block scripts."
         ]
       },
       "third-parties": {
         "title": "Service providers and recipients",
         "body": "We never sell personal data. We only share it with a small set of trusted service providers acting as data processors on our behalf, each bound by an appropriate data processing agreement:",
         "bullets": [
-          "Resend (Resend, Inc., USA) — transactional email delivery for contact form messages. See <resendLink>Resend's privacy policy</resendLink>.",
+          "Resend (Resend, Inc., USA) — delivers the contact-form inquiry to the site owner and the confirmation email to the address you submitted. The confirmation uses fixed text and does not include your name or your message. See <resendLink>Resend's privacy policy</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — bot and abuse protection on the contact form, always active. See <googleLink>Google's privacy policy</googleLink>.",
           "Vercel (Vercel Inc., USA) — hosting, content delivery, and server logging. See <vercelLink>Vercel's privacy policy</vercelLink>."
         ]
@@ -346,7 +346,7 @@
           "Contact form messages and related email correspondence: up to 12 months after our last exchange, unless an ongoing business relationship or a legal obligation requires longer retention.",
           "Server access and security logs: up to 30 days, after which they are deleted or anonymised by our hosting provider.",
           "reCAPTCHA assessments: retained by Google for the periods described in their privacy policy; we do not store the raw token after verification.",
-          "Cookie consent record: stored locally in your browser until you clear it or change your choice."
+          "Cookie notice record: stored locally in your browser until you clear it."
         ]
       },
       "your-rights": {
@@ -370,7 +370,7 @@
           "All traffic to the Site is encrypted in transit via TLS (HTTPS).",
           "Strict Content Security Policy, HSTS, and other security headers are configured at the framework level.",
           "Secrets such as API keys are stored in environment variables on the hosting platform and never exposed to the browser.",
-          "Google reCAPTCHA v3 protects the contact form against automated abuse.",
+          "The contact send route checks the Google reCAPTCHA v3 token on the server before any email is sent. If that check does not succeed, no email is sent.",
           "We do not collect payment data, special-category data, or government identifiers through the Site."
         ]
       },
@@ -389,7 +389,7 @@
     },
     "seo": {
       "title": "Privacy Policy | Rene Krajnc",
-      "description": "Privacy Policy for renekrajnc.com — what personal data is collected, why, who it is shared with, and how your GDPR rights are respected."
+      "description": "Privacy Policy for renekrajnc.com — what personal data is collected, why, and who it is shared with."
     }
   },
   "cookies": {

@@ -31,6 +31,45 @@ const PrivacySection = ({ id, index }: PrivacySectionProps) => {
     ? getTranslationArray<string>(t(`privacy.sections.${id}.bullets`, { returnObjects: true }))
     : [];
 
+  const inlineComponents = {
+    strong: <strong />,
+    em: <em />,
+    mailLink: <a className={classes.inlineLink} href={`mailto:${t('privacy.contactEmail')}`} />,
+    dpaLink: (
+      <a
+        className={classes.inlineLink}
+        href="https://www.ip-rs.si/"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    ),
+    resendLink: (
+      <a
+        className={classes.inlineLink}
+        href="https://resend.com/legal/privacy-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    ),
+    googleLink: (
+      <a
+        className={classes.inlineLink}
+        href="https://policies.google.com/privacy"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    ),
+    vercelLink: (
+      <a
+        className={classes.inlineLink}
+        href="https://vercel.com/legal/privacy-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    ),
+    contactLink: <a className={classes.inlineLink} href={Routes.CONTACT} />,
+  };
+
   return (
     <Reveal delayMs={index * 40}>
       <article id={id} className={classes.section}>
@@ -41,57 +80,18 @@ const PrivacySection = ({ id, index }: PrivacySectionProps) => {
           </Typography>
         </header>
         <Typography variant="body1" component="p" className={classes.sectionBody}>
-          <Trans
-            i18nKey={`privacy.sections.${id}.body`}
-            components={{
-              strong: <strong />,
-              em: <em />,
-              mailLink: (
-                <a className={classes.inlineLink} href={`mailto:${t('privacy.contactEmail')}`} />
-              ),
-              dpaLink: (
-                <a
-                  className={classes.inlineLink}
-                  href="https://www.ip-rs.si/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-              resendLink: (
-                <a
-                  className={classes.inlineLink}
-                  href="https://resend.com/legal/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-              googleLink: (
-                <a
-                  className={classes.inlineLink}
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-              vercelLink: (
-                <a
-                  className={classes.inlineLink}
-                  href="https://vercel.com/legal/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-              contactLink: <a className={classes.inlineLink} href={Routes.CONTACT} />,
-            }}
-          />
+          <Trans i18nKey={`privacy.sections.${id}.body`} components={inlineComponents} />
         </Typography>
 
         {bulletList.length > 0 && (
           <ul className={classes.bulletList}>
-            {bulletList.map((bullet) => (
+            {bulletList.map((bullet, bulletIndex) => (
               <li key={bullet} className={classes.bullet}>
                 <Typography variant="body2" component="span">
-                  {bullet}
+                  <Trans
+                    i18nKey={`privacy.sections.${id}.bullets.${bulletIndex}`}
+                    components={inlineComponents}
+                  />
                 </Typography>
               </li>
             ))}
