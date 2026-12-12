@@ -1,5 +1,13 @@
 @use '@/styles' as *;
 
+.embedded {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+}
+
 .techGroups {
   display: flex;
   flex-direction: column;

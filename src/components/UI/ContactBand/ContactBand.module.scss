@@ -1,0 +1,31 @@
+@use '@/styles' as *;
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.invitation {
+  max-width: 720px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.email {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}

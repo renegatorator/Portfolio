@@ -41,6 +41,7 @@
   },
   "about": {
     "title": "O meni",
+    "capabilitiesTitle": "Zmožnosti",
     "headline": "Frontend inženiring za mednarodne produktne ekipe",
     "description": "Sem Senior Frontend Engineer in neodvisni svetovalec. Z mednarodnimi produktnimi ekipami gradim in posodabljam kompleksne spletne aplikacije.",
     "military": "Vojaška služba me je naučila discipline, jasne komunikacije in mirne izvedbe pod pritiskom.",
@@ -77,6 +78,9 @@
         "description": "Uporaba kodnih agentov z umetno inteligenco za načrtovanje, kontekst in izvedbo, s človeškim pregledom in odgovornostjo za kodo."
       }
     }
+  },
+  "selectedWork": {
+    "title": "Izbrano delo"
   },
   "projects": {
     "title": "Projekti",

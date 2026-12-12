@@ -59,21 +59,6 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
       className={classes.heroSection}
     >
       <div className={classes.heroGrid}>
-        {/* Not wrapped in <Reveal> — the image must be visible in the initial
-            paint so Chrome records LCP the moment image bytes arrive.
-            The slide-in is a pure CSS animation that never starts at opacity:0. */}
-        <div className={classes.heroPortraitWrap}>
-          <Image
-            src="/images/rene-anime.png"
-            alt={reneKrajnc}
-            width={425}
-            height={438}
-            priority
-            sizes="(max-width: 768px) 300px, 340px"
-            className={classes.heroPortrait}
-          />
-        </div>
-
         <div className={classes.heroContent}>
           <Reveal>
             <AvailabilityChip />
@@ -120,6 +105,21 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
             </Link>
             <DownloadCV variant="outlined" className={classes.secondaryCta} />
           </Reveal>
+        </div>
+
+        {/* After the text in document order so a phone reaches the H1 first.
+            Desktop places this block back in the first column. Not wrapped in
+            Reveal: the image must be visible in the initial paint. */}
+        <div className={classes.heroPortraitWrap}>
+          <Image
+            src="/images/rene-anime.png"
+            alt={reneKrajnc}
+            width={425}
+            height={438}
+            priority
+            sizes="(max-width: 768px) 300px, 340px"
+            className={classes.heroPortrait}
+          />
         </div>
       </div>
 

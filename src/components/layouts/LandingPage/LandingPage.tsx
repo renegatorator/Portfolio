@@ -1,17 +1,21 @@
 import dynamic from 'next/dynamic';
 
-import AboutSection from '@/components/UI/AboutSection/AboutSection';
 import HeroSection from '@/components/UI/HeroSection/HeroSection';
 import { Routes } from '@/constants/routes';
 
 import PageLayout from '../PageLayout/PageLayout';
 
-// Below-the-fold sections are loaded after the hero is interactive, keeping
-// the critical JS bundle smaller and reducing main-thread parse time at LCP.
-const TechStack = dynamic(() => import('@/components/UI/TechStack/TechStack'));
+const CapabilitySection = dynamic(
+  () => import('@/components/UI/CapabilitySection/CapabilitySection'),
+);
 const WorkExperienceSection = dynamic(
   () => import('@/components/UI/WorkExperienceSection/WorkExperienceSection'),
 );
+const SelectedWorkPreview = dynamic(
+  () => import('@/components/UI/SelectedWorkPreview/SelectedWorkPreview'),
+);
+const AboutSection = dynamic(() => import('@/components/UI/AboutSection/AboutSection'));
+const ContactBand = dynamic(() => import('@/components/UI/ContactBand/ContactBand'));
 
 type LandingPageProps = {
   experienceYears: number;
@@ -21,9 +25,11 @@ const LandingPage = ({ experienceYears }: LandingPageProps) => {
   return (
     <PageLayout route={Routes.LANDING_PAGE}>
       <HeroSection experienceYears={experienceYears} />
-      <TechStack />
-      <AboutSection />
+      <CapabilitySection />
       <WorkExperienceSection experienceYears={experienceYears} />
+      <SelectedWorkPreview />
+      <AboutSection />
+      <ContactBand />
     </PageLayout>
   );
 };

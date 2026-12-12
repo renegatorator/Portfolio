@@ -11,6 +11,7 @@ const skillGroups = path.join(repoRoot, 'tests', 'skill-groups.test.ts');
 const metadataSocial = path.join(repoRoot, 'tests', 'metadata-social.test.ts');
 const opsTrackerFraming = path.join(repoRoot, 'tests', 'ops-tracker-framing.test.ts');
 const technicalBackground = path.join(repoRoot, 'tests', 'technical-background.test.ts');
+const homepageOrder = path.join(repoRoot, 'tests', 'homepage-order.test.ts');
 
 const allowed = new Set([
   'path',
@@ -64,6 +65,7 @@ const child = spawn(
     metadataSocial,
     opsTrackerFraming,
     technicalBackground,
+    homepageOrder,
   ],
   {
     cwd: repoRoot,

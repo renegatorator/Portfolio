@@ -393,3 +393,91 @@ test('consulting monogram is sharp and Opteryx is the next experience entry', as
     }
   }
 });
+
+const largestPortrait = async (page: Page) => {
+  const images = page.locator('img[alt="Rene Krajnc"]');
+  const count = await images.count();
+  let portrait: { x: number; y: number; width: number; height: number } | null = null;
+
+  for (let index = 0; index < count; index += 1) {
+    const box = await images.nth(index).boundingBox();
+
+    if (box && (!portrait || box.width > portrait.width)) {
+      portrait = box;
+    }
+  }
+
+  return portrait;
+};
+
+test('homepage sections stay in order and a phone reaches the H1', async () => {
+  const desktop = await openHome('dark', true);
+
+  try {
+    const headings = await desktop.page.locator('main h1, main h2').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        tag: node.tagName,
+        text: (node.textContent ?? '').trim(),
+      })),
+    );
+
+    assert.deepEqual(headings, [
+      { tag: 'H1', text: 'Rene Krajnc' },
+      { tag: 'H2', text: 'Capabilities' },
+      { tag: 'H2', text: 'Work Experience' },
+      { tag: 'H2', text: 'Selected work' },
+      { tag: 'H2', text: 'About Me' },
+      { tag: 'H2', text: 'Contact' },
+    ]);
+    assert.equal(
+      await desktop.page.locator('main h2').filter({ hasText: 'Tech Stack' }).count(),
+      0,
+    );
+
+    const selected = desktop.page.locator('section').filter({
+      has: desktop.page.getByRole('heading', { name: 'Selected work', exact: true }),
+    });
+    const selectedText = await selected.innerText();
+
+    assert.equal(selectedText.includes('Challenges'), false);
+    assert.equal(selectedText.includes('Key Features'), false);
+    assert.equal(await selected.locator('img').count(), 1);
+    await sceneFacts(desktop.page);
+
+    const name = await desktop.page.locator('h1').boundingBox();
+    const portrait = await largestPortrait(desktop.page);
+
+    assert.ok(name);
+    assert.ok(portrait);
+    assert.ok(name.y + name.height < 900, `desktop H1 bottom ${name.y + name.height}`);
+    assert.ok(name.y < portrait.y + portrait.height);
+  } finally {
+    await desktop.context.close();
+  }
+
+  const phone = await browser.newContext({
+    viewport: { width: 390, height: 640 },
+    reducedMotion: 'reduce',
+  });
+
+  await phone.addInitScript(() => {
+    localStorage.setItem('theme', 'dark');
+  });
+
+  const page = await phone.newPage();
+
+  try {
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    await page.locator('h1').waitFor();
+    const name = await page.locator('h1').boundingBox();
+    const portrait = await largestPortrait(page);
+
+    assert.ok(name);
+    assert.ok(portrait);
+    assert.ok(name.y + name.height < 640, `phone H1 bottom ${name.y + name.height}`);
+    assert.ok(portrait.y > name.y, `portrait ${portrait.y} is above the H1 ${name.y}`);
+    assert.equal((await page.locator('canvas').count()) > 0, true);
+  } finally {
+    await phone.close();
+  }
+});
