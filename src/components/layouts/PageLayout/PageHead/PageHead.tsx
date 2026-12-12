@@ -63,19 +63,6 @@ const PageHead = ({ route }: PageHeadProps) => {
       <title>{title}</title>
       <meta name="description" content={description} />
 
-      {/* Emit a preload in the SSR HTML so the browser discovers the hero
-          portrait before any JS executes, maximising LCP on the landing page. */}
-      {route === Routes.LANDING_PAGE && (
-        <link
-          rel="preload"
-          as="image"
-          href="/images/rene-anime.png"
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore — fetchPriority is valid HTML but not yet in all TS defs
-          fetchPriority="high"
-        />
-      )}
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

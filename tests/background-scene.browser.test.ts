@@ -394,20 +394,26 @@ test('consulting monogram is sharp and Opteryx is the next experience entry', as
   }
 });
 
-const largestPortrait = async (page: Page) => {
-  const images = page.locator('img[alt="Rene Krajnc"]');
-  const count = await images.count();
-  let portrait: { x: number; y: number; width: number; height: number } | null = null;
+const heroPortrait = (page: Page) => page.locator('img[alt="Portrait of Rene Krajnc"]');
 
-  for (let index = 0; index < count; index += 1) {
-    const box = await images.nth(index).boundingBox();
+const openHero = async (theme: 'light' | 'dark', width: number, height: number) => {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: 'reduce',
+  });
 
-    if (box && (!portrait || box.width > portrait.width)) {
-      portrait = box;
-    }
-  }
+  await context.addInitScript((savedTheme) => {
+    localStorage.setItem('theme', savedTheme);
+    localStorage.setItem('cookie-consent-v1', 'accepted');
+  }, theme);
 
-  return portrait;
+  const page = await context.newPage();
+  await page.goto(baseUrl, { waitUntil: 'load' });
+  await page.locator('h1').waitFor();
+  await page.waitForSelector('canvas');
+  await heroPortrait(page).waitFor();
+
+  return { context, page };
 };
 
 test('homepage sections stay in order and a phone reaches the H1', async () => {
@@ -445,7 +451,7 @@ test('homepage sections stay in order and a phone reaches the H1', async () => {
     await sceneFacts(desktop.page);
 
     const name = await desktop.page.locator('h1').boundingBox();
-    const portrait = await largestPortrait(desktop.page);
+    const portrait = await heroPortrait(desktop.page).boundingBox();
 
     assert.ok(name);
     assert.ok(portrait);
@@ -454,30 +460,89 @@ test('homepage sections stay in order and a phone reaches the H1', async () => {
   } finally {
     await desktop.context.close();
   }
+});
 
-  const phone = await browser.newContext({
-    viewport: { width: 390, height: 640 },
-    reducedMotion: 'reduce',
-  });
+test('a phone shows the name, title, support, and primary action before the photograph', async () => {
+  for (const theme of ['dark', 'light'] as const) {
+    for (const height of [844, 640]) {
+      const phone = await openHero(theme, 390, height);
 
-  await phone.addInitScript(() => {
-    localStorage.setItem('theme', 'dark');
-  });
+      try {
+        assert.equal(await sceneFacts(phone.page), theme);
 
-  const page = await phone.newPage();
+        const boxes = {
+          name: await phone.page.locator('h1').boundingBox(),
+          title: await phone.page
+            .getByText('Senior Frontend Engineer · Independent Consultant')
+            .boundingBox(),
+          support: await phone.page.getByText('international product teams deliver').boundingBox(),
+          action: await phone.page.getByRole('link', { name: 'Get in touch' }).boundingBox(),
+          portrait: await heroPortrait(phone.page).boundingBox(),
+        };
 
-  try {
-    await page.goto(baseUrl, { waitUntil: 'load' });
-    await page.locator('h1').waitFor();
-    const name = await page.locator('h1').boundingBox();
-    const portrait = await largestPortrait(page);
+        for (const key of ['name', 'title', 'support', 'action'] as const) {
+          const box = boxes[key];
+          assert.ok(box, `${theme} ${height} ${key} is missing`);
+          assert.ok(
+            box.y + box.height <= height,
+            `${theme} ${height} ${key} ends at ${box.y + box.height}`,
+          );
+        }
 
-    assert.ok(name);
-    assert.ok(portrait);
-    assert.ok(name.y + name.height < 640, `phone H1 bottom ${name.y + name.height}`);
-    assert.ok(portrait.y > name.y, `portrait ${portrait.y} is above the H1 ${name.y}`);
-    assert.equal((await page.locator('canvas').count()) > 0, true);
-  } finally {
-    await phone.close();
+        assert.ok(boxes.portrait);
+        assert.ok(boxes.name);
+        assert.ok(
+          boxes.portrait.y >= boxes.name.y,
+          `${theme} ${height} photograph is above the name`,
+        );
+
+        const visiblePortrait = Math.max(
+          0,
+          Math.min(boxes.portrait.y + boxes.portrait.height, height) -
+            Math.max(boxes.portrait.y, 0),
+        );
+        assert.ok(
+          visiblePortrait < height * 0.45,
+          `${theme} ${height} photograph fills ${visiblePortrait}px`,
+        );
+
+        const hero = phone.page.locator('main section').first();
+        const contact = hero.getByRole('link', { name: 'Get in touch' });
+        const projects = hero.getByRole('link', { name: 'View selected work' });
+        const cv = hero.getByRole('link', { name: 'Download CV' });
+
+        for (const action of [contact, projects, cv]) {
+          assert.equal(await action.evaluate((element) => element.tagName), 'A');
+          assert.equal(await action.locator('a, button').count(), 0);
+        }
+
+        const sources = await phone.page.locator('img').evaluateAll((nodes) =>
+          nodes.map((node) => {
+            if (!(node instanceof HTMLImageElement)) {
+              return '';
+            }
+
+            return `${node.getAttribute('src') ?? ''} ${node.getAttribute('srcset') ?? ''} ${node.currentSrc}`;
+          }),
+        );
+        assert.equal(
+          sources.some((source) => source.includes('rene-anime')),
+          false,
+        );
+        assert.equal(
+          await phone.page.locator('link[rel="preload"][href*="rene-anime"]').count(),
+          0,
+        );
+
+        const heroText = await phone.page.locator('main section').first().innerText();
+        assert.equal(heroText.includes('Opteryx'), false);
+        assert.equal(heroText.includes('Frontend Level'), false);
+        assert.equal(heroText.includes('B2B SaaS'), false);
+        assert.match(heroText, /B2B product experience/);
+        assert.match(heroText, /\d+\+ years of experience/);
+      } finally {
+        await phone.context.close();
+      }
+    }
   }
 });
