@@ -1,5 +1,5 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { faFacebook, faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Typography } from '@mui/material';
@@ -33,12 +33,6 @@ const socialLinks: SocialMediaLink[] = [
     url: SocialUrls.LINKEDIN,
     icon: faLinkedin,
     color: '#0077b5',
-  },
-  {
-    name: 'Facebook',
-    url: SocialUrls.FACEBOOK,
-    icon: faFacebook,
-    color: '#3b5998',
   },
   {
     name: 'Email',

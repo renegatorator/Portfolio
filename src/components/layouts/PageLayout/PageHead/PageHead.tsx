@@ -6,6 +6,7 @@ import { EmailAddresses, reneKrajnc } from '@/constants/rene';
 import { Route, Routes } from '@/constants/routes';
 import {
   buildLocalisedUrl,
+  buildProfilePageSchema,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
   OG_IMAGE_TYPE,
@@ -83,6 +84,14 @@ const PageHead = ({ route }: PageHeadProps) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
+      {route === Routes.LANDING_PAGE && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildProfilePageSchema(pageUrl, reneKrajnc)),
+          }}
+        />
+      )}
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={reneKrajnc} />

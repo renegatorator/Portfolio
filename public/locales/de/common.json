@@ -1,5 +1,5 @@
 {
-  "title": "Rene Krajnc | Frontend Entwickler",
+  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Unabhängiger Berater",
   "availability": "Offen für zukünftige Zusammenarbeit",
   "availabilityShort": "Offen für zukünftige Zusammenarbeit",
@@ -36,8 +36,8 @@
     "switchToDark": "Dunkles Thema"
   },
   "landingPage": {
-    "title": "Rene Krajnc | Frontend Entwickler",
-    "description": "Rene Krajnc - Portfolio als Frontend Entwickler mit Projekten, Fähigkeiten und Erfahrung in modernen Web-Technologien."
+    "title": "Rene Krajnc | Senior Frontend Engineer",
+    "description": "Senior-Frontend-Entwicklung und unabhängige Beratung für internationale Produktteams, mit React, Next.js und TypeScript."
   },
   "about": {
     "title": "Über mich",
@@ -242,7 +242,7 @@
     },
     "seo": {
       "title": "Projekte | Rene Krajnc",
-      "description": "Entdecken Sie Rene Krajncs Portfolio von Web-Entwicklungsprojekten, die seine Fähigkeiten in Frontend- und Backend-Technologien sowie seine Fähigkeit zur Bereitstellung wirkungsvoller digitaler Lösungen zeigen."
+      "description": "Ausgewählte Arbeiten aus der Senior-Frontend-Entwicklung und unabhängigen Beratung. Internationale Zusammenarbeit mit React, Next.js und TypeScript."
     }
   },
   "contact": {
@@ -275,7 +275,7 @@
     "formTitle": "Senden Sie mir eine Nachricht",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Treten Sie mit Rene Krajnc in Verbindung für Kooperationsmöglichkeiten, Projektanfragen oder um über Ihr nächstes Web-Entwicklungsprojekt zu sprechen."
+      "description": "Kontakt zu Rene Krajnc für Senior-Frontend-Entwicklung und unabhängige Beratung. Internationale Zusammenarbeit mit React, Next.js und TypeScript."
     }
   },
   "privacy": {
@@ -403,7 +403,7 @@
     },
     "seo": {
       "title": "Datenschutzerklärung | Rene Krajnc",
-      "description": "Datenschutzerklärung für renekrajnc.com — welche personenbezogenen Daten erhoben werden, warum und an wen sie weitergegeben werden."
+      "description": "Datenschutzerklärung für renekrajnc.com. Senior-Frontend-Entwicklung und unabhängige Beratung für internationale Teams, mit React, Next.js und TypeScript. Welche personenbezogenen Daten erhoben werden, warum und an wen sie weitergegeben werden."
     }
   },
   "cookies": {
