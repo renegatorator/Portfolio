@@ -24,14 +24,18 @@ const ctaButtonSx = {
   textTransform: 'none',
 };
 
-const HeroSection = () => {
+type HeroSectionProps = {
+  experienceYears: number;
+};
+
+const HeroSection = ({ experienceYears }: HeroSectionProps) => {
   const { t } = useTranslation();
   const router = useRouter();
 
   const statCards = useMemo(
     () => [
       {
-        title: t('hero.stats.experience.value'),
+        title: t('hero.stats.experience.value', { count: experienceYears }),
         description: t('hero.stats.experience.label'),
       },
       {
@@ -43,7 +47,7 @@ const HeroSection = () => {
         description: t('hero.stats.specialization.label'),
       },
     ],
-    [t],
+    [experienceYears, t],
   );
 
   return (

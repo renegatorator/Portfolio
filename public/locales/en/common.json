@@ -11,7 +11,7 @@
     },
     "stats": {
       "experience": {
-        "value": "6+",
+        "value": "{{count}}+",
         "label": "Years Experience"
       },
       "seniority": {
@@ -432,7 +432,7 @@
   "showLess": "Show less",
   "workExperience": {
     "title": "Work Experience",
-    "subtitle": "Delivering production-ready frontend solutions with React, Next.js and TypeScript for 6+ years.",
+    "subtitle": "Delivering production-ready frontend solutions with React, Next.js and TypeScript for {{count}}+ years.",
     "present": "Present",
     "downloadCv": "Download CV",
     "overviewTitle": "Career Overview",

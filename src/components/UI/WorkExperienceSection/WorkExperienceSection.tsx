@@ -9,7 +9,11 @@ import { workExperiences } from '@/constants/rene';
 import WorkExperienceCard from './WorkExperienceCard/WorkExperienceCard';
 import classes from './WorkExperienceSection.module.scss';
 
-const WorkExperienceSection = () => {
+type WorkExperienceSectionProps = {
+  experienceYears: number;
+};
+
+const WorkExperienceSection = ({ experienceYears }: WorkExperienceSectionProps) => {
   const { t } = useTranslation();
 
   return (
@@ -21,7 +25,7 @@ const WorkExperienceSection = () => {
               {t('workExperience.title')}
             </Typography>
             <Typography variant="subtitle1" component="p" className={classes.subtitle}>
-              {t('workExperience.subtitle')}
+              {t('workExperience.subtitle', { count: experienceYears })}
             </Typography>
           </div>
           <DownloadCV variant="outlined" />

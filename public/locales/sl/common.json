@@ -11,7 +11,7 @@
     },
     "stats": {
       "experience": {
-        "value": "6+",
+        "value": "{{count}}+",
         "label": "Let izkušenj"
       },
       "seniority": {
@@ -431,7 +431,7 @@
   "showLess": "Prikaži manj",
   "workExperience": {
     "title": "Delovne izkušnje",
-    "subtitle": "6+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
+    "subtitle": "{{count}}+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
     "present": "Trenutno",
     "downloadCv": "Prenesi CV",
     "overviewTitle": "Karierni pregled",
