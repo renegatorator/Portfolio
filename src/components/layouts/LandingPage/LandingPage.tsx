@@ -13,13 +13,17 @@ const WorkExperienceSection = dynamic(
   () => import('@/components/UI/WorkExperienceSection/WorkExperienceSection'),
 );
 
-const LandingPage = () => {
+type LandingPageProps = {
+  experienceYears: number;
+};
+
+const LandingPage = ({ experienceYears }: LandingPageProps) => {
   return (
     <PageLayout route={Routes.LANDING_PAGE}>
-      <HeroSection />
+      <HeroSection experienceYears={experienceYears} />
       <TechStack />
       <AboutSection />
-      <WorkExperienceSection />
+      <WorkExperienceSection experienceYears={experienceYears} />
     </PageLayout>
   );
 };

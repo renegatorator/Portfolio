@@ -11,7 +11,7 @@
     },
     "stats": {
       "experience": {
-        "value": "6+",
+        "value": "{{count}}+",
         "label": "Jahre Erfahrung"
       },
       "seniority": {
@@ -432,7 +432,7 @@
   "showLess": "Weniger anzeigen",
   "workExperience": {
     "title": "Berufserfahrung",
-    "subtitle": "Seit 6+ Jahren produktionsreife Frontend-Lösungen mit React, Next.js und TypeScript.",
+    "subtitle": "Seit {{count}}+ Jahren produktionsreife Frontend-Lösungen mit React, Next.js und TypeScript.",
     "present": "Aktuell",
     "downloadCv": "Lebenslauf herunterladen",
     "overviewTitle": "Karriere\u00fcbersicht",
