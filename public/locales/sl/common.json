@@ -1,13 +1,14 @@
 {
   "title": "Rene Krajnc | Frontend razvijalec",
-  "role": "Frontend razvijalec",
-  "tagline": "Pomagam ekipam dostaviti dovršene produkte z <highlight>React</highlight>, <highlight>Next.js</highlight> in <highlight>TypeScript</highlight>.",
-  "availability": "Na voljo za nove priložnosti",
-  "availabilityShort": "Na voljo za priložnosti",
+  "role": "Senior Frontend Engineer · Neodvisni svetovalec",
+  "availability": "Odprt za prihodnje sodelovanje",
+  "availabilityShort": "Odprt za prihodnje sodelovanje",
   "hero": {
+    "headline": "Gradnja in posodabljanje kompleksnih spletnih aplikacij",
+    "support": "Mednarodnim produktnim ekipam pomagam dostaviti razširljivo in vzdrževano programsko opremo z frontend arhitekturo, tehnično odgovornostjo in sodobnimi inženirskimi praksami.",
     "cta": {
-      "contact": "Kontaktiraj me",
-      "projects": "Poglej projekte"
+      "contact": "Stopite v stik",
+      "projects": "Ogled izbranega dela"
     },
     "stats": {
       "experience": {
@@ -19,8 +20,8 @@
         "label": "Frontend nivo"
       },
       "specialization": {
-        "value": "B2B SaaS",
-        "label": "Produktni fokus"
+        "value": "Svetovanje",
+        "label": "Trenutni fokus"
       }
     }
   },
@@ -40,8 +41,10 @@
   },
   "about": {
     "title": "O meni",
-    "headline": "Frontend razvijalec, specializiran za React, Next.js in TypeScript",
-    "description": "Razvijam produkcijsko pripravljene spletne aplikacije z React, Next.js in TypeScript. Z izkušnjami v celotnem razvojnem ciklu dostavljam čisto, vzdržljivo kodo in natančne implementacije. Moja vojaška preteklost mi je vcepila močno disciplino, spretnosti reševanja problemov in sposobnost uspevanja v hitro razvijajočih se okoljih.",
+    "headline": "Frontend inženiring za mednarodne produktne ekipe",
+    "description": "Sem Senior Frontend Engineer in neodvisni svetovalec. Z mednarodnimi produktnimi ekipami gradim in posodabljam kompleksne spletne aplikacije.",
+    "military": "Vojaška služba me je naučila discipline, jasne komunikacije in mirne izvedbe pod pritiskom.",
+    "methodology": "Kodni agenti z umetno inteligenco spremljajo delo od analize repozitorija in načrtovanja do izvedbe in preverjanja. Postopek je strukturiran kontekst, postopna dostava in pregled. Odločitve in koda ostanejo pri meni. Cursor in ChatGPT sta orodji v tem postopku, ne ponudba.",
     "techStack": "Tech Stack",
     "skills": "Spretnosti",
     "highlights": {
@@ -49,18 +52,22 @@
       "specialization": "Frontend specialist",
       "methodology": "Agilne & Moderne prakse"
     },
-    "cards": {
-      "frontendMastery": {
-        "title": "Frontend mojstrstvo",
-        "description": "Gradim hitre in dostopne vmesnike s čisto arhitekturo in močnimi komponentami."
+    "capabilities": {
+      "architecture": {
+        "title": "Frontend arhitektura",
+        "description": "React, Next.js in TypeScript, vključno z arhitekturo komponent, mejami upodabljanja in upravljanjem podatkov."
       },
-      "mobileReady": {
-        "title": "Pripravljeno za mobile",
-        "description": "Odzivne postavitve, prilagojene napravam, ki delujejo naravno na telefonu, tablici in namizju."
+      "ownership": {
+        "title": "Tehnična odgovornost",
+        "description": "Odgovornost za tehnične odločitve, načrtovanje in dostavo, ne za vlogo produktnega vodenja."
       },
-      "designDriven": {
-        "title": "Voden z dizajnom",
-        "description": "Ideje produkta pretvorim v jasen vizualni sistem z dobrim občutkom za hierarhijo, razmike in gibanje."
+      "quality": {
+        "title": "Tehnična kakovost",
+        "description": "Posodabljanje obstoječih aplikacij ter višji standardi za teste, zmogljivost, dostopnost in vzdrževanost."
+      },
+      "ai": {
+        "title": "Razvoj s podporo umetne inteligence",
+        "description": "Uporaba kodnih agentov z umetno inteligenco za načrtovanje, kontekst in izvedbo, s človeškim pregledom in odgovornostjo za kodo."
       }
     }
   },
@@ -236,7 +243,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Vedno sem odprt za razpravljanje o novih priložnostih, zanimivih projektih ali preprosto za pogovor o tehnologiji in razvoju. Povežite se z mano na družbenih omrežjih ali mi pošljite elektronsko pošto.",
+    "invitation": "Za prihodnje sodelovanje mi pišite po e-pošti ali prek obrazca.",
     "name": "Ime in priimek",
     "email": "E-pošta",
     "message": "Sporočilo",

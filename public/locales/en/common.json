@@ -1,13 +1,14 @@
 {
   "title": "Rene Krajnc | Software Engineer",
-  "role": "Software Engineer",
-  "tagline": "I help teams ship polished products with <highlight>React</highlight>, <highlight>Next.js</highlight>, and <highlight>TypeScript</highlight>.",
-  "availability": "Open to New Opportunities",
-  "availabilityShort": "Open to Work",
+  "role": "Senior Frontend Engineer · Independent Consultant",
+  "availability": "Open to future collaborations",
+  "availabilityShort": "Open to future collaborations",
   "hero": {
+    "headline": "Building and modernizing complex web applications",
+    "support": "I help international product teams deliver scalable, maintainable software through frontend architecture, technical ownership, and modern engineering practices.",
     "cta": {
-      "contact": "Get in Touch",
-      "projects": "View Projects"
+      "contact": "Get in touch",
+      "projects": "View selected work"
     },
     "stats": {
       "experience": {
@@ -19,8 +20,8 @@
         "label": "Frontend Level"
       },
       "specialization": {
-        "value": "B2B SaaS",
-        "label": "Product Focus"
+        "value": "Consulting",
+        "label": "Current focus"
       }
     }
   },
@@ -40,8 +41,10 @@
   },
   "about": {
     "title": "About Me",
-    "headline": "Software Engineer specializing in modern web interfaces",
-    "description": "I build production-ready web applications using React, Next.js, and TypeScript. With experience across the full development lifecycle, I deliver clean, maintainable code and pixel-perfect implementations. My background transitioning from military service has instilled strong discipline, problem-solving skills, and the ability to thrive in fast-paced environments.",
+    "headline": "Frontend engineering for international product teams",
+    "description": "I am a senior frontend engineer and independent consultant. I work with international product teams on complex web applications, from architecture through delivery.",
+    "military": "Military service taught me discipline, clear communication, and calm execution under pressure.",
+    "methodology": "AI coding agents support the work from repository analysis and planning through implementation and verification. The process is structured context, incremental delivery, and review. I own the decisions and the code. Cursor and ChatGPT are tools in that process, not the offer.",
     "techStack": "Tech Stack",
     "skills": "Skills",
     "highlights": {
@@ -49,18 +52,22 @@
       "specialization": "Frontend Specialist",
       "methodology": "Agile & Modern Practices"
     },
-    "cards": {
-      "frontendMastery": {
-        "title": "Frontend Mastery",
-        "description": "Building fast, accessible interfaces with clean architecture and maintainable component systems."
+    "capabilities": {
+      "architecture": {
+        "title": "Frontend Architecture",
+        "description": "Shape React, Next.js, and TypeScript systems, including component architecture, rendering boundaries, and data management."
       },
-      "mobileReady": {
-        "title": "Mobile Ready",
-        "description": "Responsive, device-aware layouts that feel natural on phones, tablets, and desktop screens."
+      "ownership": {
+        "title": "Engineering Ownership",
+        "description": "Own technical decisions, planning, and delivery, with accountability for the result rather than a product-management role."
       },
-      "designDriven": {
-        "title": "Design Driven",
-        "description": "Translating product ideas into clear visual systems with attention to hierarchy, spacing, and motion."
+      "quality": {
+        "title": "Engineering Quality",
+        "description": "Modernize existing applications and raise standards for testing, performance, accessibility, and maintainability."
+      },
+      "ai": {
+        "title": "AI-Augmented Engineering",
+        "description": "Use AI coding agents for planning, context, and implementation, with human review and accountability for the code."
       }
     }
   },
@@ -233,7 +240,7 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology and development. Feel free to reach out through email or connect with me on social media.",
+    "invitation": "For a future collaboration, write to me by email or through the form.",
     "name": "Full Name",
     "email": "Email",
     "message": "Message",

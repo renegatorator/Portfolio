@@ -1,13 +1,14 @@
 {
   "title": "Rene Krajnc | Frontend Entwickler",
-  "role": "Frontend Entwickler",
-  "tagline": "Ich helfe Teams dabei, hochwertige Produkte mit <highlight>React</highlight>, <highlight>Next.js</highlight> und <highlight>TypeScript</highlight> zu liefern.",
-  "availability": "Offen für neue Möglichkeiten",
-  "availabilityShort": "Auf Jobsuche",
+  "role": "Senior Frontend Engineer · Unabhängiger Berater",
+  "availability": "Offen für zukünftige Zusammenarbeit",
+  "availabilityShort": "Offen für zukünftige Zusammenarbeit",
   "hero": {
+    "headline": "Komplexe Webanwendungen bauen und modernisieren",
+    "support": "Ich helfe internationalen Produktteams, skalierbare und wartbare Software zu liefern, durch Frontend-Architektur, technische Verantwortung und moderne Engineering-Praxis.",
     "cta": {
       "contact": "Kontakt aufnehmen",
-      "projects": "Projekte ansehen"
+      "projects": "Ausgewählte Arbeiten ansehen"
     },
     "stats": {
       "experience": {
@@ -19,8 +20,8 @@
         "label": "Frontend Niveau"
       },
       "specialization": {
-        "value": "B2B SaaS",
-        "label": "Produkt Fokus"
+        "value": "Beratung",
+        "label": "Aktueller Fokus"
       }
     }
   },
@@ -40,8 +41,10 @@
   },
   "about": {
     "title": "Über mich",
-    "headline": "Frontend Entwickler spezialisiert auf moderne Web-Interfaces",
-    "description": "Ich entwickle produktionsreife Webanwendungen mit React, Next.js und TypeScript. Mit Erfahrung im gesamten Entwicklungszyklus liefere ich sauberen, wartbaren Code und pixelgenaue Implementierungen. Meine militärische Vergangenheit hat mir starke Disziplin, Problemlösungsfähigkeiten und die Fähigkeit vermittelt, in schnelllebigen Umgebungen zu gedeihen.",
+    "headline": "Frontend-Engineering für internationale Produktteams",
+    "description": "Ich bin Senior Frontend Engineer und unabhängiger Berater. Mit internationalen Produktteams baue und modernisiere ich komplexe Webanwendungen.",
+    "military": "Der Militärdienst hat mir Disziplin, klare Kommunikation und ruhige Ausführung unter Druck vermittelt.",
+    "methodology": "KI-Coding-Agenten begleiten die Arbeit von der Repository-Analyse und Planung bis zur Umsetzung und Prüfung. Der Ablauf ist strukturierter Kontext, schrittweise Lieferung und Review. Die Entscheidungen und der Code bleiben bei mir. Cursor und ChatGPT sind Werkzeuge in diesem Ablauf, nicht das Angebot.",
     "techStack": "Tech Stack",
     "skills": "Fähigkeiten",
     "highlights": {
@@ -49,18 +52,22 @@
       "specialization": "Frontend Spezialist",
       "methodology": "Agile & Moderne Praktiken"
     },
-    "cards": {
-      "frontendMastery": {
-        "title": "Frontend Mastery",
-        "description": "Schnelle, barrierefreie Interfaces mit sauberer Architektur und gut wartbaren Komponenten."
+    "capabilities": {
+      "architecture": {
+        "title": "Frontend-Architektur",
+        "description": "React, Next.js und TypeScript, inklusive Komponentenarchitektur, Rendering-Grenzen und Datenverwaltung."
       },
-      "mobileReady": {
-        "title": "Mobile Ready",
-        "description": "Responsive, gerätebewusste Layouts, die sich auf Smartphone, Tablet und Desktop natürlich anfühlen."
+      "ownership": {
+        "title": "Technische Verantwortung",
+        "description": "Technische Entscheidungen, Planung und Lieferung verantworten, ohne eine Produktmanagement-Rolle."
       },
-      "designDriven": {
-        "title": "Design Driven",
-        "description": "Produktideen werden in klare visuelle Systeme mit Fokus auf Hierarchie, Abstände und Bewegung übersetzt."
+      "quality": {
+        "title": "Technische Qualität",
+        "description": "Bestehende Anwendungen modernisieren und Standards für Tests, Performance, Barrierefreiheit und Wartbarkeit anheben."
+      },
+      "ai": {
+        "title": "KI-gestützte Entwicklung",
+        "description": "KI-Coding-Agenten für Planung, Kontext und Umsetzung einsetzen, mit menschlicher Prüfung und Verantwortung für den Code."
       }
     }
   },
@@ -233,7 +240,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Ich bin immer offen für Diskussionen über neue Möglichkeiten, interessante Projekte oder einfach nur für ein Gespräch über Technologie und Entwicklung. Fühlen Sie sich frei, sich über Email zu melden oder mich in sozialen Medien zu kontaktieren.",
+    "invitation": "Für eine künftige Zusammenarbeit schreiben Sie mir per E-Mail oder über das Formular.",
     "name": "Name",
     "email": "E-Mail",
     "message": "Nachricht",

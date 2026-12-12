@@ -3,7 +3,7 @@ import { Button, Typography } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Trans, useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next';
 import { useMemo } from 'react';
 
 import AvailabilityChip from '@/components/UI/AvailabilityChip/AvailabilityChip';
@@ -90,12 +90,10 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
 
           <Reveal delayMs={180}>
             <Typography variant="subtitle1" component="p" className={classes.heroTagline}>
-              <Trans
-                i18nKey="tagline"
-                components={{
-                  highlight: <span className={classes.highlight} />,
-                }}
-              />
+              {t('hero.headline')}
+            </Typography>
+            <Typography variant="subtitle1" component="p" className={classes.heroTagline}>
+              {t('hero.support')}
             </Typography>
           </Reveal>
 

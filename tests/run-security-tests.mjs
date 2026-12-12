@@ -6,6 +6,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const suite = path.join(repoRoot, 'tests', 'contact-security', 'suite.test.ts');
 const experienceYears = path.join(repoRoot, 'src', 'utils', 'experienceYears.test.ts');
 const workExperience = path.join(repoRoot, 'tests', 'work-experience.test.ts');
+const positioningCopy = path.join(repoRoot, 'tests', 'positioning-copy.test.ts');
 
 const allowed = new Set([
   'path',
@@ -45,7 +46,17 @@ for (const name of allowed) {
 
 const child = spawn(
   process.execPath,
-  ['--import', 'tsx', '--test', '--test-reporter', 'spec', suite, experienceYears, workExperience],
+  [
+    '--import',
+    'tsx',
+    '--test',
+    '--test-reporter',
+    'spec',
+    suite,
+    experienceYears,
+    workExperience,
+    positioningCopy,
+  ],
   {
     cwd: repoRoot,
     env,
