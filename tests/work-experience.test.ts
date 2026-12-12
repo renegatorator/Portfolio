@@ -107,21 +107,32 @@ describe('published experience facts', () => {
     assert.equal(slovenian.opteryx.location, 'San Francisco');
     assert.equal(german.opteryx.location, 'San Francisco');
     assert.equal(english.opteryx.role, 'Senior Frontend Engineer');
-    assert.equal(
-      english.opteryx.highlights[0],
+    assert.equal(slovenian.opteryx.role, 'Višji Frontend Inženir');
+    assert.equal(german.opteryx.role, 'Senior Frontend Engineer');
+    assert.deepEqual(english.opteryx.highlights, [
       'Work with this San Francisco startup as a senior frontend engineer and independent consultant.',
-    );
-    assert.equal(
-      slovenian.opteryx.highlights[0],
+      'Own frontend architecture, technical decisions, and feature delivery for this engagement.',
+    ]);
+    assert.deepEqual(slovenian.opteryx.highlights, [
       'Sodelujem s tem zagonskim podjetjem v San Franciscu kot višji frontend inženir in neodvisni svetovalec.',
-    );
-    assert.equal(
-      german.opteryx.highlights[0],
+      'Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti v tem sodelovanju.',
+    ]);
+    assert.deepEqual(german.opteryx.highlights, [
       'Mit diesem Startup in San Francisco als Senior Frontend Engineer und unabhängiger Berater zusammenarbeiten.',
-    );
-    assert.equal(english.opteryx.highlights.at(-1), 'Remain open to other clients.');
-    assert.equal(slovenian.opteryx.highlights.at(-1), 'Ostajam odprt tudi za druge naročnike.');
-    assert.equal(german.opteryx.highlights.at(-1), 'Für weitere Auftraggeber offen bleiben.');
+      'Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen in diesem Engagement verantworten.',
+    ]);
+    for (const highlights of [
+      english.opteryx.highlights,
+      slovenian.opteryx.highlights,
+      german.opteryx.highlights,
+    ]) {
+      const text = highlights.join('\n');
+      assert.equal(
+        /sole frontend|only frontend|edini frontend|einziger Frontend/i.test(text),
+        false,
+      );
+      assert.equal(/other clients|druge naročnike|weitere Auftraggeber/i.test(text), false);
+    }
     assert.equal(english.consulting.highlights.at(-1), 'Remain open to other clients.');
     assert.equal(slovenian.consulting.highlights.at(-1), 'Ostajam odprt tudi za druge naročnike.');
     assert.equal(german.consulting.highlights.at(-1), 'Für weitere Auftraggeber offen bleiben.');
