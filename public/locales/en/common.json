@@ -41,6 +41,7 @@
   },
   "about": {
     "title": "About Me",
+    "capabilitiesTitle": "Capabilities",
     "headline": "Frontend engineering for international product teams",
     "description": "I am a senior frontend engineer and independent consultant. I work with international product teams on complex web applications, from architecture through delivery.",
     "military": "Military service taught me discipline, clear communication, and calm execution under pressure.",
@@ -77,6 +78,9 @@
         "description": "Use AI coding agents for planning, context, and implementation, with human review and accountability for the code."
       }
     }
+  },
+  "selectedWork": {
+    "title": "Selected work"
   },
   "projects": {
     "title": "Projects",

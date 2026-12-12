@@ -1,0 +1,35 @@
+@use '@/styles' as *;
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary {
+  max-width: 860px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.shot {
+  width: min(100%, 960px);
+  height: auto;
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-primary);
+}
+
+.points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.more {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}

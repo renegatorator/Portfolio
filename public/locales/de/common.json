@@ -41,6 +41,7 @@
   },
   "about": {
     "title": "Über mich",
+    "capabilitiesTitle": "Kompetenzen",
     "headline": "Frontend-Engineering für internationale Produktteams",
     "description": "Ich bin Senior Frontend Engineer und unabhängiger Berater. Mit internationalen Produktteams baue und modernisiere ich komplexe Webanwendungen.",
     "military": "Der Militärdienst hat mir Disziplin, klare Kommunikation und ruhige Ausführung unter Druck vermittelt.",
@@ -77,6 +78,9 @@
         "description": "KI-Coding-Agenten für Planung, Kontext und Umsetzung einsetzen, mit menschlicher Prüfung und Verantwortung für den Code."
       }
     }
+  },
+  "selectedWork": {
+    "title": "Ausgewählte Arbeit"
   },
   "projects": {
     "title": "Projekte",

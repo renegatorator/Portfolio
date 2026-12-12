@@ -4,7 +4,6 @@ import { Button, Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 
-import Section from '@/components/UI/Section/Section';
 import { SkillGroups, skillsByGroup } from '@/constants/rene';
 import { useBreakpoint } from '@/utils/hooks/useBreakpoint';
 
@@ -20,8 +19,8 @@ const TechStack = () => {
       : skillsByGroup;
 
   return (
-    <Section gap={32} alignment="center">
-      <Typography variant="h3" component="h2">
+    <div className={classes.embedded}>
+      <Typography variant="h4" component="h3">
         {t('about.techStack')}
       </Typography>
       <div className={classes.techGroups}>
@@ -32,7 +31,7 @@ const TechStack = () => {
               entry.group === SkillGroups.CORE ? classes.techGroupCore : ''
             } ${entry.group === SkillGroups.SUPPORTING ? classes.techGroupSupporting : ''}`}
           >
-            <Typography variant="h4" component="h3" className={classes.techGroupTitle}>
+            <Typography variant="h5" component="h4" className={classes.techGroupTitle}>
               {t(`about.skillGroups.${entry.group}`)}
             </Typography>
             <div className={classes.techStack}>
@@ -58,7 +57,7 @@ const TechStack = () => {
           {showAllSkills ? t('showLess') : t('showMore')}
         </Button>
       )}
-    </Section>
+    </div>
   );
 };
 
