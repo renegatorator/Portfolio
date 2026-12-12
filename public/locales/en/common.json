@@ -1,5 +1,5 @@
 {
-  "title": "Rene Krajnc | Software Engineer",
+  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Independent Consultant",
   "availability": "Open to future collaborations",
   "availabilityShort": "Open to future collaborations",
@@ -36,8 +36,8 @@
     "switchToDark": "Dark theme"
   },
   "landingPage": {
-    "title": "Rene Krajnc | Software Engineer",
-    "description": "Rene Krajnc - Software Engineer portfolio showcasing projects, skills, and experience with modern web technologies."
+    "title": "Rene Krajnc | Senior Frontend Engineer",
+    "description": "Senior frontend engineering and independent consulting for international product teams, using React, Next.js, and TypeScript."
   },
   "about": {
     "title": "About Me",
@@ -242,7 +242,7 @@
     },
     "seo": {
       "title": "Projects | Rene Krajnc",
-      "description": "Explore Rene Krajnc's portfolio of web development projects, showcasing his skills in frontend and backend technologies, and his ability to deliver impactful digital solutions."
+      "description": "Selected work from senior frontend engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
     }
   },
   "contact": {
@@ -275,7 +275,7 @@
     "formTitle": "Send me a message",
     "seo": {
       "title": "Contact | Rene Krajnc",
-      "description": "Get in touch with Rene Krajnc for collaboration opportunities, project inquiries, or to discuss your next web development project."
+      "description": "Contact Rene Krajnc about senior frontend engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
     }
   },
   "privacy": {
@@ -403,7 +403,7 @@
     },
     "seo": {
       "title": "Privacy Policy | Rene Krajnc",
-      "description": "Privacy Policy for renekrajnc.com — what personal data is collected, why, and who it is shared with."
+      "description": "Privacy policy for renekrajnc.com. Senior frontend engineering and independent consulting for international teams, with React, Next.js, and TypeScript. What personal data is collected, why, and who it is shared with."
     }
   },
   "cookies": {

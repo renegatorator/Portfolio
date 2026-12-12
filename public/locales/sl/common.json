@@ -1,5 +1,5 @@
 {
-  "title": "Rene Krajnc | Frontend razvijalec",
+  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Neodvisni svetovalec",
   "availability": "Odprt za prihodnje sodelovanje",
   "availabilityShort": "Odprt za prihodnje sodelovanje",
@@ -36,8 +36,8 @@
     "switchToDark": "Temna tema"
   },
   "landingPage": {
-    "title": "Rene Krajnc | Frontend razvijalec",
-    "description": "Rene Krajnc - Portal frontend razvijalca s predstavitvijo projektov, spretnosti in izkušenj v sodobnih spletnih tehnologijah."
+    "title": "Rene Krajnc | Senior Frontend Engineer",
+    "description": "Neodvisno svetovanje in senior frontend razvoj za mednarodne produktne ekipe, z React, Next.js in TypeScript."
   },
   "about": {
     "title": "O meni",
@@ -245,7 +245,7 @@
     },
     "seo": {
       "title": "Projekti | Rene Krajnc",
-      "description": "Raziskujte portfelj Rene Krajnc spletnih razvojnih projektov, ki prikazujejo njegove spretnosti v frontend in backend tehnologijah ter sposobnost dostave učinkovitih digitalnih rešitev."
+      "description": "Izbrano delo s področja senior frontend razvoja in neodvisnega svetovanja. Mednarodno sodelovanje z React, Next.js in TypeScript."
     }
   },
   "contact": {
@@ -278,7 +278,7 @@
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Povežite se z Rene Krajnc za možnosti sodelovanja, povpraševanja o projektih ali razpravljanje o vašem naslednjem spletnem razvojnem projektu."
+      "description": "Kontakt z Rene Krajnc za senior frontend razvoj in neodvisno svetovanje. Mednarodno sodelovanje z React, Next.js in TypeScript."
     }
   },
   "privacy": {
@@ -406,7 +406,7 @@
     },
     "seo": {
       "title": "Politika zasebnosti | Rene Krajnc",
-      "description": "Politika zasebnosti za renekrajnc.com — kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
+      "description": "Politika zasebnosti za renekrajnc.com. Senior frontend razvoj in neodvisno svetovanje za mednarodne ekipe, z React, Next.js in TypeScript. Kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
     }
   },
   "cookies": {
