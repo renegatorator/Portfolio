@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Git commit messages
 
+For this portfolio, section 16 of the local website implementation plan overrides this file. Section 16.7 no longer forbids branches, commits, and pull requests. Do not copy the plan into the repository.
+
 When asked to provide a git title and message, always base them on the **uncommitted changes compared to the diff of the branch we are currently on** (i.e. the working-tree diff against the current branch's base, not just the last commit).
 
 ## Title
