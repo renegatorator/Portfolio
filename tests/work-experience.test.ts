@@ -81,13 +81,30 @@ describe('published experience facts', () => {
     assert.deepEqual(Object.keys(german), Object.keys(english));
     assert.equal(english.consulting.role, 'Senior Frontend Engineer');
     assert.equal(english.consulting.company, 'Independent Consulting');
+    assert.equal(slovenian.consulting.company, 'Neodvisno svetovanje');
+    assert.equal(german.consulting.company, 'Unabhängige Beratung');
+    assert.equal(english.consulting.location, 'Remote · Opteryx, San Francisco');
+    assert.equal(slovenian.consulting.location, 'Na daljavo · Opteryx, San Francisco');
+    assert.equal(german.consulting.location, 'Remote · Opteryx, San Francisco');
+    assert.equal(english.consulting.highlights.at(-1), 'Remain open to other clients.');
+    assert.equal(slovenian.consulting.highlights.at(-1), 'Ostajam odprt tudi za druge naročnike.');
+    assert.equal(german.consulting.highlights.at(-1), 'Für weitere Auftraggeber offen bleiben.');
+    assert.equal(
+      slovenian.consulting.highlights[0],
+      'Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti za Opteryx, zagonsko podjetje v San Franciscu.',
+    );
+    assert.equal(
+      german.consulting.highlights[0],
+      'Frontend-Architektur, technische Entscheidungen und die Auslieferung von Funktionen für Opteryx, ein Startup in San Francisco, verantworten.',
+    );
     assert.deepEqual(english.consulting.highlights, [
-      'Own frontend architecture, technical decisions, and feature delivery for a US-based technology company.',
+      'Own frontend architecture, technical decisions, and feature delivery for Opteryx, a San Francisco startup.',
       'Serve as the sole frontend engineer on the projects in this engagement.',
       'Modernize existing applications and improve maintainability, consistency, and engineering standards.',
       'Turn complex requirements into structured implementation plans and deliver the frontend work.',
       'Collaborate with backend engineers and stakeholders through the development lifecycle.',
       'Use AI-augmented engineering workflows to deliver efficiently, with human review and accountability for the result.',
+      'Remain open to other clients.',
     ]);
     assert.equal(
       english.equaleyes.highlights[2],
