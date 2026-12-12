@@ -1,5 +1,4 @@
 {
-  "title": "Rene Krajnc | Senior Frontend Engineer",
   "role": "Senior Frontend Engineer · Independent Consultant",
   "availability": "Open to future collaborations",
   "availabilityShort": "Open to future collaborations",
@@ -51,12 +50,6 @@
       "delivery": "Delivery",
       "supporting": "Supporting tools"
     },
-    "skills": "Skills",
-    "highlights": {
-      "experience": "Production Experience",
-      "specialization": "Frontend Specialist",
-      "methodology": "Agile & Modern Practices"
-    },
     "capabilities": {
       "architecture": {
         "title": "Frontend Architecture",
@@ -81,9 +74,6 @@
   },
   "projects": {
     "title": "Projects",
-    "one": "Project One - Lorem ipsum dolor sit amet.",
-    "two": "Project Two - Pellentesque euismod nisi eu consectetur.",
-    "three": "Project Three - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
         "tagline": "A demonstration issue tracker that shows Next.js architecture with Supabase, role-based access, and the engineering patterns used to build it.",
@@ -207,16 +197,12 @@
       "viewOnGithub": "View on GitHub",
       "liveDemo": "Live Demo",
       "openSource": "Open Source",
-      "about": "About",
       "engineeringHighlights": "Engineering Highlights",
       "architectureSnapshot": "Architecture Snapshot",
       "decisionsTitle": "Challenges & Decisions",
       "decisionsSubtitle": "Key architectural challenges, trade-offs, and decisions made while building {{project}}.",
-      "stats": "Quick Facts",
       "ctaTrust": "Includes end-to-end tests and a Supabase backend. This is a demonstration, not a product with customers.",
       "techStack": "Tech Stack",
-      "keyFeatures": "Key Features",
-      "screenshots": "Screenshots",
       "decision": {
         "challenge": "Challenge",
         "solution": "Solution",
@@ -229,8 +215,6 @@
       },
       "carousel": {
         "galleryLabel": "Screenshot gallery",
-        "previous": "Previous screenshot",
-        "next": "Next screenshot",
         "navigationLabel": "Screenshot navigation",
         "slideLabel": "screenshot {{current}} of {{total}}",
         "goToLabel": "Go to screenshot {{index}}",
@@ -412,7 +396,6 @@
       "title": "We value your privacy",
       "body": "This site uses strictly necessary cookies to remember your preferences. Google reCAPTCHA is always active on the contact page to protect against spam. Read the <privacyLink>Privacy Policy</privacyLink> for details.",
       "accept": "Got it",
-      "learnMore": "Learn more",
       "ariaLabel": "Cookie consent"
     }
   },
@@ -425,32 +408,11 @@
       "cookies": "Cookie preferences"
     }
   },
-  "comingSoon": {
-    "title": "Coming Soon",
-    "description": "This website is under construction. Please check back soon for updates.",
-    "features": {
-      "modernTech": "Web Technologies Update",
-      "performance": "Performance Optimization",
-      "construction": "Under Construction"
-    },
-    "progress": "Development in Progress",
-    "contact": {
-      "message": "In the meantime, feel free to reach out:",
-      "button": "Get in Touch"
-    },
-    "seo": {
-      "title": "Coming Soon | Rene Krajnc",
-      "description": "Coming Soon - Rene Krajnc - Software Engineer"
-    }
-  },
-  "showMore": "Show more",
-  "showLess": "Show less",
   "workExperience": {
     "title": "Work Experience",
     "subtitle": "Delivering production-ready frontend solutions with React, Next.js and TypeScript for {{count}}+ years.",
     "present": "Present",
     "downloadCv": "Download CV",
-    "overviewTitle": "Career Overview",
     "experiences": {
       "consulting": {
         "company": "Independent Consulting",
