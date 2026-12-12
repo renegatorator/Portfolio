@@ -1,5 +1,6 @@
-import { useTranslation } from 'next-i18next';
+import { Trans, useTranslation } from 'next-i18next';
 
+import ScreenshotCarousel from '@/components/UI/ScreenshotCarousel/ScreenshotCarousel';
 import { Project } from '@/constants/projects';
 import { ProjectRichItem } from '@/types/projects';
 import { formatIndex } from '@/utils/format';
@@ -7,7 +8,6 @@ import { getTranslationArray } from '@/utils/translations';
 
 import ArchitectureSnapshot from './ArchitectureSnapshot';
 import ProjectDecisions from './ProjectDecisions';
-import ProjectFeatures from './ProjectFeatures';
 import ProjectHeader from './ProjectHeader';
 import ProjectHighlights from './ProjectHighlights';
 import classes from './ProjectShowcase.module.scss';
@@ -25,9 +25,11 @@ const ProjectShowcase = ({ project }: ProjectShowcaseProps) => {
     t(`projects.data.${pk}.architectureSnapshot`, { returnObjects: true }),
   );
   const decisions = Array.isArray(project.decisions) ? project.decisions : [];
+  const featuredIndex = project.screenshots.findIndex((shot) => shot.src === project.featuredImage);
+  const demoHost = project.demoUrl
+    ? project.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : undefined;
 
-  // Panels are numbered sequentially in render order; conditional panels only consume a
-  // number when they actually render, matching the previous inline numbering behavior.
   let sectionNumber = 0;
   const nextSection = (): string => formatIndex(++sectionNumber);
 
@@ -35,11 +37,14 @@ const ProjectShowcase = ({ project }: ProjectShowcaseProps) => {
     <article className={classes.showcase}>
       <ProjectHeader project={project} />
 
-      <ProjectHighlights projectKey={pk} sectionNumber={nextSection()} />
-
-      {architectureSnapshot.length > 0 && (
-        <ArchitectureSnapshot items={architectureSnapshot} sectionNumber={nextSection()} />
-      )}
+      <section className={classes.panel}>
+        <p className={classes.description}>
+          <Trans
+            i18nKey={`projects.data.${pk}.description`}
+            components={{ highlight: <span className={classes.descriptionEm} /> }}
+          />
+        </p>
+      </section>
 
       {decisions.length > 0 && (
         <ProjectDecisions
@@ -50,13 +55,23 @@ const ProjectShowcase = ({ project }: ProjectShowcaseProps) => {
         />
       )}
 
+      <ScreenshotCarousel
+        screenshots={project.screenshots}
+        initialIndex={featuredIndex >= 0 ? featuredIndex : 0}
+        urlBase={demoHost}
+      />
+
+      <ProjectHighlights projectKey={pk} sectionNumber={nextSection()} />
+
+      {architectureSnapshot.length > 0 && (
+        <ArchitectureSnapshot items={architectureSnapshot} sectionNumber={nextSection()} />
+      )}
+
       <ProjectTechStack
         projectKey={pk}
         techCategories={project.techCategories}
         sectionNumber={nextSection()}
       />
-
-      <ProjectFeatures projectKey={pk} features={project.features} sectionNumber={nextSection()} />
     </article>
   );
 };

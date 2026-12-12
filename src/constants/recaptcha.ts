@@ -1,5 +1,4 @@
-// reCAPTCHA v3 action names. Shared between the client (token generation) and the server
-// verification route so the action a token is minted for always matches what is validated.
+// reCAPTCHA v3 action minted by the contact form. The send route requires this exact value.
 export const RecaptchaActions = {
   CONTACT_FORM_SUBMIT: 'contact_form_submit',
 } as const;

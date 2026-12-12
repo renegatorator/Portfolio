@@ -63,7 +63,12 @@ export interface Project {
   projectKey: string;
   title: string;
   status: ProjectStatus;
+  /**
+   * Confirmed open-source license. A public source link is not enough.
+   * The Open Source chip reads this flag.
+   */
   isOpenSource: boolean;
+  /** Public source link. This does not assert an open-source license. */
   githubUrl?: string;
   demoUrl?: string;
   logoLight?: string;

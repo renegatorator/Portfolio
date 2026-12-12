@@ -1,0 +1,51 @@
+@use '@/styles' as *;
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: $content-medium;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.sentence {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 24px;
+  border-radius: $border-radius-pill;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: $shadow-glow-primary;
+
+  &:hover {
+    color: var(--primary-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+    color: var(--primary-text);
+  }
+}

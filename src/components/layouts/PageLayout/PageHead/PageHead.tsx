@@ -6,6 +6,7 @@ import { EmailAddresses, reneKrajnc } from '@/constants/rene';
 import { Route, Routes } from '@/constants/routes';
 import {
   buildLocalisedUrl,
+  buildProfilePageSchema,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
   OG_IMAGE_TYPE,
@@ -19,11 +20,21 @@ import { useSeo } from '@/utils/hooks/useSeo';
 
 interface PageHeadProps {
   route?: Route;
+  documentTitle?: string;
+  documentDescription?: string;
+  unlisted?: boolean;
 }
 
-const PageHead = ({ route }: PageHeadProps) => {
+const PageHead = ({
+  route,
+  documentTitle,
+  documentDescription,
+  unlisted = false,
+}: PageHeadProps) => {
   const { t, i18n } = useTranslation();
-  const { title, description } = useSeo(route || Routes.LANDING_PAGE);
+  const seo = useSeo(route || Routes.LANDING_PAGE);
+  const title = documentTitle || seo.title;
+  const description = documentDescription || seo.description;
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
   const routePath = route || Routes.LANDING_PAGE;
@@ -61,19 +72,7 @@ const PageHead = ({ route }: PageHeadProps) => {
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-
-      {/* Emit a preload in the SSR HTML so the browser discovers the hero
-          portrait before any JS executes, maximising LCP on the landing page. */}
-      {route === Routes.LANDING_PAGE && (
-        <link
-          rel="preload"
-          as="image"
-          href="/images/rene-anime.png"
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore — fetchPriority is valid HTML but not yet in all TS defs
-          fetchPriority="high"
-        />
-      )}
+      {unlisted && <meta name="robots" content="noindex" />}
 
       <script
         type="application/ld+json"
@@ -83,10 +82,18 @@ const PageHead = ({ route }: PageHeadProps) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
+      {!unlisted && route === Routes.LANDING_PAGE && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildProfilePageSchema(pageUrl, reneKrajnc)),
+          }}
+        />
+      )}
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={reneKrajnc} />
-      <meta property="og:url" content={pageUrl} />
+      {!unlisted && <meta property="og:url" content={pageUrl} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:locale" content={OG_LOCALE[currentLocale] ?? OG_LOCALE.en} />
@@ -110,17 +117,18 @@ const PageHead = ({ route }: PageHeadProps) => {
       <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={title} />
 
-      {SUPPORTED_LOCALES.map((locale) => (
-        <link
-          key={locale}
-          rel="alternate"
-          hrefLang={locale}
-          href={buildLocalisedUrl(baseUrl, locale, routePath)}
-        />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={`${baseUrl}${routePath}`} />
+      {!unlisted &&
+        SUPPORTED_LOCALES.map((locale) => (
+          <link
+            key={locale}
+            rel="alternate"
+            hrefLang={locale}
+            href={buildLocalisedUrl(baseUrl, locale, routePath)}
+          />
+        ))}
+      {!unlisted && <link rel="alternate" hrefLang="x-default" href={`${baseUrl}${routePath}`} />}
 
-      <link rel="canonical" href={pageUrl} />
+      {!unlisted && <link rel="canonical" href={pageUrl} />}
     </Head>
   );
 };

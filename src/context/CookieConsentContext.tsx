@@ -10,6 +10,8 @@ import {
 
 import { createLocalStorageStore } from '@/utils/createLocalStorageStore';
 
+// "rejected" is a stored choice from the earlier essential-only button.
+// The current notice has no reject action, so nothing writes that value anymore.
 export const CookieConsentStates = {
   UNSET: 'unset',
   ACCEPTED: 'accepted',
@@ -25,9 +27,7 @@ interface CookieConsentContextValue {
   mounted: boolean;
   isBannerOpen: boolean;
   accept: () => void;
-  reject: () => void;
   openPreferences: () => void;
-  closeBanner: () => void;
 }
 
 const defaultValue: CookieConsentContextValue = {
@@ -35,9 +35,7 @@ const defaultValue: CookieConsentContextValue = {
   mounted: false,
   isBannerOpen: false,
   accept: () => {},
-  reject: () => {},
   openPreferences: () => {},
-  closeBanner: () => {},
 };
 
 const CookieConsentContext = createContext<CookieConsentContextValue>(defaultValue);
@@ -79,17 +77,8 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderProps) 
     setManualOpen(false);
   }, []);
 
-  const reject = useCallback(() => {
-    consentStore.write(CookieConsentStates.REJECTED);
-    setManualOpen(false);
-  }, []);
-
   const openPreferences = useCallback(() => {
     setManualOpen(true);
-  }, []);
-
-  const closeBanner = useCallback(() => {
-    setManualOpen(false);
   }, []);
 
   const value = useMemo<CookieConsentContextValue>(
@@ -98,11 +87,9 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderProps) 
       mounted,
       isBannerOpen,
       accept,
-      reject,
       openPreferences,
-      closeBanner,
     }),
-    [consent, mounted, isBannerOpen, accept, reject, openPreferences, closeBanner],
+    [consent, mounted, isBannerOpen, accept, openPreferences],
   );
 
   return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;

@@ -57,6 +57,7 @@ const DataFlowLayer = ({
   scrollVelocityRef,
 }: DataFlowLayerProps) => {
   const pointsRef = useRef<THREE.Points>(null);
+  const restingRef = useRef(false);
   const glowTexture = useMemo(() => createGlowTexture(), []);
 
   const { geometry, positions, colors, pulses } = useMemo(() => {
@@ -102,9 +103,79 @@ const DataFlowLayer = ({
   useEffect(() => () => glowTexture.dispose(), [glowTexture]);
 
   useFrame((_, delta) => {
-    if (!animated || !pointsRef.current) {
+    const paintPulse = (pulse: PulseState, index: number) => {
+      const spriteBase = index * SPRITES_PER_PULSE;
+
+      if (!pulse.active) {
+        for (let sprite = 0; sprite < SPRITES_PER_PULSE; sprite++) {
+          colors[(spriteBase + sprite) * COLOR_COMPONENTS + 3] = 0;
+        }
+
+        return;
+      }
+
+      const fromOffset = pulse.from * POSITION_COMPONENTS;
+      const toOffset = pulse.to * POSITION_COMPONENTS;
+      const particlePositions = simulation.positions;
+
+      for (let sprite = 0; sprite < SPRITES_PER_PULSE; sprite++) {
+        const spriteProgress = pulse.progress - sprite * DATA_FLOW.trailSpacing;
+        const alphaIndex = (spriteBase + sprite) * COLOR_COMPONENTS + 3;
+
+        if (spriteProgress < 0 || spriteProgress > 1) {
+          colors[alphaIndex] = 0;
+          continue;
+        }
+
+        const positionOffset = (spriteBase + sprite) * POSITION_COMPONENTS;
+
+        for (let axis = 0; axis < POSITION_COMPONENTS; axis++) {
+          positions[positionOffset + axis] =
+            particlePositions[fromOffset + axis] +
+            (particlePositions[toOffset + axis] - particlePositions[fromOffset + axis]) *
+              spriteProgress;
+        }
+
+        const trailDecay = 1 - sprite / SPRITES_PER_PULSE;
+
+        colors[alphaIndex] = pulseAlpha(spriteProgress) * trailDecay;
+      }
+    };
+
+    const placeRestingPulses = () => {
+      pulses.forEach((pulse, index) => {
+        const pair = findConnectedPair(simulation, config.connectionDistance);
+
+        if (!pair) {
+          pulse.active = false;
+          paintPulse(pulse, index);
+          return;
+        }
+
+        [pulse.from, pulse.to] = pair;
+        pulse.progress = 0.32 + (index % 4) * 0.14;
+        pulse.duration = DATA_FLOW.travelDuration.max;
+        pulse.active = true;
+        paintPulse(pulse, index);
+      });
+    };
+
+    if (!pointsRef.current) {
       return;
     }
+
+    if (!animated) {
+      if (!restingRef.current) {
+        placeRestingPulses();
+        restingRef.current = true;
+        pointsRef.current.geometry.attributes.position.needsUpdate = true;
+        pointsRef.current.geometry.attributes.color.needsUpdate = true;
+      }
+
+      return;
+    }
+
+    restingRef.current = false;
 
     const dt = Math.min(delta, MAX_FRAME_DELTA_S);
     const maxDistanceSq = config.connectionDistance * config.connectionDistance;
@@ -156,43 +227,9 @@ const DataFlowLayer = ({
         }
       }
 
-      const spriteBase = index * SPRITES_PER_PULSE;
-
-      if (!pulse.active) {
-        for (let sprite = 0; sprite < SPRITES_PER_PULSE; sprite++) {
-          colors[(spriteBase + sprite) * COLOR_COMPONENTS + 3] = 0;
-        }
-        return;
-      }
-
-      const fromOffset = pulse.from * POSITION_COMPONENTS;
-      const toOffset = pulse.to * POSITION_COMPONENTS;
-      const particlePositions = simulation.positions;
-
       // Sprite 0 is the head; the rest trail behind it at fixed progress offsets
       // with decaying alpha, reading as a tapering light streak.
-      for (let sprite = 0; sprite < SPRITES_PER_PULSE; sprite++) {
-        const spriteProgress = pulse.progress - sprite * DATA_FLOW.trailSpacing;
-        const alphaIndex = (spriteBase + sprite) * COLOR_COMPONENTS + 3;
-
-        if (spriteProgress < 0 || spriteProgress > 1) {
-          colors[alphaIndex] = 0;
-          continue;
-        }
-
-        const positionOffset = (spriteBase + sprite) * POSITION_COMPONENTS;
-
-        for (let axis = 0; axis < POSITION_COMPONENTS; axis++) {
-          positions[positionOffset + axis] =
-            particlePositions[fromOffset + axis] +
-            (particlePositions[toOffset + axis] - particlePositions[fromOffset + axis]) *
-              spriteProgress;
-        }
-
-        const trailDecay = 1 - sprite / SPRITES_PER_PULSE;
-
-        colors[alphaIndex] = pulseAlpha(spriteProgress) * trailDecay;
-      }
+      paintPulse(pulse, index);
     });
 
     const liveGeometry = pointsRef.current.geometry;

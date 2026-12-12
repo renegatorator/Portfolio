@@ -14,9 +14,18 @@ import StickyHeader from './StickyHeader/StickyHeader';
 interface PageLayoutProps {
   children: ReactNode;
   route?: Route;
+  documentTitle?: string;
+  documentDescription?: string;
+  unlisted?: boolean;
 }
 
-const PageLayout = ({ children, route = Routes.LANDING_PAGE }: PageLayoutProps) => {
+const PageLayout = ({
+  children,
+  route = Routes.LANDING_PAGE,
+  documentTitle,
+  documentDescription,
+  unlisted = false,
+}: PageLayoutProps) => {
   const { t } = useTranslation();
   const router = useRouter();
   const { openPreferences } = useCookieConsent();
@@ -29,19 +38,39 @@ const PageLayout = ({ children, route = Routes.LANDING_PAGE }: PageLayoutProps) 
 
   return (
     <div className={classes.container}>
-      <PageHead route={route} />
+      <PageHead
+        route={unlisted ? undefined : route}
+        documentTitle={documentTitle}
+        documentDescription={documentDescription}
+        unlisted={unlisted}
+      />
+      <a className={classes.skipLink} href="#main">
+        {t('nav.skip')}
+      </a>
       <StickyHeader />
-      <main className={classes.main}>{children}</main>
+      <main id="main" tabIndex={-1} className={classes.main}>
+        {children}
+      </main>
       <footer className={classes.footer}>
         <div className={classes.footerInner}>
           <nav className={classes.footerLinks} aria-label={t('footer.links.title')}>
-            <Link href={Routes.PRIVACY} locale={router.locale} className={classes.footerLink}>
+            <Link
+              href={Routes.PRIVACY}
+              locale={router.locale}
+              className={classes.footerLink}
+              aria-current={route === Routes.PRIVACY ? 'page' : undefined}
+            >
               {t('footer.links.privacy')}
             </Link>
             <span aria-hidden="true" className={classes.footerSeparator}>
               ·
             </span>
-            <Link href={Routes.CONTACT} locale={router.locale} className={classes.footerLink}>
+            <Link
+              href={Routes.CONTACT}
+              locale={router.locale}
+              className={classes.footerLink}
+              aria-current={route === Routes.CONTACT ? 'page' : undefined}
+            >
               {t('footer.links.contact')}
             </Link>
             <span aria-hidden="true" className={classes.footerSeparator}>

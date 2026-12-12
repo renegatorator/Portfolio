@@ -1,0 +1,53 @@
+@use '@/styles' as *;
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 1.05fr);
+  gap: 24px;
+  align-items: center;
+
+  @include mq(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.summary {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-primary);
+}
+
+.points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.more {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}

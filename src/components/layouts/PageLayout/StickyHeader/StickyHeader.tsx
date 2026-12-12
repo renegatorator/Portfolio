@@ -1,10 +1,9 @@
 import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Typography } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import LanguageSwitcher from '@/components/UI/LanguageSwitcher/LanguageSwitcher';
 import Logo from '@/components/UI/Logo/Logo';
@@ -13,11 +12,28 @@ import { Routes } from '@/constants/routes';
 
 import classes from './StickyHeader.module.scss';
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+const getFocusable = (root: HTMLElement) =>
+  Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (element) =>
+      !element.hasAttribute('disabled') && element.getAttribute('aria-hidden') !== 'true',
+  );
+
 const StickyHeader = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,15 +44,85 @@ const StickyHeader = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    const inerted: HTMLElement[] = [];
+    const overlay = dialog.parentElement;
+    const page = overlay?.parentElement;
+    if (page && overlay) {
+      Array.from(page.children).forEach((child) => {
+        if (!(child instanceof HTMLElement) || child === overlay || child.hasAttribute('inert')) {
+          return;
+        }
+        child.setAttribute('inert', '');
+        inerted.push(child);
+      });
+    }
+
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+
+    const initialFocus = getFocusable(dialog)[0] ?? dialog;
+    initialFocus.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsMobileMenuOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      const items = getFocusable(dialog);
+      if (items.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+        return;
+      }
+
+      if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    const menuButton = menuButtonRef.current;
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      inerted.forEach((element) => element.removeAttribute('inert'));
+      document.documentElement.style.overflow = previousOverflow;
+      menuButton?.focus();
+    };
+  }, [isMobileMenuOpen]);
+
   const navigationLinks = [
     { href: Routes.LANDING_PAGE, label: t('nav.about') },
     { href: Routes.PROJECTS, label: t('nav.projects') },
     { href: Routes.CONTACT, label: t('nav.contact') },
   ];
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
@@ -53,66 +139,79 @@ const StickyHeader = () => {
     <>
       <header className={`${classes.stickyHeader} ${isScrolled ? classes.scrolled : ''}`}>
         <div className={classes.headerContent}>
-          {/* Logo/Brand */}
           <div className={classes.brand}>
             <Link href={Routes.LANDING_PAGE} locale={router.locale}>
               <Logo priority />
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className={classes.desktopNav}>
+          <nav className={classes.desktopNav} aria-label={t('nav.menu')}>
             {navigationLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 locale={router.locale}
                 className={`${classes.navLink} ${isActiveLink(link.href) ? classes.active : ''}`}
+                aria-current={isActiveLink(link.href) ? 'page' : undefined}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          {/* Desktop Controls */}
           <div className={classes.desktopControls}>
             <ThemeToggle />
             <LanguageSwitcher />
           </div>
 
-          {/* Mobile Menu Button */}
           <button
+            ref={menuButtonRef}
+            type="button"
             className={classes.mobileMenuButton}
-            onClick={toggleMobileMenu}
-            aria-label="Toggle mobile menu"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={isMobileMenuOpen ? 'site-menu' : undefined}
+            aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           >
-            <FontAwesomeIcon icon={isMobileMenuOpen ? faTimes : faBars} />
+            <FontAwesomeIcon icon={isMobileMenuOpen ? faTimes : faBars} aria-hidden="true" />
           </button>
         </div>
       </header>
 
-      {/* Mobile Sidebar */}
       {isMobileMenuOpen && (
         <div className={classes.mobileOverlay} onClick={closeMobileMenu}>
-          <div className={classes.mobileSidebar} onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={dialogRef}
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="site-menu-title"
+            className={classes.mobileSidebar}
+            tabIndex={-1}
+            onClick={(event) => event.stopPropagation()}
+          >
             <div className={classes.mobileSidebarHeader}>
-              <Typography variant="h5">Menu</Typography>
+              <p id="site-menu-title" className={classes.menuTitle}>
+                {t('nav.menu')}
+              </p>
               <button
+                type="button"
                 className={classes.closeButton}
                 onClick={closeMobileMenu}
-                aria-label="Close mobile menu"
+                aria-label={t('nav.closeMenu')}
               >
-                <FontAwesomeIcon icon={faTimes} />
+                <FontAwesomeIcon icon={faTimes} aria-hidden="true" />
               </button>
             </div>
 
-            <nav className={classes.mobileNav}>
+            <nav className={classes.mobileNav} aria-label={t('nav.menu')}>
               {navigationLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   locale={router.locale}
                   className={`${classes.mobileNavLink} ${isActiveLink(link.href) ? classes.active : ''}`}
+                  aria-current={isActiveLink(link.href) ? 'page' : undefined}
                   onClick={closeMobileMenu}
                 >
                   {link.label}
@@ -122,7 +221,7 @@ const StickyHeader = () => {
 
             <div className={classes.mobileControls}>
               <ThemeToggle />
-              <LanguageSwitcher />
+              <LanguageSwitcher disableMenuPortal />
             </div>
           </div>
         </div>

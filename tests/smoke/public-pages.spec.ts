@@ -1,0 +1,270 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { expect, type Page, test as base } from '@playwright/test';
+
+import { projects } from '../../src/constants/projects';
+import { Routes } from '../../src/constants/routes';
+import { Themes } from '../../src/constants/theme';
+import { THEME_STORAGE_KEY } from '../../src/utils/themeUtils';
+
+const repoRoot = process.cwd();
+
+// Same key as CookieConsentContext. Seeding it keeps the notice off the controls.
+const COOKIE_CONSENT_STORAGE_KEY = 'cookie-consent-v1';
+
+type CommonCopy = {
+  role: string;
+  hero: { cta: { contact: string } };
+  nav: {
+    about: string;
+    projects: string;
+    contact: string;
+    menu: string;
+    languageSelector: string;
+    openMenu: string;
+    closeMenu: string;
+  };
+  theme: { switchToLight: string; switchToDark: string };
+  projects: { title: string; page: { liveDemo: string; viewOnGithub: string } };
+  contact: {
+    title: string;
+    send: string;
+    captchaLoadError: string;
+    validation: { nameRequired: string; emailRequired: string; messageRequired: string };
+  };
+  privacy: { title: string };
+};
+
+const readCommon = (locale: string): CommonCopy =>
+  JSON.parse(
+    readFileSync(path.join(repoRoot, 'public', 'locales', locale, 'common.json'), 'utf8'),
+  ) as CommonCopy;
+
+const en = readCommon('en');
+const sl = readCommon('sl');
+const de = readCommon('de');
+
+const publicPages = [
+  { path: Routes.LANDING_PAGE, heading: 'Rene Krajnc' },
+  { path: Routes.PROJECTS, heading: en.projects.title },
+  { path: Routes.CONTACT, heading: en.contact.title },
+  { path: Routes.PRIVACY, heading: en.privacy.title },
+] as const;
+
+const isBlockedRequest = (url: URL) => {
+  const host = url.hostname;
+
+  if (
+    host === 'renekrajnc.com' ||
+    host === 'www.renekrajnc.com' ||
+    host === 'vitals.vercel-insights.com' ||
+    host === 'vercel.com' ||
+    host.endsWith('.vercel.com') ||
+    host.endsWith('.vercel.app') ||
+    host.endsWith('.upstash.io') ||
+    host.endsWith('.resend.com') ||
+    host.endsWith('.recaptcha.net') ||
+    host === 'recaptcha.google.com'
+  ) {
+    return true;
+  }
+
+  if (host === 'www.google.com' || host === 'www.gstatic.com') {
+    return url.pathname.includes('recaptcha');
+  }
+
+  return false;
+};
+
+type SmokeFixtures = {
+  contactSends: { count: number };
+};
+
+const test = base.extend<SmokeFixtures>({
+  contactSends: [
+    async ({ page }, use) => {
+      const hits = { count: 0 };
+
+      await page.route('**/*', async (route) => {
+        const url = new URL(route.request().url());
+
+        if (url.pathname === '/api/contact/send') {
+          hits.count += 1;
+          await route.abort();
+          return;
+        }
+
+        if (isBlockedRequest(url)) {
+          await route.abort();
+          return;
+        }
+
+        await route.continue();
+      });
+
+      await use(hits);
+    },
+    { auto: true },
+  ],
+});
+
+const rememberCookieChoice = async (page: Page) => {
+  await page.addInitScript((key) => {
+    localStorage.setItem(key, 'accepted');
+  }, COOKIE_CONSENT_STORAGE_KEY);
+};
+
+const expectNoHorizontalOverflow = async (page: Page) => {
+  const fits = await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+  );
+  expect(fits).toBe(true);
+};
+
+test('public pages load', async ({ page }) => {
+  for (const entry of publicPages) {
+    await page.goto(entry.path);
+    await expect(page.getByRole('main')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: entry.heading })).toBeVisible();
+  }
+});
+
+test('header navigation reaches projects, contact, and home', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(Routes.LANDING_PAGE);
+
+  const nav = page.getByRole('navigation', { name: en.nav.menu });
+
+  await nav.getByRole('link', { name: en.nav.projects }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.projects.title })).toBeVisible();
+
+  await nav.getByRole('link', { name: en.nav.contact }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
+
+  await nav.getByRole('link', { name: en.nav.about }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
+});
+
+test('English, Slovenian, and German home pages load', async ({ page }) => {
+  const locales = [
+    { path: Routes.LANDING_PAGE, lang: 'en', copy: en },
+    { path: '/sl', lang: 'sl', copy: sl },
+    { path: '/de', lang: 'de', copy: de },
+  ] as const;
+
+  for (const locale of locales) {
+    await page.goto(locale.path);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
+    await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
+    await expect(page.getByText(locale.copy.role)).toBeVisible();
+    await expect(
+      page.getByRole('combobox', { name: locale.copy.nav.languageSelector }),
+    ).toBeVisible();
+  }
+});
+
+test('theme choice persists after reload', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.goto(Routes.LANDING_PAGE);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', Themes.DARK);
+
+  await page.getByRole('button', { name: en.theme.switchToLight }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', Themes.LIGHT);
+  await expect(page.getByRole('button', { name: en.theme.switchToDark })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', Themes.LIGHT);
+
+  const stored = await page.evaluate((key) => localStorage.getItem(key), THEME_STORAGE_KEY);
+  expect(stored).toBe(Themes.LIGHT);
+});
+
+test('mobile menu opens and closes', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(Routes.LANDING_PAGE);
+
+  await page.getByRole('button', { name: en.nav.openMenu }).click();
+  const menu = page.getByRole('dialog', { name: en.nav.menu });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('link', { name: en.nav.projects })).toBeVisible();
+
+  await menu.getByRole('button', { name: en.nav.closeMenu }).click();
+  await expect(menu).toBeHidden();
+});
+
+test('pages do not overflow at 320 and 390', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+
+    for (const entry of publicPages) {
+      await page.goto(entry.path);
+      await expect(page.getByRole('heading', { level: 1, name: entry.heading })).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+    }
+  }
+});
+
+test('hero contact action opens the contact page', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(Routes.LANDING_PAGE);
+  await page.getByRole('link', { name: en.hero.cta.contact }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
+});
+
+test('ops tracker links match the project constants', async ({ page }) => {
+  const opsTracker = projects.find((project) => project.id === 'ops-tracker');
+
+  if (!opsTracker?.githubUrl || !opsTracker.demoUrl) {
+    throw new Error('Ops Tracker is missing its public links.');
+  }
+
+  await page.goto(Routes.PROJECTS);
+  await expect(page.getByRole('link', { name: en.projects.page.liveDemo })).toHaveAttribute(
+    'href',
+    opsTracker.demoUrl,
+  );
+  await expect(page.getByRole('link', { name: en.projects.page.viewOnGithub })).toHaveAttribute(
+    'href',
+    opsTracker.githubUrl,
+  );
+});
+
+test('empty contact submit does not call the send URL', async ({ page, contactSends }) => {
+  await rememberCookieChoice(page);
+  await page.goto(Routes.CONTACT);
+
+  const send = page.getByRole('button', { name: en.contact.send });
+  await expect(
+    page.getByRole('alert').filter({ hasText: en.contact.captchaLoadError }),
+  ).toBeVisible();
+  await expect(send).toBeDisabled();
+
+  // The local server has no site key, so the control stays disabled.
+  // Submitting the form directly reaches the client checks without a CAPTCHA token.
+  await page.locator('form').evaluate((form) => {
+    if (!(form instanceof HTMLFormElement)) {
+      throw new Error('Contact form is missing.');
+    }
+    const button = form.querySelector('button[type="submit"]');
+    if (!(button instanceof HTMLButtonElement)) {
+      throw new Error('Contact form has no submit button.');
+    }
+    button.disabled = false;
+    form.requestSubmit(button);
+  });
+
+  const validation = page
+    .getByRole('alert')
+    .filter({ hasText: en.contact.validation.nameRequired });
+  await expect(validation).toContainText(en.contact.validation.emailRequired);
+  await expect(validation).toContainText(en.contact.validation.messageRequired);
+  expect(contactSends.count).toBe(0);
+});

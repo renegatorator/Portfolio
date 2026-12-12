@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { EMAIL_PATTERN } from '@/constants/formRules';
+import { isSingleContactEmail } from '@/constants/formRules';
 import { DEFAULT_LOCALE, Locale, SUPPORTED_LOCALES } from '@/constants/locales';
 import { EmailAddresses } from '@/constants/rene';
 import { SITE_URL } from '@/constants/site';
@@ -24,25 +24,40 @@ type EmailLocaleSchema = {
 
 const FALLBACK_EMAIL_CONFIRMATION_COPY: EmailConfirmationCopy = {
   subject: 'Rene Krajnc - Message received',
-  preview: 'Thanks for your message — I will get back to you soon.',
+  preview: 'Your message has been received.',
   heading: 'Thank you for reaching out',
-  greeting: 'Hi {{name}},',
-  body: 'Thank you for contacting me through my website. I have received your message and I will get back to you as soon as possible.',
+  greeting: 'Hello,',
+  body: 'Thank you for contacting me through my website. I have received your message.',
   outro: 'Best regards,',
   signature: 'Rene Krajnc',
+};
+
+export const toFixedConfirmationText = (value: string): string =>
+  value
+    .replace(/\{\{[^}]*\}\}/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const readFixedCopy = (value: string | undefined, fallback: string): string => {
+  const candidate = value ? toFixedConfirmationText(value) : '';
+  if (candidate) {
+    return candidate;
+  }
+
+  return toFixedConfirmationText(fallback) || fallback;
 };
 
 const mergeEmailConfirmationCopy = (
   source: Partial<EmailConfirmationCopy> | undefined,
   fallback: EmailConfirmationCopy,
 ): EmailConfirmationCopy => ({
-  subject: source?.subject || fallback.subject,
-  preview: source?.preview || fallback.preview,
-  heading: source?.heading || fallback.heading,
-  greeting: source?.greeting || fallback.greeting,
-  body: source?.body || fallback.body,
-  outro: source?.outro || fallback.outro,
-  signature: source?.signature || fallback.signature,
+  subject: readFixedCopy(source?.subject, fallback.subject),
+  preview: readFixedCopy(source?.preview, fallback.preview),
+  heading: readFixedCopy(source?.heading, fallback.heading),
+  greeting: readFixedCopy(source?.greeting, fallback.greeting),
+  body: readFixedCopy(source?.body, fallback.body),
+  outro: readFixedCopy(source?.outro, fallback.outro),
+  signature: readFixedCopy(source?.signature, fallback.signature),
 });
 
 const readEmailLocaleSchema = async (locale: Locale): Promise<EmailLocaleSchema | null> => {
@@ -77,10 +92,10 @@ export const getLocale = (locale?: string): Locale => {
   return DEFAULT_LOCALE;
 };
 
-export const isValidEmail = (email: string) => EMAIL_PATTERN.test(email);
+export const isValidEmail = (email: string) => isSingleContactEmail(email.trim());
 
-export const getEmailAssetBaseUrl = () => {
-  const configuredBaseUrl = process.env.EMAIL_ASSET_BASE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+export const getEmailAssetBaseUrl = (env: NodeJS.ProcessEnv = process.env) => {
+  const configuredBaseUrl = env.EMAIL_ASSET_BASE_URL || env.NEXT_PUBLIC_SITE_URL;
 
   if (!configuredBaseUrl) {
     return SITE_URL;
@@ -95,9 +110,15 @@ export const getEmailAssetBaseUrl = () => {
   return normalizedUrl;
 };
 
-export const getFromAddress = () => {
-  const fallbackName = process.env.RESEND_FROM_NAME || 'Rene Info';
-  const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim();
+export const sanitizeEmailSubjectValue = (value: string): string =>
+  value
+    .replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export const getFromAddress = (env: NodeJS.ProcessEnv = process.env) => {
+  const fallbackName = env.RESEND_FROM_NAME || 'Rene Info';
+  const configuredFrom = env.RESEND_FROM_EMAIL?.trim();
 
   if (!configuredFrom) {
     return `${fallbackName} <${EmailAddresses.INFO}>`;

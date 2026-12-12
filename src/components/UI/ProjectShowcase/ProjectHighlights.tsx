@@ -1,5 +1,5 @@
 import { Typography } from '@mui/material';
-import { Trans, useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next';
 
 import Reveal from '@/components/UI/Reveal/Reveal';
 import { ProjectRichItem } from '@/types/projects';
@@ -27,12 +27,6 @@ const ProjectHighlights = ({ projectKey, sectionNumber }: ProjectHighlightsProps
           <span className={classes.panelNumber}>{sectionNumber}</span>
           <span>{t('projects.page.engineeringHighlights')}</span>
         </Typography>
-        <p className={classes.description}>
-          <Trans
-            i18nKey={`projects.data.${projectKey}.description`}
-            components={{ highlight: <span className={classes.descriptionEm} /> }}
-          />
-        </p>
         {highlights.length > 0 && (
           <ul className={classes.highlightsGrid}>
             {highlights.map((item, idx) => (

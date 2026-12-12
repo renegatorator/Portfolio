@@ -70,7 +70,7 @@
 }
 
 .title {
-  @include text-gradient;
+  color: var(--text-primary);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   line-height: 1.2;
   word-break: break-word;
@@ -83,7 +83,6 @@
 
 .lastUpdated {
   color: var(--text-secondary);
-  opacity: 0.85;
 }
 
 .summaryGrid {

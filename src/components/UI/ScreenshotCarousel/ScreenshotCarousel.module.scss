@@ -246,6 +246,11 @@
   transform: translateY(-1px);
 }
 
+.thumb:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 // Dot indicators (xs only)
 
 .dotRow {
@@ -261,25 +266,39 @@
 }
 
 .dotBtn {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
-  background: var(--border-secondary);
+  background: transparent;
   cursor: pointer;
   padding: 0;
-  transition:
-    background 220ms ease,
-    transform 160ms ease;
   flex-shrink: 0;
 
-  &:hover:not(.dotActive) {
-    background: primary-mix(50%, var(--border-secondary));
-    transform: scale(1.2);
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-secondary);
+    transform: translate(-50%, -50%);
   }
 
-  &.dotActive {
+  &:hover:not(.dotActive)::before {
+    background: primary-mix(50%, var(--border-secondary));
+  }
+
+  &.dotActive::before {
     @include primary-gradient;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
@@ -321,7 +340,7 @@
   }
 
   @include mq(xs) {
-    padding: 20px 20px 10px;
+    padding: 24px 24px 12px;
   }
 }
 
@@ -351,17 +370,16 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 
   @include mq(sm) {
-    // 2 × (gutter 8 + nav button 34 + clearance 8) = 100px.
+    // 2 × (gutter 8 + nav button 44 + clearance 8) = 120px.
     // padding top + bottom (24 + 12) = 36px.
-    max-width: calc(100vw - 100px);
+    max-width: calc(100vw - 120px);
     max-height: calc(100vh - 36px);
   }
 
   @include mq(xs) {
-    // 2 × (gutter 8 + nav button 30 + clearance 8) = 92px.
-    // padding top + bottom (20 + 10) = 30px.
-    max-width: calc(100vw - 92px);
-    max-height: calc(100vh - 30px);
+    // Same 44px controls. padding top + bottom (24 + 12) = 36px.
+    max-width: calc(100vw - 120px);
+    max-height: calc(100vh - 36px);
   }
 }
 
@@ -393,24 +411,6 @@
   &:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
-  }
-
-  @include mq(sm) {
-    width: 34px;
-    height: 34px;
-
-    svg {
-      font-size: 20px;
-    }
-  }
-
-  @include mq(xs) {
-    width: 30px;
-    height: 30px;
-
-    svg {
-      font-size: 18px;
-    }
   }
 }
 
@@ -451,5 +451,16 @@
 
   @include mq(sm) {
     right: 8px;
+  }
+}
+
+@include reduced-motion {
+  .track,
+  .frame,
+  .progressFill,
+  .thumb,
+  .lightboxClose,
+  .lightboxNav {
+    transition: none;
   }
 }

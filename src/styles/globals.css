@@ -82,6 +82,12 @@ body {
     color 0.3s ease-in-out;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
 /* Paint the html element with the theme background immediately so there is
    no white flash before body styles resolve. data-theme is set on <html>
    by the inline themeInitScript before first paint, so --bg-secondary

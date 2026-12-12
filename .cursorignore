@@ -1,0 +1,14 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Potentially credential-bearing configuration
+.npmrc
+.netrc

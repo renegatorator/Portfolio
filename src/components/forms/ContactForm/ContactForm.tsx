@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import Script from 'next/script';
 import { Trans, useTranslation } from 'next-i18next';
 
-import { EMAIL_PATTERN } from '@/constants/formRules';
+import { isSingleContactEmail } from '@/constants/formRules';
 import { RecaptchaActions } from '@/constants/recaptcha';
 import { useContactForm } from '@/utils/hooks/useContactForm';
 import { useRecaptchaV3 } from '@/utils/hooks/useRecaptchaV3';
@@ -26,21 +26,31 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
     handleScriptError,
     handleScriptLoad,
     siteKey,
-    verifyCaptcha,
+    getCaptchaToken,
   } = useRecaptchaV3({
     action: RecaptchaActions.CONTACT_FORM_SUBMIT,
   });
 
-  const { errors, handleSubmit, isSubmitting, onSubmit, register, submitError, submitSuccess } =
-    useContactForm({
-      verifyCaptcha,
-      clearCaptchaError,
-    });
+  const {
+    errors,
+    fieldErrorAlert,
+    handleSubmit,
+    isSubmitting,
+    onInvalid,
+    onSubmit,
+    register,
+    submitError,
+    submitSuccess,
+  } = useContactForm({
+    getCaptchaToken,
+    clearCaptchaError,
+  });
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       className={classNames(classes.container, className, { [classes.fullWidth]: fullWidth })}
+      noValidate
     >
       {siteKey && (
         <Script
@@ -52,7 +62,16 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
         />
       )}
 
-      {!!title && <Typography variant="h3">{title}</Typography>}
+      {!!title && (
+        <Typography variant="h3" component="h2">
+          {title}
+        </Typography>
+      )}
+      {fieldErrorAlert && (
+        <p className={classes.liveRegion} role="alert">
+          {fieldErrorAlert}
+        </p>
+      )}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         <TextField
           label={t('contact.name')}
@@ -65,7 +84,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
               className: classes.input,
               startAdornment: (
                 <InputAdornment position="start">
-                  <Person />
+                  <Person aria-hidden="true" />
                 </InputAdornment>
               ),
             },
@@ -82,7 +101,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
           helperText={
             errors.email?.type === 'required'
               ? t('contact.validation.emailRequired')
-              : errors.email?.type === 'pattern'
+              : errors.email
                 ? t('contact.validation.emailInvalid')
                 : ''
           }
@@ -91,12 +110,15 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
               className: classes.input,
               startAdornment: (
                 <InputAdornment position="start">
-                  <Email />
+                  <Email aria-hidden="true" />
                 </InputAdornment>
               ),
             },
           }}
-          {...register('email', { required: true, pattern: EMAIL_PATTERN })}
+          {...register('email', {
+            required: true,
+            validate: (value) => isSingleContactEmail(value.trim()),
+          })}
         />
 
         <TextField
@@ -112,7 +134,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
               className: classes.textarea,
               startAdornment: (
                 <InputAdornment position="start" className={classes.messageIcon}>
-                  <Message />
+                  <Message aria-hidden="true" />
                 </InputAdornment>
               ),
             },
@@ -121,7 +143,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
         />
 
         {!!captchaErrorType && (
-          <Typography color="error" variant="body2">
+          <Typography color="error" variant="body2" role="alert">
             {captchaErrorType === 'load'
               ? t('contact.captchaLoadError')
               : t('contact.captchaVerifyError')}
@@ -129,7 +151,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
         )}
 
         {!!submitError && (
-          <Alert severity="error" variant="outlined">
+          <Alert severity="error" variant="outlined" role="alert">
             {submitError}
           </Alert>
         )}
@@ -144,6 +166,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
           type="submit"
           variant="contained"
           color="primary"
+          className={classes.submit}
           disabled={isSubmitting || !siteKey || !captchaReady}
         >
           {isSubmitting ? t('contact.sending') : t('contact.send')}

@@ -20,3 +20,13 @@ export const buildLocalisedUrl = (baseUrl: string, locale: Locale, routePath: st
   const path = routePath === '/' ? '' : routePath;
   return `${baseUrl}/${locale}${path}`;
 };
+
+export const buildProfilePageSchema = (pageUrl: string, personName: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: pageUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: personName,
+  },
+});

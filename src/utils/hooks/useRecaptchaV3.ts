@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
 import { RecaptchaAction } from '@/constants/recaptcha';
-import { ApiResult, SiteKeyResponse } from '@/types/api';
+import { SiteKeyResponse } from '@/types/api';
 import { parseJsonResponse } from '@/utils/api';
 
 interface UseRecaptchaV3Options {
@@ -38,6 +38,10 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
           throw new Error('Missing reCAPTCHA site key');
         }
         setSiteKey(data.siteKey);
+        if (window.grecaptcha) {
+          setCaptchaReady(true);
+          setCaptchaErrorType(null);
+        }
       } catch {
         setCaptchaErrorType('load');
       }
@@ -45,17 +49,6 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
 
     void fetchSiteKey();
   }, []);
-
-  useEffect(() => {
-    if (!siteKey) {
-      return;
-    }
-
-    if (window.grecaptcha) {
-      setCaptchaReady(true);
-      setCaptchaErrorType(null);
-    }
-  }, [siteKey]);
 
   const handleScriptLoad = () => {
     setCaptchaReady(true);
@@ -70,10 +63,10 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
     setCaptchaErrorType(null);
   };
 
-  const verifyCaptcha = async (): Promise<boolean> => {
+  const getCaptchaToken = async (): Promise<string | null> => {
     if (!siteKey || !captchaReady || !window.grecaptcha) {
       setCaptchaErrorType('load');
-      return false;
+      return null;
     }
 
     try {
@@ -82,36 +75,16 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
       });
 
       const token = await window.grecaptcha.execute(siteKey, { action });
-
       if (!token) {
         setCaptchaErrorType('verify');
-        return false;
+        return null;
       }
 
-      const verificationResponse = await fetch(ApiRoutes.RECAPTCHA_VERIFY, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ token, action }),
-      });
-
-      if (!verificationResponse.ok) {
-        setCaptchaErrorType('verify');
-        return false;
-      }
-
-      const verificationData = await parseJsonResponse<ApiResult>(verificationResponse);
-
-      if (!verificationData?.success) {
-        setCaptchaErrorType('verify');
-        return false;
-      }
-
-      return true;
+      setCaptchaErrorType(null);
+      return token;
     } catch {
       setCaptchaErrorType('verify');
-      return false;
+      return null;
     }
   };
 
@@ -122,6 +95,6 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
     handleScriptLoad,
     handleScriptError,
     clearCaptchaError,
-    verifyCaptcha,
+    getCaptchaToken,
   };
 };

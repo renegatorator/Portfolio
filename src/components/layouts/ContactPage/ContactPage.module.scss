@@ -63,7 +63,8 @@
 }
 
 .connectCard {
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   border-radius: $border-radius-md;
   border: 1px solid;
   @include primary-border(18%);
@@ -72,16 +73,18 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-width: 400px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 
   @include mq(xs) {
     align-items: center;
-    min-width: unset;
   }
 }
 
 .profileBlock {
   position: relative;
+  min-width: 0;
   border-radius: $border-radius-sm;
   border: 1px solid;
   @include primary-border(16%);
@@ -104,11 +107,15 @@
 }
 
 .profileImage {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
   border-radius: $border-radius-sm;
   border: 1px solid;
   @include primary-border(32%);
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center;
   animation: float 5.4s ease-in-out infinite;
 
   @include mq(xs) {
@@ -118,11 +125,29 @@
   }
 }
 
+.email {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+
+  a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
 .profileCopy {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 400px;
+  max-width: 100%;
 
   p {
     color: var(--text-secondary);

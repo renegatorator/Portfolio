@@ -2,10 +2,10 @@
   "contact": {
     "emailConfirmation": {
       "subject": "Rene Krajnc - Sporočilo prejeto",
-      "preview": "Hvala za vaše sporočilo — odgovoril vam bom kmalu.",
+      "preview": "Vaše sporočilo je bilo prejeto.",
       "heading": "Hvala za vaše sporočilo",
-      "greeting": "Pozdravljeni {{name}},",
-      "body": "Hvala, ker ste me kontaktirali preko moje spletne strani. Vaše sporočilo sem prejel in vam odgovorim v najkrajšem možnem času.",
+      "greeting": "Pozdravljeni,",
+      "body": "Hvala, ker ste me kontaktirali preko moje spletne strani. Vaše sporočilo sem prejel.",
       "outro": "Lep pozdrav,",
       "signature": "Rene Krajnc"
     }

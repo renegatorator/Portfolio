@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0]
+
+// New changes (fixed, added or changed) come here. Delete this comment once first entry is added.
+
 ## [1.4.5]
 
 ### Fixed

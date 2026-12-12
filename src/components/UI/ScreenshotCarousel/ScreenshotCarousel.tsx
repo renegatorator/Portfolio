@@ -1,6 +1,7 @@
 import { Typography } from '@mui/material';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
+import { useRef } from 'react';
 
 import { Screenshot } from '@/constants/projects';
 import { useBreakpoint } from '@/utils/hooks/useBreakpoint';
@@ -27,9 +28,6 @@ const ScreenshotCarousel = ({
   const {
     currentIndex,
     lightboxIndex,
-    setPaused,
-    handleKeyDown,
-    handleBlur,
     openLightbox,
     closeLightbox,
     handleManualGoTo,
@@ -37,10 +35,35 @@ const ScreenshotCarousel = ({
     lightboxNext,
     handleLightboxKeyDown,
   } = useScreenshotCarousel({ total, initialIndex });
+  const slideButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   if (total === 0) return null;
 
   const lightboxScreenshot = lightboxIndex !== null ? screenshots[lightboxIndex] : null;
+
+  const handleCarouselKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (lightboxIndex !== null) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowLeft' ? -1 : 1;
+    const nextIndex = (currentIndex + direction + total) % total;
+    const moved = handleManualGoTo(nextIndex);
+    const focusedSlide = slideButtonRefs.current.some((button) => button === event.target);
+    if (moved && focusedSlide) {
+      window.requestAnimationFrame(() => {
+        slideButtonRefs.current[nextIndex]?.focus();
+      });
+    }
+  };
+
+  const handleLightboxClose = () => {
+    const index = lightboxIndex;
+    closeLightbox();
+    if (index === null) return;
+    window.setTimeout(() => {
+      slideButtonRefs.current[index]?.focus();
+    }, 0);
+  };
 
   return (
     <div
@@ -48,12 +71,7 @@ const ScreenshotCarousel = ({
       role="region"
       aria-label={t('projects.page.carousel.galleryLabel')}
       aria-live="off"
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={handleBlur}
+      onKeyDown={handleCarouselKeyDown}
     >
       <div className={classes.viewport}>
         <div
@@ -70,6 +88,9 @@ const ScreenshotCarousel = ({
             >
               <button
                 type="button"
+                ref={(node) => {
+                  slideButtonRefs.current[idx] = node;
+                }}
                 className={classes.frame}
                 onClick={() => openLightbox(idx)}
                 aria-label={t('projects.page.carousel.openLightboxLabel', {
@@ -122,7 +143,7 @@ const ScreenshotCarousel = ({
         </div>
       </div>
 
-      <div className={classes.progressBar}>
+      <div className={classes.progressBar} aria-hidden="true">
         <div
           className={classes.progressFill}
           style={{ width: `${((currentIndex + 1) / total) * 100}%` }}
@@ -171,7 +192,7 @@ const ScreenshotCarousel = ({
       <ScreenshotLightbox
         screenshot={lightboxScreenshot}
         total={total}
-        onClose={closeLightbox}
+        onClose={handleLightboxClose}
         onPrev={lightboxPrev}
         onNext={lightboxNext}
         onKeyDown={handleLightboxKeyDown}

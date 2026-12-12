@@ -1,36 +1,27 @@
-import { RefObject, useEffect, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { RefObject, useRef } from 'react';
 
-// visualViewport tracks the visible area when mobile browser chrome animates;
-// innerHeight is the fallback on browsers without the API.
-const getViewportHeight = () => window.visualViewport?.height ?? window.innerHeight;
+const readScrollProgress = () => {
+  const height = window.visualViewport?.height ?? window.innerHeight;
+
+  if (height <= 0) {
+    return 0;
+  }
+
+  return window.scrollY / height;
+};
 
 /**
- * Exposes the scroll position normalized by viewport height through a ref,
- * updated every animation frame — reading it never triggers React re-renders.
- * Intended to be consumed inside an animation loop (e.g. R3F's useFrame).
+ * Scroll progress in viewport heights, sampled by the canvas frame.
+ * Touch drags update scrollY even when the browser throttles scroll events,
+ * and this adds no second animation loop.
  */
 export const useScrollParallax = (enabled: boolean): RefObject<number> => {
   const scrollRef = useRef(0);
 
-  useEffect(() => {
-    if (!enabled) {
-      scrollRef.current = 0;
-      return;
-    }
-
-    let rafId = 0;
-
-    // RAF instead of scroll events — real mobile browsers throttle scroll
-    // during touch drags, which left parallax frozen until finger lift.
-    const tick = () => {
-      scrollRef.current = window.scrollY / getViewportHeight();
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-
-    return () => cancelAnimationFrame(rafId);
-  }, [enabled]);
+  useFrame(() => {
+    scrollRef.current = enabled ? readScrollProgress() : 0;
+  });
 
   return scrollRef;
 };

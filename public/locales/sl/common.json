@@ -1,83 +1,88 @@
 {
-  "title": "Rene Krajnc | Frontend razvijalec",
-  "role": "Frontend razvijalec",
-  "tagline": "Pomagam ekipam dostaviti dovršene produkte z <highlight>React</highlight>, <highlight>Next.js</highlight> in <highlight>TypeScript</highlight>.",
-  "availability": "Na voljo za nove priložnosti",
-  "availabilityShort": "Na voljo za priložnosti",
+  "role": "Senior Frontend Engineer · Neodvisni svetovalec",
+  "availability": "Odprt za prihodnje sodelovanje",
+  "availabilityShort": "Odprt za prihodnje sodelovanje",
   "hero": {
+    "headline": "Gradnja in posodabljanje kompleksnih spletnih aplikacij",
+    "support": "Mednarodnim produktnim ekipam pomagam dostaviti razširljivo in vzdrževano programsko opremo z frontend arhitekturo, tehnično odgovornostjo in sodobnimi inženirskimi praksami.",
     "cta": {
-      "contact": "Kontaktiraj me",
-      "projects": "Poglej projekte"
+      "contact": "Stopite v stik",
+      "projects": "Ogled izbranega dela"
     },
-    "stats": {
-      "experience": {
-        "value": "6+",
-        "label": "Let izkušenj"
-      },
-      "seniority": {
-        "value": "Senior",
-        "label": "Frontend nivo"
-      },
-      "specialization": {
-        "value": "B2B SaaS",
-        "label": "Produktni fokus"
-      }
+    "stack": "React / Next.js / TypeScript",
+    "portraitAlt": "Portret Rene Krajnca",
+    "proof": {
+      "years": "{{count}}+ let izkušenj",
+      "product": "Izkušnje z B2B produkti",
+      "collaboration": "Mednarodno sodelovanje z ekipami v ZDA in Evropi"
     }
   },
   "nav": {
     "about": "O meni",
     "projects": "Projekti",
     "contact": "Kontakt",
-    "languageSelector": "Jezik"
+    "languageSelector": "Jezik",
+    "skip": "Preskoči na glavno vsebino",
+    "openMenu": "Odpri meni",
+    "closeMenu": "Zapri meni",
+    "menu": "Meni"
   },
   "theme": {
     "switchToLight": "Svetla tema",
     "switchToDark": "Temna tema"
   },
   "landingPage": {
-    "title": "Rene Krajnc | Frontend razvijalec",
-    "description": "Rene Krajnc - Portal frontend razvijalca s predstavitvijo projektov, spretnosti in izkušenj v sodobnih spletnih tehnologijah."
+    "title": "Rene Krajnc | Senior Frontend Engineer",
+    "description": "Neodvisno svetovanje in senior frontend razvoj za mednarodne produktne ekipe, z React, Next.js in TypeScript."
   },
   "about": {
     "title": "O meni",
-    "headline": "Frontend razvijalec, specializiran za React, Next.js in TypeScript",
-    "description": "Razvijam produkcijsko pripravljene spletne aplikacije z React, Next.js in TypeScript. Z izkušnjami v celotnem razvojnem ciklu dostavljam čisto, vzdržljivo kodo in natančne implementacije. Moja vojaška preteklost mi je vcepila močno disciplino, spretnosti reševanja problemov in sposobnost uspevanja v hitro razvijajočih se okoljih.",
+    "capabilitiesTitle": "Zmožnosti",
+    "headline": "Frontend inženiring za mednarodne produktne ekipe",
+    "description": "Sem Senior Frontend Engineer in neodvisni svetovalec. Z mednarodnimi produktnimi ekipami gradim in posodabljam kompleksne spletne aplikacije.",
+    "military": "Vojaška služba me je naučila discipline, jasne komunikacije in mirne izvedbe pod pritiskom.",
+    "methodology": "Kodni agenti z umetno inteligenco spremljajo delo od analize repozitorija in načrtovanja do izvedbe in preverjanja. Postopek je strukturiran kontekst, postopna dostava in pregled. Odločitve in koda ostanejo pri meni. Cursor in ChatGPT sta orodji v tem postopku, ne ponudba.",
     "techStack": "Tech Stack",
-    "skills": "Spretnosti",
-    "highlights": {
-      "experience": "Produkcijske izkušnje",
-      "specialization": "Frontend specialist",
-      "methodology": "Agilne & Moderne prakse"
+    "skillGroups": {
+      "core": "Jedro",
+      "ui": "Vmesnik",
+      "integration": "Integracija",
+      "delivery": "Dostava",
+      "supporting": "Podporna orodja"
     },
-    "cards": {
-      "frontendMastery": {
-        "title": "Frontend mojstrstvo",
-        "description": "Gradim hitre in dostopne vmesnike s čisto arhitekturo in močnimi komponentami."
+    "capabilities": {
+      "architecture": {
+        "title": "Frontend arhitektura",
+        "description": "React, Next.js in TypeScript, vključno z arhitekturo komponent, mejami upodabljanja in upravljanjem podatkov."
       },
-      "mobileReady": {
-        "title": "Pripravljeno za mobile",
-        "description": "Odzivne postavitve, prilagojene napravam, ki delujejo naravno na telefonu, tablici in namizju."
+      "ownership": {
+        "title": "Tehnična odgovornost",
+        "description": "Odgovornost za tehnične odločitve, načrtovanje in dostavo, ne za vlogo produktnega vodenja."
       },
-      "designDriven": {
-        "title": "Voden z dizajnom",
-        "description": "Ideje produkta pretvorim v jasen vizualni sistem z dobrim občutkom za hierarhijo, razmike in gibanje."
+      "quality": {
+        "title": "Tehnična kakovost",
+        "description": "Posodabljanje obstoječih aplikacij ter višji standardi za teste, zmogljivost, dostopnost in vzdrževanost."
+      },
+      "ai": {
+        "title": "Razvoj s podporo umetne inteligence",
+        "description": "Uporaba kodnih agentov z umetno inteligenco za načrtovanje, kontekst in izvedbo, s človeškim pregledom in odgovornostjo za kodo."
       }
     }
   },
+  "selectedWork": {
+    "title": "Izbrano delo"
+  },
   "projects": {
     "title": "Projekti",
-    "one": "Projekt Ena - Lorem ipsum dolor sit amet.",
-    "two": "Projekt Dva - Pellentesque euismod nisi eu consectetur.",
-    "three": "Projekt Tri - Etiam porta sem malesuada magna mollis euismod.",
     "data": {
       "opsTracker": {
-        "tagline": "Produkcijsko orodje za sledenje težavam v slogu Jira — demonstrira razširljivo Next.js arhitekturo s Supabase, RBAC in vzorci iz resničnega sveta.",
+        "tagline": "Demonstracijski sledilnik težav, ki pokaže Next.js arhitekturo s Supabase, nadzorom dostopa na osnovi vlog in inženirskimi vzorci, uporabljenimi pri izdelavi.",
         "keyProps": [
           "Strežniške komponente + React Query hibridni podatkovni model",
           "RBAC uveljavljen na ravni baze prek Supabase RLS",
           "Gladko delovanje pri velikih podatkovnih nizih z TanStack Virtual"
         ],
-        "description": "Ops Tracker je <highlight>full-stack</highlight> aplikacija za upravljanje projektov in sledenje težavam, ki demonstrira <highlight>produkcijsko</highlight> frontend arhitekturo, podprto z resnično bazo <highlight>Supabase</highlight> (PostgreSQL). Pokriva avtentikacijo, <highlight>nadzor dostopa na osnovi vlog</highlight>, <highlight>Kanban table</highlight>, projektno usmerjene težave, <highlight>popolne revizijske dnevnike</highlight>, <highlight>transakcijska e-poštna sporočila</highlight> in <highlight>internacionalizacijo</highlight> v treh jezikih — vse, kar pravi <highlight>B2B SaaS</highlight> zahteva.",
+        "description": "Ops Tracker je <highlight>demonstracijski</highlight> sledilnik težav. Pokaže <highlight>full-stack</highlight> frontend delo na bazi <highlight>Supabase</highlight> (PostgreSQL), vključno z avtentikacijo, <highlight>nadzorom dostopa na osnovi vlog</highlight>, <highlight>Kanban tablami</highlight>, projektno usmerjenimi težavami, <highlight>revizijskimi dnevniki</highlight>, <highlight>transakcijsko e-pošto</highlight> in <highlight>internacionalizacijo</highlight> v angleščini, nemščini in slovenščini. To je osebna demonstracija in ne izdelek s strankami.",
         "highlights": [
           {
             "title": "Next.js 16 App Router",
@@ -144,10 +149,10 @@
             "tradeoff": "Dve podatkovni plasti zvišata miselni preskok — vsaka funkcija mora premisliti, kje živijo njeni podatki — a prvi prikaz ostane hiter in vmesnik nikoli ni statičen."
           },
           "auditLog": {
-            "challengeShort": "Popolna sledljivost brez sklapljanja",
-            "challenge": "B2B SaaS potrebuje popolno sledljivost: kdo je kaj naredil, kdaj in nad katero entiteto — brez sklapljanja te evidence s funkcijsko kodo.",
+            "challengeShort": "Sled sprememb brez sklapljanja",
+            "challenge": "Sled, kdo je kaj spremenil, kdaj in na kateri entiteti, mora ostati ločena od funkcijske kode.",
             "solution": "Samo-pripenjajoča PostgreSQL audit_logs tabela se piše iz ene same, tipizirane revizijske storitve. Ključi akcij so literalna unija, zato mora vsaka mutacija svoj namen napovedati na ravni tipov.",
-            "tradeoff": "Pomnoževanje pisanj in rast pomnilnika sta resnična, a revizijski dnevnik je vir resnice za skladnost, razhroščevanje in časovnice aktivnosti v aplikaciji."
+            "tradeoff": "Pomnoževanje pisanj in rast pomnilnika sta resnična, a revizijski dnevnik podpira razhroščevanje in časovnice aktivnosti v aplikaciji."
           },
           "monorepoFeatures": {
             "challengeShort": "Ploska struktura se zlomi pri rasti",
@@ -191,20 +196,16 @@
       }
     },
     "page": {
-      "description": "Izbor full-stack in frontend projektov, razvitih po produkcijskih standardih — z izpostavljeno arhitekturo, zmogljivostjo in pozornostjo do podrobnosti.",
+      "description": "Izbor frontend in full-stack dela, vključno z demonstracijskim sledilnikom težav.",
       "viewOnGithub": "Poglej na GitHubu",
       "liveDemo": "Demo",
       "openSource": "Odprtokodna",
-      "about": "O projektu",
       "engineeringHighlights": "Inženirski poudarki",
       "architectureSnapshot": "Arhitekturni pregled",
       "decisionsTitle": "Izzivi & odločitve",
       "decisionsSubtitle": "Ključni arhitekturni izzivi, kompromisi in odločitve, sprejete pri gradnji projekta {{project}}.",
-      "stats": "Hitra dejstva",
-      "ctaTrust": "Vključuje E2E teste, produkcijsko pripravljene vzorce in pravo Supabase zaledje.",
+      "ctaTrust": "Vključuje end-to-end teste in Supabase zaledje. To je demonstracija, ne izdelek s strankami.",
       "techStack": "Tech Stack",
-      "keyFeatures": "Ključne funkcije",
-      "screenshots": "Posnetki zaslona",
       "decision": {
         "challenge": "Izziv",
         "solution": "Rešitev",
@@ -217,8 +218,6 @@
       },
       "carousel": {
         "galleryLabel": "Galerija posnetkov zaslona",
-        "previous": "Prejšnji posnetek zaslona",
-        "next": "Naslednji posnetek zaslona",
         "navigationLabel": "Navigacija po posnetkih zaslona",
         "slideLabel": "posnetek zaslona {{current}} od {{total}}",
         "goToLabel": "Pojdi na posnetek zaslona {{index}}",
@@ -231,12 +230,12 @@
     },
     "seo": {
       "title": "Projekti | Rene Krajnc",
-      "description": "Raziskujte portfelj Rene Krajnc spletnih razvojnih projektov, ki prikazujejo njegove spretnosti v frontend in backend tehnologijah ter sposobnost dostave učinkovitih digitalnih rešitev."
+      "description": "Izbrano delo s področja senior frontend razvoja in neodvisnega svetovanja. Mednarodno sodelovanje z React, Next.js in TypeScript."
     }
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Vedno sem odprt za razpravljanje o novih priložnostih, zanimivih projektih ali preprosto za pogovor o tehnologiji in razvoju. Povežite se z mano na družbenih omrežjih ali mi pošljite elektronsko pošto.",
+    "invitation": "Za prihodnje sodelovanje mi pišite po e-pošti ali prek obrazca.",
     "name": "Ime in priimek",
     "email": "E-pošta",
     "message": "Sporočilo",
@@ -254,8 +253,9 @@
     "captchaVerifyError": "CAPTCHA preverjanje ni uspelo. Poskusite znova.",
     "captchaLoadError": "CAPTCHA ni bilo mogoče naložiti. Poskusite znova kasneje.",
     "sending": "Pošiljanje...",
-    "sendSuccess": "Hvala za vaše sporočilo. Kontaktirali vas bomo kmalu.",
+    "sendSuccess": "Hvala za vaše sporočilo. Odgovoril bom.",
     "sendError": "Trenutno vašega sporočila ni mogoče poslati. Poskusite znova.",
+    "rateLimitError": "Preveč zahtevkov. Poskusite znova pozneje.",
     "socialMedia": {
       "title": "Povežite se z mano",
       "description": "Sledite mi na družbenih omrežjih za posodobitve mojih najnovejših projektov in misli o spletnem razvoju."
@@ -263,13 +263,13 @@
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Povežite se z Rene Krajnc za možnosti sodelovanja, povpraševanja o projektih ali razpravljanje o vašem naslednjem spletnem razvojnem projektu."
+      "description": "Kontakt z Rene Krajnc za senior frontend razvoj in neodvisno svetovanje. Mednarodno sodelovanje z React, Next.js in TypeScript."
     }
   },
   "privacy": {
-    "chip": "Skladno z GDPR",
+    "chip": "Osebni podatki",
     "title": "Politika zasebnosti",
-    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke — v razumljivem jeziku in skladno z evropsko Splošno uredbo o varstvu podatkov (GDPR).",
+    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, v razumljivem jeziku.",
     "lastUpdated": "Zadnja posodobitev: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Na tej strani",
@@ -304,7 +304,7 @@
           "Podatki iz kontaktnega obrazca: ime, e-poštni naslov in sporočilo, ki jih pošljete prek obrazca.",
           "Vsebina komunikacije: nadaljnja korespondenca, ki nam jo posredujete po e-pošti.",
           "Tehnični podatki: IP-naslov, uporabniški agent, referer in časovni žigi, zabeleženi v dnevnikih dostopa in varnostnih dnevnikih našega ponudnika gostovanja.",
-          "Signali proti zlorabam: žeton reCAPTCHA in ocena, ki jo vrne Google, uporabljena za blokado samodejnih oddaj obrazca.",
+          "Signali proti zlorabam: žeton reCAPTCHA v3, ki ga strežnik pri oddaji kontaktnega obrazca preveri pri Googlu, preden pošlje katero koli e-pošto.",
           "Nastavitve: izbrana tema (svetla ali temna), shranjena lokalno v vašem brskalniku; ta podatek nikoli ne zapusti vaše naprave."
         ]
       },
@@ -312,27 +312,27 @@
         "title": "Nameni in pravne podlage",
         "body": "Vaše osebne podatke obdelujemo le za jasno opredeljene namene in samo, kadar imamo veljavno pravno podlago po 6. členu (1. odstavek) GDPR:",
         "bullets": [
-          "Za odgovor na vaše povpraševanje, poslano prek kontaktnega obrazca — pravna podlaga: izvedba predpogodbenih ali pogodbenih ukrepov ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
-          "Za zaščito kontaktnega obrazca pred spamom in zlorabami z uporabo Google reCAPTCHA — pravna podlaga: naš zakoniti interes za varnost kontaktnega obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
-          "Za zagotavljanje dostopnosti in varnosti strani (strežniški dnevniki, omejevanje hitrosti, zaznavanje zlorab) — pravna podlaga: naš zakoniti interes za delovanje varne storitve (6(1)(f) GDPR).",
+          "Za odgovor na vaše povpraševanje, poslano prek kontaktnega obrazca, in za pošiljanje potrditvenega e-sporočila na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo. Ne vključuje vašega imena ali sporočila in ne pomeni, da imate dostop do tega naslova — pravna podlaga: izvedba predpogodbenih ali pogodbenih ukrepov ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
+          "Za zaščito kontaktnega obrazca pred spamom in zlorabami. Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana — pravna podlaga: naš zakoniti interes za varnost kontaktnega obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
+          "Za zagotavljanje dostopnosti in varnosti strani (strežniški dnevniki) — pravna podlaga: naš zakoniti interes za delovanje varne storitve (6(1)(f) GDPR).",
           "Za pomnjenje vaše izbrane teme — ta podatek je shranjen lokalno in z vidika GDPR ne pomeni obdelave osebnih podatkov pri nas, temveč temelji na nujno potrebnem tehničnem mehanizmu.",
           "Za izpolnjevanje pravnih obveznosti, kot je odziv na potrjene zahteve posameznikov ali zakonite zahteve organov — pravna podlaga: pravna obveznost (6(1)(c) GDPR)."
         ]
       },
       "cookies": {
         "title": "Piškotki in podobne tehnologije",
-        "body": "Stran uporablja minimalno število piškotkov in vnosov v lokalno shrambo. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
+        "body": "Stran shrani izbrano temo in zapis obvestila o piškotkih v localStorage. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
         "bullets": [
           "Nujno potrebni: vrednost »theme«, shranjena v localStorage brskalnika, da si stran zapomni vašo izbiro svetle/temne teme. Za to soglasje ni potrebno, ker je nujno za izvedbo zahtevane storitve.",
-          "Varnostni (vedno aktivni): Google reCAPTCHA v3 je vedno naložen na kontaktni strani, da razlikuje med ljudmi in roboti ter prepreči samodejne oddaje obrazca.",
-          "Upravljanje soglasja: majhen vnos »cookie-consent-v1« v localStorage brskalnika beleži, da ste bili obveščeni o naši rabi piškotkov. Svojo izbiro lahko kadarkoli pregledate prek povezave »Nastavitve piškotkov« v nogi strani."
+          "Varnost (vedno aktivno): Google reCAPTCHA v3 se na kontaktni strani naloži ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
+          "Zapis obvestila: majhen vnos »cookie-consent-v1« v localStorage brskalnika zabeleži, da ste obvestilo o piškotkih potrdili. Povezava »Nastavitve piškotkov« v nogi strani to obvestilo znova odpre. Obvestilo ne nalaga in ne blokira skript."
         ]
       },
       "third-parties": {
         "title": "Ponudniki storitev in prejemniki",
         "body": "Osebnih podatkov nikoli ne prodajamo. Delimo jih le z manjšim naborom zaupanja vrednih ponudnikov storitev, ki delujejo kot obdelovalci podatkov v našem imenu in so vezani z ustrezno pogodbo o obdelavi podatkov:",
         "bullets": [
-          "Resend (Resend, Inc., ZDA) — pošiljanje transakcijske e-pošte za sporočila iz kontaktnega obrazca. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
+          "Resend (Resend, Inc., ZDA) — dostavi povpraševanje iz kontaktnega obrazca lastniku strani in potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo in ne vključuje vašega imena ali sporočila. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, ZDA) — zaščita pred boti in zlorabami na kontaktnem obrazcu, vedno aktivna. Več: <googleLink>Googlova politika zasebnosti</googleLink>.",
           "Vercel (Vercel Inc., ZDA) — gostovanje, dostava vsebin in strežniško beleženje. Več: <vercelLink>Vercelova politika zasebnosti</vercelLink>."
         ]
@@ -348,7 +348,7 @@
           "Sporočila iz kontaktnega obrazca in povezana e-poštna korespondenca: do 12 mesecev po zadnji izmenjavi, razen če trajajoče poslovno razmerje ali pravna obveznost zahteva daljše hranjenje.",
           "Strežniški dostopovni in varnostni dnevniki: do 30 dni, nato jih ponudnik gostovanja izbriše ali anonimizira.",
           "Analize reCAPTCHA: Google jih hrani v skladu s svojo politiko zasebnosti; mi po preverbi surovega žetona ne shranjujemo.",
-          "Zapis soglasja za piškotke: shranjen lokalno v vašem brskalniku, dokler ga ne počistite ali spremenite izbire."
+          "Zapis obvestila o piškotkih: shranjen lokalno v vašem brskalniku, dokler ga ne počistite."
         ]
       },
       "your-rights": {
@@ -372,7 +372,7 @@
           "Ves promet do strani je šifriran prek TLS (HTTPS).",
           "Na ravni ogrodja so nastavljeni stroga politika varnosti vsebin (CSP), HSTS in druge varnostne glave.",
           "Skrivnosti, kot so API-ključi, so shranjene v okoljskih spremenljivkah na platformi za gostovanje in nikoli niso izpostavljene brskalniku.",
-          "Google reCAPTCHA v3 ščiti kontaktni obrazec pred avtomatiziranimi zlorabami.",
+          "Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana.",
           "Prek strani ne zbiramo plačilnih podatkov, podatkov posebnih kategorij ali državnih identifikatorjev."
         ]
       },
@@ -391,7 +391,7 @@
     },
     "seo": {
       "title": "Politika zasebnosti | Rene Krajnc",
-      "description": "Politika zasebnosti za renekrajnc.com — kateri osebni podatki se zbirajo, zakaj, komu se posredujejo in kako so spoštovane vaše pravice po GDPR."
+      "description": "Politika zasebnosti za renekrajnc.com. Senior frontend razvoj in neodvisno svetovanje za mednarodne ekipe, z React, Next.js in TypeScript. Kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
     }
   },
   "cookies": {
@@ -399,7 +399,6 @@
       "title": "Cenimo vašo zasebnost",
       "body": "Stran uporablja nujno potrebne piškotke za shranjevanje vaših nastavitev. Google reCAPTCHA je vedno aktiven na kontaktni strani za zaščito pred spamom. Podrobnosti so v <privacyLink>politiki zasebnosti</privacyLink>.",
       "accept": "Razumem",
-      "learnMore": "Več informacij",
       "ariaLabel": "Soglasje za piškotke"
     }
   },
@@ -412,40 +411,58 @@
       "cookies": "Nastavitve piškotkov"
     }
   },
-  "comingSoon": {
-    "title": "Prihaja kmalu",
-    "description": "Ta spletna stran je v izdelavi. Prosimo, preverite kmalu za posodobitve.",
-    "features": {
-      "modernTech": "Posodobitev Spletnih Tehnologij",
-      "performance": "Optimiziracija za Učinkovitost",
-      "construction": "V Izdelavi"
-    },
-    "progress": "Razvoj v Teku",
+  "notFound": {
+    "title": "Stran ne obstaja",
+    "sentence": "Ta naslov ni del spletnega mesta.",
+    "home": "Nazaj na domačo stran",
     "seo": {
-      "title": "Prihaja kmalu | Rene Krajnc",
-      "description": "Kmalu na voljo - Rene Krajnc - Frontend razvijalec"
+      "title": "Stran ne obstaja | Rene Krajnc",
+      "description": "Ta naslov ni del spletnega mesta."
     }
   },
-  "showMore": "Prikaži več",
-  "showLess": "Prikaži manj",
   "workExperience": {
     "title": "Delovne izkušnje",
-    "subtitle": "6+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
+    "subtitle": "{{count}}+ let dostave produkcijsko pripravljenih frontend rešitev z React, Next.js in TypeScript.",
     "present": "Trenutno",
     "downloadCv": "Prenesi CV",
-    "overviewTitle": "Karierni pregled",
     "experiences": {
+      "consulting": {
+        "company": "Neodvisno svetovanje",
+        "role": "Višji Frontend Inženir",
+        "location": "Na daljavo",
+        "highlights": [
+          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti.",
+          "Posodabljam obstoječe aplikacije ter izboljšujem vzdrževanost, doslednost in inženirske standarde.",
+          "Kompleksne zahteve pretvarjam v strukturirane načrte implementacije in dostavim frontend delo.",
+          "Sodelujem z backend inženirji in deležniki skozi razvojni cikel.",
+          "Uporabljam z umetno inteligenco podprte inženirske poteke za učinkovito dostavo, s človeškim pregledom in odgovornostjo za rezultat.",
+          "Ostajam odprt tudi za druge naročnike."
+        ]
+      },
+      "opteryx": {
+        "company": "Opteryx",
+        "role": "Višji Frontend Inženir",
+        "location": "San Francisco",
+        "highlights": [
+          "Sodelujem s tem zagonskim podjetjem v San Franciscu kot višji frontend inženir in neodvisni svetovalec.",
+          "Lastim frontend arhitekturo, tehnične odločitve in dostavo funkcionalnosti v tem sodelovanju.",
+          "Na projektih v tem sodelovanju delujem kot edini frontend inženir.",
+          "Ostajam odprt tudi za druge naročnike."
+        ]
+      },
       "equaleyes": {
+        "company": "Equaleyes",
         "role": "Višji Frontend Inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
-          "Razvijam frontend (React, Next.js, TypeScript) za sodobne spletne produkte",
-          "Gradim razširljive spletne aplikacije z React, Next.js, TypeScript in React Query",
-          "Mentoriram mlajše razvijalce, izvajam preglede kode in spodbujam dobre prakse",
-          "Prispevam k arhitekturnim odločitvam za produkcijsko pripravljene, prometno obremenjene spletne aplikacije"
+          "Razvijal frontend (React, Next.js, TypeScript) za sodobne spletne produkte",
+          "Gradil razširljive spletne aplikacije z React, Next.js, TypeScript in React Query",
+          "Med polno zaposlitvijo mentoriral enega študenta pri obveznem praktičnem izobraževanju. Pod tem vodstvom je študent izdelal projekt, diplomiral in nato nadaljeval z delom pri Equaleyes.",
+          "Prispeval k arhitekturnim odločitvam za produkcijsko pripravljene, prometno obremenjene spletne aplikacije"
         ]
       },
       "margento": {
+        "company": "Margento",
         "role": "Software Inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
@@ -456,6 +473,7 @@
         ]
       },
       "direct4me": {
+        "company": "Direct4.me",
         "role": "Frontend Razvijalec",
         "location": "Maribor, Slovenija",
         "highlights": [

@@ -22,10 +22,10 @@
 
 ### ✉️ **Contact & Email**
 
-- reCAPTCHA v3 protection on contact form submissions
-- Resend integration for transactional email delivery
-- Branded React Email templates for inquiry and confirmation emails
-- Localized confirmation emails based on submitter language
+- The contact send route checks reCAPTCHA v3 on the server before any email is sent
+- Resend delivers the inquiry to the site owner and a confirmation email to the submitted address
+- Branded React Email templates for the inquiry and the confirmation
+- Confirmation emails use fixed text in the submitter's language and do not include the submitted name or message
 
 ### 🎨 **Theme System**
 
@@ -43,12 +43,13 @@
 - Host-based `www` → apex 308 redirect so all crawler traffic resolves to a single canonical origin
 - Perfect score on securityheaders.com
 
-### 📜 **Privacy & Compliance**
+### 📜 **Privacy**
 
-- GDPR-aligned `/privacy` policy page with full EN / SL / DE translations
-- Cookie consent banner with equal-prominence Accept / Reject buttons (EDPB-aligned)
-- Google reCAPTCHA loaded only after the visitor grants consent — no third-party cookies set on page load
-- Persistent consent state (`localStorage`, `cookie-consent-v1`) and a "Cookie preferences" footer link to revisit the choice
+- Privacy page in English, Slovenian, and German
+- Cookie notice with one acknowledgment button. It does not load or block scripts, and it has no Reject button
+- Theme and the notice flag are stored in the browser (`localStorage` keys `theme` and `cookie-consent-v1`)
+- Google reCAPTCHA v3 loads on the contact page whether or not the visitor has acknowledged the notice
+- The footer "Cookie preferences" link opens the notice again
 
 ### 🎯 **Performance**
 
@@ -85,7 +86,7 @@
 
 - [React Hook Form 7.54.2](https://react-hook-form.com/)
 - Client-side validation
-- Google reCAPTCHA v3 server-side verification
+- Google reCAPTCHA v3 checked on the server inside the contact send route before email is sent
 
 ### **Email Delivery**
 
@@ -147,7 +148,13 @@ npm run start        # Start production server
 npm run lint         # Run ESLint
 npm run format       # Format code with Prettier
 npm run tsc          # TypeScript type checking
+npm test             # Contact security regression tests
+npm run test:smoke   # Playwright smoke tests on a local server
 ```
+
+`npm test` does not read `.env.local` and does not call Upstash, Google, or Resend. Details are in [tests/contact-security/README.md](tests/contact-security/README.md).
+
+`npm run test:smoke` installs Chromium if needed, builds an allowlisted copy with no environment file, and opens the public pages on that local server. An empty contact submit is not posted. The command does not call Upstash, Resend, reCAPTCHA, or Vercel. The GitHub Actions workflow does not run it yet.
 
 ---
 
@@ -195,6 +202,8 @@ RECAPTCHA_SITE_KEY=your_recaptcha_site_key
 RECAPTCHA_SECRET_KEY=your_recaptcha_secret_key
 # Optional: reCAPTCHA v3 score threshold (defaults to 0.5 if omitted/invalid)
 RECAPTCHA_MIN_SCORE=0.5
+# Comma-separated hostnames reCAPTCHA v3 may report. Local: localhost. Production: renekrajnc.com.
+RECAPTCHA_ALLOWED_HOSTNAMES=localhost
 
 # Resend (Contact emails)
 RESEND_API_KEY=your_resend_api_key
@@ -204,13 +213,21 @@ RESEND_FROM_EMAIL=Rene Krajnc <onboarding@resend.dev>
 RESEND_FROM_NAME=Rene Info
 # Optional: public base URL for assets in emails (do not use localhost)
 EMAIL_ASSET_BASE_URL=https://renekrajnc.com
+
+# Contact abuse protection. Mail is not sent until all three are set for that environment.
+# One free-tier Upstash Redis primary. These are server-only.
+UPSTASH_REDIS_REST_URL=https://your-database.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_rest_token
+CONTACT_ABUSE_HASH_SECRET=replace-with-a-random-32-byte-secret
 ```
 
 For production deployment on Vercel:
 
 1. Go to **Project Settings** → **Environment Variables**
 2. Add `NEXT_PUBLIC_SITE_URL` with your production domain
-3. Redeploy the application
+3. Add `RECAPTCHA_ALLOWED_HOSTNAMES` as `renekrajnc.com` for production. Local development uses `localhost`. Verification fails closed until a hostname can be evaluated.
+4. Add `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `CONTACT_ABUSE_HASH_SECRET` for Production, Preview, and local development. The free tier includes one database. Use that same database in every environment. The route prefixes keys with `production`, `preview`, or `development`, so those counters stay separate. The contact route sends no mail while any of the three is missing.
+5. Redeploy the application
 
 ---
 

@@ -3,8 +3,10 @@ import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { IconButton, Modal } from '@mui/material';
 import { useTranslation } from 'next-i18next';
+import { useEffect, useRef } from 'react';
 
 import { Screenshot } from '@/constants/projects';
+import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 
 import classes from './ScreenshotCarousel.module.scss';
 
@@ -26,19 +28,44 @@ const ScreenshotLightbox = ({
   onKeyDown,
 }: ScreenshotLightboxProps) => {
   const { t } = useTranslation();
+  const prefersReducedMotion = useReducedMotion();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
+  const isOpen = screenshot !== null;
+
+  useEffect(() => {
+    if (!isOpen) {
+      wasOpenRef.current = false;
+      return;
+    }
+    if (wasOpenRef.current) {
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => {
+      wasOpenRef.current = true;
+      closeRef.current?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen]);
 
   return (
     <Modal
-      open={screenshot !== null}
+      open={isOpen}
       onClose={onClose}
-      aria-label={t('projects.page.carousel.lightboxLabel')}
       className={classes.lightbox}
+      disableRestoreFocus
       slotProps={{
-        backdrop: { className: classes.lightboxBackdrop },
+        backdrop: {
+          className: classes.lightboxBackdrop,
+          transitionDuration: prefersReducedMotion ? 0 : undefined,
+        },
       }}
     >
       <div
         className={classes.lightboxInner}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('projects.page.carousel.lightboxLabel')}
         onKeyDown={onKeyDown}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
@@ -63,6 +90,7 @@ const ScreenshotLightbox = ({
           {screenshot && (
             <div className={classes.lightboxImageWrap}>
               <IconButton
+                ref={closeRef}
                 className={classes.lightboxClose}
                 onClick={onClose}
                 aria-label={t('projects.page.carousel.closeLightboxLabel')}
