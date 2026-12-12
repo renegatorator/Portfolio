@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 
 import { type Browser, chromium, type Page } from 'playwright-core';
@@ -13,7 +13,8 @@ if (!baseUrl) {
   throw new Error('PORTFOLIO_BROWSER_URL is missing. Run npm run test:browser.');
 }
 
-const shotDir = path.join(tmpdir(), 'portfolio-background-shots');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const shotDir = path.join(repoRoot, 'tmp');
 
 interface Raster {
   width: number;
