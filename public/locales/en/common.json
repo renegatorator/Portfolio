@@ -46,6 +46,13 @@
     "military": "Military service taught me discipline, clear communication, and calm execution under pressure.",
     "methodology": "AI coding agents support the work from repository analysis and planning through implementation and verification. The process is structured context, incremental delivery, and review. I own the decisions and the code. Cursor and ChatGPT are tools in that process, not the offer.",
     "techStack": "Tech Stack",
+    "skillGroups": {
+      "core": "Core",
+      "ui": "Interface",
+      "integration": "Integration",
+      "delivery": "Delivery",
+      "supporting": "Supporting tools"
+    },
     "skills": "Skills",
     "highlights": {
       "experience": "Production Experience",
