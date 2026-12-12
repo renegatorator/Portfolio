@@ -83,6 +83,17 @@ export const PARALLAX = {
  */
 export const LAYER_PARALLAX = { hud: 1.15, micro: 0.85 } as const;
 
+/**
+ * One damped shift shared with scroll. Strengths stay small so the type
+ * does not appear to move. Pointer y is up-positive, and the scene shifts
+ * opposite the pointer.
+ */
+export const POINTER_SHIFT = {
+  xStrength: 0.35,
+  yStrength: 0.2,
+  rotationStrength: 0.02,
+} as const;
+
 /** Damping for the smoothed scroll-velocity signal fed to the data-flow pulses. */
 export const SCROLL_VELOCITY_DAMPING = 4;
 

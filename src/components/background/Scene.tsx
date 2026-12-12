@@ -6,6 +6,7 @@ import {
   AMBIENT_SWAY,
   LAYER_PARALLAX,
   PARALLAX,
+  POINTER_SHIFT,
   SCROLL_VELOCITY_DAMPING,
 } from '@/constants/background';
 import type { BackgroundPalette, BackgroundTierConfig } from '@/types/background';
@@ -17,6 +18,7 @@ import MicroDetailLayer from './MicroDetailLayer';
 import NetworkLines from './NetworkLines';
 import ParticleField from './ParticleField';
 import { createParticleSimulation, stepParticleSimulation } from './particleSimulation';
+import { usePointerShift } from './usePointerShift';
 
 interface SceneProps {
   config: BackgroundTierConfig;
@@ -29,8 +31,10 @@ const Scene = ({ config, palette, animated }: SceneProps) => {
   const hudGroupRef = useRef<THREE.Group>(null);
   const microGroupRef = useRef<THREE.Group>(null);
   const scrollRef = useScrollParallax(animated);
+  const pointerRef = usePointerShift(animated);
   const previousScrollRef = useRef(0);
   const scrollVelocityRef = useRef(0);
+  const settledRef = useRef(false);
 
   const simulation = useMemo(
     () => createParticleSimulation(config.particleCount),
@@ -38,13 +42,33 @@ const Scene = ({ config, palette, animated }: SceneProps) => {
   );
 
   useFrame((state, delta) => {
+    const group = groupRef.current;
+
     if (!animated) {
+      if (group && !settledRef.current) {
+        group.position.set(0, 0, 0);
+        group.rotation.y = 0;
+        group.rotation.z = 0;
+
+        if (hudGroupRef.current) {
+          hudGroupRef.current.position.y = 0;
+        }
+
+        if (microGroupRef.current) {
+          microGroupRef.current.position.y = 0;
+        }
+
+        settledRef.current = true;
+      }
+
       return;
     }
 
+    settledRef.current = false;
     stepParticleSimulation(simulation, delta);
 
     const scroll = scrollRef.current;
+    const pointer = pointerRef.current;
 
     // Smoothed scroll velocity (viewport-heights/s) feeds the pulse speed boost.
     const rawVelocity = delta > 0 ? (scroll - previousScrollRef.current) / delta : 0;
@@ -57,20 +81,24 @@ const Scene = ({ config, palette, animated }: SceneProps) => {
       delta,
     );
 
-    const group = groupRef.current;
-
     if (!group) {
       return;
     }
 
-    const baseOffset = -scroll * PARALLAX.yStrength;
+    const baseOffset = -scroll * PARALLAX.yStrength - pointer.y * POINTER_SHIFT.yStrength;
 
     group.rotation.z =
       Math.sin(state.clock.elapsedTime * AMBIENT_SWAY.frequency) * AMBIENT_SWAY.amplitude;
+    group.position.x = THREE.MathUtils.damp(
+      group.position.x,
+      -pointer.x * POINTER_SHIFT.xStrength,
+      PARALLAX.damping,
+      delta,
+    );
     group.position.y = THREE.MathUtils.damp(group.position.y, baseOffset, PARALLAX.damping, delta);
     group.rotation.y = THREE.MathUtils.damp(
       group.rotation.y,
-      scroll * PARALLAX.rotationStrength,
+      scroll * PARALLAX.rotationStrength - pointer.x * POINTER_SHIFT.rotationStrength,
       PARALLAX.damping,
       delta,
     );

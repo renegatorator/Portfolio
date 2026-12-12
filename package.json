@@ -10,7 +10,8 @@
     "tsc": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node tests/run-security-tests.mjs"
+    "test": "node tests/run-security-tests.mjs",
+    "test:browser": "node tests/run-background-browser.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -46,6 +47,7 @@
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-unused-imports": "^4.3.0",
     "fengari": "^0.1.4",
+    "playwright-core": "^1.66.0",
     "prettier": "^3.8.1",
     "sass": "^1.97.3",
     "tsx": "^4.20.6",

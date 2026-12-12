@@ -1,0 +1,290 @@
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { inflateSync } from 'node:zlib';
+
+import { type Browser, chromium, type Page } from 'playwright-core';
+
+const baseUrl = process.env.PORTFOLIO_BROWSER_URL;
+
+if (!baseUrl) {
+  throw new Error('PORTFOLIO_BROWSER_URL is missing. Run npm run test:browser.');
+}
+
+const shotDir = path.join(tmpdir(), 'portfolio-background-shots');
+
+interface Raster {
+  width: number;
+  height: number;
+  pixels: Buffer;
+}
+
+const paeth = (left: number, up: number, upLeft: number) => {
+  const estimate = left + up - upLeft;
+  const leftDistance = Math.abs(estimate - left);
+  const upDistance = Math.abs(estimate - up);
+  const upLeftDistance = Math.abs(estimate - upLeft);
+
+  if (leftDistance <= upDistance && leftDistance <= upLeftDistance) {
+    return left;
+  }
+
+  if (upDistance <= upLeftDistance) {
+    return up;
+  }
+
+  return upLeft;
+};
+
+const unfilter = (filter: number, row: Buffer, previous: Buffer, channels: number) => {
+  const out = Buffer.alloc(row.length);
+
+  for (let index = 0; index < row.length; index += 1) {
+    const left = index >= channels ? out[index - channels] : 0;
+    const up = previous[index] ?? 0;
+    const upLeft = index >= channels ? (previous[index - channels] ?? 0) : 0;
+    let value = row[index] ?? 0;
+
+    if (filter === 1) {
+      value += left;
+    } else if (filter === 2) {
+      value += up;
+    } else if (filter === 3) {
+      value += Math.floor((left + up) / 2);
+    } else if (filter === 4) {
+      value += paeth(left, up, upLeft);
+    }
+
+    out[index] = value & 255;
+  }
+
+  return out;
+};
+
+const decodePng = (png: Buffer): Raster => {
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let colorType = 0;
+  const idat: Buffer[] = [];
+
+  while (offset < png.length) {
+    const length = png.readUInt32BE(offset);
+    const type = png.toString('ascii', offset + 4, offset + 8);
+    const data = png.subarray(offset + 8, offset + 8 + length);
+
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      colorType = data[9] ?? 0;
+    } else if (type === 'IDAT') {
+      idat.push(data);
+    } else if (type === 'IEND') {
+      break;
+    }
+
+    offset += 12 + length;
+  }
+
+  const channels = colorType === 6 ? 4 : 3;
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * channels;
+  const pixels = Buffer.alloc(width * height * 4);
+  let source = 0;
+  let previous = Buffer.alloc(stride);
+
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[source] ?? 0;
+    source += 1;
+    const row = unfilter(filter, raw.subarray(source, source + stride), previous, channels);
+    source += stride;
+    previous = row;
+
+    for (let x = 0; x < width; x += 1) {
+      const from = x * channels;
+      const to = (y * width + x) * 4;
+      pixels[to] = row[from] ?? 0;
+      pixels[to + 1] = row[from + 1] ?? 0;
+      pixels[to + 2] = row[from + 2] ?? 0;
+      pixels[to + 3] = channels === 4 ? (row[from + 3] ?? 255) : 255;
+    }
+  }
+
+  return { width, height, pixels };
+};
+
+const isSceneInk = (red: number, green: number, blue: number) => {
+  const chroma = Math.max(red, green, blue) - Math.min(red, green, blue);
+
+  return chroma >= 18 && blue >= 90 && blue + 8 >= red && blue + 8 >= green;
+};
+
+const marginInk = (image: Raster) => {
+  let ink = 0;
+  let sampled = 0;
+  const band = 140;
+
+  for (let y = 160; y < image.height - 80; y += 2) {
+    for (const start of [0, image.width - band]) {
+      for (let x = start; x < start + band; x += 2) {
+        const index = (y * image.width + x) * 4;
+        sampled += 1;
+
+        if (
+          isSceneInk(
+            image.pixels[index] ?? 0,
+            image.pixels[index + 1] ?? 0,
+            image.pixels[index + 2] ?? 0,
+          )
+        ) {
+          ink += 1;
+        }
+      }
+    }
+  }
+
+  return { ink, sampled };
+};
+
+const marginDelta = (first: Raster, second: Raster) => {
+  let changed = 0;
+  const band = 140;
+
+  for (let y = 160; y < first.height - 80; y += 2) {
+    for (const start of [0, first.width - band]) {
+      for (let x = start; x < start + band; x += 2) {
+        const index = (y * first.width + x) * 4;
+        const distance =
+          Math.abs((first.pixels[index] ?? 0) - (second.pixels[index] ?? 0)) +
+          Math.abs((first.pixels[index + 1] ?? 0) - (second.pixels[index + 1] ?? 0)) +
+          Math.abs((first.pixels[index + 2] ?? 0) - (second.pixels[index + 2] ?? 0));
+
+        if (distance > 24) {
+          changed += 1;
+        }
+      }
+    }
+  }
+
+  return changed;
+};
+
+const launchBrowser = async () => {
+  for (const channel of ['chrome', 'msedge'] as const) {
+    try {
+      return await chromium.launch({ channel, headless: true });
+    } catch {
+      // Try the other installed browser.
+    }
+  }
+
+  throw new Error('Chrome or Edge is required for the background check');
+};
+
+let browser: Browser;
+
+before(async () => {
+  mkdirSync(shotDir, { recursive: true });
+  browser = await launchBrowser();
+});
+
+after(async () => {
+  await browser.close();
+});
+
+const openHome = async (theme: 'light' | 'dark', reducedMotion: boolean) => {
+  const context = await browser.newContext({
+    viewport: { width: 1600, height: 900 },
+    reducedMotion: reducedMotion ? 'reduce' : 'no-preference',
+  });
+
+  await context.addInitScript((savedTheme) => {
+    localStorage.setItem('theme', savedTheme);
+  }, theme);
+
+  const page = await context.newPage();
+  await page.goto(baseUrl, { waitUntil: 'load' });
+  await page.waitForSelector('canvas', { timeout: 20_000 });
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('canvas');
+    return Boolean(canvas && canvas.width > 0 && canvas.height > 0);
+  });
+  await page.waitForTimeout(900);
+
+  return { context, page };
+};
+
+const sceneFacts = async (page: Page) => {
+  const facts = await page.evaluate(() => ({
+    theme: document.documentElement.getAttribute('data-theme'),
+    canvasCount: document.querySelectorAll('canvas').length,
+    sparseGrid: document.querySelectorAll('svg[viewBox="0 0 1200 800"]').length,
+  }));
+
+  assert.equal(facts.canvasCount >= 1, true, 'sci-fi canvas missing');
+  assert.equal(facts.sparseGrid, 0, 'sparse CSS grid is still mounted');
+
+  return facts.theme;
+};
+
+const shoot = async (page: Page, name: string) => {
+  const file = path.join(shotDir, name);
+  const png = await page.screenshot({ path: file, type: 'png' });
+
+  return { file, image: decodePng(png) };
+};
+
+test('home shows the sci-fi scene in dark and light, and privacy still has the canvas', async () => {
+  const dark = await openHome('dark', false);
+
+  try {
+    assert.equal(await sceneFacts(dark.page), 'dark');
+    const first = await shoot(dark.page, 'home-dark-a.png');
+    await dark.page.waitForTimeout(1200);
+    const second = await shoot(dark.page, 'home-dark-b.png');
+    const darkInk = marginInk(first.image);
+    const darkMotion = marginDelta(first.image, second.image);
+
+    assert.ok(darkInk.ink > 40, `dark scene ink ${darkInk.ink} of ${darkInk.sampled}`);
+    assert.ok(darkMotion > 20, `dark scene motion ${darkMotion}`);
+
+    await dark.page.getByRole('link', { name: 'Privacy Policy' }).first().click();
+    await dark.page.waitForURL('**/privacy');
+    await dark.page.getByRole('heading', { name: 'Privacy Policy', level: 1 }).waitFor();
+    await sceneFacts(dark.page);
+  } finally {
+    await dark.context.close();
+  }
+
+  const light = await openHome('light', false);
+
+  try {
+    assert.equal(await sceneFacts(light.page), 'light');
+    const shot = await shoot(light.page, 'home-light.png');
+    const lightInk = marginInk(shot.image);
+
+    assert.ok(lightInk.ink > 40, `light scene ink ${lightInk.ink} of ${lightInk.sampled}`);
+  } finally {
+    await light.context.close();
+  }
+});
+
+test('reduced motion keeps a still frame of the same scene', async () => {
+  const still = await openHome('dark', true);
+
+  try {
+    assert.equal(await sceneFacts(still.page), 'dark');
+    const first = await shoot(still.page, 'home-reduced-a.png');
+    await still.page.waitForTimeout(1200);
+    const second = await shoot(still.page, 'home-reduced-b.png');
+    const ink = marginInk(first.image);
+    const motion = marginDelta(first.image, second.image);
+
+    assert.ok(ink.ink > 40, `reduced-motion scene ink ${ink.ink} of ${ink.sampled}`);
+    assert.ok(motion < 25, `reduced-motion scene still moved ${motion}`);
+  } finally {
+    await still.context.close();
+  }
+});
