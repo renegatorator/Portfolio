@@ -1,0 +1,48 @@
+---
+description: Pointer to the portfolio stack, route owners, plan sections, local-only files, and verification limits
+alwaysApply: true
+---
+
+# Portfolio working set
+
+## Stack
+
+Next.js Pages Router, React 19, TypeScript strict, SCSS Modules, MUI 7, and next-i18next locales `en`, `sl`, and `de`.
+
+## Route owners
+
+- Pages: `src/pages/index.tsx`, `src/pages/projects/index.tsx`, `src/pages/contact/index.tsx`, `src/pages/privacy/index.tsx`
+- Layout: `src/components/layouts/PageLayout/PageLayout.tsx`
+- Contact send: `src/pages/api/contact/send.ts`
+- Abuse control: `src/server/contact`
+- Constants, including routes: `src/constants`
+
+## Plan map
+
+The local website implementation plan stays out of git. Read the current issue entry, not the whole plan. Section 9 is the issue list, section 16 is the git format, and section 18 is the log.
+
+## Local-only files
+
+Never stage these. Do not add them to `.gitignore` or `.git/info/exclude`, and do not change git config.
+
+- `website-implementation-plan.md`
+- `website-audit-and-improvement-proposal.md`
+- `src/components/UI/TestSearch/` and its contents
+- `p1-04-live-redis-verify.mjs`
+- `.env` files, private keys, `.npmrc`, and `.netrc`
+
+```bash
+# BAD
+git add website-implementation-plan.md src/components/UI/TestSearch
+
+# GOOD
+git add .cursor/rules/portfolio-working-set.mdc
+```
+
+## Verification
+
+`npm test` stays on synthetic credentials. Run `npm run build`, `next dev`, and `next start` only in an allowlisted copy with no secret file and no inherited secret variables.
+
+## Status
+
+P1-01 through P1-06 are merged. The next product issue is P1-07.
