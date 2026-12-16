@@ -123,6 +123,11 @@
 .socialSecondary {
   border: 1px solid var(--border-secondary);
   color: var(--text-primary);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .socialPrimary {

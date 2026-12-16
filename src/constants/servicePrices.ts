@@ -1,5 +1,8 @@
-// Euro amounts are the published list prices. Dollar amounts are a separate
-// fixed display list for clients outside the euro area. They are not converted live.
+import { formatListedPrice } from '@/constants/publicPrices';
+
+// Agreed price lists, including amounts that stay off the public page.
+// The sales UI imports only the three specialist reviews from publicPrices.ts.
+// Dollar amounts are a separate fixed list. They are not converted live.
 export const serviceListPricesEur = {
   healthCheck: 390,
   healthCheckIntro: 290,
@@ -45,27 +48,8 @@ export const provisionalDollarPrices = {
 
 export type ProvisionalDollarPrice = keyof typeof provisionalDollarPrices;
 
-export type DisplayCurrency = 'EUR' | 'USD';
-
-const groupedAmount = (locale: string, amount: number): string =>
-  new Intl.NumberFormat(locale.startsWith('en') ? 'en-US' : 'de-DE', {
-    maximumFractionDigits: 0,
-  }).format(amount);
-
-export const formatListedPrice = (
-  locale: string,
-  currency: DisplayCurrency,
-  amount: number,
-): string => {
-  const grouped = groupedAmount(locale, amount);
-  const space = '\u00A0';
-
-  if (currency === 'USD') {
-    return locale.startsWith('en') ? `$${grouped}` : `${grouped}${space}$`;
-  }
-
-  return locale.startsWith('en') ? `€${grouped}` : `${grouped}${space}€`;
-};
+export type { DisplayCurrency } from '@/constants/publicPrices';
+export { formatListedPrice } from '@/constants/publicPrices';
 
 export const formatProvisionalDollar = (locale: string, amount: number): string =>
   formatListedPrice(locale, 'USD', amount);

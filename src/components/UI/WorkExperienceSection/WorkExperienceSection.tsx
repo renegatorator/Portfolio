@@ -13,13 +13,19 @@ const WorkExperienceSection = () => {
     <section className={classes.shell} id="experience" aria-labelledby="experience-title">
       <header className={classes.header}>
         <h2 id="experience-title">{t('workExperience.title')}</h2>
+        <a className={`text-link ${classes.aboutLink}`} href="#about">
+          {t('nav.about')}
+        </a>
         <DownloadCV variant="text" />
       </header>
-      <ol className={classes.timeline}>
-        {workExperiences.map((experience) => (
-          <WorkExperienceCard key={experience.id} experience={experience} />
-        ))}
-      </ol>
+      <div className={classes.timelineWrap}>
+        <span className={classes.progress} aria-hidden="true" />
+        <ol className={classes.timeline}>
+          {workExperiences.map((experience) => (
+            <WorkExperienceCard key={experience.id} experience={experience} />
+          ))}
+        </ol>
+      </div>
     </section>
   );
 };

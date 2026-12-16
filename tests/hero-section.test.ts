@@ -25,14 +25,13 @@ describe('homepage hero', () => {
     const order = [
       'className={classes.heroName}',
       "t('role')",
-      "t('hero.stack')",
       "t('hero.headline')",
       "t('hero.support')",
       "t('hero.cta.contact')",
       "t('hero.cta.services')",
-      "t('availability')",
       "t('hero.proof.years'",
       "t('hero.proof.collaboration')",
+      "t('hero.stack')",
       'heroPortraitWrap',
     ].map((marker) => hero.indexOf(marker));
 
@@ -49,7 +48,7 @@ describe('homepage hero', () => {
     assert.equal(hero.includes('StatCard'), false);
     assert.equal(hero.includes('width={708}'), true);
     assert.equal(hero.includes('height={593}'), true);
-    assert.equal(hero.includes('sizes="(max-width: 1024px) 168px, 320px"'), true);
+    assert.equal(hero.includes('sizes="(max-width: 900px) 220px, 320px"'), true);
     assert.equal(hero.includes('<Link'), false);
     assert.equal(hero.includes('component={Link}'), true);
     assert.equal(head.includes('rene-anime'), false);
@@ -73,7 +72,8 @@ describe('homepage hero', () => {
 
     const english = readCommon('en');
     assert.equal(english.hero.portraitAlt, 'Portrait of Rene Krajnc');
-    assert.equal(english.hero.proof.collaboration, 'Work with teams in Europe and the US');
-    assert.equal(english.hero.stack, 'React / Next.js / TypeScript');
+    assert.equal(english.hero.proof.collaboration, 'Teams in Europe and the US');
+    assert.equal(english.hero.stack, 'React · Next.js · TypeScript');
+    assert.equal(english.hero.proof.years, '{{count}}+ years in frontend engineering');
   });
 });

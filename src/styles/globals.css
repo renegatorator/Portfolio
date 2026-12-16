@@ -8,7 +8,7 @@
 
   --bg-primary: #ffffff;
   --bg-primary-rgb: 255, 255, 255;
-  --bg-secondary: #d7e6f6;
+  --bg-secondary: #f5f7fb;
   --bg-tertiary: #f3f7fd;
 
   --text-primary: #0c1730;
@@ -54,7 +54,7 @@
 
   --bg-primary: #ffffff;
   --bg-primary-rgb: 255, 255, 255;
-  --bg-secondary: #d7e6f6;
+  --bg-secondary: #f5f7fb;
   --bg-tertiary: #f3f7fd;
 
   --text-primary: #0c1730;
@@ -93,8 +93,8 @@ body {
 html {
   background-color: var(--bg-secondary);
   background-image:
-    radial-gradient(64rem 26rem at 100% -8rem, rgba(14, 78, 171, 0.18), transparent 68%),
-    radial-gradient(42rem 22rem at -6rem 10rem, rgba(14, 78, 171, 0.1), transparent 70%);
+    radial-gradient(64rem 26rem at 100% -8rem, rgba(14, 78, 171, 0.1), transparent 68%),
+    radial-gradient(42rem 22rem at -6rem 10rem, rgba(14, 78, 171, 0.06), transparent 70%);
   background-attachment: fixed;
   scroll-padding-top: 80px;
 }

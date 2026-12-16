@@ -59,7 +59,16 @@ const CopyEmailAddress = ({ address, className, compact = false }: CopyEmailAddr
         onClick={copyAddress}
         aria-label={t('contact.copyEmail')}
       >
-        <FontAwesomeIcon icon={state === 'copied' ? faCheck : faCopy} aria-hidden="true" />
+        <span className={classes.glyph} aria-hidden="true">
+          <FontAwesomeIcon
+            icon={faCopy}
+            className={state === 'copied' ? classes.glyphHidden : undefined}
+          />
+          <FontAwesomeIcon
+            icon={faCheck}
+            className={state === 'copied' ? undefined : classes.glyphHidden}
+          />
+        </span>
       </button>
       <span className="visually-hidden" role="status" aria-live="polite">
         {status}
