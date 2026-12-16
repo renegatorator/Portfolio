@@ -120,6 +120,7 @@ const StickyHeader = () => {
 
   const navigationLinks = [
     { href: Routes.LANDING_PAGE, label: t('nav.about') },
+    { href: Routes.SERVICES, label: t('nav.services') },
     { href: Routes.PROJECTS, label: t('nav.projects') },
     { href: Routes.CONTACT, label: t('nav.contact') },
   ];
@@ -141,7 +142,7 @@ const StickyHeader = () => {
         <div className={classes.headerContent}>
           <div className={classes.brand}>
             <Link href={Routes.LANDING_PAGE} locale={router.locale}>
-              <Logo priority />
+              <Logo />
             </Link>
           </div>
 

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { MouseEvent, ReactNode } from 'react';
 
-import { Route, Routes } from '@/constants/routes';
+import { legalNoticePath, Route, Routes } from '@/constants/routes';
 import { useCookieConsent } from '@/context/CookieConsentContext';
 
 import PageHead from './PageHead/PageHead';
@@ -54,35 +54,51 @@ const PageLayout = ({
       <footer className={classes.footer}>
         <div className={classes.footerInner}>
           <nav className={classes.footerLinks} aria-label={t('footer.links.title')}>
-            <Link
-              href={Routes.PRIVACY}
-              locale={router.locale}
-              className={classes.footerLink}
-              aria-current={route === Routes.PRIVACY ? 'page' : undefined}
-            >
-              {t('footer.links.privacy')}
-            </Link>
-            <span aria-hidden="true" className={classes.footerSeparator}>
-              ·
+            {(
+              [
+                {
+                  href: Routes.SERVICES,
+                  label: t('footer.links.services'),
+                  current: Routes.SERVICES,
+                },
+                {
+                  href: legalNoticePath(router.locale || 'en'),
+                  label: t('footer.links.legalNotice'),
+                  current: Routes.LEGAL_NOTICE,
+                },
+                { href: Routes.PRIVACY, label: t('footer.links.privacy'), current: Routes.PRIVACY },
+                { href: Routes.TERMS, label: t('footer.links.terms'), current: Routes.TERMS },
+                { href: Routes.CONTACT, label: t('footer.links.contact'), current: Routes.CONTACT },
+              ] as const
+            ).map((link, index) => (
+              <span key={link.href} className={classes.footerItem}>
+                {index > 0 && (
+                  <span aria-hidden="true" className={classes.footerSeparator}>
+                    ·
+                  </span>
+                )}
+                <Link
+                  href={link.href}
+                  locale={router.locale}
+                  className={classes.footerLink}
+                  aria-current={route === link.current ? 'page' : undefined}
+                >
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+            <span className={classes.footerItem}>
+              <span aria-hidden="true" className={classes.footerSeparator}>
+                ·
+              </span>
+              <button
+                type="button"
+                className={classes.footerLinkButton}
+                onClick={handleCookiePreferencesClick}
+              >
+                {t('footer.links.cookies')}
+              </button>
             </span>
-            <Link
-              href={Routes.CONTACT}
-              locale={router.locale}
-              className={classes.footerLink}
-              aria-current={route === Routes.CONTACT ? 'page' : undefined}
-            >
-              {t('footer.links.contact')}
-            </Link>
-            <span aria-hidden="true" className={classes.footerSeparator}>
-              ·
-            </span>
-            <button
-              type="button"
-              className={classes.footerLinkButton}
-              onClick={handleCookiePreferencesClick}
-            >
-              {t('footer.links.cookies')}
-            </button>
           </nav>
         </div>
 

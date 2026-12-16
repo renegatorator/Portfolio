@@ -20,8 +20,8 @@ interface ContactFormProps {
 const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) => {
   const { t } = useTranslation();
   const {
+    activate,
     captchaErrorType,
-    captchaReady,
     clearCaptchaError,
     handleScriptError,
     handleScriptLoad,
@@ -49,13 +49,15 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
   return (
     <form
       onSubmit={handleSubmit(onSubmit, onInvalid)}
+      onFocusCapture={activate}
+      onChange={activate}
       className={classNames(classes.container, className, { [classes.fullWidth]: fullWidth })}
       noValidate
     >
       {siteKey && (
         <Script
           src={`https://www.google.com/recaptcha/api.js?render=${siteKey}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           onLoad={handleScriptLoad}
           onReady={handleScriptLoad}
           onError={handleScriptError}
@@ -167,7 +169,7 @@ const ContactForm = ({ title, fullWidth = false, className }: ContactFormProps) 
           variant="contained"
           color="primary"
           className={classes.submit}
-          disabled={isSubmitting || !siteKey || !captchaReady}
+          disabled={isSubmitting}
         >
           {isSubmitting ? t('contact.sending') : t('contact.send')}
         </Button>

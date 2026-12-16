@@ -43,9 +43,7 @@
   }
 }
 
-// Pure-CSS entrance — plays immediately without a JS gate so the image is
-// never invisible. animation-fill-mode: both starts the element translated
-// before the animation begins (but never at opacity 0).
+// Pure-CSS entrance. It never uses opacity 0, so the photograph stays visible.
 @keyframes slideInLeft {
   from {
     transform: translateX(-28px);

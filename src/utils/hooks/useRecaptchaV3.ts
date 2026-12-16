@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
 import { RecaptchaAction } from '@/constants/recaptcha';
@@ -20,38 +20,65 @@ declare global {
   }
 }
 
+const waitForGreCaptcha = async (timeoutMs = 8000): Promise<boolean> => {
+  const started = Date.now();
+
+  while (Date.now() - started < timeoutMs) {
+    if (window.grecaptcha) {
+      return true;
+    }
+    await new Promise((resolve) => {
+      window.setTimeout(resolve, 100);
+    });
+  }
+
+  return Boolean(window.grecaptcha);
+};
+
 export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
   const [captchaErrorType, setCaptchaErrorType] = useState<CaptchaErrorType>(null);
   const [siteKey, setSiteKey] = useState<string | null>(null);
   const [captchaReady, setCaptchaReady] = useState(false);
+  const siteKeyRequest = useRef<Promise<string | null> | null>(null);
 
-  useEffect(() => {
-    const fetchSiteKey = async () => {
-      try {
-        const response = await fetch(ApiRoutes.RECAPTCHA_SITE_KEY);
-        if (!response.ok) {
-          throw new Error('Failed to load reCAPTCHA site key');
-        }
+  const loadSiteKey = (): Promise<string | null> => {
+    if (!siteKeyRequest.current) {
+      siteKeyRequest.current = (async () => {
+        try {
+          const response = await fetch(ApiRoutes.RECAPTCHA_SITE_KEY);
+          if (!response.ok) {
+            throw new Error('Failed to load reCAPTCHA site key');
+          }
 
-        const data = await parseJsonResponse<SiteKeyResponse>(response);
-        if (!data?.siteKey) {
-          throw new Error('Missing reCAPTCHA site key');
-        }
-        setSiteKey(data.siteKey);
-        if (window.grecaptcha) {
-          setCaptchaReady(true);
+          const data = await parseJsonResponse<SiteKeyResponse>(response);
+          if (!data?.siteKey) {
+            throw new Error('Missing reCAPTCHA site key');
+          }
+
+          setSiteKey(data.siteKey);
+          if (window.grecaptcha) {
+            setCaptchaReady(true);
+          }
           setCaptchaErrorType(null);
+          return data.siteKey;
+        } catch {
+          siteKeyRequest.current = null;
+          setCaptchaErrorType('load');
+          return null;
         }
-      } catch {
-        setCaptchaErrorType('load');
-      }
-    };
+      })();
+    }
 
-    void fetchSiteKey();
-  }, []);
+    return siteKeyRequest.current;
+  };
+
+  const activate = () => {
+    void loadSiteKey();
+  };
 
   const handleScriptLoad = () => {
     setCaptchaReady(true);
+    setCaptchaErrorType(null);
   };
 
   const handleScriptError = () => {
@@ -64,7 +91,14 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
   };
 
   const getCaptchaToken = async (): Promise<string | null> => {
-    if (!siteKey || !captchaReady || !window.grecaptcha) {
+    const key = await loadSiteKey();
+    if (!key) {
+      setCaptchaErrorType('load');
+      return null;
+    }
+
+    const ready = await waitForGreCaptcha();
+    if (!ready || !window.grecaptcha) {
       setCaptchaErrorType('load');
       return null;
     }
@@ -74,7 +108,7 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
         window.grecaptcha?.ready(resolve);
       });
 
-      const token = await window.grecaptcha.execute(siteKey, { action });
+      const token = await window.grecaptcha.execute(key, { action });
       if (!token) {
         setCaptchaErrorType('verify');
         return null;
@@ -89,6 +123,7 @@ export const useRecaptchaV3 = ({ action }: UseRecaptchaV3Options) => {
   };
 
   return {
+    activate,
     captchaErrorType,
     captchaReady,
     siteKey,

@@ -7,7 +7,8 @@
     "support": "I help international product teams deliver scalable, maintainable software through frontend architecture, technical ownership, and modern engineering practices.",
     "cta": {
       "contact": "Get in touch",
-      "projects": "View selected work"
+      "projects": "View selected work",
+      "services": "View services"
     },
     "stack": "React / Next.js / TypeScript",
     "portraitAlt": "Portrait of Rene Krajnc",
@@ -25,7 +26,8 @@
     "skip": "Skip to main content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "services": "Services"
   },
   "theme": {
     "switchToLight": "Light theme",
@@ -124,13 +126,22 @@
           }
         ],
         "stats": {
-          "languages": { "value": "Multilingual", "label": "3 Languages — EN · DE · SL" },
-          "rbac": { "value": "Three-tier RBAC", "label": "User · Admin · Super Admin" },
+          "languages": {
+            "value": "Multilingual",
+            "label": "3 Languages — EN · DE · SL"
+          },
+          "rbac": {
+            "value": "Three-tier RBAC",
+            "label": "User · Admin · Super Admin"
+          },
           "defenseInDepth": {
             "value": "Defense in Depth",
             "label": "RLS at the DB + Server Action checks"
           },
-          "e2e": { "value": "End-to-end Tested", "label": "Playwright covers the critical paths" }
+          "e2e": {
+            "value": "End-to-end Tested",
+            "label": "Playwright covers the critical paths"
+          }
         },
         "decisions": {
           "rlsAtDb": {
@@ -228,7 +239,8 @@
     "seo": {
       "title": "Projects | Rene Krajnc",
       "description": "Selected work from senior frontend engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
-    }
+    },
+    "servicesLine": "Need this kind of work on your site? <servicesLink>See services</servicesLink>"
   },
   "contact": {
     "title": "Contact",
@@ -288,11 +300,11 @@
     "sections": {
       "intro": {
         "title": "Introduction",
-        "body": "This Privacy Policy explains how personal data is processed when you visit <strong>renekrajnc.com</strong> (the \"Site\"). The Site is a personal portfolio operated by an individual based in the European Union. We respect your privacy and only process the personal data that is strictly necessary to operate the Site, respond to your enquiries, and keep the Site secure. By using the Site you acknowledge that you have read this Policy. If you do not agree with it, please do not use the Site."
+        "body": "This Privacy Policy explains how personal data is processed when you visit <strong>renekrajnc.com</strong> (the \"Site\"). The Site is a personal portfolio operated by Rene Krajnc s.p., based in Maribor, Slovenia. We respect your privacy and only process the personal data that is strictly necessary to operate the Site, respond to your enquiries, and keep the Site secure. By using the Site you acknowledge that you have read this Policy. If you do not agree with it, please do not use the Site."
       },
       "controller": {
         "title": "Who is responsible (Data Controller)",
-        "body": "The data controller responsible for your personal data under the GDPR is <strong>Rene Krajnc</strong>, based in <strong>Maribor, Slovenia</strong>. For any privacy-related question, request, or complaint you can contact us at <mailLink>info@renekrajnc.com</mailLink>. We will respond to verified requests without undue delay and at the latest within 30 days, in line with Article 12(3) GDPR."
+        "body": "The data controller responsible for your personal data under the GDPR is <strong>Rene Krajnc s.p.</strong>, based in <strong>Maribor, Slovenia</strong>. See the <legalNoticeLink>legal notice</legalNoticeLink>. For any privacy-related question, request, or complaint you can contact us at <mailLink>info@renekrajnc.com</mailLink>. We will respond to verified requests without undue delay and at the latest within 30 days, in line with Article 12(3) GDPR."
       },
       "data-we-collect": {
         "title": "Personal data we collect",
@@ -321,7 +333,7 @@
         "body": "The Site stores your theme and the cookie-notice record in localStorage. We do not use advertising cookies, cross-site tracking, or behavioral profiling.",
         "bullets": [
           "Strictly necessary: a 'theme' value stored in your browser's localStorage so the Site remembers your light/dark choice. No consent is required for this because it is strictly necessary to deliver the service you requested.",
-          "Security (always active): Google reCAPTCHA v3 loads on the contact page whether or not you have acknowledged the cookie notice. The notice does not turn that script on or off.",
+          "Security: Google reCAPTCHA v3 loads when you focus or type in the contact form, whether or not you have acknowledged the cookie notice. The notice does not turn that script on or off.",
           "Notice record: a small 'cookie-consent-v1' entry is stored in your browser's localStorage when you acknowledge the cookie notice. The 'Cookie preferences' link in the footer opens that notice again. The notice does not load or block scripts."
         ]
       },
@@ -330,7 +342,7 @@
         "body": "We never sell personal data. We only share it with a small set of trusted service providers acting as data processors on our behalf, each bound by an appropriate data processing agreement:",
         "bullets": [
           "Resend (Resend, Inc., USA) — delivers the contact-form inquiry to the site owner and the confirmation email to the address you submitted. The confirmation uses fixed text and does not include your name or your message. See <resendLink>Resend's privacy policy</resendLink>.",
-          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — bot and abuse protection on the contact form, always active. See <googleLink>Google's privacy policy</googleLink>.",
+          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — bot and abuse protection when you use the contact form. See <googleLink>Google's privacy policy</googleLink>.",
           "Vercel (Vercel Inc., USA) — hosting, content delivery, and server logging. See <vercelLink>Vercel's privacy policy</vercelLink>."
         ]
       },
@@ -394,7 +406,7 @@
   "cookies": {
     "banner": {
       "title": "We value your privacy",
-      "body": "This site uses strictly necessary cookies to remember your preferences. Google reCAPTCHA is always active on the contact page to protect against spam. Read the <privacyLink>Privacy Policy</privacyLink> for details.",
+      "body": "This site uses strictly necessary cookies to remember your preferences. Google reCAPTCHA loads when you use the contact form, to protect against spam. Read the <privacyLink>Privacy Policy</privacyLink> for details.",
       "accept": "Got it",
       "ariaLabel": "Cookie consent"
     }
@@ -405,7 +417,10 @@
       "title": "Legal",
       "privacy": "Privacy Policy",
       "contact": "Contact",
-      "cookies": "Cookie preferences"
+      "cookies": "Cookie preferences",
+      "services": "Services",
+      "legalNotice": "Legal notice",
+      "terms": "Terms"
     }
   },
   "notFound": {
@@ -477,6 +492,204 @@
           "Integrated APIs and developed reusable UI components within a DotNetNuke CMS",
           "Collaborated in an international agile team delivering cross-border logistics solutions"
         ]
+      }
+    }
+  },
+  "services": {
+    "seo": {
+      "title": "Accessibility & Web Performance Audits | Rene Krajnc",
+      "description": "Fixed-price WCAG 2.2 accessibility audits, Core Web Vitals audits and Next.js upgrade plans. Senior frontend engineer. Health check from €390 / $450."
+    },
+    "h1": "Accessibility, performance and Next.js work. Fixed scope, fixed price.",
+    "keywords": ["Accessibility", "Performance", "Next.js", "Fixed price"],
+    "intro": "I'm Rene Krajnc, a senior frontend engineer with 7+ years in React, Next.js and TypeScript. I audit your site, tell you what to fix first, and, if you want, fix it in your repository through pull requests. Prices are fixed per package and the scope is written down before you pay.",
+    "priceNote": "Euro prices are the list prices. Dollar prices are shown for clients outside the euro area and can be invoiced in USD by agreement.",
+    "book": "Book a Frontend Health Check",
+    "seePackages": "See the packages",
+    "health": {
+      "title": "Start here: Frontend Health Check",
+      "price": "€390 / $450 · introductory price €290 / $350 for the first five clients · delivered in 5 business days",
+      "body": "One URL plus one key flow, such as checkout or sign-up. You get an accessibility spot check (keyboard, screen-reader sample, automated scan), a Core Web Vitals review and a quick look at the React or Next.js structure. The result is a prioritized list of the top 10 issues with effort estimates, plus a 30-minute call or recorded walkthrough. If you order a package within 30 days, the full fee is credited against it.",
+      "provides": "You provide: the URL and, if needed, a test account. No production admin access."
+    },
+    "leadTitle": "Lead offers",
+    "leads": [
+      {
+        "name": "Accessibility Audit and Fix Plan",
+        "price": "€1,490 / $1,690 · 10 business days",
+        "body": "A WCAG 2.2 AA review of up to 10 templates or one key flow, mapped to EN 301 549. I test with keyboard and screen reader, not only with automated scanners. You get a ticket for every issue with a recommended fix, plus one retest within 60 days. This is a technical review, not a legal conformity statement, certification or signed VPAT.",
+        "provides": "You provide: a staging or test URL, the template list and test data."
+      },
+      {
+        "name": "Core Web Vitals Audit",
+        "price": "€690 / $790 · 7 business days",
+        "body": "A diagnosis of LCP, INP and CLS using field data where available. You get the top 10 fixes with expected impact, a review of rendering, images and scripts, and technical SEO basics (metadata, sitemap, indexability).",
+        "provides": "You provide: the URL and read access to Search Console or analytics if you have it."
+      },
+      {
+        "name": "Next.js Upgrade Assessment",
+        "price": "€790 / $890 · 7 business days",
+        "body": "A route inventory, the upgrade path to Next.js 16, an incremental App Router plan, a risk list and a fixed quote for the migration. Migrations are quoted separately, typically from €3,900 / {{nextMigrationFrom}} for 10–15 routes. Next.js still supports the Pages Router, so this is a planning decision, not an emergency.",
+        "provides": "You provide: read access to a repository branch."
+      }
+    ],
+    "ongoingTitle": "Fixing and ongoing work",
+    "ongoing": [
+      {
+        "name": "Fix Sprint",
+        "price": "€1,440 / $1,680",
+        "body": "16 hours of fixes from any audit, delivered as pull requests in your repository with one review round. Scheduled within 2 weeks."
+      },
+      {
+        "name": "Frontend Care retainer",
+        "price": "€1,080 / $1,260 a month",
+        "body": "12 hours a month with one active task at a time, acknowledgement within 2 business days and no rollover. A 24-hour tier costs €1,980 / $2,300. Monthly cancellation. Care includes a monthly accessibility and Core Web Vitals regression check in the 24-hour tier."
+      }
+    ],
+    "bundles": "Bundles: Accessibility Audit plus Fix Sprint €2,690 / {{accessibilityBundle}}. Core Web Vitals Audit plus Fix Sprint €1,990 / {{coreWebVitalsBundle}}.",
+    "addonsTitle": "Add-ons",
+    "addons": [
+      "Localization setup (next-intl, locale routing, hreflang) for up to 2 locales and 10 pages: €990 / $1,150",
+      "Refactoring blocks: €90 / $105 per hour",
+      "Technical SEO review: €490 / $560"
+    ],
+    "processTitle": "How it works",
+    "process": [
+      {
+        "title": "Tell me about your site.",
+        "body": "Send the URL and what worries you. I reply within 2 business days."
+      },
+      {
+        "title": "Health check or audit.",
+        "body": "Fixed price, paid upfront for the health check and 50% upfront for packages. You get a written report."
+      },
+      {
+        "title": "Fix plan and quote.",
+        "body": "Every finding gets a priority and an effort estimate, so you can decide what to fix."
+      },
+      {
+        "title": "Fixes in your repository.",
+        "body": "Pull requests on a branch, reviewed by your team. I never deploy to production."
+      },
+      {
+        "title": "Retest and handover.",
+        "body": "I retest the fixed items and hand over notes."
+      }
+    ],
+    "proofTitle": "Proof",
+    "proofYears": "7+ years building React, Next.js and TypeScript products for international teams, including B2B and public-transport ticketing apps (see the <homeLink>work experience</homeLink> on the home page).",
+    "proofNoLogos": "No client logos or testimonials are shown until a client has agreed in writing.",
+    "faqTitle": "FAQ",
+    "faq": [
+      {
+        "question": "Do you use AI on my code?",
+        "answer": "By default yes. I use AI coding assistants for analysis and drafts, with settings that do not retain your code or train models on it. A human (me) reviews and owns every change. If your policy forbids AI on your code, choose the AI-off option: no AI tools touch your code. The hourly rate stays the same, fixed-price packages carry a 15% surcharge and take longer. You can also name the tools I may use. No client code goes into public prompts or examples."
+      },
+      {
+        "question": "What access do you need?",
+        "answer": "For audits: a public URL or a staging or test URL, and a test account if there is a login. For fixes: a branch in your repository and a reviewer on your side. I do not need, and will not ask for, production admin access, secrets or customer data."
+      },
+      {
+        "question": "Do you deploy to production or work on call?",
+        "answer": "No. Fixes arrive as pull requests, and your team deploys. I do not offer on-call, same-day or urgent work."
+      },
+      {
+        "question": "What is not included?",
+        "answer": "Hosting, backend or infrastructure ownership, security testing, legal advice and any work outside frontend, UI and accessibility. Fixed-price scopes are written into the proposal. Extra work is quoted separately instead of added silently."
+      },
+      {
+        "question": "Can you certify that my site is accessible or EAA/BFSG compliant?",
+        "answer": "No. I deliver a technical review and fixes against WCAG 2.2 AA. I do not issue certificates, conformity statements or signed VPATs, and this is not legal advice. Whether the European Accessibility Act applies to you depends on your business, for example, microenterprises that provide services are exempt. Ask a lawyer if you need a legal opinion."
+      },
+      {
+        "question": "What time zone do you work in?",
+        "answer": "Central European Time. Work is delivered asynchronously, with written reports and recorded walkthroughs. I offer two call windows a week, usually late afternoon or evening CET, which fits US East Coast mornings and afternoons. I do not promise same-day replies."
+      },
+      {
+        "question": "How are prices and VAT handled?",
+        "answer": "Prices are net. Businesses in Slovenia pay 22% VAT. Businesses in other EU countries with a valid VAT ID pay no VAT under the reverse-charge rule, and clients outside the EU are generally invoiced without Slovenian VAT. Euro prices are the list prices. Dollar prices are shown for clients outside the euro area and can be invoiced in USD by agreement."
+      },
+      {
+        "question": "How do I pay?",
+        "answer": "The Health Check is paid upfront. Packages are 50% upfront and 50% on delivery. Retainers are paid monthly in advance. Invoices are due in 14 days. My liability is capped at the fees paid, and IP passes to you on full payment. Full terms: <termsLink>terms</termsLink>."
+      },
+      {
+        "question": "Who are you, legally?",
+        "answer": "Rene Krajnc s.p., Maribor, Slovenia. <legalLink>Legal notice</legalLink>."
+      }
+    ],
+    "ctaTitle": "Send me your URL.",
+    "ctaBody": "Tell me which page and which problem worries you, and I'll reply within 2 business days with next steps.",
+    "ctaWrite": "Write to me",
+    "ctaOrEmail": "or email",
+    "schema": {
+      "healthCheck": "Frontend Health Check",
+      "accessibilityAudit": "Accessibility Audit and Fix Plan",
+      "coreWebVitalsAudit": "Core Web Vitals Audit",
+      "nextJsAssessment": "Next.js Upgrade Assessment",
+      "fixSprint": "Fix Sprint",
+      "careMonthly": "Frontend Care retainer",
+      "accessibilityBundle": "Accessibility Audit plus Fix Sprint",
+      "coreWebVitalsBundle": "Core Web Vitals Audit plus Fix Sprint"
+    }
+  },
+  "legalNotice": {
+    "seo": {
+      "title": "Legal notice | Rene Krajnc",
+      "description": "Legal notice for renekrajnc.com. Rene Krajnc s.p., Maribor, Slovenia."
+    },
+    "title": "Legal notice",
+    "intro": "Rene Krajnc s.p. operates this site from Maribor, Slovenia.",
+    "businessLabel": "Business",
+    "placeLabel": "Place",
+    "place": "Maribor, Slovenia",
+    "emailLabel": "Email",
+    "responsibleLabel": "Responsible person",
+    "odr": "The European Commission discontinued the EU Online Dispute Resolution platform on 20 July 2025. This site does not publish an ODR link."
+  },
+  "terms": {
+    "seo": {
+      "title": "Terms | Rene Krajnc",
+      "description": "Terms for fixed-price frontend audits and fixes from Rene Krajnc s.p. in Maribor, Slovenia."
+    },
+    "title": "Terms",
+    "lead": "These terms apply to fixed-price frontend work agreed in writing.",
+    "sections": {
+      "scope": {
+        "title": "Fixed package scope",
+        "body": "A fixed-price package covers only the scope written down before you pay. Work outside that written scope is not part of the package."
+      },
+      "extraWork": {
+        "title": "Extra work",
+        "body": "Extra work is €90 per hour and starts only after you approve it in writing."
+      },
+      "vat": {
+        "title": "Prices and VAT",
+        "body": "Prices exclude VAT. Businesses in Slovenia pay 22% VAT. Businesses in other EU countries with a valid VAT ID pay no Slovenian VAT under the reverse-charge rule. Clients outside the EU are generally invoiced without Slovenian VAT."
+      },
+      "ai": {
+        "title": "AI-assisted work",
+        "body": "AI coding assistants are used by default for analysis and drafts, with settings that do not retain your code or train models on it. A human reviews and owns every change. If your policy forbids AI on your code, choose the AI-off option: no AI tools touch your code. The hourly rate stays the same. Fixed-price packages carry a 15% surcharge and take longer. You can name the tools that may be used. No client code goes into public prompts or examples."
+      },
+      "access": {
+        "title": "Access",
+        "body": "Audits need a public URL or a staging or test URL, and a test account if there is a login. Fixes need a branch in your repository and a reviewer on your side. I do not take production admin access, secrets, or customer data."
+      },
+      "limits": {
+        "title": "Production and on-call",
+        "body": "Fixes arrive as pull requests, and your team deploys. I do not deploy to production. I do not offer on-call, same-day, or urgent work."
+      },
+      "audits": {
+        "title": "Audits",
+        "body": "An audit is a technical review and, where agreed, fixes against WCAG 2.2 AA. It is not a certification, a conformity statement, a signed VPAT, or legal advice."
+      },
+      "liability": {
+        "title": "Liability",
+        "body": "Liability is capped at the fee paid for the work."
+      },
+      "law": {
+        "title": "Governing law",
+        "body": "Slovenian law applies."
       }
     }
   }

@@ -7,7 +7,8 @@
     "support": "Ich helfe internationalen Produktteams, skalierbare und wartbare Software zu liefern, durch Frontend-Architektur, technische Verantwortung und moderne Engineering-Praxis.",
     "cta": {
       "contact": "Kontakt aufnehmen",
-      "projects": "Ausgewählte Arbeiten ansehen"
+      "projects": "Ausgewählte Arbeiten ansehen",
+      "services": "Leistungen ansehen"
     },
     "stack": "React / Next.js / TypeScript",
     "portraitAlt": "Porträt von Rene Krajnc",
@@ -25,7 +26,8 @@
     "skip": "Zum Hauptinhalt springen",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "menu": "Menü"
+    "menu": "Menü",
+    "services": "Leistungen"
   },
   "theme": {
     "switchToLight": "Helles Thema",
@@ -124,13 +126,22 @@
           }
         ],
         "stats": {
-          "languages": { "value": "Mehrsprachig", "label": "3 Sprachen — EN · DE · SL" },
-          "rbac": { "value": "Dreistufiges RBAC", "label": "Benutzer · Admin · Super-Admin" },
+          "languages": {
+            "value": "Mehrsprachig",
+            "label": "3 Sprachen — EN · DE · SL"
+          },
+          "rbac": {
+            "value": "Dreistufiges RBAC",
+            "label": "Benutzer · Admin · Super-Admin"
+          },
           "defenseInDepth": {
             "value": "Verteidigung in der Tiefe",
             "label": "RLS in der DB + Server-Action-Prüfungen"
           },
-          "e2e": { "value": "End-to-End getestet", "label": "Playwright deckt kritische Pfade ab" }
+          "e2e": {
+            "value": "End-to-End getestet",
+            "label": "Playwright deckt kritische Pfade ab"
+          }
         },
         "decisions": {
           "rlsAtDb": {
@@ -228,7 +239,8 @@
     "seo": {
       "title": "Projekte | Rene Krajnc",
       "description": "Ausgewählte Arbeiten aus der Senior-Frontend-Entwicklung und unabhängigen Beratung. Internationale Zusammenarbeit mit React, Next.js und TypeScript."
-    }
+    },
+    "servicesLine": "Brauchen Sie diese Art von Arbeit auf Ihrer Website? <servicesLink>Leistungen ansehen</servicesLink>"
   },
   "contact": {
     "title": "Kontakt",
@@ -288,11 +300,11 @@
     "sections": {
       "intro": {
         "title": "Einleitung",
-        "body": "Diese Datenschutzerklärung beschreibt, wie personenbezogene Daten verarbeitet werden, wenn Sie <strong>renekrajnc.com</strong> (die »Website«) besuchen. Die Website ist ein persönliches Portfolio, das von einer natürlichen Person mit Sitz in der Europäischen Union betrieben wird. Wir respektieren Ihre Privatsphäre und verarbeiten nur diejenigen personenbezogenen Daten, die für den Betrieb der Website, die Beantwortung Ihrer Anfragen und die Aufrechterhaltung der Sicherheit unbedingt erforderlich sind. Mit der Nutzung der Website bestätigen Sie, dass Sie diese Erklärung gelesen haben. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht."
+        "body": "Diese Datenschutzerklärung beschreibt, wie personenbezogene Daten verarbeitet werden, wenn Sie <strong>renekrajnc.com</strong> (die »Website«) besuchen. Die Website ist ein persönliches Portfolio von Rene Krajnc s.p. mit Sitz in Maribor, Slowenien. Wir respektieren Ihre Privatsphäre und verarbeiten nur diejenigen personenbezogenen Daten, die für den Betrieb der Website, die Beantwortung Ihrer Anfragen und die Aufrechterhaltung der Sicherheit unbedingt erforderlich sind. Mit der Nutzung der Website bestätigen Sie, dass Sie diese Erklärung gelesen haben. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht."
       },
       "controller": {
         "title": "Verantwortlicher",
-        "body": "Verantwortlicher im Sinne der DSGVO ist <strong>Rene Krajnc</strong> mit Sitz in <strong>Maribor, Slowenien</strong>. Für datenschutzbezogene Fragen, Anliegen oder Beschwerden erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink>. Bestätigte Anfragen beantworten wir unverzüglich, spätestens innerhalb von 30 Tagen, gemäß Art. 12 Abs. 3 DSGVO."
+        "body": "Verantwortlicher im Sinne der DSGVO ist <strong>Rene Krajnc s.p.</strong> mit Sitz in <strong>Maribor, Slowenien</strong>. Angaben zum Unternehmen stehen im <legalNoticeLink>Impressum</legalNoticeLink>. Für datenschutzbezogene Fragen, Anliegen oder Beschwerden erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink>. Bestätigte Anfragen beantworten wir unverzüglich, spätestens innerhalb von 30 Tagen, gemäß Art. 12 Abs. 3 DSGVO."
       },
       "data-we-collect": {
         "title": "Welche personenbezogenen Daten wir erheben",
@@ -321,7 +333,7 @@
         "body": "Die Website speichert Ihr Theme und den Vermerk zum Cookie-Hinweis im localStorage. Wir setzen weder Werbe-Cookies noch seitenübergreifendes Tracking oder Verhaltensprofiling ein.",
         "bullets": [
           "Unbedingt erforderlich: ein »theme«-Wert im localStorage Ihres Browsers, damit die Website Ihre hell/dunkel-Auswahl behält. Eine Einwilligung ist hierfür nicht erforderlich, da dies unbedingt notwendig ist, um den von Ihnen angeforderten Dienst bereitzustellen.",
-          "Sicherheit (immer aktiv): Google reCAPTCHA v3 wird auf der Kontaktseite geladen, unabhängig davon, ob Sie den Cookie-Hinweis bestätigt haben. Der Hinweis schaltet dieses Laden weder ein noch aus.",
+          "Sicherheit: Google reCAPTCHA v3 wird geladen, wenn Sie das Kontaktformular fokussieren oder darin tippen, unabhängig davon, ob Sie den Cookie-Hinweis bestätigt haben. Der Hinweis schaltet dieses Laden weder ein noch aus.",
           "Hinweisvermerk: ein kleiner Eintrag »cookie-consent-v1« im localStorage Ihres Browsers hält fest, dass Sie den Cookie-Hinweis bestätigt haben. Der Link »Cookie-Einstellungen« im Footer öffnet diesen Hinweis erneut. Der Hinweis lädt und blockiert keine Skripte."
         ]
       },
@@ -330,7 +342,7 @@
         "body": "Wir verkaufen personenbezogene Daten nicht. Wir geben sie ausschließlich an eine kleine Zahl vertrauenswürdiger Dienstleister weiter, die als Auftragsverarbeiter in unserem Auftrag tätig sind und jeweils durch einen Auftragsverarbeitungsvertrag gebunden sind:",
         "bullets": [
           "Resend (Resend, Inc., USA) — übermittelt die Kontaktformularanfrage an den Betreiber der Website und die Bestätigungs-E-Mail an die von Ihnen angegebene Adresse. Die Bestätigung verwendet einen festen Text und enthält weder Ihren Namen noch Ihre Nachricht. Siehe <resendLink>Datenschutzerklärung von Resend</resendLink>.",
-          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — Schutz vor Bots und Missbrauch im Kontaktformular, stets aktiv. Siehe <googleLink>Datenschutzerklärung von Google</googleLink>.",
+          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — Schutz vor Bots und Missbrauch, sobald Sie das Kontaktformular nutzen. Siehe <googleLink>Datenschutzerklärung von Google</googleLink>.",
           "Vercel (Vercel Inc., USA) — Hosting, Content-Auslieferung und Serverprotokollierung. Siehe <vercelLink>Datenschutzerklärung von Vercel</vercelLink>."
         ]
       },
@@ -394,7 +406,7 @@
   "cookies": {
     "banner": {
       "title": "Ihre Privatsphäre ist uns wichtig",
-      "body": "Diese Website verwendet unbedingt notwendige Cookies zur Speicherung Ihrer Einstellungen. Google reCAPTCHA ist auf der Kontaktseite stets aktiv, um vor Spam zu schützen. Details finden Sie in der <privacyLink>Datenschutzerklärung</privacyLink>.",
+      "body": "Diese Website verwendet unbedingt notwendige Cookies zur Speicherung Ihrer Einstellungen. Google reCAPTCHA wird geladen, wenn Sie das Kontaktformular nutzen, um vor Spam zu schützen. Details finden Sie in der <privacyLink>Datenschutzerklärung</privacyLink>.",
       "accept": "Verstanden",
       "ariaLabel": "Cookie-Zustimmung"
     }
@@ -405,7 +417,10 @@
       "title": "Rechtliches",
       "privacy": "Datenschutzerklärung",
       "contact": "Kontakt",
-      "cookies": "Cookie-Einstellungen"
+      "cookies": "Cookie-Einstellungen",
+      "services": "Leistungen",
+      "legalNotice": "Impressum",
+      "terms": "Bedingungen"
     }
   },
   "notFound": {
@@ -477,6 +492,204 @@
           "APIs integriert und wiederverwendbare UI-Komponenten in einem DotNetNuke-CMS entwickelt",
           "In einem internationalen agilen Team grenzüberschreitende Logistiklösungen geliefert"
         ]
+      }
+    }
+  },
+  "services": {
+    "seo": {
+      "title": "Barrierefreiheit & Performance-Audits | Rene Krajnc",
+      "description": "Festpreis-Audits für Barrierefreiheit (WCAG 2.2), Core Web Vitals und Next.js-Upgrades. Senior Frontend Engineer. Health Check ab 390 € / 450 $."
+    },
+    "h1": "Barrierefreiheit, Performance und Next.js. Fester Umfang, fester Preis.",
+    "keywords": ["Barrierefreiheit", "Performance", "Next.js", "Fester Preis"],
+    "intro": "Ich bin Rene Krajnc, Senior Frontend Engineer mit über 7 Jahren Erfahrung in React, Next.js und TypeScript. Ich prüfe Ihre Website, sage Ihnen, was zuerst zu beheben ist, und setze die Korrekturen auf Wunsch direkt in Ihrem Repository per Pull Request um. Jedes Paket hat einen Festpreis, und der Umfang steht schriftlich fest, bevor Sie zahlen.",
+    "priceNote": "Die Euro-Preise sind die Listenpreise, Dollar-Preise sind für Kunden außerhalb des Euroraums angegeben, die Rechnung kann nach Absprache in USD erfolgen.",
+    "book": "Frontend Health Check buchen",
+    "seePackages": "Pakete ansehen",
+    "health": {
+      "title": "Einstieg: Frontend Health Check",
+      "price": "390 € / 450 $ · Einführungspreis 290 € / 350 $ für die ersten fünf Kunden · Lieferung in 5 Werktagen",
+      "body": "Eine URL und ein wichtiger Ablauf, etwa Checkout oder Registrierung. Sie erhalten eine Stichprobe zur Barrierefreiheit (Tastatur, Screenreader-Stichprobe, automatischer Scan), eine Einschätzung der Core Web Vitals und einen kurzen Blick auf die React- oder Next.js-Struktur. Das Ergebnis ist eine priorisierte Liste der zehn wichtigsten Probleme mit Aufwandsschätzung sowie ein 30-minütiges Gespräch oder ein aufgezeichneter Walkthrough. Bestellen Sie innerhalb von 30 Tagen ein Paket, wird der volle Betrag angerechnet.",
+      "provides": "Von Ihnen benötigt: die URL und gegebenenfalls ein Testkonto. Kein Admin-Zugang zur Produktivumgebung."
+    },
+    "leadTitle": "Die drei Hauptangebote",
+    "leads": [
+      {
+        "name": "Audit Barrierefreiheit mit Maßnahmenplan",
+        "price": "1.490 € / 1.690 $ · 10 Werktage",
+        "body": "Prüfung nach WCAG 2.2 AA für bis zu 10 Templates oder einen zentralen Ablauf, abgeglichen mit EN 301 549. Ich teste mit Tastatur und Screenreader, nicht nur mit automatischen Scannern. Sie erhalten zu jedem Problem ein Ticket mit empfohlener Lösung und einen Nachtest innerhalb von 60 Tagen. Das ist eine technische Prüfung, keine rechtliche Konformitätserklärung, keine Zertifizierung und kein unterzeichnetes VPAT.",
+        "provides": "Von Ihnen benötigt: eine Staging- oder Test-URL, die Template-Liste und Testdaten."
+      },
+      {
+        "name": "Core-Web-Vitals-Audit",
+        "price": "690 € / 790 $ · 7 Werktage",
+        "body": "Analyse von LCP, INP und CLS, wo verfügbar mit Felddaten. Sie erhalten die zehn wichtigsten Maßnahmen mit erwarteter Wirkung, eine Prüfung von Rendering, Bildern und Skripten sowie technische SEO-Grundlagen (Metadaten, Sitemap, Indexierbarkeit).",
+        "provides": "Von Ihnen benötigt: die URL und, falls vorhanden, Lesezugriff auf die Search Console oder Ihre Analyse."
+      },
+      {
+        "name": "Next.js-Upgrade-Assessment",
+        "price": "790 € / 890 $ · 7 Werktage",
+        "body": "Routeninventar, Upgrade-Pfad auf Next.js 16, schrittweiser Plan für den App Router, Risikoliste und ein Festpreisangebot für die Migration. Migrationen werden separat angeboten, in der Regel ab 3.900 € / {{nextMigrationFrom}} für 10 bis 15 Routen. Next.js unterstützt den Pages Router weiterhin, es geht also um eine Planungsentscheidung, nicht um einen Notfall.",
+        "provides": "Von Ihnen benötigt: Lesezugriff auf einen Branch Ihres Repositorys."
+      }
+    ],
+    "ongoingTitle": "Umsetzung und laufende Betreuung",
+    "ongoing": [
+      {
+        "name": "Fix Sprint",
+        "price": "1.440 € / 1.680 $",
+        "body": "16 Stunden Korrekturen aus einem beliebigen Audit, geliefert als Pull Requests in Ihrem Repository mit einer Review-Runde. Einplanung innerhalb von 2 Wochen."
+      },
+      {
+        "name": "Frontend-Care-Retainer",
+        "price": "1.080 € / 1.260 $ pro Monat",
+        "body": "12 Stunden im Monat, jeweils eine aktive Aufgabe, Rückmeldung innerhalb von 2 Werktagen, keine Übertragung nicht genutzter Stunden. Die Variante mit 24 Stunden kostet 1.980 € / 2.300 $ und enthält einen monatlichen Regressions-Check für Barrierefreiheit und Core Web Vitals. Monatlich kündbar."
+      }
+    ],
+    "bundles": "Bundles: Audit Barrierefreiheit plus Fix Sprint 2.690 € / {{accessibilityBundle}}. Core-Web-Vitals-Audit plus Fix Sprint 1.990 € / {{coreWebVitalsBundle}}.",
+    "addonsTitle": "Zusatzleistungen",
+    "addons": [
+      "Mehrsprachigkeit einrichten (next-intl, Locale-Routing, hreflang) für bis zu 2 Sprachen und 10 Seiten: 990 € / 1.150 $",
+      "Refactoring-Blöcke: 90 € / 105 $ pro Stunde",
+      "Technischer SEO-Check: 490 € / 560 $"
+    ],
+    "processTitle": "So läuft es ab",
+    "process": [
+      {
+        "title": "Beschreiben Sie Ihre Website.",
+        "body": "Schicken Sie mir die URL und Ihre Sorge. Ich antworte innerhalb von 2 Werktagen."
+      },
+      {
+        "title": "Health Check oder Audit.",
+        "body": "Festpreis, der Health Check wird vorab bezahlt, bei Paketen die Hälfte vorab. Sie erhalten einen schriftlichen Bericht."
+      },
+      {
+        "title": "Maßnahmenplan und Angebot.",
+        "body": "Jeder Befund erhält eine Priorität und eine Aufwandsschätzung, damit Sie entscheiden können, was Sie beheben lassen."
+      },
+      {
+        "title": "Korrekturen in Ihrem Repository.",
+        "body": "Pull Requests auf einem Branch, geprüft von Ihrem Team. Ich deploye nie in die Produktion."
+      },
+      {
+        "title": "Nachtest und Übergabe.",
+        "body": "Ich teste die behobenen Punkte erneut und übergebe meine Notizen."
+      }
+    ],
+    "proofTitle": "Referenzen",
+    "proofYears": "Über 7 Jahre Erfahrung mit React, Next.js und TypeScript für internationale Teams, darunter B2B-Produkte und Ticketing-Apps im öffentlichen Nahverkehr (siehe <homeLink>Berufserfahrung</homeLink> auf der Startseite).",
+    "proofNoLogos": "Kundenlogos und Empfehlungen zeige ich erst, wenn ein Kunde schriftlich zugestimmt hat.",
+    "faqTitle": "Häufige Fragen",
+    "faq": [
+      {
+        "question": "Setzen Sie KI bei meinem Code ein?",
+        "answer": "Standardmäßig ja. Ich nutze KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, wählen Sie die Option „ohne KI“: Dann kommt kein KI-Werkzeug mit Ihrem Code in Berührung. Der Stundensatz bleibt gleich, bei Festpreispaketen gilt ein Aufschlag von 15 % und eine längere Lieferzeit. Sie können auch festlegen, welche Werkzeuge ich nutzen darf. Ihr Code gelangt nie in öffentliche Prompts oder Beispiele."
+      },
+      {
+        "question": "Welchen Zugang brauchen Sie?",
+        "answer": "Für Audits: eine öffentliche oder eine Staging-/Test-URL und bei Login ein Testkonto. Für Korrekturen: einen Branch in Ihrem Repository und eine Person für das Review. Ich brauche keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten und frage auch nicht danach."
+      },
+      {
+        "question": "Deployen Sie in die Produktion oder gibt es Bereitschaft?",
+        "answer": "Nein. Korrekturen kommen als Pull Request, Ihr Team deployt. Ich biete weder Bereitschaftsdienst noch Same-Day- oder Notfalleinsätze an."
+      },
+      {
+        "question": "Was ist nicht enthalten?",
+        "answer": "Hosting, Backend- oder Infrastrukturverantwortung, Sicherheitstests, Rechtsberatung und alles außerhalb von Frontend, UI und Barrierefreiheit. Der Festpreisumfang steht im Angebot. Zusätzliche Arbeit wird separat angeboten und nicht stillschweigend ergänzt."
+      },
+      {
+        "question": "Können Sie bestätigen, dass meine Website barrierefrei bzw. BFSG-konform ist?",
+        "answer": "Nein. Ich liefere eine technische Prüfung und Korrekturen nach WCAG 2.2 AA. Ich stelle keine Zertifikate, Konformitätserklärungen oder unterzeichneten VPATs aus, und es handelt sich nicht um Rechtsberatung. Ob das Barrierefreiheitsstärkungsgesetz (BFSG) bzw. der European Accessibility Act für Sie gilt, hängt von Ihrem Unternehmen ab. So sind etwa Kleinstunternehmen, die Dienstleistungen erbringen, ausgenommen. Für eine rechtliche Einschätzung wenden Sie sich bitte an eine Anwältin oder einen Anwalt."
+      },
+      {
+        "question": "In welcher Zeitzone arbeiten Sie?",
+        "answer": "In Mitteleuropäischer Zeit (MEZ). Die Arbeit erfolgt asynchron mit schriftlichen Berichten und aufgezeichneten Walkthroughs. Ich biete zwei Gesprächszeitfenster pro Woche an, meist am späten Nachmittag oder Abend. Eine Antwort am selben Tag kann ich nicht zusagen."
+      },
+      {
+        "question": "Wie funktionieren Preise und Umsatzsteuer?",
+        "answer": "Alle Preise sind Nettopreise. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Für Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. fällt nach dem Reverse-Charge-Verfahren keine slowenische Umsatzsteuer an. Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet. Die Euro-Preise sind die Listenpreise, Dollar-Preise sind für Kunden außerhalb des Euroraums angegeben, die Rechnung kann nach Absprache in USD erfolgen."
+      },
+      {
+        "question": "Wie sind die Zahlungsbedingungen?",
+        "answer": "Der Health Check wird vorab bezahlt. Pakete werden zu 50 % vorab und zu 50 % bei Lieferung bezahlt. Retainer werden monatlich im Voraus bezahlt. Rechnungen sind innerhalb von 14 Tagen fällig. Meine Haftung ist auf die gezahlten Honorare begrenzt, die Nutzungsrechte gehen mit vollständiger Zahlung auf Sie über. Vollständige Bedingungen: <termsLink>Bedingungen</termsLink>."
+      },
+      {
+        "question": "Wer ist Ihr Vertragspartner?",
+        "answer": "Rene Krajnc s.p., Maribor, Slowenien. <legalLink>Impressum</legalLink>."
+      }
+    ],
+    "ctaTitle": "Senden Sie mir Ihre URL.",
+    "ctaBody": "Nennen Sie die Seite und das Problem, das Ihnen Sorgen macht. Ich melde mich innerhalb von 2 Werktagen mit den nächsten Schritten.",
+    "ctaWrite": "Kontakt aufnehmen",
+    "ctaOrEmail": "oder per E-Mail an",
+    "schema": {
+      "healthCheck": "Frontend Health Check",
+      "accessibilityAudit": "Audit Barrierefreiheit mit Maßnahmenplan",
+      "coreWebVitalsAudit": "Core-Web-Vitals-Audit",
+      "nextJsAssessment": "Next.js-Upgrade-Assessment",
+      "fixSprint": "Fix Sprint",
+      "careMonthly": "Frontend-Care-Retainer",
+      "accessibilityBundle": "Audit Barrierefreiheit plus Fix Sprint",
+      "coreWebVitalsBundle": "Core-Web-Vitals-Audit plus Fix Sprint"
+    }
+  },
+  "legalNotice": {
+    "seo": {
+      "title": "Impressum | Rene Krajnc",
+      "description": "Impressum für renekrajnc.com. Rene Krajnc s.p., Maribor, Slowenien."
+    },
+    "title": "Impressum",
+    "intro": "Rene Krajnc s.p. betreibt diese Website von Maribor, Slowenien, aus.",
+    "businessLabel": "Anbieter",
+    "placeLabel": "Sitz",
+    "place": "Maribor, Slowenien",
+    "emailLabel": "E-Mail",
+    "responsibleLabel": "Verantwortlich",
+    "odr": "Die Europäische Kommission hat die EU-Plattform zur Online-Streitbeilegung am 20. Juli 2025 eingestellt. Diese Website veröffentlicht keinen ODR-Link."
+  },
+  "terms": {
+    "seo": {
+      "title": "Bedingungen | Rene Krajnc",
+      "description": "Bedingungen für Festpreis-Audits und Korrekturen von Rene Krajnc s.p. in Maribor, Slowenien."
+    },
+    "title": "Bedingungen",
+    "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Frontend-Arbeit zum Festpreis.",
+    "sections": {
+      "scope": {
+        "title": "Fester Leistungsumfang",
+        "body": "Ein Festpreispaket umfasst nur den Umfang, der vor der Zahlung schriftlich feststeht. Arbeit außerhalb dieses Umfangs gehört nicht zum Paket."
+      },
+      "extraWork": {
+        "title": "Zusätzliche Arbeit",
+        "body": "Zusätzliche Arbeit kostet 90 € pro Stunde und beginnt erst nach Ihrer schriftlichen Zustimmung."
+      },
+      "vat": {
+        "title": "Preise und Umsatzsteuer",
+        "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen keine slowenische Umsatzsteuer (Reverse Charge). Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet."
+      },
+      "ai": {
+        "title": "Arbeit mit KI",
+        "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Der Stundensatz bleibt gleich. Festpreispakete erhalten einen Aufschlag von 15 % und dauern länger. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+      },
+      "access": {
+        "title": "Zugang",
+        "body": "Für Audits brauche ich eine öffentliche oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen einen Branch in Ihrem Repository und eine Person für das Review. Ich nehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
+      },
+      "limits": {
+        "title": "Produktion und Bereitschaft",
+        "body": "Korrekturen kommen als Pull Requests, Ihr Team deployt. Ich deploye nicht in die Produktion. Ich biete keinen Bereitschaftsdienst und keine Same-Day- oder Notfalleinsätze."
+      },
+      "audits": {
+        "title": "Audits",
+        "body": "Ein Audit ist eine technische Prüfung und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Es ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
+      },
+      "liability": {
+        "title": "Haftung",
+        "body": "Die Haftung ist auf das für die Arbeit gezahlte Honorar begrenzt."
+      },
+      "law": {
+        "title": "Anwendbares Recht",
+        "body": "Es gilt slowenisches Recht."
       }
     }
   }

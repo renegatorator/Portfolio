@@ -16,6 +16,11 @@ export const useSeo = (route: Route): Seo => {
         title: t('landingPage.title'),
         description: t('landingPage.description'),
       };
+    case Routes.SERVICES:
+      return {
+        title: t('services.seo.title'),
+        description: t('services.seo.description'),
+      };
     case Routes.PROJECTS:
       return {
         title: t('projects.seo.title'),
@@ -30,6 +35,16 @@ export const useSeo = (route: Route): Seo => {
       return {
         title: t('privacy.seo.title'),
         description: t('privacy.seo.description'),
+      };
+    case Routes.LEGAL_NOTICE:
+      return {
+        title: t('legalNotice.seo.title'),
+        description: t('legalNotice.seo.description'),
+      };
+    case Routes.TERMS:
+      return {
+        title: t('terms.seo.title'),
+        description: t('terms.seo.description'),
       };
     default:
       return {
