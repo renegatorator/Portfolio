@@ -33,13 +33,13 @@ $border-radius-pill: 999px;
 // ─── Layout ───────────────────────────────────────────────────────────────────
 
 // Centered page container max width — used by header, main, footer copyright.
-$container-max-width: 1200px;
+$container-max-width: 1120px;
 
 // Fixed sticky header height (matches PageLayout padding-top reserve).
 $header-height: 64px;
 
 // Scroll-anchor offset for in-page links / sticky TOC tops (header + breathing).
-$scroll-anchor-offset: 96px;
+$scroll-anchor-offset: 80px;
 
 // ─── Content widths (centered prose / hero blocks) ────────────────────────────
 

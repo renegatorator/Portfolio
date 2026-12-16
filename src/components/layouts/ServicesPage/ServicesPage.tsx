@@ -1,121 +1,88 @@
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faCalendarCheck,
-  faCode,
-  faCodePullRequest,
+  faArrowDown,
+  faArrowRight,
+  faCheck,
   faGaugeHigh,
-  faMagnifyingGlass,
   faUniversalAccess,
 } from '@fortawesome/free-solid-svg-icons';
+import { faCode } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Button } from '@mui/material';
 import Head from 'next/head';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Trans, useTranslation } from 'next-i18next';
+import { useEffect, useId, useState } from 'react';
 
 import PageLayout from '@/components/layouts/PageLayout/PageLayout';
+import CopyEmailAddress from '@/components/UI/CopyEmailAddress/CopyEmailAddress';
+import { type InquiryTopicId, InquiryTopics } from '@/constants/inquiryTopics';
 import { DEFAULT_LOCALE, Locale } from '@/constants/locales';
 import { EmailAddresses, reneKrajnc } from '@/constants/rene';
 import { legalNoticePath, Routes } from '@/constants/routes';
 import { buildLocalisedUrl, buildProfessionalServiceSchema } from '@/constants/seo';
 import {
-  formatProvisionalDollar,
-  provisionalDollarPrices,
+  type DisplayCurrency,
+  formatListedPrice,
   serviceListPricesEur,
+  serviceListPricesUsd,
+  type ServicePriceKey,
 } from '@/constants/servicePrices';
 import { SITE_URL } from '@/constants/site';
 import { getTranslationArray } from '@/utils/translations';
 
 import classes from './ServicesPage.module.scss';
 
-type OfferCopy = {
-  name: string;
-  price: string;
-  body: string;
-  provides?: string;
-};
+type StepCopy = { title: string; body: string };
+type FaqCopy = { id: string; question: string; answer: string };
 
-type StepCopy = {
-  title: string;
-  body: string;
-};
+const auditIcons = {
+  accessibility: faUniversalAccess,
+  performance: faGaugeHigh,
+  nextjs: faCode,
+} as const;
 
-type FaqCopy = {
-  question: string;
-  answer: string;
-};
-
-// TODO: Case-study links stay hidden until an open-source audit with before-and-after findings exists.
-// TODO: Do not publish a Lighthouse accessibility claim until it is measured and re-verified.
-// TODO: Availability and start dates stay hidden until Rene confirms them.
-// TODO: The accountant confirmation note stays hidden. Published VAT text is the net-price rule only.
-// TODO: Payment methods stay hidden until Rene confirms them.
-// TODO: The optional free recorded note stays hidden.
-
-const leadIcons = [faUniversalAccess, faGaugeHigh, faCode];
-const ongoingIcons = [faCodePullRequest, faCalendarCheck];
-
-const splitPrice = (value: string) => {
-  const separator = ' · ';
-  const index = value.indexOf(separator);
-
-  if (index === -1) {
-    return { amount: value, detail: '' };
-  }
-
-  return {
-    amount: value.slice(0, index),
-    detail: value.slice(index + separator.length),
-  };
-};
-
-const Price = ({ value }: { value: string }) => {
-  const { amount, detail } = splitPrice(value);
+const Money = ({ priceKey }: { priceKey: ServicePriceKey }) => {
+  const { i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage || i18n.language || DEFAULT_LOCALE;
+  const render = (currency: DisplayCurrency) =>
+    formatListedPrice(
+      locale,
+      currency,
+      currency === 'EUR' ? serviceListPricesEur[priceKey] : serviceListPricesUsd[priceKey],
+    );
 
   return (
-    <p className={classes.price}>
-      <span className={classes.amount}>{amount}</span>
-      {detail ? <span className={classes.priceDetail}>{detail}</span> : null}
-    </p>
+    <span className={classes.money}>
+      <span className={classes.eur}>{render('EUR')}</span>
+      <span className={classes.usd}>{render('USD')}</span>
+    </span>
   );
 };
 
-const OfferIcon = ({ icon }: { icon: IconDefinition }) => (
-  <span className={classes.icon} aria-hidden="true">
-    <FontAwesomeIcon icon={icon} />
-  </span>
-);
+const Inquire = ({ service, children }: { service: InquiryTopicId; children: string }) => {
+  const router = useRouter();
+
+  return (
+    <Link
+      href={{ pathname: Routes.CONTACT, query: { service } }}
+      locale={router.locale}
+      className={classes.inquire}
+    >
+      {children}
+      <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+    </Link>
+  );
+};
 
 const ServicesPage = () => {
   const { i18n, t } = useTranslation();
+  const router = useRouter();
   const locale = (i18n.resolvedLanguage || i18n.language || DEFAULT_LOCALE) as Locale;
-  const dollars = {
-    accessibilityBundle: formatProvisionalDollar(
-      locale,
-      provisionalDollarPrices.accessibilityBundle,
-    ),
-    coreWebVitalsBundle: formatProvisionalDollar(
-      locale,
-      provisionalDollarPrices.coreWebVitalsBundle,
-    ),
-    nextMigrationFrom: formatProvisionalDollar(locale, provisionalDollarPrices.nextMigrationFrom),
-  };
-  const keywords = getTranslationArray<string>(t('services.keywords', { returnObjects: true }));
-  const leads = getTranslationArray<OfferCopy>(t('services.leads', { returnObjects: true })).map(
-    (offer) => ({
-      ...offer,
-      body: offer.body.replace('{{nextMigrationFrom}}', dollars.nextMigrationFrom),
-    }),
-  );
-  const ongoing = getTranslationArray<OfferCopy>(t('services.ongoing', { returnObjects: true }));
-  const addons = getTranslationArray<string>(t('services.addons', { returnObjects: true }));
+  const currencyName = useId();
+  const [openFaqs, setOpenFaqs] = useState<string[]>(['choose']);
+  const points = getTranslationArray<string>(t('services.health.points', { returnObjects: true }));
   const steps = getTranslationArray<StepCopy>(t('services.process', { returnObjects: true }));
   const faqs = getTranslationArray<FaqCopy>(t('services.faq', { returnObjects: true }));
-  const inline = {
-    homeLink: <Link href={Routes.LANDING_PAGE} className={classes.inlineLink} />,
-    termsLink: <Link href={Routes.TERMS} className={classes.inlineLink} />,
-    legalLink: <Link href={legalNoticePath(locale)} className={classes.inlineLink} />,
-  };
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
   const pageUrl = buildLocalisedUrl(baseUrl, locale, Routes.SERVICES);
   const schema = buildProfessionalServiceSchema({
@@ -147,6 +114,44 @@ const ServicesPage = () => {
     ],
   });
 
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (id.startsWith('faq-')) {
+        const faqId = id.slice(4);
+        setOpenFaqs((current) => (current.includes(faqId) ? current : [...current, faqId]));
+      }
+    };
+
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+
+  const toggleFaq = (id: string) => {
+    setOpenFaqs((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  };
+
+  const audits = [
+    {
+      id: 'accessibility' as const,
+      priceKey: 'accessibilityAudit' as const,
+      service: InquiryTopics.ACCESSIBILITY,
+    },
+    {
+      id: 'performance' as const,
+      priceKey: 'coreWebVitalsAudit' as const,
+      service: InquiryTopics.PERFORMANCE,
+    },
+    {
+      id: 'nextjs' as const,
+      priceKey: 'nextJsAssessment' as const,
+      service: InquiryTopics.NEXTJS,
+    },
+  ];
+
   return (
     <PageLayout route={Routes.SERVICES}>
       <Head>
@@ -155,102 +160,250 @@ const ServicesPage = () => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       </Head>
-      <div className={classes.shell}>
-        <header className={classes.header}>
-          <h1 className={classes.title}>{t('services.h1')}</h1>
-          {keywords.length > 0 ? (
-            <ul className={classes.keywords}>
-              {keywords.map((keyword) => (
-                <li key={keyword}>{keyword}</li>
-              ))}
-            </ul>
-          ) : null}
-          <p className={classes.intro}>{t('services.intro')}</p>
-          <p className={classes.note}>{t('services.priceNote')}</p>
-          <div className={classes.actions}>
-            <Button component={Link} href={Routes.CONTACT} variant="contained">
-              {t('services.book')}
-            </Button>
-            <Button component="a" href="#packages" variant="outlined">
-              {t('services.seePackages')}
-            </Button>
+      <div className={`${classes.page} ${classes.pricing}`}>
+        <header className={classes.hero}>
+          <div className={classes.heroCopy}>
+            <p className={classes.eyebrow}>{t('services.eyebrow')}</p>
+            <h1>
+              <Trans
+                i18nKey="services.h1"
+                components={{ accent: <span className={classes.accent} /> }}
+              />
+            </h1>
+            <p className={classes.lead}>{t('services.lead')}</p>
+            <div className={classes.heroActions}>
+              <a className={classes.primary} href="#packages">
+                {t('services.primaryCta')}
+                <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
+              </a>
+              <a className={classes.secondary} href="#collaboration">
+                {t('services.secondaryCta')}
+                <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
+              </a>
+            </div>
           </div>
+
+          <figure className={classes.example}>
+            <div className={classes.exampleHead}>
+              <p className={classes.exampleBadge}>{t('services.example.kicker')}</p>
+              <p className={classes.exampleMeta}>{t('services.example.meta')}</p>
+            </div>
+            <p className={classes.exampleTitle}>{t('services.example.title')}</p>
+            <div className={classes.diagram} aria-hidden="true">
+              <div className={classes.diagramNode}>
+                <span className={classes.diagramLabel}>{t('services.example.fieldLabel')}</span>
+                <span className={classes.diagramValue}>{t('services.example.fieldValue')}</span>
+              </div>
+              <span className={classes.diagramLink} />
+              <p className={classes.diagramNote}>{t('services.example.error')}</p>
+            </div>
+            <div className={classes.resolution}>
+              <p className={classes.fixTitle}>
+                <FontAwesomeIcon icon={faCheck} aria-hidden="true" />
+                {t('services.example.fixTitle')}
+              </p>
+              <p className={classes.fixBody}>{t('services.example.fixBody')}</p>
+            </div>
+            <figcaption className={classes.exampleCaption}>
+              {t('services.example.caption')}
+            </figcaption>
+          </figure>
         </header>
 
-        <section className={classes.section} aria-labelledby="services-health">
+        <section className={classes.section} id="packages" aria-labelledby="packages-title">
+          <div className={classes.sectionHead}>
+            <h2 id="packages-title">{t('services.packagesTitle')}</h2>
+            <fieldset className={classes.currency}>
+              <legend id={currencyName} className="visually-hidden">
+                {t('services.currencyName')}
+              </legend>
+              <input
+                id="currency-eur"
+                className="visually-hidden"
+                type="radio"
+                name="display-currency"
+                defaultChecked
+              />
+              <label htmlFor="currency-eur">EUR</label>
+              <input
+                id="currency-usd"
+                className={`visually-hidden ${classes.currencyUsd}`}
+                type="radio"
+                name="display-currency"
+              />
+              <label htmlFor="currency-usd">USD</label>
+            </fieldset>
+          </div>
+
           <article className={classes.featured}>
-            <div className={classes.offerHead}>
-              <OfferIcon icon={faMagnifyingGlass} />
-              <div className={classes.offerCopy}>
-                <h2 id="services-health" className={classes.sectionTitle}>
-                  {t('services.health.title')}
-                </h2>
-                <Price value={t('services.health.price')} />
-              </div>
+            <div>
+              <h3>{t('services.health.title')}</h3>
+              <p>{t('services.health.audience')}</p>
+              <ul>
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
-            <p className={classes.body}>{t('services.health.body')}</p>
-            <p className={classes.provides}>{t('services.health.provides')}</p>
+            <div className={classes.featuredPrice}>
+              <p className={classes.priceLabel}>{t('services.health.regularLabel')}</p>
+              <p className={classes.priceLarge}>
+                <Money priceKey="healthCheck" />
+              </p>
+              <p className={classes.introPrice}>
+                {t('services.health.introLabel')} <Money priceKey="healthCheckIntro" />
+              </p>
+              <p className={classes.delivery}>{t('services.health.delivery')}</p>
+              <Inquire service={InquiryTopics.HEALTH_CHECK}>{t('services.health.cta')}</Inquire>
+            </div>
+            <p className={classes.credit}>{t('services.health.credit')}</p>
+            <details className={classes.scope}>
+              <summary>{t('services.health.scopeTitle')}</summary>
+              <div>
+                <p>{t('services.health.scope')}</p>
+                <p>{t('services.health.findings')}</p>
+              </div>
+            </details>
           </article>
-        </section>
 
-        <section className={classes.section} id="packages" aria-labelledby="services-leads">
-          <h2 id="services-leads" className={classes.sectionTitle}>
-            {t('services.leadTitle')}
-          </h2>
-          <div className={classes.offers}>
-            {leads.map((offer, index) => (
-              <article key={offer.name} className={classes.offer}>
-                <div className={classes.offerHead}>
-                  {leadIcons[index] ? <OfferIcon icon={leadIcons[index]} /> : null}
-                  <div className={classes.offerCopy}>
-                    <h3>{offer.name}</h3>
-                    <Price value={offer.price} />
+          <div className={classes.auditGrid}>
+            {audits.map((audit) => (
+              <article key={audit.id} className={classes.audit}>
+                <FontAwesomeIcon icon={auditIcons[audit.id]} aria-hidden="true" />
+                <h3>{t(`services.audits.${audit.id}.title`)}</h3>
+                <p>{t(`services.audits.${audit.id}.summary`)}</p>
+                <p className={classes.auditPrice}>
+                  <Money priceKey={audit.priceKey} />
+                  <span>{t(`services.audits.${audit.id}.days`)}</span>
+                </p>
+                <details className={classes.scope}>
+                  <summary>
+                    {t('services.scopeLabel')}
+                    <span className="visually-hidden">
+                      {' '}
+                      {t(`services.audits.${audit.id}.title`)}
+                    </span>
+                  </summary>
+                  <div>
+                    <p>{t(`services.audits.${audit.id}.scope`)}</p>
+                    <p>{t(`services.audits.${audit.id}.inputs`)}</p>
+                    {audit.id === 'nextjs' ? (
+                      <p>
+                        {t('services.audits.nextjs.migration')}{' '}
+                        <Money priceKey="nextMigrationFrom" />.
+                      </p>
+                    ) : null}
+                    <Inquire service={audit.service}>
+                      {t(`services.audits.${audit.id}.cta`)}
+                    </Inquire>
                   </div>
-                </div>
-                <p className={classes.body}>{offer.body}</p>
-                {offer.provides ? <p className={classes.provides}>{offer.provides}</p> : null}
+                </details>
               </article>
             ))}
           </div>
+          <p className={classes.vat}>{t('services.vatNote')}</p>
         </section>
 
-        <section className={classes.section} aria-labelledby="services-ongoing">
-          <h2 id="services-ongoing" className={classes.sectionTitle}>
-            {t('services.ongoingTitle')}
-          </h2>
-          <div className={`${classes.offers} ${classes.pair}`}>
-            {ongoing.map((offer, index) => (
-              <article key={offer.name} className={classes.offer}>
-                <div className={classes.offerHead}>
-                  {ongoingIcons[index] ? <OfferIcon icon={ongoingIcons[index]} /> : null}
-                  <div className={classes.offerCopy}>
-                    <h3>{offer.name}</h3>
-                    <Price value={offer.price} />
-                  </div>
-                </div>
-                <p className={classes.body}>{offer.body}</p>
-              </article>
-            ))}
+        <section
+          className={classes.section}
+          id="collaboration"
+          aria-labelledby="collaboration-title"
+        >
+          <h2 id="collaboration-title">{t('services.collaboration.title')}</h2>
+          <div className={classes.split}>
+            <article className={classes.panel}>
+              <h3>{t('services.collaboration.teamTitle')}</h3>
+              <p>{t('services.collaboration.teamBody')}</p>
+              <Inquire service={InquiryTopics.TEAM}>{t('services.collaboration.teamCta')}</Inquire>
+            </article>
+            <article className={classes.panel}>
+              <h3>{t('services.collaboration.supportTitle')}</h3>
+              <p>{t('services.collaboration.supportBody')}</p>
+              <div className={classes.tier}>
+                <span>{t('services.collaboration.hours12')}</span>
+                <Money priceKey="careMonthly" />
+              </div>
+              <div className={classes.tier}>
+                <span>{t('services.collaboration.hours24')}</span>
+                <Money priceKey="careExtended" />
+              </div>
+              <p className={classes.note}>{t('services.collaboration.supportNote')}</p>
+              <details className={classes.scope}>
+                <summary>{t('services.collaboration.supportMore')}</summary>
+                <p>{t('services.collaboration.supportDetail')}</p>
+              </details>
+              <Inquire service={InquiryTopics.MONTHLY_SUPPORT}>
+                {t('services.collaboration.supportCta')}
+              </Inquire>
+            </article>
           </div>
-          <p className={classes.bundle}>{t('services.bundles', dollars)}</p>
-          <h3 className={classes.subheading}>{t('services.addonsTitle')}</h3>
-          <ul className={classes.addons}>
-            {addons.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </section>
 
-        <section className={classes.section} aria-labelledby="services-process">
-          <h2 id="services-process" className={classes.sectionTitle}>
-            {t('services.processTitle')}
-          </h2>
+        <section className={classes.section} aria-labelledby="implementation-title">
+          <h2 id="implementation-title">{t('services.implementation.title')}</h2>
+          <article className={classes.sprint}>
+            <div>
+              <h3>{t('services.implementation.blockTitle')}</h3>
+              <p>{t('services.implementation.blockBody')}</p>
+            </div>
+            <div className={classes.sprintPrice}>
+              <p className={classes.priceLarge}>
+                <Money priceKey="fixSprint" />
+              </p>
+              <Inquire service={InquiryTopics.IMPLEMENTATION}>
+                {t('services.implementation.blockCta')}
+              </Inquire>
+            </div>
+          </article>
+
+          <div className={classes.bundleBlock} id="bundles">
+            <h3>{t('services.implementation.bundleTitle')}</h3>
+            <div className={classes.bundleList}>
+              <p>
+                <span>{t('services.implementation.bundleA11y')}</span>
+                <Money priceKey="accessibilityBundle" />
+              </p>
+              <p>
+                <span>{t('services.implementation.bundlePerf')}</span>
+                <Money priceKey="coreWebVitalsBundle" />
+              </p>
+            </div>
+          </div>
+
+          <details className={classes.rowDisclosure}>
+            <summary>{t('services.implementation.extrasTitle')}</summary>
+            <ul className={classes.extras}>
+              <li>
+                <span>{t('services.implementation.languages')}</span>
+                <Money priceKey="localization" />
+              </li>
+              <li>
+                <span>{t('services.implementation.refactor')}</span>
+                <span>
+                  <Money priceKey="refactoringHourly" />
+                  {t('services.implementation.perHour')}
+                </span>
+              </li>
+              <li>
+                <span>{t('services.implementation.seo')}</span>
+                <Money priceKey="technicalSeo" />
+              </li>
+            </ul>
+          </details>
+          <p className={classes.note}>
+            {t('services.implementation.aiNote')}{' '}
+            <a className="text-link" href="#faq-ai">
+              {t('services.implementation.aiLink')}
+            </a>
+          </p>
+        </section>
+
+        <section className={classes.section} aria-labelledby="process-title">
+          <h2 id="process-title">{t('services.processTitle')}</h2>
           <ol className={classes.steps}>
             {steps.map((step, index) => (
-              <li key={step.title} className={classes.step}>
-                <span className={classes.stepIndex} aria-hidden="true">
-                  {index + 1}
-                </span>
+              <li key={step.title}>
+                <span aria-hidden="true">{index + 1}</span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
@@ -260,49 +413,69 @@ const ServicesPage = () => {
           </ol>
         </section>
 
-        <section className={classes.section} aria-labelledby="services-proof">
-          <h2 id="services-proof" className={classes.sectionTitle}>
-            {t('services.proofTitle')}
-          </h2>
-          <div className={classes.proof}>
-            <p>
-              <Trans i18nKey="services.proofYears" components={inline} />
-            </p>
-            <p>{t('services.proofNoLogos')}</p>
+        <section className={classes.section} aria-labelledby="proof-title">
+          <h2 id="proof-title">{t('services.proofTitle')}</h2>
+          <p className={classes.proof}>{t('services.proofBody')}</p>
+          <Link href="/#experience" locale={router.locale} className={classes.inquire}>
+            {t('services.proofCta')}
+            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className={classes.faqSection} aria-labelledby="faq-title">
+          <h2 id="faq-title">{t('services.faqTitle')}</h2>
+          <div className={classes.faqList}>
+            {faqs.map((item) => {
+              const open = openFaqs.includes(item.id);
+              const panelId = `faq-panel-${item.id}`;
+              return (
+                <div key={item.id} className={classes.faqItem} id={`faq-${item.id}`}>
+                  <h3 id={`faq-heading-${item.id}`}>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      onClick={() => toggleFaq(item.id)}
+                    >
+                      {item.question}
+                      <span aria-hidden="true">{open ? '–' : '+'}</span>
+                    </button>
+                  </h3>
+                  {open ? (
+                    <div id={panelId} role="region" aria-labelledby={`faq-heading-${item.id}`}>
+                      <p>
+                        {item.id === 'payment' || item.id === 'contract' ? (
+                          <Trans
+                            i18nKey={`services.faqAnswer.${item.id}`}
+                            components={{
+                              termsLink: <Link href={Routes.TERMS} className="text-link" />,
+                              legalLink: (
+                                <Link href={legalNoticePath(locale)} className="text-link" />
+                              ),
+                            }}
+                          />
+                        ) : (
+                          item.answer
+                        )}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        <section className={classes.section} aria-labelledby="services-faq">
-          <h2 id="services-faq" className={classes.sectionTitle}>
-            {t('services.faqTitle')}
-          </h2>
-          <div className={classes.faq}>
-            {faqs.map((item, index) => (
-              <details key={item.question} className={classes.faqItem}>
-                <summary className={classes.question}>{item.question}</summary>
-                <p className={classes.answer}>
-                  <Trans i18nKey={`services.faq.${index}.answer`} components={inline} />
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className={classes.cta} aria-labelledby="services-cta">
-          <h2 id="services-cta" className={classes.sectionTitle}>
-            {t('services.ctaTitle')}
-          </h2>
+        <section className={classes.closing} aria-labelledby="services-cta">
+          <h2 id="services-cta">{t('services.ctaTitle')}</h2>
           <p>{t('services.ctaBody')}</p>
-          <p>
-            <Link href={Routes.CONTACT} className={classes.inlineLink}>
-              {t('services.ctaWrite')}
-            </Link>{' '}
-            {t('services.ctaOrEmail')}{' '}
-            <a className={classes.inlineLink} href={`mailto:${EmailAddresses.INFO}`}>
-              {EmailAddresses.INFO}
-            </a>
-            .
-          </p>
+          <div className={classes.closingActions}>
+            <Link href={Routes.CONTACT} locale={router.locale} className={classes.primary}>
+              {t('services.ctaButton')}
+              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+            </Link>
+            <CopyEmailAddress address={EmailAddresses.INFO} compact />
+          </div>
         </section>
       </div>
     </PageLayout>

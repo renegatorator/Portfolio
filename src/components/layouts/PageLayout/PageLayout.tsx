@@ -53,52 +53,44 @@ const PageLayout = ({
       </main>
       <footer className={classes.footer}>
         <div className={classes.footerInner}>
-          <nav className={classes.footerLinks} aria-label={t('footer.links.title')}>
-            {(
-              [
-                {
-                  href: Routes.SERVICES,
-                  label: t('footer.links.services'),
-                  current: Routes.SERVICES,
-                },
-                {
-                  href: legalNoticePath(router.locale || 'en'),
-                  label: t('footer.links.legalNotice'),
-                  current: Routes.LEGAL_NOTICE,
-                },
-                { href: Routes.PRIVACY, label: t('footer.links.privacy'), current: Routes.PRIVACY },
-                { href: Routes.TERMS, label: t('footer.links.terms'), current: Routes.TERMS },
-                { href: Routes.CONTACT, label: t('footer.links.contact'), current: Routes.CONTACT },
-              ] as const
-            ).map((link, index) => (
-              <span key={link.href} className={classes.footerItem}>
-                {index > 0 && (
-                  <span aria-hidden="true" className={classes.footerSeparator}>
-                    ·
-                  </span>
-                )}
-                <Link
-                  href={link.href}
-                  locale={router.locale}
-                  className={classes.footerLink}
-                  aria-current={route === link.current ? 'page' : undefined}
+          <nav aria-label={t('footer.links.title')}>
+            <ul className={classes.footerLinks}>
+              {(
+                [
+                  {
+                    href: legalNoticePath(router.locale || 'en'),
+                    label: t('footer.links.legalNotice'),
+                    current: Routes.LEGAL_NOTICE,
+                  },
+                  {
+                    href: Routes.PRIVACY,
+                    label: t('footer.links.privacy'),
+                    current: Routes.PRIVACY,
+                  },
+                  { href: Routes.TERMS, label: t('footer.links.terms'), current: Routes.TERMS },
+                ] as const
+              ).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    locale={router.locale}
+                    className={classes.footerLink}
+                    aria-current={route === link.current ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  className={classes.footerLinkButton}
+                  onClick={handleCookiePreferencesClick}
                 >
-                  {link.label}
-                </Link>
-              </span>
-            ))}
-            <span className={classes.footerItem}>
-              <span aria-hidden="true" className={classes.footerSeparator}>
-                ·
-              </span>
-              <button
-                type="button"
-                className={classes.footerLinkButton}
-                onClick={handleCookiePreferencesClick}
-              >
-                {t('footer.links.cookies')}
-              </button>
-            </span>
+                  {t('footer.links.cookies')}
+                </button>
+              </li>
+            </ul>
           </nav>
         </div>
 

@@ -1,173 +1,78 @@
-@use '@/styles' as *;
+.entry {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--divider);
+}
 
-.card {
-  position: relative;
-  border-radius: $border-radius-md;
-  border: 1px solid var(--border-primary);
-  background: var(--bg-primary);
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.when {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
 
-  @include mq(xs) {
-    padding: 16px;
+  p {
+    margin: 0;
   }
 }
 
-.cardCurrent {
-  border-color: primary-mix(42%, var(--border-primary));
-}
+.body {
+  min-width: 0;
 
-// Header
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--text-secondary);
+  }
 
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-
-  @include mq(sm) {
-    flex-direction: column;
-    gap: 10px;
+  li + li {
+    margin-top: 6px;
   }
 }
 
-.headerLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.companyLink {
-  display: inline-flex;
-  text-decoration: none;
-}
-
-// Company row (logo + name, used for mobile logo visibility)
-.companyRow {
+.title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 650;
 }
 
-.logoCard {
-  display: none;
+.logo {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  object-fit: contain;
-  flex-shrink: 0;
-  border: 1px solid var(--border-primary);
+  object-fit: cover;
+  flex: none;
+}
+
+.logoFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1c1c1c;
   overflow: hidden;
-
-  @include mq(sm) {
-    display: block;
-  }
 }
 
-.company {
-  color: var(--primary) !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-}
-
-.currentBadge {
-  background: primary-mix(14%) !important;
-  border: 1px solid primary-mix(38%) !important;
-  color: var(--primary) !important;
-  font-weight: 700 !important;
-  font-size: 0.68rem !important;
-  letter-spacing: 0.05em !important;
-  text-transform: uppercase !important;
-  flex-shrink: 0;
-  align-self: flex-start;
+.logoMark {
+  width: 26px !important;
+  height: auto !important;
+  object-fit: contain;
 }
 
 .role {
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-}
-
-.cardCurrent .role {
-  font-size: 1.45rem;
-  line-height: 1.2;
-}
-
-.cardEarlier .role {
-  font-size: 1.15rem;
-  line-height: 1.3;
-}
-
-// Meta
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-}
-
-.metaItem {
-  display: flex;
-  align-items: center;
-  gap: 7px;
   color: var(--text-secondary);
+  font-weight: 500;
 }
 
-.metaIcon {
-  font-size: 0.75rem;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-// Highlights
-
-.highlights {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.highlight {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--text-primary);
-  line-height: 1.65;
-
-  &::before {
-    content: '';
-    flex-shrink: 0;
-    margin-top: 8px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    @include primary-gradient;
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
-}
-
-// Tech pills
-
-.techRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-primary);
-}
-
-.techPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 12px;
-  border-radius: $border-radius-pill;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: primary-mix(8%, var(--bg-secondary));
-  border: 1px solid primary-mix(22%, var(--border-primary));
-  color: var(--text-secondary);
 }

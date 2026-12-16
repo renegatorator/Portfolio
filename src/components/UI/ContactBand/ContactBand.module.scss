@@ -1,38 +1,48 @@
-@use '@/styles' as *;
+.band {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 12px;
 
-.title {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
+  h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.03em;
+  }
 
-.invitation {
-  max-width: 720px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-.email {
-  color: var(--text-primary);
-  font-weight: 700;
-  text-decoration: none;
+  p {
+    margin: 0;
+    max-width: 58ch;
+    color: var(--text-secondary);
+  }
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px 18px;
   align-items: center;
-  gap: 12px 20px;
 }
 
-.contactButton {
-  min-height: 44px;
-  border-radius: $border-radius-pill;
-  text-transform: none;
-  font-weight: 700;
-}
-
-.link {
-  color: var(--primary);
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-text);
   font-weight: 700;
   text-decoration: none;
+}
+
+.button:hover:not(:focus-visible) {
+  outline: none;
+  filter: brightness(1.06);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
 }

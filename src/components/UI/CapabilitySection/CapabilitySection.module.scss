@@ -1,69 +1,54 @@
-@use '@/styles' as *;
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-.title {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.03em;
+  }
 }
 
 .grid {
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-
-  @include mq(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include mq(sm) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--border-primary);
-  border-radius: $border-radius-md;
-  background: var(--bg-primary);
+
+  svg {
+    width: 18px;
+    color: var(--link);
+  }
 
   h3 {
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
+    margin: 0;
+    font-size: 1.15rem;
   }
 
   p {
     margin: 0;
     color: var(--text-secondary);
-    line-height: 1.6;
   }
 }
 
-.more {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid primary-mix(40%);
-  width: fit-content;
-
-  &:hover,
-  &:focus-visible {
-    border-bottom-color: var(--primary);
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
+@media (max-width: 800px) {
+  .heading,
+  .grid {
+    display: flex;
+    flex-direction: column;
   }
-}
-
-.icon {
-  display: inline-flex;
-  width: 36px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
-  border-radius: $border-radius-sm;
-  color: var(--primary);
-  background: primary-mix(12%);
 }

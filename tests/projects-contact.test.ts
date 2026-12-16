@@ -13,7 +13,6 @@ const readCommon = (locale: string) =>
     contact: {
       invitation: string;
       sendSuccess: string;
-      socialMedia: { description: string };
     };
   };
 
@@ -48,7 +47,7 @@ describe('projects and contact pages', () => {
     assert.equal(page.includes('EmailAddresses.INFO'), true);
     assert.equal(page.includes('SocialUrls.GITHUB'), true);
     assert.equal(page.includes('SocialUrls.LINKEDIN'), true);
-    assert.equal(page.includes('AvailabilityChip'), true);
+    assert.equal(page.includes('AvailabilityChip'), false);
     assert.equal(page.includes('DownloadCV'), true);
     assert.equal(page.includes('rene-profile.jpg'), true);
     assert.equal(/facebook/i.test(page), false);
@@ -56,11 +55,14 @@ describe('projects and contact pages', () => {
 
     for (const locale of ['en', 'sl', 'de']) {
       const contact = readCommon(locale).contact;
-      const copy = `${contact.invitation} ${contact.sendSuccess} ${contact.socialMedia.description}`;
+      const copy = `${contact.invitation} ${contact.sendSuccess}`;
       assert.equal(/\bWe\b|\bWir\b|\bbomo\b/i.test(copy), false);
       assert.equal(/immediately|right away|sofort|takoj|bald|kmalu/i.test(copy), false);
     }
 
-    assert.equal(readCommon('en').contact.sendSuccess, 'Thank you for your message. I will reply.');
+    assert.equal(
+      readCommon('en').contact.sendSuccess,
+      'Thank you for your message. I will reply within two business days.',
+    );
   });
 });

@@ -45,15 +45,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-primary);
-  border-radius: $border-radius-pill;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
 
   svg {
-    font-size: 12px;
+    display: none;
   }
 }
 
@@ -64,16 +63,8 @@
   }
 
   .techBadge {
-    padding: 8px 14px;
-    border-color: primary-mix(40%, var(--border-primary));
     color: var(--text-primary);
-    font-size: 0.95rem;
-    font-weight: 700;
-
-    svg {
-      font-size: 16px;
-      color: var(--primary);
-    }
+    font-weight: 650;
   }
 }
 

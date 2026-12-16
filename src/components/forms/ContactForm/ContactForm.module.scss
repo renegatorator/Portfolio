@@ -1,26 +1,15 @@
-@use '@/styles' as *;
-
-.container {
-  position: relative;
-  max-width: 400px;
-  width: 100%;
+.form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-top: 0;
-  background: rgba(var(--bg-primary-rgb), 0.3);
-  @include card-padding;
-  border-radius: $border-radius-md;
-  box-shadow: $shadow-card;
-  border: 1px solid var(--border-primary);
+  gap: 18px;
+  min-width: 0;
+}
 
-  &.fullWidth {
-    max-width: 100%;
-  }
-
-  h2 {
-    letter-spacing: -0.01em;
-  }
+.formTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 .liveRegion {
@@ -35,90 +24,115 @@
   border: 0;
 }
 
-.input,
-.textarea {
-  border-radius: $border-radius-sm !important;
-  background-color: color-mix(in srgb, var(--bg-primary) 84%, var(--bg-secondary)) !important;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 
-  @include mq(xs) {
-    padding-left: 8px !important;
+  label {
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
 
-    > div {
-      margin-right: 4px !important;
-    }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    line-height: 1.45;
+  }
+
+  textarea {
+    min-height: 148px;
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--link);
+  }
+
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: #b42318;
   }
 }
 
-.textarea {
-  min-height: 120px;
-  resize: vertical;
-  padding: 0 0 0 16px !important;
+.hint,
+.error,
+.notice {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
-.input input,
-.textarea textarea {
-  padding: 12px;
-  border: 1px solid primary-mix(12%, var(--border-primary));
-  border-radius: $border-radius-xs;
-  background: transparent;
+.hint,
+.notice {
+  color: var(--text-secondary);
+}
+
+.error {
+  color: #b42318;
+}
+
+[data-theme='dark'] .error {
+  color: #ffb4ab;
+}
+
+.success {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-primary));
   color: var(--text-primary);
 }
 
-.container button,
 .submit {
-  min-height: 44px;
-  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
   background: var(--primary);
   color: var(--primary-text);
-  border: none;
-  border-radius: $border-radius-pill;
-  cursor: pointer;
-  transition:
-    transform $transition-fast,
-    box-shadow $transition-fast;
+  font: inherit;
   font-weight: 700;
-  text-transform: none;
-
-  &:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
-  }
+  cursor: pointer;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 28%, transparent);
 }
 
-:global([data-theme='dark']) .container button {
-  color: var(--bg-primary);
+.submit:hover:not(:disabled):not(:focus-visible) {
+  filter: brightness(1.06);
+  outline: none;
 }
 
-.container button:hover,
-.submit:hover {
-  transform: translateY(-2px);
-  box-shadow: $shadow-glow-primary;
+.submit:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
 }
 
-@include reduced-motion {
-  .container button,
-  .submit {
-    transition: none;
-  }
-
-  .container button:hover,
-  .submit:hover {
-    transform: none;
-  }
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.72;
 }
 
-.captchaContainer {
-  display: flex;
-  justify-content: center;
-}
-
-.messageIcon {
-  align-self: flex-start;
-  padding-top: 12px;
-}
-
-[data-theme='light'] {
-  .container {
-    box-shadow: $shadow-section-light;
-  }
+.notice {
+  max-width: 62ch;
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
 }

@@ -26,9 +26,18 @@ interface ContactInquiryEmailProps {
   name: string;
   email: string;
   message: string;
+  topicLabel?: string;
+  website?: string;
 }
 
-const ContactInquiryEmail = ({ logoUrl, name, email, message }: ContactInquiryEmailProps) => {
+const ContactInquiryEmail = ({
+  logoUrl,
+  name,
+  email,
+  message,
+  topicLabel,
+  website,
+}: ContactInquiryEmailProps) => {
   return (
     <Html>
       <Head />
@@ -51,6 +60,20 @@ const ContactInquiryEmail = ({ logoUrl, name, email, message }: ContactInquiryEm
 
             <Text style={label}>Email</Text>
             <Text style={value}>{email}</Text>
+
+            {topicLabel ? (
+              <>
+                <Text style={label}>Topic</Text>
+                <Text style={value}>{topicLabel}</Text>
+              </>
+            ) : null}
+
+            {website ? (
+              <>
+                <Text style={label}>Website</Text>
+                <Text style={value}>{website}</Text>
+              </>
+            ) : null}
 
             <Text style={label}>Message</Text>
             <Text style={messageValue}>{message}</Text>

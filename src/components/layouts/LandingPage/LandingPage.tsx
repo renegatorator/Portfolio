@@ -1,33 +1,43 @@
-import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 
+import AboutSection from '@/components/UI/AboutSection/AboutSection';
+import CapabilitySection from '@/components/UI/CapabilitySection/CapabilitySection';
+import ContactBand from '@/components/UI/ContactBand/ContactBand';
 import HeroSection from '@/components/UI/HeroSection/HeroSection';
+import WorkExperienceSection from '@/components/UI/WorkExperienceSection/WorkExperienceSection';
+import { publicProjectsVisible } from '@/constants/publicSite';
 import { Routes } from '@/constants/routes';
 
 import PageLayout from '../PageLayout/PageLayout';
-
-const CapabilitySection = dynamic(
-  () => import('@/components/UI/CapabilitySection/CapabilitySection'),
-);
-const WorkExperienceSection = dynamic(
-  () => import('@/components/UI/WorkExperienceSection/WorkExperienceSection'),
-);
-const SelectedWorkPreview = dynamic(
-  () => import('@/components/UI/SelectedWorkPreview/SelectedWorkPreview'),
-);
-const AboutSection = dynamic(() => import('@/components/UI/AboutSection/AboutSection'));
-const ContactBand = dynamic(() => import('@/components/UI/ContactBand/ContactBand'));
 
 type LandingPageProps = {
   experienceYears: number;
 };
 
+const staleProjectHashes = new Set(['#projects', '#selected-work', '#ops-tracker']);
+
 const LandingPage = ({ experienceYears }: LandingPageProps) => {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (publicProjectsVisible || !staleProjectHashes.has(window.location.hash)) {
+      return;
+    }
+
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}#experience`,
+    );
+    document.getElementById('experience')?.scrollIntoView();
+  }, [router.asPath]);
+
   return (
     <PageLayout route={Routes.LANDING_PAGE}>
       <HeroSection experienceYears={experienceYears} />
       <CapabilitySection />
-      <WorkExperienceSection experienceYears={experienceYears} />
-      <SelectedWorkPreview />
+      <WorkExperienceSection />
       <AboutSection />
       <ContactBand />
     </PageLayout>

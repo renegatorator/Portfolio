@@ -107,7 +107,7 @@ describe('verified dead code', () => {
     assert.equal(context.includes("REJECTED: 'rejected'"), true);
     assert.equal(banner.includes('reject'), false);
     assert.equal(banner.includes('accept'), true);
-    assert.equal(app.includes('<TechBackground />'), true);
+    assert.equal(app.includes('<TechBackground />'), false);
     assert.equal(typeof packages.dependencies.three, 'string');
     assert.equal(typeof packages.dependencies['@react-three/fiber'], 'string');
     assert.equal(typeof packages.dependencies['@react-three/drei'], 'string');

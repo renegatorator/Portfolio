@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 
-import { SkillGroups, skillsByGroup } from '@/constants/rene';
+import { SkillGroups, skills, skillsByGroup } from '@/constants/rene';
 
 import classes from './TechStack.module.scss';
 
@@ -15,7 +15,20 @@ const TechStack = () => {
         {t('about.techStack')}
       </Typography>
       <div className={classes.techGroups}>
-        {skillsByGroup.map((entry) => (
+        {skillsByGroup
+          .filter((entry) => entry.group !== SkillGroups.SUPPORTING)
+          .map((entry) =>
+            entry.group === SkillGroups.DELIVERY
+              ? {
+                  ...entry,
+                  skills: [
+                    ...entry.skills,
+                    ...skills.filter((skill) => skill.label === 'Docker'),
+                  ],
+                }
+              : entry,
+          )
+          .map((entry) => (
           <div
             key={entry.group}
             className={`${classes.techGroup} ${

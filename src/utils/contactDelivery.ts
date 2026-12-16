@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { Resend } from 'resend';
 
+import { inquirySubjectLabels } from '@/constants/inquiryTopics';
 import { EmailAddresses } from '@/constants/rene';
 import ContactConfirmationEmail from '@/emails/ContactConfirmationEmail';
 import ContactInquiryEmail from '@/emails/ContactInquiryEmail';
@@ -64,18 +65,23 @@ export const buildContactEmailPayloads = async (
   const from = getFromAddress(env);
   const logoUrl = `${getEmailAssetBaseUrl(env)}/images/logo/logo-full-email.png`;
   const confirmationSubject = sanitizeEmailSubjectValue(copy.subject) || copy.subject;
+  const inquirySubject = submission.topic
+    ? `New inquiry — ${inquirySubjectLabels[submission.topic]}`
+    : `New contact form message from ${sanitizeEmailSubjectValue(submission.name)}`;
 
   return {
     inquiry: {
       from,
       to: [EmailAddresses.INFO],
-      subject: `New contact form message from ${sanitizeEmailSubjectValue(submission.name)}`,
+      subject: inquirySubject,
       replyTo: submission.email,
       react: ContactInquiryEmail({
         logoUrl,
         name: submission.name,
         email: submission.email,
         message: submission.message,
+        topicLabel: submission.topic ? inquirySubjectLabels[submission.topic] : undefined,
+        website: submission.website,
       }),
     },
     confirmation: {
