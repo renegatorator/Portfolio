@@ -57,7 +57,6 @@ const ContactPage = () => {
             <ul className={classes.facts}>
               <li>{t('contact.aside.place')}</li>
               <li>{t('contact.aside.languages')}</li>
-              <li>{t('contact.aside.response')}</li>
             </ul>
 
             <CopyEmailAddress address={EmailAddresses.INFO} className={classes.asideEmail} />

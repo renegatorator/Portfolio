@@ -16,7 +16,7 @@ interface DownloadCVProps {
 
 const CV_MAP: Record<Locale, string> = {
   en: '/cv/Rene_Krajnc_EN_2026.pdf',
-  sl: '/cv/Rene_Krajnc_EN_2026.pdf',
+  sl: '/cv/Rene_Krajnc_SL_2026.pdf',
   de: '/cv/Rene_Krajnc_DE_2026.pdf',
 };
 
@@ -33,7 +33,7 @@ const DownloadCV = ({ variant = 'outlined', size = 'medium', className, sx }: Do
     <Button
       variant={variant}
       size={size}
-      startIcon={<FileDownloadOutlinedIcon />}
+      startIcon={<FileDownloadOutlinedIcon fontSize="small" />}
       component="a"
       href={cvPath}
       download

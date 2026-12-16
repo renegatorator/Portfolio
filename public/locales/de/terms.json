@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Bedingungen | Rene Krajnc",
+    "description": "Bedingungen für Festpreis-Audits und Korrekturen von Rene Krajnc s.p. in Maribor, Slowenien."
+  },
+  "title": "Bedingungen",
+  "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Frontend-Arbeit zum Festpreis.",
+  "sections": {
+    "scope": {
+      "title": "Fester Leistungsumfang",
+      "body": "Ein Festpreispaket umfasst nur den Umfang, der vor der Zahlung schriftlich feststeht. Arbeit außerhalb dieses Umfangs gehört nicht zum Paket."
+    },
+    "extraWork": {
+      "title": "Zusätzliche Arbeit",
+      "body": "Zusätzliche Arbeit kostet 90 € pro Stunde und beginnt erst nach Ihrer schriftlichen Zustimmung."
+    },
+    "vat": {
+      "title": "Preise und Umsatzsteuer",
+      "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen keine slowenische Umsatzsteuer (Reverse Charge). Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet."
+    },
+    "ai": {
+      "title": "Arbeit mit KI",
+      "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Der Stundensatz bleibt gleich. Festpreispakete erhalten einen Aufschlag von 15 % und dauern länger. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+    },
+    "access": {
+      "title": "Zugang",
+      "body": "Für Audits brauche ich eine öffentliche oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen einen Branch in Ihrem Repository und eine Person für das Review. Ich nehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
+    },
+    "limits": {
+      "title": "Produktion und Bereitschaft",
+      "body": "Korrekturen kommen als Pull Requests, Ihr Team deployt. Ich deploye nicht in die Produktion. Ich biete keinen Bereitschaftsdienst und keine Same-Day- oder Notfalleinsätze."
+    },
+    "audits": {
+      "title": "Audits",
+      "body": "Ein Audit ist eine technische Prüfung und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Es ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
+    },
+    "liability": {
+      "title": "Haftung",
+      "body": "Die Haftung ist auf das für die Arbeit gezahlte Honorar begrenzt."
+    },
+    "law": {
+      "title": "Anwendbares Recht",
+      "body": "Es gilt slowenisches Recht."
+    }
+  }
+}

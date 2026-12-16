@@ -25,50 +25,56 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
   });
   const highlights = Array.isArray(translatedHighlights) ? translatedHighlights : [];
   const formatExperienceDate = (value: string) => formatMonthYear(i18n.language, value);
-  const period = `${formatExperienceDate(startDate)} – ${
-    current || !endDate ? t('workExperience.present') : formatExperienceDate(endDate)
-  }`;
+  const endLabel =
+    current || !endDate ? t('workExperience.present') : formatExperienceDate(endDate);
 
   return (
-    <li className={classes.entry}>
-      <div className={classes.when}>
-        <p>{period}</p>
-        <p>{location}</p>
-      </div>
-      <article className={classes.body}>
-        <h3 className={classes.title}>
-          {markSrc ? (
-            logoDark ? (
-              <span className={classes.logoFrame}>
-                <ExperienceMark
-                  logo={logo}
-                  company=""
-                  width={40}
-                  height={40}
-                  className={classes.logoMark}
-                />
+    <li className={classes.entry} data-experience={id}>
+      <div className={classes.row}>
+        <div className={classes.when}>
+          <p className={classes.period} data-period>
+            <span>{formatExperienceDate(startDate)}</span>{' '}
+            <span className={classes.periodEnd}>{endLabel}</span>
+          </p>
+          <p>{location}</p>
+        </div>
+        <article className={classes.body}>
+          <h3 className={classes.title}>
+            {markSrc ? (
+              <span className={classes.logoSlot} data-logo>
+                {logoDark ? (
+                  <span className={classes.logoFrame}>
+                    <ExperienceMark
+                      logo={logo}
+                      company=""
+                      width={40}
+                      height={40}
+                      className={classes.logoMark}
+                    />
+                  </span>
+                ) : (
+                  <ExperienceMark
+                    logo={markSrc}
+                    company=""
+                    width={40}
+                    height={40}
+                    className={classes.logo}
+                  />
+                )}
               </span>
-            ) : (
-              <ExperienceMark
-                logo={markSrc}
-                company=""
-                width={40}
-                height={40}
-                className={classes.logo}
-              />
-            )
-          ) : null}
-          <span>
-            {companyLabel}
-            <span className={classes.role}> · {role}</span>
-          </span>
-        </h3>
-        <ul>
-          {highlights.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </article>
+            ) : null}
+            <span className={classes.titleText}>
+              {companyLabel}
+              <span className={classes.role}> · {role}</span>
+            </span>
+          </h3>
+          <ul>
+            {highlights.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
     </li>
   );
 };

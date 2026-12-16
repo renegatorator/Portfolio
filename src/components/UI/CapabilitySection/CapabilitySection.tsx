@@ -1,4 +1,4 @@
-import { faCode, faGaugeHigh, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faCode, faGaugeHigh, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -20,8 +20,9 @@ const CapabilitySection = () => {
     <section className={classes.section} aria-labelledby="capabilities-title">
       <div className={classes.heading}>
         <h2 id="capabilities-title">{t('about.capabilitiesTitle')}</h2>
-        <Link href="/services#collaboration" locale={router.locale} className="text-link">
+        <Link href="/services#collaboration" locale={router.locale} className={classes.more}>
           {t('about.collaborationLink')}
+          <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
         </Link>
       </div>
       <div className={classes.grid}>
@@ -33,6 +34,7 @@ const CapabilitySection = () => {
           </article>
         ))}
       </div>
+      <p className={classes.evidence}>{t('about.evidence')}</p>
     </section>
   );
 };

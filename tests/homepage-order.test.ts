@@ -17,6 +17,7 @@ describe('homepage section order', () => {
     const order = [
       '<HeroSection',
       '<CapabilitySection',
+      '<InterfaceLab',
       '<WorkExperienceSection',
       '<AboutSection',
       '<ContactBand',

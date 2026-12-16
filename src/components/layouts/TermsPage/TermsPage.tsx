@@ -21,17 +21,17 @@ const sectionIds = [
 ] as const;
 
 const TermsPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('terms');
 
   return (
     <PageLayout route={Routes.TERMS}>
       <article className={classes.shell}>
-        <h1 className={classes.title}>{t('terms.title')}</h1>
-        <p className={classes.lead}>{t('terms.lead')}</p>
+        <h1 className={classes.title}>{t('title')}</h1>
+        <p className={classes.lead}>{t('lead')}</p>
         {sectionIds.map((id) => (
           <section key={id} className={classes.section} aria-labelledby={`terms-${id}`}>
-            <h2 id={`terms-${id}`}>{t(`terms.sections.${id}.title`)}</h2>
-            <p>{t(`terms.sections.${id}.body`)}</p>
+            <h2 id={`terms-${id}`}>{t(`sections.${id}.title`)}</h2>
+            <p>{t(`sections.${id}.body`)}</p>
           </section>
         ))}
       </article>

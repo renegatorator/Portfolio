@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Terms | Rene Krajnc",
+    "description": "Terms for fixed-price frontend audits and fixes from Rene Krajnc s.p. in Maribor, Slovenia."
+  },
+  "title": "Terms",
+  "lead": "These terms apply to fixed-price frontend work agreed in writing.",
+  "sections": {
+    "scope": {
+      "title": "Fixed package scope",
+      "body": "A fixed-price package covers only the scope written down before you pay. Work outside that written scope is not part of the package."
+    },
+    "extraWork": {
+      "title": "Extra work",
+      "body": "Extra work is €90 per hour and starts only after you approve it in writing."
+    },
+    "vat": {
+      "title": "Prices and VAT",
+      "body": "Prices exclude VAT. Businesses in Slovenia pay 22% VAT. Businesses in other EU countries with a valid VAT ID pay no Slovenian VAT under the reverse-charge rule. Clients outside the EU are generally invoiced without Slovenian VAT."
+    },
+    "ai": {
+      "title": "AI-assisted work",
+      "body": "AI coding assistants are used by default for analysis and drafts, with settings that do not retain your code or train models on it. A human reviews and owns every change. If your policy forbids AI on your code, choose the AI-off option: no AI tools touch your code. The hourly rate stays the same. Fixed-price packages carry a 15% surcharge and take longer. You can name the tools that may be used. No client code goes into public prompts or examples."
+    },
+    "access": {
+      "title": "Access",
+      "body": "Audits need a public URL or a staging or test URL, and a test account if there is a login. Fixes need a branch in your repository and a reviewer on your side. I do not take production admin access, secrets, or customer data."
+    },
+    "limits": {
+      "title": "Production and on-call",
+      "body": "Fixes arrive as pull requests, and your team deploys. I do not deploy to production. I do not offer on-call, same-day, or urgent work."
+    },
+    "audits": {
+      "title": "Audits",
+      "body": "An audit is a technical review and, where agreed, fixes against WCAG 2.2 AA. It is not a certification, a conformity statement, a signed VPAT, or legal advice."
+    },
+    "liability": {
+      "title": "Liability",
+      "body": "Liability is capped at the fee paid for the work."
+    },
+    "law": {
+      "title": "Governing law",
+      "body": "Slovenian law applies."
+    }
+  }
+}

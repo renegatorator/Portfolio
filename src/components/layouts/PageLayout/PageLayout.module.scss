@@ -90,19 +90,12 @@
 
 .footerInner {
   width: 100%;
-  max-width: $container-max-width;
+  max-width: none;
   min-width: 0;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  @include mq(sm) {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+  justify-content: center;
 }
 
 .footerLinks {
@@ -111,12 +104,12 @@
   justify-content: center;
   align-items: center;
   gap: 16px;
-  width: 100%;
+  width: max-content;
   min-width: 0;
   margin: 0 auto;
   padding: 0;
   list-style: none;
-  max-width: $container-max-width;
+  max-width: 100%;
 
   li {
     display: inline-flex;
@@ -137,12 +130,9 @@
   }
 }
 
-@container footer (max-width: 1180px) {
+@container footer (max-width: 900px) {
   .footerLinks {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-    gap: 8px 16px;
-    justify-items: center;
+    width: 100%;
 
     li + li::before {
       content: none;

@@ -3,7 +3,6 @@ import path from 'node:path';
 
 import { expect, type Page, test as base } from '@playwright/test';
 
-import { projects } from '../../src/constants/projects';
 import { Routes } from '../../src/constants/routes';
 import { Themes } from '../../src/constants/theme';
 import { THEME_STORAGE_KEY } from '../../src/utils/themeUtils';
@@ -19,6 +18,8 @@ type CommonCopy = {
   nav: {
     about: string;
     projects: string;
+    services: string;
+    home: string;
     contact: string;
     menu: string;
     languageSelector: string;
@@ -50,7 +51,6 @@ const de = readCommon('de');
 
 const publicPages = [
   { path: Routes.LANDING_PAGE, heading: 'Rene Krajnc' },
-  { path: Routes.PROJECTS, heading: en.projects.title },
   { path: Routes.CONTACT, heading: en.contact.title },
   { path: Routes.PRIVACY, heading: en.privacy.title },
   { path: Routes.SERVICES, heading: en.services.h1 },
@@ -136,22 +136,31 @@ test('public pages load', async ({ page }) => {
   }
 });
 
-test('header navigation reaches projects, contact, and home', async ({ page }) => {
+test('header navigation reaches services, contact, and home', async ({ page }) => {
   await rememberCookieChoice(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(Routes.LANDING_PAGE);
 
   const nav = page.getByRole('navigation', { name: en.nav.menu });
+  await expect(nav.getByRole('link', { name: en.nav.about })).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: en.nav.home })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
 
-  await nav.getByRole('link', { name: en.nav.projects }).click();
-  await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.getByRole('heading', { level: 1, name: en.projects.title })).toBeVisible();
+  await nav.getByRole('link', { name: en.nav.services }).click();
+  await expect(page).toHaveURL(/\/services$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.services.h1 })).toBeVisible();
+  await expect(nav.getByRole('link', { name: en.nav.services })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
 
   await nav.getByRole('link', { name: en.nav.contact }).click();
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
 
-  await nav.getByRole('link', { name: en.nav.about }).click();
+  await nav.getByRole('link', { name: en.nav.home }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
 });
@@ -198,7 +207,8 @@ test('mobile menu opens and closes', async ({ page }) => {
   await page.getByRole('button', { name: en.nav.openMenu }).click();
   const menu = page.getByRole('dialog', { name: en.nav.menu });
   await expect(menu).toBeVisible();
-  await expect(menu.getByRole('link', { name: en.nav.projects })).toBeVisible();
+  await expect(menu.getByRole('link', { name: en.nav.services })).toBeVisible();
+  await expect(menu.getByRole('link', { name: en.nav.about })).toHaveCount(0);
 
   await menu.getByRole('button', { name: en.nav.closeMenu }).click();
   await expect(menu).toBeHidden();
@@ -220,27 +230,15 @@ test('hero contact action opens the contact page', async ({ page }) => {
   await rememberCookieChoice(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(Routes.LANDING_PAGE);
-  await page.getByRole('link', { name: en.hero.cta.contact }).click();
+  await page.locator('#main').getByRole('link', { name: en.hero.cta.contact }).first().click();
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
 });
 
-test('ops tracker links match the project constants', async ({ page }) => {
-  const opsTracker = projects.find((project) => project.id === 'ops-tracker');
-
-  if (!opsTracker?.githubUrl || !opsTracker.demoUrl) {
-    throw new Error('Ops Tracker is missing its public links.');
-  }
-
+test('hidden projects route returns to experience on the homepage', async ({ page }) => {
   await page.goto(Routes.PROJECTS);
-  await expect(page.getByRole('link', { name: en.projects.page.liveDemo })).toHaveAttribute(
-    'href',
-    opsTracker.demoUrl,
-  );
-  await expect(page.getByRole('link', { name: en.projects.page.viewOnGithub })).toHaveAttribute(
-    'href',
-    opsTracker.githubUrl,
-  );
+  await expect(page).toHaveURL(/\/#experience$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
 });
 
 test('empty contact submit does not call the send URL', async ({ page, contactSends }) => {

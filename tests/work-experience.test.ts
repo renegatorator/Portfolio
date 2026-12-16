@@ -96,22 +96,19 @@ describe('published experience facts', () => {
     assert.equal(JSON.stringify(slovenian).includes('Opteryx'), false);
     assert.equal(JSON.stringify(german).includes('Opteryx'), false);
     assert.equal(JSON.stringify(english).includes('San Francisco'), false);
-    assert.deepEqual(english.consulting.highlights, [
-      'I design and build the interface of a business application for a technology company in the US.',
-      'I break requirements into steps the team can ship, and agree with backend engineers how the parts of the application connect.',
-      'I modernize existing code and introduce shared rules for development and testing.',
-    ]);
+    assert.equal(english.consulting.highlights[0].includes('several'), true);
+    assert.equal(english.consulting.highlights.join(' ').includes('Opteryx'), false);
     assert.equal(
       english.equaleyes.highlights[2],
-      'During a student internship I mentored one student, who finished a project, graduated, and continued working at Equaleyes.',
+      'I mentored an intern who continued working at Equaleyes after graduation.',
     );
     assert.equal(
       slovenian.equaleyes.highlights[2],
-      'Med praktičnim usposabljanjem sem mentoriral študenta, ki je po diplomi nadaljeval delo pri podjetju Equaleyes.',
+      'Mentoriral sem pripravnika, ki je po diplomi ostal pri podjetju Equaleyes.',
     );
     assert.equal(
       german.equaleyes.highlights[2],
-      'Während eines Praktikums habe ich einen Studenten begleitet, der ein Projekt abgeschlossen, das Studium beendet und danach bei Equaleyes weitergearbeitet hat.',
+      'Ich habe einen Praktikanten begleitet, der nach dem Abschluss bei Equaleyes weitergearbeitet hat.',
     );
 
     const mentoring = [

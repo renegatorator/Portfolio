@@ -101,7 +101,7 @@
 .submit {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   align-self: flex-start;
   min-height: 48px;
   padding: 0 22px;
@@ -113,6 +113,11 @@
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 28%, transparent);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .submit:hover:not(:disabled):not(:focus-visible) {

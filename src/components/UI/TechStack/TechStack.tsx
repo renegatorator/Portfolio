@@ -11,7 +11,7 @@ const TechStack = () => {
 
   return (
     <div className={classes.embedded}>
-      <Typography variant="h4" component="h3">
+      <Typography variant="h4" component="h2">
         {t('about.techStack')}
       </Typography>
       <div className={classes.techGroups}>
@@ -39,7 +39,11 @@ const TechStack = () => {
                 {entry.skills.map((skill) => (
                   <li key={skill.label} className={classes.techBadge}>
                     <FontAwesomeIcon icon={skill.icon} aria-hidden="true" />
-                    <span>{skill.label}</span>
+                    <span>
+                      {skill.label === 'Responsive Design'
+                        ? t('about.skillLabels.responsive')
+                        : skill.label}
+                    </span>
                   </li>
                 ))}
               </ul>
