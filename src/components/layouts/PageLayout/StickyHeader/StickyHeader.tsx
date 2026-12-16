@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import LanguageSwitcher from '@/components/UI/LanguageSwitcher/LanguageSwitcher';
 import Logo from '@/components/UI/Logo/Logo';
 import ThemeToggle from '@/components/UI/ThemeToggle/ThemeToggle';
+import { publicProjectsVisible } from '@/constants/publicSite';
 import { Routes } from '@/constants/routes';
 
 import classes from './StickyHeader.module.scss';
@@ -119,22 +120,19 @@ const StickyHeader = () => {
   }, [isMobileMenuOpen]);
 
   const navigationLinks = [
-    { href: Routes.LANDING_PAGE, label: t('nav.about') },
-    { href: Routes.SERVICES, label: t('nav.services') },
-    { href: Routes.PROJECTS, label: t('nav.projects') },
-    { href: Routes.CONTACT, label: t('nav.contact') },
+    { href: '/#about', label: t('nav.about'), route: Routes.LANDING_PAGE },
+    { href: Routes.SERVICES, label: t('nav.services'), route: Routes.SERVICES },
+    ...(publicProjectsVisible
+      ? [{ href: Routes.PROJECTS, label: t('nav.projects'), route: Routes.PROJECTS }]
+      : []),
+    { href: Routes.CONTACT, label: t('nav.contact'), route: Routes.CONTACT },
   ];
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const isActiveLink = (href: string) => {
-    if (href === Routes.LANDING_PAGE) {
-      return router.pathname === Routes.LANDING_PAGE;
-    }
-    return router.pathname === href;
-  };
+  const isActiveLink = (route: string) => router.pathname === route;
 
   return (
     <>
@@ -152,8 +150,8 @@ const StickyHeader = () => {
                 key={link.href}
                 href={link.href}
                 locale={router.locale}
-                className={`${classes.navLink} ${isActiveLink(link.href) ? classes.active : ''}`}
-                aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                className={`${classes.navLink} ${isActiveLink(link.route) ? classes.active : ''}`}
+                aria-current={isActiveLink(link.route) ? 'page' : undefined}
               >
                 {link.label}
               </Link>
@@ -211,8 +209,8 @@ const StickyHeader = () => {
                   key={link.href}
                   href={link.href}
                   locale={router.locale}
-                  className={`${classes.mobileNavLink} ${isActiveLink(link.href) ? classes.active : ''}`}
-                  aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                  className={`${classes.mobileNavLink} ${isActiveLink(link.route) ? classes.active : ''}`}
+                  aria-current={isActiveLink(link.route) ? 'page' : undefined}
                   onClick={closeMobileMenu}
                 >
                   {link.label}

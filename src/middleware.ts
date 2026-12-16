@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { DEFAULT_LOCALE } from '@/constants/locales';
+import { publicProjectsVisible } from '@/constants/publicSite';
 
 // Next.js i18n routing serves the default locale (/en) at root (/) — any request
 // that reaches /en or /en/* is a duplicate that must be permanently redirected to
 // the unprefixed canonical path. This must live in middleware rather than
 // next.config.ts redirects() because i18n locale detection runs before that layer,
 // so the /en prefix is already matched and served before redirects() can act.
+//
+// The file sits in src/ because pages live in src/pages. Next only detects
+// middleware beside that directory. A copy at the repository root is ignored.
 //
 // config.matcher only accepts static strings, so it cannot reference DEFAULT_LOCALE
 // at build time. Keep the matcher below in sync with src/constants/locales.ts
@@ -30,8 +34,19 @@ export const middleware = (request: NextRequest): NextResponse => {
     return NextResponse.redirect(redirectUrl, { status: 308 });
   }
 
-  if (pathname === defaultLocalePrefix || pathname.startsWith(`${defaultLocalePrefix}/`)) {
-    redirectUrl.pathname = pathname.slice(defaultLocalePrefix.length) || '/';
+  // Locale is already stripped here, so /sl/projects arrives as /projects.
+  // Temporary while Projects stays off the public site. See publicProjectsVisible.
+  if (!publicProjectsVisible && (pathname === '/projects' || pathname.startsWith('/projects/'))) {
+    redirectUrl.pathname = '/';
+    redirectUrl.hash = 'experience';
+    return NextResponse.redirect(redirectUrl, { status: 307 });
+  }
+
+  // i18n prefixes other matchers with a locale, so /en would never match itself.
+  // locale: false on those sources keeps the public /en path visible here.
+  const incomingPath = new URL(request.url).pathname;
+  if (incomingPath === defaultLocalePrefix || incomingPath.startsWith(`${defaultLocalePrefix}/`)) {
+    redirectUrl.pathname = incomingPath.slice(defaultLocalePrefix.length) || '/';
     return NextResponse.redirect(redirectUrl, { status: 308 });
   }
 
@@ -40,6 +55,13 @@ export const middleware = (request: NextRequest): NextResponse => {
 
 export const config = {
   // Keep in sync with DEFAULT_LOCALE in src/constants/locales.ts.
-  // /impressum and /legal-notice match every locale; the locale prefix is already removed.
-  matcher: ['/en', '/en/:path*', '/impressum', '/legal-notice'],
+  // locale: false stops Next from prefixing these sources, so /en stays visible.
+  // A broad matcher is required because an /en source never sees the default-locale prefix.
+  matcher: [
+    { source: '/', locale: false },
+    {
+      source: '/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)',
+      locale: false,
+    },
+  ],
 };

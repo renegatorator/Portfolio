@@ -20,14 +20,13 @@ describe('homepage capability, experience, and selected work presentation', () =
     const selected = read('src/components/UI/SelectedWorkPreview/SelectedWorkPreview.tsx');
     const mark = read('src/components/UI/WorkExperienceSection/ExperienceMark.tsx');
 
-    for (const key of ['architecture', 'ownership', 'quality', 'ai']) {
+    for (const key of ['design', 'modernization', 'quality']) {
       assert.equal(capabilities.includes(`key: '${key}'`), true);
     }
     assert.equal(capabilities.includes('deviceLaptop'), false);
-    assert.equal(capabilityStyles.includes('repeat(4, minmax(0, 1fr))'), true);
-    assert.equal(capabilityStyles.includes('repeat(2, minmax(0, 1fr))'), true);
-    assert.equal(card.includes('component="h3"'), true);
-    assert.equal(card.split('component="h3"').length, 2);
+    assert.equal(capabilityStyles.includes('repeat(3, minmax(0, 1fr))'), true);
+    assert.equal(card.includes('<h3 '), true);
+    assert.equal(card.split('<h3 ').length, 2);
     assert.equal(selected.includes('projects.data.opsTracker.description'), false);
     assert.equal(selected.includes('projects.data.opsTracker.features'), false);
     assert.equal(selected.includes('ProjectShowcase'), false);

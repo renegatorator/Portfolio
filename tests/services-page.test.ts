@@ -20,7 +20,7 @@ const readCommon = (locale: string) =>
     services: {
       seo: { title: string; description: string };
       h1: string;
-      proofNoLogos: string;
+      proofBody: string;
     };
     legalNotice: { title: string; odr: string };
     terms: { title: string; sections: { extraWork: { body: string } } };
@@ -42,11 +42,11 @@ describe('services, legal notice, and terms', () => {
     );
     assert.equal(
       formatProvisionalDollar('de', provisionalDollarPrices.coreWebVitalsBundle),
-      '2.300 $',
+      '2.300\u00A0$',
     );
     assert.equal(
       formatProvisionalDollar('sl', provisionalDollarPrices.nextMigrationFrom),
-      '4.400 $',
+      '4.400\u00A0$',
     );
     assert.equal(serviceListPricesEur.accessibilityBundle, 2690);
     assert.equal(serviceListPricesEur.coreWebVitalsBundle, 1990);
@@ -59,20 +59,17 @@ describe('services, legal notice, and terms', () => {
 
     assert.equal(
       english.services.seo.title,
-      'Accessibility & Web Performance Audits | Rene Krajnc',
-    );
-    assert.equal(german.services.seo.title, 'Barrierefreiheit & Performance-Audits | Rene Krajnc');
-    assert.equal(
-      english.services.h1,
-      'Accessibility, performance and Next.js work. Fixed scope, fixed price.',
+      'Application reviews and frontend engineering | Rene Krajnc',
     );
     assert.equal(
-      german.services.h1,
-      'Barrierefreiheit, Performance und Next.js. Fester Umfang, fester Preis.',
+      german.services.seo.title,
+      'Prüfungen von Webanwendungen und Entwicklung | Rene Krajnc',
     );
+    assert.equal(english.services.h1.includes('fix first'), true);
+    assert.equal(german.services.h1.includes('zuerst'), true);
     assert.notEqual(slovenian.services.h1, english.services.h1);
     assert.equal(slovenian.services.h1.includes('Opteryx'), false);
-    assert.equal(english.services.proofNoLogos.includes('testimonial'), true);
+    assert.equal(/testimonial|strank/i.test(english.services.proofBody), false);
     assert.equal(
       read('src/components/layouts/ServicesPage/ServicesPage.tsx').includes('ops-tracker'),
       false,
@@ -127,7 +124,7 @@ describe('services, legal notice, and terms', () => {
       assert.equal(sitemap.includes(url), true, url);
     }
 
-    const middleware = read('middleware.ts');
+    const middleware = read('src/middleware.ts');
     assert.equal(middleware.includes("pathname === '/impressum' && locale !== 'de'"), true);
     assert.equal(middleware.includes("pathname === '/legal-notice' && locale === 'de'"), true);
     assert.equal(middleware.includes("redirectUrl.pathname = '/legal-notice'"), true);
@@ -138,7 +135,7 @@ describe('services, legal notice, and terms', () => {
     const terms = read('src/components/layouts/TermsPage/TermsPage.tsx');
     assert.equal(terms.includes('Draft terms for legal review.'), true);
     assert.equal(terms.includes('Payment terms stay unpublished'), true);
-    assert.equal(readCommon('en').workExperience.experiences.opteryx.company, 'Opteryx');
+    assert.equal(readCommon('en').workExperience.experiences.opteryx, undefined);
     assert.equal(readCommon('sl').legalNotice.title, 'Pravno obvestilo');
     assert.equal(readCommon('de').terms.sections.extraWork.body.includes('90 €'), true);
   });

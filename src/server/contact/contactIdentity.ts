@@ -152,10 +152,15 @@ export const createContactFingerprints = (
     return null;
   }
 
-  const contentHash = keyedHash(
-    secret,
-    `content\n${environment}\n${submission.name}\n${email}\n${submission.message}`,
-  );
+  let contentMaterial = `content\n${environment}\n${submission.name}\n${email}\n${submission.message}`;
+  if (submission.topic) {
+    contentMaterial += `\ntopic:${submission.topic}`;
+  }
+  if (submission.website) {
+    contentMaterial += `\nwebsite:${submission.website}`;
+  }
+
+  const contentHash = keyedHash(secret, contentMaterial);
   const recipientHash = keyedHash(secret, `recipient\n${environment}\n${email}`);
 
   return {

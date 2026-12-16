@@ -13,7 +13,7 @@ const readCommon = (locale: string) =>
     hero: {
       stack: string;
       portraitAlt: string;
-      proof: { years: string; product: string; collaboration: string };
+      proof: { years: string; collaboration: string };
       stats?: unknown;
     };
   };
@@ -23,17 +23,15 @@ describe('homepage hero', () => {
     const hero = read('src/components/UI/HeroSection/HeroSection.tsx');
     const head = read('src/components/layouts/PageLayout/PageHead/PageHead.tsx');
     const order = [
+      'className={classes.heroName}',
       "t('role')",
-      '<Typography variant="h1"',
+      "t('hero.stack')",
       "t('hero.headline')",
       "t('hero.support')",
-      '<AvailabilityChip',
       "t('hero.cta.contact')",
-      "t('hero.cta.projects')",
-      '<DownloadCV',
-      "t('hero.stack')",
+      "t('hero.cta.services')",
+      "t('availability')",
       "t('hero.proof.years'",
-      "t('hero.proof.product')",
       "t('hero.proof.collaboration')",
       'heroPortraitWrap',
     ].map((marker) => hero.indexOf(marker));
@@ -51,7 +49,7 @@ describe('homepage hero', () => {
     assert.equal(hero.includes('StatCard'), false);
     assert.equal(hero.includes('width={708}'), true);
     assert.equal(hero.includes('height={593}'), true);
-    assert.equal(hero.includes('sizes="(max-width: 1024px) 168px, 280px"'), true);
+    assert.equal(hero.includes('sizes="(max-width: 1024px) 168px, 320px"'), true);
     assert.equal(hero.includes('<Link'), false);
     assert.equal(hero.includes('component={Link}'), true);
     assert.equal(head.includes('rene-anime'), false);
@@ -75,8 +73,7 @@ describe('homepage hero', () => {
 
     const english = readCommon('en');
     assert.equal(english.hero.portraitAlt, 'Portrait of Rene Krajnc');
-    assert.equal(english.hero.proof.product, 'B2B product experience');
-    assert.equal(english.hero.proof.collaboration, 'International work with US and European teams');
+    assert.equal(english.hero.proof.collaboration, 'Work with teams in Europe and the US');
     assert.equal(english.hero.stack, 'React / Next.js / TypeScript');
   });
 });

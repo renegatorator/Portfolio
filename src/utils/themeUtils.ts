@@ -22,31 +22,31 @@ export const themeInitScript = `
 // generation so the palette is correct on first paint without reading computed styles.
 export const getCssVarWithTheme = (token: ColorToken, isDark: boolean): string => {
   const lightFallbacks: Record<ColorToken, string> = {
-    '--primary': '#0070f3',
-    '--primary-text': '#fff',
-    '--bg-primary': '#fff',
-    '--bg-secondary': '#f5f5f5',
-    '--bg-tertiary': '#eaeaea',
-    '--text-primary': '#222',
-    '--text-secondary': '#666',
-    '--border-primary': '#ddd',
-    '--border-secondary': '#ccc',
-    '--hover-primary': '#f5f5f5',
-    '--hover-secondary': '#e0e0e0',
+    '--primary': '#0e4eab',
+    '--primary-text': '#ffffff',
+    '--bg-primary': '#ffffff',
+    '--bg-secondary': '#d7e6f6',
+    '--bg-tertiary': '#f3f7fd',
+    '--text-primary': '#0c1730',
+    '--text-secondary': '#31445f',
+    '--border-primary': '#c5d4e8',
+    '--border-secondary': '#6e89ab',
+    '--hover-primary': '#e7f0fc',
+    '--hover-secondary': '#dce8f6',
   };
 
   const darkFallbacks: Record<ColorToken, string> = {
-    '--primary': '#79b8ff',
-    '--primary-text': '#0a1a2e',
-    '--bg-primary': '#181818',
-    '--bg-secondary': '#23272f',
-    '--bg-tertiary': '#1a1d24',
-    '--text-primary': '#f5f5f5',
-    '--text-secondary': '#ccc',
-    '--border-primary': '#333',
-    '--border-secondary': '#444',
-    '--hover-primary': '#333',
-    '--hover-secondary': '#444',
+    '--primary': '#9ed0ff',
+    '--primary-text': '#06203a',
+    '--bg-primary': '#122033',
+    '--bg-secondary': '#070e18',
+    '--bg-tertiary': '#1a2d46',
+    '--text-primary': '#f7faff',
+    '--text-secondary': '#d2deee',
+    '--border-primary': '#2d4664',
+    '--border-secondary': '#4d6d92',
+    '--hover-primary': '#1a2d46',
+    '--hover-secondary': '#243956',
   };
 
   const fallbacks = isDark ? darkFallbacks : lightFallbacks;

@@ -24,8 +24,7 @@ describe('about block and contact band', () => {
     assert.equal(skills.includes('component="h4"'), true);
     assert.equal(contact.includes('EmailAddresses.INFO'), true);
     assert.equal(contact.includes('Routes.CONTACT'), true);
-    assert.equal(contact.includes('SocialUrls.LINKEDIN'), true);
-    assert.equal(contact.includes('DownloadCV'), true);
+    assert.equal(contact.includes('DownloadCV'), false);
     assert.equal(contact.includes('ContactForm'), false);
     assert.equal(/facebook/i.test(contact), false);
   });

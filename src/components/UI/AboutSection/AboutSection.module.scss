@@ -1,16 +1,24 @@
-@use '@/styles' as *;
-
 .aboutSection {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
+  scroll-margin-top: 80px;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.03em;
+  }
 }
 
-.aboutTitle {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 68ch;
 
-.aboutDescription {
-  max-width: 860px;
-  color: var(--text-secondary);
-  line-height: 1.7;
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
 }

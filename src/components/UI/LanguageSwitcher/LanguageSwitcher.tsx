@@ -55,6 +55,16 @@ const LanguageSwitcher = ({ disableMenuPortal = false }: LanguageSwitcherProps) 
           IconComponent={ExpandMore}
           className={styles.select}
           inputProps={{ 'aria-label': t('nav.languageSelector') }}
+          renderValue={(value) => {
+            const selected = languages.find((lang) => lang.code === value) ?? languages[0];
+            return (
+              <span className={styles.value}>
+                <selected.Flag className={styles.flag} />
+                <span className={styles.shortLabel}>{selected.code.toUpperCase()}</span>
+                <span className={styles.fullLabel}>{selected.label}</span>
+              </span>
+            );
+          }}
           MenuProps={{
             disablePortal: disableMenuPortal,
             PaperProps: {

@@ -210,12 +210,16 @@
     color $transition-fast,
     transform $transition-fast;
 
-  &:hover,
+  &:hover {
+    color: var(--primary);
+    background: primary-mix(8%);
+  }
+
   &:focus-visible {
     color: var(--primary);
     background: primary-mix(8%);
-    transform: translateX(2px);
-    outline: none;
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
@@ -290,11 +294,16 @@
     color $transition-fast,
     border-color $transition-fast;
 
-  &:hover,
+  &:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
   &:focus-visible {
     color: var(--primary);
     border-bottom-color: var(--primary);
-    outline: none;
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
   }
 }
 

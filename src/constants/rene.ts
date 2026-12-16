@@ -89,6 +89,7 @@ export type WorkExperience = {
   company: string;
   companyUrl?: string;
   logo?: string;
+  logoDark?: string;
   startDate: string;
   tech: string[];
 } & (CurrentRole | PastRole);
@@ -96,16 +97,9 @@ export type WorkExperience = {
 export const workExperiences: WorkExperience[] = [
   {
     id: 'consulting',
-    company: 'Independent Consulting',
-    logo: '/images/consulting-rk.png',
-    startDate: '07/2026',
-    current: true,
-    tech: ['React', 'Next.js', 'TypeScript'],
-  },
-  {
-    id: 'opteryx',
-    company: 'Opteryx',
-    logo: '/images/opteryx.png',
+    company: 'Independent consulting',
+    logo: '/images/logo/logo-initials.png',
+    logoDark: '/images/logo/logo-initials-dark.png',
     startDate: '07/2026',
     current: true,
     tech: ['React', 'Next.js', 'TypeScript'],

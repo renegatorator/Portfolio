@@ -1,13 +1,14 @@
-import { Typography } from '@mui/material';
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
 import ContactForm from '@/components/forms/ContactForm/ContactForm';
-import AvailabilityChip from '@/components/UI/AvailabilityChip/AvailabilityChip';
+import CopyEmailAddress from '@/components/UI/CopyEmailAddress/CopyEmailAddress';
 import DownloadCV from '@/components/UI/DownloadCV/DownloadCV';
-import Reveal from '@/components/UI/Reveal/Reveal';
-import { EmailAddresses } from '@/constants/rene';
+import { EmailAddresses, reneKrajnc } from '@/constants/rene';
 import { Routes } from '@/constants/routes';
 import { SocialUrls } from '@/constants/social';
 
@@ -16,63 +17,73 @@ import classes from './ContactPage.module.scss';
 
 const ContactPage = () => {
   const { t } = useTranslation();
+  const router = useRouter();
 
   return (
     <PageLayout route={Routes.CONTACT}>
-      <section className={classes.contactShell}>
-        <header className={classes.header}>
-          <Typography variant="h1" className={classes.title}>
-            {t('contact.title')}
-          </Typography>
-          <Typography variant="body1" component="p" className={classes.description}>
-            {t('contact.invitation')}
-          </Typography>
-          <Link href={Routes.SERVICES} className={classes.servicesLink}>
-            {t('hero.cta.services')}
-          </Link>
+      <section className={classes.page}>
+        <header className={classes.intro}>
+          <h1>{t('contact.title')}</h1>
+          <p>{t('contact.invitation')}</p>
+          <CopyEmailAddress address={EmailAddresses.INFO} className={classes.introEmail} />
         </header>
 
-        <div className={classes.content}>
-          <Reveal direction="left" delayMs={120} className={classes.formReveal}>
-            <ContactForm className={classes.contactForm} title={t('contact.formTitle')} fullWidth />
-          </Reveal>
+        <div className={classes.layout}>
+          <div className={classes.formColumn}>
+            <ContactForm title={t('contact.formTitle')} />
+            <p className={classes.servicesLine}>
+              <Link href={Routes.SERVICES} locale={router.locale} className="text-link">
+                {t('contact.servicesLink')}
+              </Link>
+            </p>
+          </div>
 
-          <Reveal direction="right" delayMs={180} className={classes.connectReveal}>
-            <aside className={classes.connectCard}>
-              <AvailabilityChip />
-              <div className={classes.profileBlock}>
-                <Image
-                  src="/images/rene-profile.jpg"
-                  alt={t('hero.portraitAlt')}
-                  width={708}
-                  height={593}
-                  sizes="132px"
-                  className={classes.profileImage}
-                />
-                <div className={classes.profileCopy}>
-                  <Typography variant="h4" component="h2">
-                    {t('contact.socialMedia.title')}
-                  </Typography>
-                  <Typography variant="body1" component="p">
-                    {t('contact.socialMedia.description')}
-                  </Typography>
-                </div>
+          <aside className={classes.aside} aria-label={reneKrajnc}>
+            <div className={classes.identity}>
+              <Image
+                src="/images/rene-profile.jpg"
+                alt=""
+                width={708}
+                height={593}
+                sizes="80px"
+                className={classes.portrait}
+              />
+              <div>
+                <h2>{reneKrajnc}</h2>
+                <p className={classes.role}>{t('contact.aside.role')}</p>
               </div>
+            </div>
 
-              <a className={classes.email} href={`mailto:${EmailAddresses.INFO}`}>
-                {EmailAddresses.INFO}
+            <ul className={classes.facts}>
+              <li>{t('contact.aside.place')}</li>
+              <li>{t('contact.aside.languages')}</li>
+              <li>{t('contact.aside.response')}</li>
+            </ul>
+
+            <CopyEmailAddress address={EmailAddresses.INFO} className={classes.asideEmail} />
+
+            <div className={classes.social}>
+              <a
+                className={classes.socialPrimary}
+                href={SocialUrls.LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
+                LinkedIn
               </a>
-              <div className={classes.links}>
-                <a href={SocialUrls.GITHUB} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-                <a href={SocialUrls.LINKEDIN} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </div>
-              <DownloadCV variant="outlined" />
-            </aside>
-          </Reveal>
+              <a
+                className={classes.socialSecondary}
+                href={SocialUrls.GITHUB}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
+                GitHub
+              </a>
+              <DownloadCV variant="outlined" className={classes.cv} />
+            </div>
+          </aside>
         </div>
       </section>
     </PageLayout>

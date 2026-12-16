@@ -1,60 +1,39 @@
-import {
-  faClipboardCheck,
-  faLayerGroup,
-  faRobot,
-  faShieldHalved,
-} from '@fortawesome/free-solid-svg-icons';
+import { faCode, faGaugeHigh, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Typography } from '@mui/material';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-
-import Reveal from '@/components/UI/Reveal/Reveal';
-import Section from '@/components/UI/Section/Section';
-import { Routes } from '@/constants/routes';
 
 import classes from './CapabilitySection.module.scss';
 
 const capabilityCards = [
-  { key: 'architecture', icon: faLayerGroup },
-  { key: 'ownership', icon: faClipboardCheck },
-  { key: 'quality', icon: faShieldHalved },
-  { key: 'ai', icon: faRobot },
+  { key: 'design', icon: faLayerGroup },
+  { key: 'modernization', icon: faCode },
+  { key: 'quality', icon: faGaugeHigh },
 ] as const;
 
 const CapabilitySection = () => {
   const { t } = useTranslation();
+  const router = useRouter();
 
   return (
-    <Section gap={24} alignment="left">
-      <Reveal>
-        <Typography variant="h3" component="h2" className={classes.title}>
-          {t('about.capabilitiesTitle')}
-        </Typography>
-      </Reveal>
+    <section className={classes.section} aria-labelledby="capabilities-title">
+      <div className={classes.heading}>
+        <h2 id="capabilities-title">{t('about.capabilitiesTitle')}</h2>
+        <Link href="/services#collaboration" locale={router.locale} className="text-link">
+          {t('about.collaborationLink')}
+        </Link>
+      </div>
       <div className={classes.grid}>
-        {capabilityCards.map((card, index) => (
-          <Reveal key={card.key} delayMs={index * 80}>
-            <article className={classes.item}>
-              <span className={classes.icon} aria-hidden="true">
-                <FontAwesomeIcon icon={card.icon} />
-              </span>
-              <Typography variant="h4" component="h3">
-                {t(`about.capabilities.${card.key}.title`)}
-              </Typography>
-              <Typography variant="body1" component="p">
-                {t(`about.capabilities.${card.key}.description`)}
-              </Typography>
-              {card.key === 'quality' && (
-                <Link href={Routes.SERVICES} className={classes.more}>
-                  {t('hero.cta.services')}
-                </Link>
-              )}
-            </article>
-          </Reveal>
+        {capabilityCards.map((card) => (
+          <article key={card.key} className={classes.item}>
+            <FontAwesomeIcon icon={card.icon} aria-hidden="true" />
+            <h3>{t(`about.capabilities.${card.key}.title`)}</h3>
+            <p>{t(`about.capabilities.${card.key}.description`)}</p>
+          </article>
         ))}
       </div>
-    </Section>
+    </section>
   );
 };
 

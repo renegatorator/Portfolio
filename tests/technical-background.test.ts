@@ -12,8 +12,8 @@ describe('technical background', () => {
   test('mounts the gear scene and leaves the sparse field out', () => {
     const app = read('src/pages/_app.tsx');
 
-    assert.equal(app.includes("from '@/components/background'"), true);
-    assert.equal(app.includes('<TechBackground />'), true);
+    assert.equal(app.includes("from '@/components/background'"), false);
+    assert.equal(app.includes('<TechBackground />'), false);
     assert.equal(app.includes('StaticField'), false);
     assert.equal(
       existsSync(path.join(repoRoot, 'src/components/background/StaticField.tsx')),

@@ -18,7 +18,6 @@ describe('homepage section order', () => {
       '<HeroSection',
       '<CapabilitySection',
       '<WorkExperienceSection',
-      '<SelectedWorkPreview',
       '<AboutSection',
       '<ContactBand',
     ].map((name) => landing.indexOf(name));
@@ -31,6 +30,7 @@ describe('homepage section order', () => {
       order.every((index) => index >= 0),
       true,
     );
+    assert.equal(landing.includes('SelectedWorkPreview'), false);
     assert.equal(landing.includes('TechStack'), false);
     assert.equal(landing.includes('ProjectShowcase'), false);
     assert.equal(selected.includes('ProjectShowcase'), false);

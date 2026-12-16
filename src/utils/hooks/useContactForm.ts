@@ -1,8 +1,14 @@
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FieldErrors, useForm } from 'react-hook-form';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
+import {
+  type InquiryTopicId,
+  inquiryTopicShowsWebsite,
+  readInquiryTopic,
+} from '@/constants/inquiryTopics';
 import { ApiResult } from '@/types/api';
 import { parseJsonResponse } from '@/utils/api';
 import { resolveContactLocale } from '@/utils/contactRequest';
@@ -10,8 +16,20 @@ import { resolveContactLocale } from '@/utils/contactRequest';
 export interface ContactFormData {
   name: string;
   email: string;
+  topic: InquiryTopicId | '';
+  website: string;
   message: string;
 }
+
+const emptyForm: ContactFormData = {
+  name: '',
+  email: '',
+  topic: '',
+  website: '',
+  message: '',
+};
+
+let contactDraft: ContactFormData | null = null;
 
 interface UseContactFormOptions {
   getCaptchaToken: () => Promise<string | null>;
@@ -20,17 +38,55 @@ interface UseContactFormOptions {
 
 export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContactFormOptions) => {
   const { i18n, t } = useTranslation();
+  const router = useRouter();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [fieldErrorAlert, setFieldErrorAlert] = useState<string | null>(null);
+  const succeededRef = useRef(false);
+  const appliedRouteRef = useRef(false);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setFocus,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormData>();
+  const { register, handleSubmit, reset, setFocus, setValue, watch, getValues, formState } =
+    useForm<ContactFormData>({
+      defaultValues: emptyForm,
+    });
+  const { errors, isSubmitting } = formState;
+  const topic = watch('topic');
+
+  useEffect(() => {
+    if (!inquiryTopicShowsWebsite(topic)) {
+      if (getValues('website')) {
+        setValue('website', '');
+      }
+    }
+  }, [getValues, setValue, topic]);
+
+  useEffect(() => {
+    if (!router.isReady || appliedRouteRef.current) {
+      return;
+    }
+
+    appliedRouteRef.current = true;
+
+    if (contactDraft) {
+      const draft = contactDraft;
+      contactDraft = null;
+      reset(draft);
+      return;
+    }
+
+    const service = readInquiryTopic(router.query.service);
+    if (service) {
+      setValue('topic', service);
+    }
+  }, [reset, router.isReady, router.query.service, setValue]);
+
+  useEffect(() => {
+    return () => {
+      if (!succeededRef.current) {
+        contactDraft = getValues();
+      }
+    };
+  }, [getValues]);
 
   const onInvalid = (formErrors: FieldErrors<ContactFormData>) => {
     const parts: string[] = [];
@@ -43,6 +99,9 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
     } else if (formErrors.email) {
       parts.push(t('contact.validation.emailInvalid'));
     }
+    if (formErrors.website) {
+      parts.push(t('contact.validation.websiteInvalid'));
+    }
     if (formErrors.message) {
       parts.push(t('contact.validation.messageRequired'));
     }
@@ -54,6 +113,8 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
       setFocus('name');
     } else if (formErrors.email) {
       setFocus('email');
+    } else if (formErrors.website) {
+      setFocus('website');
     } else if (formErrors.message) {
       setFocus('message');
     }
@@ -69,6 +130,12 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
       return;
     }
 
+    const selectedTopic = data.topic || undefined;
+    const website =
+      selectedTopic && inquiryTopicShowsWebsite(selectedTopic) && data.website.trim()
+        ? data.website.trim()
+        : undefined;
+
     try {
       const response = await fetch(ApiRoutes.CONTACT_SEND, {
         method: 'POST',
@@ -81,6 +148,8 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
           message: data.message,
           locale: resolveContactLocale(i18n.resolvedLanguage || i18n.language),
           captchaToken,
+          ...(selectedTopic ? { topic: selectedTopic } : {}),
+          ...(website ? { website } : {}),
         }),
       });
 
@@ -93,7 +162,9 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
         return;
       }
 
-      reset();
+      succeededRef.current = true;
+      contactDraft = null;
+      reset(emptyForm);
       clearCaptchaError();
       setSubmitSuccess(true);
     } catch {
@@ -111,5 +182,6 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
     register,
     submitError,
     submitSuccess,
+    topic,
   };
 };
