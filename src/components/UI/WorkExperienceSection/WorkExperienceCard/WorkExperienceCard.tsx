@@ -1,11 +1,8 @@
-import { faCalendar, faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Chip, Typography } from '@mui/material';
-import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 
 import { WorkExperience } from '@/constants/rene';
 import { formatMonthYear } from '@/utils/format';
+import { useTheme } from '@/utils/hooks/useTheme';
 
 import ExperienceMark from '../ExperienceMark';
 import classes from './WorkExperienceCard.module.scss';
@@ -16,8 +13,9 @@ interface WorkExperienceCardProps {
 
 const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
   const { t, i18n } = useTranslation();
-  const { id, company, companyUrl, logo, startDate, endDate, tech, current } = experience;
-
+  const { isDark } = useTheme();
+  const { id, company, logo, logoDark, startDate, endDate, current } = experience;
+  const markSrc = logo ? (isDark && logoDark ? logoDark : logo) : undefined;
   const companyLabel = t(`workExperience.experiences.${id}.company`, { defaultValue: company });
   const role = t(`workExperience.experiences.${id}.role`);
   const location = t(`workExperience.experiences.${id}.location`);
@@ -27,82 +25,51 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
   });
   const highlights = Array.isArray(translatedHighlights) ? translatedHighlights : [];
   const formatExperienceDate = (value: string) => formatMonthYear(i18n.language, value);
-  const period = current
-    ? `${formatExperienceDate(startDate)} – ${t('workExperience.present')}`
-    : `${formatExperienceDate(startDate)} – ${
-        endDate ? formatExperienceDate(endDate) : t('workExperience.present')
-      }`;
+  const period = `${formatExperienceDate(startDate)} – ${
+    current || !endDate ? t('workExperience.present') : formatExperienceDate(endDate)
+  }`;
 
   return (
-    <article className={`${classes.card} ${current ? classes.cardCurrent : classes.cardEarlier}`}>
-      <div className={classes.header}>
-        <div className={classes.headerLeft}>
-          <div className={classes.companyRow}>
-            <ExperienceMark
-              logo={logo}
-              company={companyLabel}
-              width={40}
-              height={40}
-              className={classes.logoCard}
-            />
-            {companyUrl ? (
-              <Link
-                href={companyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={classes.companyLink}
-              >
-                <Typography variant="overline" component="span" className={classes.company}>
-                  {companyLabel}
-                </Typography>
-              </Link>
+    <li className={classes.entry}>
+      <div className={classes.when}>
+        <p>{period}</p>
+        <p>{location}</p>
+      </div>
+      <article className={classes.body}>
+        <h3 className={classes.title}>
+          {markSrc ? (
+            logoDark ? (
+              <span className={classes.logoFrame}>
+                <ExperienceMark
+                  logo={logo}
+                  company=""
+                  width={40}
+                  height={40}
+                  className={classes.logoMark}
+                />
+              </span>
             ) : (
-              <Typography variant="overline" component="span" className={classes.company}>
-                {companyLabel}
-              </Typography>
-            )}
-          </div>
-          <Typography variant="h4" component="h3" className={classes.role}>
-            {role}
-          </Typography>
-          <div className={classes.meta}>
-            <span className={classes.metaItem}>
-              <FontAwesomeIcon icon={faCalendar} className={classes.metaIcon} />
-              <Typography variant="body2" component="span">
-                {period}
-              </Typography>
-            </span>
-            <span className={classes.metaItem}>
-              <FontAwesomeIcon icon={faLocationDot} className={classes.metaIcon} />
-              <Typography variant="body2" component="span">
-                {location}
-              </Typography>
-            </span>
-          </div>
-        </div>
-        {current && (
-          <Chip label={t('workExperience.present')} size="small" className={classes.currentBadge} />
-        )}
-      </div>
-
-      <ul className={classes.highlights}>
-        {highlights.map((point, i) => (
-          <li key={i} className={classes.highlight}>
-            <Typography variant="body2" component="span">
-              {point}
-            </Typography>
-          </li>
-        ))}
-      </ul>
-
-      <div className={classes.techRow}>
-        {tech.map((item) => (
-          <span key={item} className={classes.techPill}>
-            {item}
+              <ExperienceMark
+                logo={markSrc}
+                company=""
+                width={40}
+                height={40}
+                className={classes.logo}
+              />
+            )
+          ) : null}
+          <span>
+            {companyLabel}
+            <span className={classes.role}> · {role}</span>
           </span>
-        ))}
-      </div>
-    </article>
+        </h3>
+        <ul>
+          {highlights.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </article>
+    </li>
   );
 };
 

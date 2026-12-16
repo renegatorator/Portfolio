@@ -100,6 +100,27 @@ const createMuiTheme = (isDark: boolean): Theme =>
       },
     },
     components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            textTransform: 'none',
+            borderRadius: 12,
+            minHeight: 48,
+            fontWeight: 700,
+            boxShadow: 'none',
+            '&:hover': {
+              boxShadow: 'none',
+            },
+            '&:hover:not(.Mui-focusVisible)': {
+              outline: 'none',
+            },
+            '&.Mui-focusVisible': {
+              outline: '3px solid var(--focus-ring)',
+              outlineOffset: '4px',
+            },
+          },
+        },
+      },
       MuiTextField: {
         styleOverrides: {
           root: {

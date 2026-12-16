@@ -40,7 +40,7 @@ describe('accessibility remediation', () => {
     assert.equal(header.includes('role="dialog"'), true);
     assert.equal(header.includes('aria-modal="true"'), true);
     assert.equal(
-      header.includes("aria-current={isActiveLink(link.href) ? 'page' : undefined}"),
+      header.includes("aria-current={isActiveLink(link.route) ? 'page' : undefined}"),
       true,
     );
     assert.equal(header.includes("t('nav.openMenu')"), true);
@@ -71,7 +71,7 @@ describe('accessibility remediation', () => {
 
     assert.equal(form.includes('role="alert"'), true);
     assert.equal(form.includes('fieldErrorAlert'), true);
-    assert.equal(form.includes('component="h2"'), true);
+    assert.equal(form.includes('<h2'), true);
     assert.equal(form.includes('noValidate'), true);
     assert.equal(hook.includes('setFocus'), true);
     assert.equal(hook.includes('onInvalid'), true);
@@ -103,7 +103,7 @@ describe('accessibility remediation', () => {
     const app = read('src/pages/_app.tsx');
     const canvas = read('src/components/background/BackgroundCanvas.tsx');
 
-    assert.equal(app.includes('<TechBackground />'), true);
+    assert.equal(app.includes('<TechBackground />'), false);
     assert.equal(canvas.includes("prefersReducedMotion ? 'demand' : 'always'"), true);
     assert.equal(canvas.includes('animated={!prefersReducedMotion}'), true);
   });

@@ -2,8 +2,6 @@ import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Typography } from '@mui/material';
-import { useTranslation } from 'next-i18next';
 
 import { EmailAddresses } from '@/constants/rene';
 import { SocialUrls } from '@/constants/social';
@@ -36,30 +34,22 @@ const socialLinks: SocialMediaLink[] = [
   },
   {
     name: 'Email',
-    url: `mailto:${EmailAddresses.RENE}`,
+    url: `mailto:${EmailAddresses.INFO}`,
     icon: faEnvelope,
     color: '#999',
   },
 ];
 
 const SocialMediaLinks = ({ compact = false }: SocialMediaLinksProps) => {
-  const { t } = useTranslation();
-
   return (
     <div className={`${classes.container} ${compact ? classes.compact : ''}`}>
-      {!compact && <Typography variant="h3">{t('contact.socialMedia.title')}</Typography>}
-      {!compact && (
-        <Typography variant="body1" component="p">
-          {t('contact.socialMedia.description')}
-        </Typography>
-      )}
       <div className={classes.socialLinks}>
         {socialLinks.map((link) => (
           <a
             key={link.name}
             href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={link.url.startsWith('mailto:') ? undefined : '_blank'}
+            rel={link.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
             className={classes.socialLink}
             title={link.name}
             style={{ '--social-color': link.color } as React.CSSProperties}

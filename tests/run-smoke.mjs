@@ -139,7 +139,6 @@ const prepareCopy = () => {
     );
   }
 
-  cpSync(path.join(repoRoot, 'middleware.ts'), path.join(dest, 'middleware.ts'));
   cpSync(path.join(repoRoot, 'src'), path.join(dest, 'src'), { recursive: true });
   cpSync(path.join(repoRoot, 'public'), path.join(dest, 'public'), { recursive: true });
   writeFileSync(path.join(dest, 'empty-user-npmrc'), '');

@@ -126,7 +126,6 @@ const prepareCopy = () => {
     'next.config.ts',
     'tsconfig.json',
     'next-env.d.ts',
-    'middleware.ts',
   ]) {
     cpSync(path.join(repoRoot, name), path.join(dest, name));
   }

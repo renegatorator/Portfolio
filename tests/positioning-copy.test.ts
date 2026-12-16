@@ -15,7 +15,7 @@ const readCommon = (locale: string) => {
     hero: {
       headline: string;
       support: string;
-      cta: { contact: string; projects: string };
+      cta: { contact: string; services: string };
     };
     about: {
       description: string;
@@ -36,19 +36,19 @@ describe('public positioning copy', () => {
     const slovenian = readCommon('sl');
 
     assert.equal(english.role, 'Senior Frontend Engineer · Independent Consultant');
-    assert.equal(english.availability, 'Open to future collaborations');
-    assert.equal(english.availabilityShort, 'Open to future collaborations');
-    assert.equal(english.hero.headline, 'Building and modernizing complex web applications');
+    assert.equal(english.availability, 'Open to new collaborations.');
+    assert.equal(english.availabilityShort, 'Open to new collaborations.');
+    assert.equal(english.hero.headline, 'I build and modernize web applications for companies.');
     assert.equal(
       english.hero.support,
-      'I help international product teams deliver scalable, maintainable software through frontend architecture, technical ownership, and modern engineering practices.',
+      'I help teams improve the speed and accessibility of their applications, and tidy the code so they can add features more easily.',
     );
-    assert.equal(english.hero.cta.contact, 'Get in touch');
-    assert.equal(english.hero.cta.projects, 'View selected work');
-    assert.equal(german.role, 'Senior Frontend Engineer · Unabhängiger Berater');
-    assert.equal(german.availability, 'Offen für zukünftige Zusammenarbeit');
-    assert.equal(slovenian.role, 'Senior Frontend Engineer · Neodvisni svetovalec');
-    assert.equal(slovenian.availability, 'Odprt za prihodnje sodelovanje');
+    assert.equal(english.hero.cta.contact, 'Write to me');
+    assert.equal(english.hero.cta.services, 'View services');
+    assert.equal(german.role, 'Senior Frontend Engineer · unabhängiger Berater');
+    assert.equal(german.availability, 'Offen für neue Zusammenarbeit.');
+    assert.equal(slovenian.role, 'Senior Frontend Engineer · neodvisni svetovalec');
+    assert.equal(slovenian.availability, 'Odprt sem za nova sodelovanja.');
   });
 
   test('keeps AI out of the hero lines and translates the capability titles', () => {
@@ -62,7 +62,7 @@ describe('public positioning copy', () => {
     }
 
     const [english, slovenian, german] = locales;
-    const keys = ['architecture', 'ownership', 'quality', 'ai'];
+    const keys = ['design', 'modernization', 'quality'];
     assert.deepEqual(Object.keys(english.about.capabilities), keys);
     assert.deepEqual(Object.keys(slovenian.about.capabilities), keys);
     assert.deepEqual(Object.keys(german.about.capabilities), keys);
@@ -73,7 +73,7 @@ describe('public positioning copy', () => {
       );
       assert.notEqual(german.about.capabilities[key].title, english.about.capabilities[key].title);
     }
-    assert.equal(english.about.military.includes('Military service'), true);
+    assert.equal(english.about.military.includes('army'), true);
     assert.equal(english.about.methodology.includes('Cursor'), true);
     assert.equal(english.about.methodology.includes('ChatGPT'), true);
     assert.equal(english.contact.invitation.length > 0, true);

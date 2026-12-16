@@ -52,6 +52,8 @@ const validationResponses: Record<ContactRequestProblem, { status: number; messa
   },
   [ContactRequestProblems.EMAIL]: { status: 400, message: 'Invalid email format.' },
   [ContactRequestProblems.LOCALE]: { status: 400, message: 'Invalid locale.' },
+  [ContactRequestProblems.TOPIC]: { status: 400, message: 'Invalid inquiry topic.' },
+  [ContactRequestProblems.WEBSITE]: { status: 400, message: 'Invalid website URL.' },
   [ContactRequestProblems.TOKEN_MISSING]: { status: 400, message: 'Missing CAPTCHA token.' },
   [ContactRequestProblems.TOKEN_MALFORMED]: { status: 400, message: 'Invalid CAPTCHA token.' },
 };

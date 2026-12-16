@@ -5,10 +5,11 @@
   top: 0;
   left: 0;
   width: 100%;
-  background: var(--bg-primary);
+  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  border-bottom: 1px solid var(--divider);
   @include backdrop-blur(10px);
   z-index: 100;
-  box-shadow: $shadow-xs;
+  box-shadow: var(--shadow-panel);
   padding: 8px 0;
   display: flex;
   justify-content: center;

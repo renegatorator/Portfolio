@@ -1,195 +1,187 @@
-@use '@/styles' as *;
-
-.contactShell {
-  @include page-shell;
-
-  &::before {
-    @include decorative-orb($brand-blue, 0.2);
-    width: 320px;
-    height: 320px;
-    top: -120px;
-    right: -110px;
-    animation: drift 16s ease-in-out infinite;
-  }
-}
-
-.header {
-  position: relative;
-  z-index: 1;
-  max-width: $content-medium;
-  margin: 0 auto;
+.page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  align-items: center;
-  text-align: center;
-}
-
-.servicesLink {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid primary-mix(40%);
-
-  &:hover,
-  &:focus-visible {
-    border-bottom-color: var(--primary);
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-  }
-}
-
-.description {
-  max-width: 700px;
-  color: var(--text-secondary);
-
-  @include mq(md) {
-    max-width: 100%;
-  }
-}
-
-.content {
-  position: relative;
-  z-index: 1;
-  margin-top: 32px;
-  display: flex;
-  gap: 24px;
-  align-items: stretch;
-
-  @include mq(md) {
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-  }
-
-  > div {
-    max-width: 600px;
-  }
-}
-
-.formReveal,
-.connectReveal {
+  gap: 28px;
   width: 100%;
 }
 
-.contactForm {
-  height: 100%;
-}
-
-.connectCard {
-  height: auto;
-  min-height: 100%;
-  border-radius: $border-radius-md;
-  border: 1px solid;
-  @include primary-border(18%);
-  @include card-glass-bg;
-  @include card-padding;
+.intro {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
+  gap: 12px;
+  max-width: 68ch;
 
-  @include mq(xs) {
-    align-items: center;
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 650;
   }
-}
-
-.profileBlock {
-  position: relative;
-  min-width: 0;
-  border-radius: $border-radius-sm;
-  border: 1px solid;
-  @include primary-border(16%);
-  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  @include mq(md) {
-    background: none;
-    border: none;
-    padding: 0;
-  }
-
-  @include mq(xs) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-.profileImage {
-  width: 160px;
-  max-width: 100%;
-  height: auto;
-  flex-shrink: 0;
-  border-radius: $border-radius-sm;
-  border: 1px solid;
-  @include primary-border(32%);
-  object-fit: contain;
-  object-position: center;
-  animation: float 5.4s ease-in-out infinite;
-
-  @include mq(xs) {
-    width: 100%;
-    max-width: 160px;
-    height: auto;
-  }
-}
-
-.email {
-  color: var(--text-primary);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-
-  a {
-    color: var(--primary);
-    font-weight: 700;
-    text-decoration: none;
-  }
-}
-
-.profileCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 100%;
 
   p {
+    margin: 0;
     color: var(--text-secondary);
+    font-size: 1.05rem;
   }
 }
 
-@include orb-drift(drift, -24px, 18px);
-@include float-y(float, -4px);
+.introEmail {
+  display: none;
+}
 
-@include reduced-motion {
-  .contactShell::before,
-  .profileImage {
-    animation: none;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(260px, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.formColumn,
+.aside {
+  min-width: 0;
+}
+
+.servicesLine {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--divider);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border-primary);
+  border-radius: 18px;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-panel);
+}
+
+.identity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
   }
 }
 
-[data-theme='light'] {
-  .contactShell {
-    box-shadow: $shadow-section-light;
+.role {
+  margin: 4px 0 0;
+  color: var(--link);
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.portrait {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: none;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 450;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.socialPrimary,
+.socialSecondary,
+.cv {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.socialPrimary,
+.socialSecondary {
+  border: 1px solid var(--border-secondary);
+  color: var(--text-primary);
+}
+
+.socialPrimary {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.socialPrimary:hover:not(:focus-visible),
+.socialSecondary:hover:not(:focus-visible) {
+  border-color: var(--link);
+  color: var(--link);
+  outline: none;
+}
+
+.social .cv {
+  flex: 0 0 auto;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: none;
+  align-self: center;
+  justify-content: flex-start;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-secondary) !important;
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+}
+
+.cv:hover:not(:focus-visible) {
+  border-color: var(--link) !important;
+  background: var(--hover-primary) !important;
+  color: var(--link) !important;
+}
+
+.socialPrimary:focus-visible,
+.socialSecondary:focus-visible,
+.cv:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .connectCard {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(241, 248, 255, 0.9));
+  .introEmail {
+    display: grid;
+  }
+
+  .asideEmail {
+    display: none;
   }
 }
 
-[data-theme='dark'] {
-  .contactShell {
-    box-shadow: $shadow-section-dark;
+@media (max-width: 380px) {
+  .intro h1 {
+    font-size: 1.85rem;
   }
 }

@@ -1,10 +1,16 @@
 import { isSingleContactEmail } from '@/constants/formRules';
+import {
+  type InquiryTopicId,
+  inquiryTopicShowsWebsite,
+  readInquiryTopic,
+} from '@/constants/inquiryTopics';
 import { DEFAULT_LOCALE, Locale, SUPPORTED_LOCALES } from '@/constants/locales';
 
 export const ContactFieldLimits = {
   NAME: 100,
   EMAIL: 254,
   MESSAGE: 5000,
+  WEBSITE: 300,
 } as const;
 
 export const CaptchaTokenLimits = {
@@ -19,6 +25,8 @@ export const ContactRequestProblems = {
   LENGTH: 'length',
   EMAIL: 'email',
   LOCALE: 'locale',
+  TOPIC: 'topic',
+  WEBSITE: 'website',
   TOKEN_MISSING: 'captcha-token-missing',
   TOKEN_MALFORMED: 'captcha-token-malformed',
 } as const;
@@ -31,6 +39,31 @@ export type ValidatedContactSubmission = {
   email: string;
   message: string;
   locale: Locale;
+  topic?: InquiryTopicId;
+  website?: string;
+};
+
+export const isAllowedWebsiteUrl = (value: string): boolean => {
+  if (value.length === 0 || value.length > ContactFieldLimits.WEBSITE) {
+    return false;
+  }
+
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+
+  if (url.username || url.password) {
+    return false;
+  }
+
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    return false;
+  }
+
+  return url.hostname.length > 0 && !url.hostname.includes(' ');
 };
 
 export type ContactRequestValidation =
@@ -126,6 +159,41 @@ export const validateContactRequest = (input: {
     return { ok: false, problem: ContactRequestProblems.LOCALE };
   }
 
+  let topic: InquiryTopicId | undefined;
+  if (input.body.topic !== undefined && input.body.topic !== null && input.body.topic !== '') {
+    const parsedTopic = readInquiryTopic(input.body.topic);
+    if (!parsedTopic) {
+      return { ok: false, problem: ContactRequestProblems.TOPIC };
+    }
+    topic = parsedTopic;
+  }
+
+  let website: string | undefined;
+  if (
+    input.body.website !== undefined &&
+    input.body.website !== null &&
+    input.body.website !== ''
+  ) {
+    if (typeof input.body.website !== 'string') {
+      return { ok: false, problem: ContactRequestProblems.WEBSITE };
+    }
+
+    const trimmedWebsite = input.body.website.trim();
+    if (trimmedWebsite) {
+      if (trimmedWebsite.length > ContactFieldLimits.WEBSITE) {
+        return { ok: false, problem: ContactRequestProblems.LENGTH };
+      }
+
+      if (!isAllowedWebsiteUrl(trimmedWebsite)) {
+        return { ok: false, problem: ContactRequestProblems.WEBSITE };
+      }
+
+      if (topic && inquiryTopicShowsWebsite(topic)) {
+        website = trimmedWebsite;
+      }
+    }
+  }
+
   const tokenState = classifyCaptchaToken(input.body.captchaToken);
   if (tokenState === 'missing') {
     return { ok: false, problem: ContactRequestProblems.TOKEN_MISSING };
@@ -137,7 +205,14 @@ export const validateContactRequest = (input: {
 
   return {
     ok: true,
-    submission: { name, email, message, locale },
+    submission: {
+      name,
+      email,
+      message,
+      locale,
+      ...(topic ? { topic } : {}),
+      ...(website ? { website } : {}),
+    },
     captchaToken: input.body.captchaToken,
   };
 };

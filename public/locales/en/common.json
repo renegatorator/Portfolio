@@ -1,21 +1,20 @@
 {
   "role": "Senior Frontend Engineer · Independent Consultant",
-  "availability": "Open to future collaborations",
-  "availabilityShort": "Open to future collaborations",
+  "availability": "Open to new collaborations.",
+  "availabilityShort": "Open to new collaborations.",
   "hero": {
-    "headline": "Building and modernizing complex web applications",
-    "support": "I help international product teams deliver scalable, maintainable software through frontend architecture, technical ownership, and modern engineering practices.",
+    "headline": "I build and modernize web applications for companies.",
+    "support": "I help teams improve the speed and accessibility of their applications, and tidy the code so they can add features more easily.",
     "cta": {
-      "contact": "Get in touch",
+      "contact": "Write to me",
       "projects": "View selected work",
       "services": "View services"
     },
     "stack": "React / Next.js / TypeScript",
     "portraitAlt": "Portrait of Rene Krajnc",
     "proof": {
-      "years": "{{count}}+ years of experience",
-      "product": "B2B product experience",
-      "collaboration": "International work with US and European teams"
+      "years": "More than {{count}} years of experience",
+      "collaboration": "Work with teams in Europe and the US"
     }
   },
   "nav": {
@@ -35,41 +34,37 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Frontend Engineer",
-    "description": "Senior frontend engineering and independent consulting for international product teams, using React, Next.js, and TypeScript."
+    "description": "I am Rene Krajnc, a frontend engineer. I help international teams build applications, improve accessibility, and modernize React, Next.js, and TypeScript code."
   },
   "about": {
-    "title": "About Me",
-    "capabilitiesTitle": "Capabilities",
-    "headline": "Frontend engineering for international product teams",
-    "description": "I am a senior frontend engineer and independent consultant. I work with international product teams on complex web applications, from architecture through delivery.",
-    "military": "Military service taught me discipline, clear communication, and calm execution under pressure.",
-    "methodology": "AI coding agents support the work from repository analysis and planning through implementation and verification. The process is structured context, incremental delivery, and review. I own the decisions and the code. Cursor and ChatGPT are tools in that process, not the offer.",
-    "techStack": "Tech Stack",
+    "title": "About me",
+    "capabilitiesTitle": "How I can help",
+    "description": "Today I work with teams in Europe and the US. I work in Slovenian, English, and German. I break larger changes into smaller steps so the team can check the result as we go.",
+    "military": "Before I worked professionally in software, I served in the army. There I learned to communicate clearly and to act calmly under pressure.",
+    "methodology": "I also use AI tools in the work, including Cursor and ChatGPT. I follow the client’s rules, and I review and check every change myself.",
+    "techStack": "Technologies and tools",
     "skillGroups": {
-      "core": "Core",
-      "ui": "Interface",
-      "integration": "Integration",
-      "delivery": "Delivery",
+      "core": "Development",
+      "ui": "Interfaces",
+      "integration": "Data and connections",
+      "delivery": "Development process",
       "supporting": "Supporting tools"
     },
     "capabilities": {
-      "architecture": {
-        "title": "Frontend Architecture",
-        "description": "Shape React, Next.js, and TypeScript systems, including component architecture, rendering boundaries, and data management."
+      "design": {
+        "title": "Application design",
+        "description": "I plan how the parts of an application connect, how they exchange data, and which components the team can reuse."
       },
-      "ownership": {
-        "title": "Engineering Ownership",
-        "description": "Own technical decisions, planning, and delivery, with accountability for the result rather than a product-management role."
+      "modernization": {
+        "title": "Updating existing code",
+        "description": "I split harder changes into smaller steps that the team can review and release as we go."
       },
       "quality": {
-        "title": "Engineering Quality",
-        "description": "Modernize existing applications and raise standards for testing, performance, accessibility, and maintainability."
-      },
-      "ai": {
-        "title": "AI-Augmented Engineering",
-        "description": "Use AI coding agents for planning, context, and implementation, with human review and accountability for the code."
+        "title": "Quality and accessibility",
+        "description": "I look for the causes of slow behaviour, check keyboard use, and add tests for the key flows."
       }
-    }
+    },
+    "collaborationLink": "Long-term collaboration"
   },
   "selectedWork": {
     "title": "Selected work"
@@ -244,35 +239,70 @@
   },
   "contact": {
     "title": "Contact",
-    "invitation": "For a future collaboration, write to me by email or through the form.",
-    "name": "Full Name",
-    "email": "Email",
+    "invitation": "What do you want to improve? Briefly describe the problem, or say what kind of help you are looking for for your team. I reply within two business days.",
+    "name": "Full name",
+    "email": "Email address",
     "message": "Message",
-    "namePlaceholder": "John Doe",
-    "emailPlaceholder": "john.doe@example.com",
+    "namePlaceholder": "Janez Novak",
+    "emailPlaceholder": "janez.novak@example.com",
     "messagePlaceholder": "Your message here...",
-    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google <privacyLink>Privacy Policy</privacyLink> and <tosLink>Terms of Service</tosLink> apply.",
-    "send": "Send",
+    "recaptchaNotice": "This site is protected by reCAPTCHA. The Google <privacyLink>Privacy Policy</privacyLink> and <tosLink>Terms of Service</tosLink> apply.",
+    "send": "Send message",
     "validation": {
-      "nameRequired": "Name is required",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Email is invalid",
-      "messageRequired": "Message is required"
+      "nameRequired": "Enter your full name.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "messageRequired": "Briefly describe how I can help.",
+      "websiteInvalid": "Enter a full address that starts with https:// or http://."
     },
     "captchaVerifyError": "CAPTCHA verification failed. Please try again.",
     "captchaLoadError": "Unable to load CAPTCHA. Please try again later.",
-    "sending": "Sending...",
-    "sendSuccess": "Thank you for your message. I will reply.",
-    "sendError": "Unable to send your message right now. Please try again.",
+    "sending": "Sending …",
+    "sendSuccess": "Thank you for your message. I will reply within two business days.",
+    "sendError": "The message could not be sent. Try again or write to me by email.",
     "rateLimitError": "Too many requests. Please try again later.",
-    "socialMedia": {
-      "title": "Connect with me",
-      "description": "Follow me on social media for updates on my latest projects and thoughts on web development."
-    },
     "formTitle": "Send me a message",
     "seo": {
       "title": "Contact | Rene Krajnc",
-      "description": "Contact Rene Krajnc about senior frontend engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
+      "description": "Write to me about an application review, implementation, or a long-term collaboration with your team. International frontend work in React, Next.js, and TypeScript."
+    },
+    "homeInvitation": "Are you looking for help with development, or do you want a review of an existing application? Tell me briefly what you need.",
+    "topicLabel": "How can I help?",
+    "topicPlaceholder": "Choose a topic",
+    "topics": {
+      "general": "General inquiry",
+      "health-check": "Frontend Health Check",
+      "accessibility": "Accessibility audit",
+      "performance": "Performance audit",
+      "nextjs": "Next.js upgrade assessment",
+      "implementation": "Implementation and fixes",
+      "monthly-support": "Monthly frontend support",
+      "team": "Long-term B2B collaboration",
+      "other": "Other"
+    },
+    "website": "Website or application URL",
+    "websitePlaceholder": "https://",
+    "websiteHint": "Optional. A private application can be described in the message. Do not enter passwords.",
+    "helpers": {
+      "general": "Briefly describe how I can help.",
+      "health-check": "Send me a link to the site and say what you would like checked or improved.",
+      "accessibility": "Which pages or flows should I check? Have you already noticed accessibility problems?",
+      "performance": "Which pages load slowly, or where do you notice a slow response?",
+      "nextjs": "Which version of Next.js do you use, and what do you want the upgrade to achieve?",
+      "implementation": "Which problems do you want fixed? If you already have a review, you can summarise the findings.",
+      "monthly-support": "Which tasks need regular help, and what amount of work do you expect?",
+      "team": "What are you building, where do you need help, and when would you like to start?",
+      "other": "Describe your question or your proposal for working together."
+    },
+    "servicesLink": "See the services and prices",
+    "copyEmail": "Copy email address",
+    "emailCopied": "Email address copied.",
+    "emailCopyFailed": "Copy failed. You can select the email address and copy it manually.",
+    "aside": {
+      "role": "Senior Frontend Engineer, independent consultant",
+      "place": "Maribor, Slovenia · Central European time · remote collaboration",
+      "languages": "I work in Slovenian, English, and German.",
+      "response": "I reply within two business days."
     }
   },
   "privacy": {
@@ -406,7 +436,7 @@
   "cookies": {
     "banner": {
       "title": "We value your privacy",
-      "body": "This site uses strictly necessary cookies to remember your preferences. Google reCAPTCHA loads when you use the contact form, to protect against spam. Read the <privacyLink>Privacy Policy</privacyLink> for details.",
+      "body": "I use necessary cookies to remember settings. When you use the contact form, Google reCAPTCHA loads to reduce unwanted messages. Read more in the <privacyLink>privacy policy</privacyLink>.",
       "accept": "Got it",
       "ariaLabel": "Cookie consent"
     }
@@ -420,7 +450,7 @@
       "cookies": "Cookie preferences",
       "services": "Services",
       "legalNotice": "Legal notice",
-      "terms": "Terms"
+      "terms": "Terms of business"
     }
   },
   "notFound": {
@@ -433,31 +463,19 @@
     }
   },
   "workExperience": {
-    "title": "Work Experience",
-    "subtitle": "Delivering production-ready frontend solutions with React, Next.js and TypeScript for {{count}}+ years.",
+    "title": "Work experience",
+    "subtitle": "Frontend work for product teams.",
     "present": "Present",
-    "downloadCv": "Download CV",
+    "downloadCv": "Download CV (PDF, EN)",
     "experiences": {
       "consulting": {
-        "company": "Independent Consulting",
+        "company": "Independent consulting",
         "role": "Senior Frontend Engineer",
         "location": "Remote",
         "highlights": [
-          "Own frontend architecture, technical decisions, and feature delivery.",
-          "Modernize existing applications and improve maintainability, consistency, and engineering standards.",
-          "Turn complex requirements into structured implementation plans and deliver the frontend work.",
-          "Collaborate with backend engineers and stakeholders through the development lifecycle.",
-          "Use AI-augmented engineering workflows to deliver efficiently, with human review and accountability for the result.",
-          "Remain open to other clients."
-        ]
-      },
-      "opteryx": {
-        "company": "Opteryx",
-        "role": "Senior Frontend Engineer",
-        "location": "San Francisco",
-        "highlights": [
-          "Work with this San Francisco startup as a senior frontend engineer and independent consultant.",
-          "Own frontend architecture, technical decisions, and feature delivery for this engagement."
+          "I design and build the interface of a business application for a technology company in the US.",
+          "I break requirements into steps the team can ship, and agree with backend engineers how the parts of the application connect.",
+          "I modernize existing code and introduce shared rules for development and testing."
         ]
       },
       "equaleyes": {
@@ -465,10 +483,9 @@
         "role": "Senior Frontend Engineer",
         "location": "Maribor, Slovenia",
         "highlights": [
-          "Built the frontend (React, Next.js, TypeScript) for modern web products",
-          "Built scalable web apps with React, Next.js, TypeScript and React Query",
-          "Mentored one student through a mandatory company internship while employed full time. Under that guidance the student completed a project, graduated, and continued working at Equaleyes.",
-          "Contributed to architectural decisions for production-grade, high-traffic web apps"
+          "I built web applications with React, Next.js, TypeScript, and React Query.",
+          "I contributed to the design of applications used by a large number of people.",
+          "During a student internship I mentored one student, who finished a project, graduated, and continued working at Equaleyes."
         ]
       },
       "margento": {
@@ -476,10 +493,9 @@
         "role": "Software Engineer",
         "location": "Maribor, Slovenia",
         "highlights": [
-          "Built React applications for Slovenian Railways, Arriva, Nomago and Marprom",
-          "Developed ticket purchasing platforms and public transport passenger apps",
-          "Created interfaces for ticket vending machines deployed at train stations across Slovenia",
-          "Integrated backend APIs ensuring reliable data flow across complex transport systems"
+          "I built web solutions for buying tickets and passenger applications for public transport.",
+          "I built interfaces for ticket vending machines at railway stations across Slovenia.",
+          "I connected the applications to carrier systems through APIs. The operators included Slovenske železnice, Arriva, Nomago, and Marprom."
         ]
       },
       "direct4me": {
@@ -487,150 +503,209 @@
         "role": "Frontend Developer",
         "location": "Maribor, Slovenia",
         "highlights": [
-          "Developed web portals and admin interfaces for a smart parcel delivery SaaS platform",
-          "Built user, company and delivery-box management UIs serving an international client base",
-          "Integrated APIs and developed reusable UI components within a DotNetNuke CMS",
-          "Collaborated in an international agile team delivering cross-border logistics solutions"
+          "I built web portals for parcel delivery and interfaces for managing users, companies, and parcel lockers.",
+          "I connected applications to APIs and built reusable components in DotNetNuke.",
+          "I worked with an international team on logistics solutions for several markets."
         ]
       }
     }
   },
   "services": {
     "seo": {
-      "title": "Accessibility & Web Performance Audits | Rene Krajnc",
-      "description": "Fixed-price WCAG 2.2 accessibility audits, Core Web Vitals audits and Next.js upgrade plans. Senior frontend engineer. Health check from €390 / $450."
+      "title": "Application reviews and frontend engineering | Rene Krajnc",
+      "description": "An accessibility review, a performance review, or a Next.js upgrade plan. See the prices, the scope, and how a longer collaboration works."
     },
-    "h1": "Accessibility, performance and Next.js work. Fixed scope, fixed price.",
-    "keywords": ["Accessibility", "Performance", "Next.js", "Fixed price"],
-    "intro": "I'm Rene Krajnc, a senior frontend engineer with 7+ years in React, Next.js and TypeScript. I audit your site, tell you what to fix first, and, if you want, fix it in your repository through pull requests. Prices are fixed per package and the scope is written down before you pay.",
-    "priceNote": "Euro prices are the list prices. Dollar prices are shown for clients outside the euro area and can be invoiced in USD by agreement.",
-    "book": "Book a Frontend Health Check",
-    "seePackages": "See the packages",
+    "eyebrow": "Reviews and web application development",
+    "h1": "What should you <accent>fix first?</accent>",
+    "lead": "I look at what slows the page down and where people get stuck. You get a plan for the fixes, and I can implement them if we agree to.",
+    "primaryCta": "Reviews and prices",
+    "secondaryCta": "Long-term collaboration",
+    "example": {
+      "kicker": "Example finding",
+      "meta": "Accessibility · Sign-in",
+      "title": "A screen reader does not announce the error on the email field.",
+      "fieldLabel": "Email address",
+      "fieldValue": "name@",
+      "error": "Enter a valid email address.",
+      "fixTitle": "Suggested fix",
+      "fixBody": "Connect the message to the field. On submit, move focus to the first invalid field and check that the screen reader also reads the error.",
+      "caption": "An illustration of a finding. Not a result from a customer project."
+    },
+    "packagesTitle": "Reviews and prices",
+    "currencyName": "Currency of the displayed prices",
+    "vatNote": "Prices are listed without VAT. Payment in US dollars can be agreed for clients outside the euro area.",
     "health": {
-      "title": "Start here: Frontend Health Check",
-      "price": "€390 / $450 · introductory price €290 / $350 for the first five clients · delivered in 5 business days",
-      "body": "One URL plus one key flow, such as checkout or sign-up. You get an accessibility spot check (keyboard, screen-reader sample, automated scan), a Core Web Vitals review and a quick look at the React or Next.js structure. The result is a prioritized list of the top 10 issues with effort estimates, plus a 30-minute call or recorded walkthrough. If you order a package within 30 days, the full fee is credited against it.",
-      "provides": "You provide: the URL and, if needed, a test account. No production admin access."
+      "title": "Introductory review",
+      "audience": "For teams that do not yet know where to start. I review one page and one key flow, such as registration or checkout.",
+      "points": [
+        "I check accessibility and speed on the chosen example.",
+        "I rank the problems by importance and estimate the work.",
+        "You can choose a 30-minute conversation or a recorded walkthrough."
+      ],
+      "regularLabel": "Regular price",
+      "introLabel": "For the first five clients",
+      "delivery": "Report in 5 business days",
+      "credit": "If you order a package within 30 days, I deduct the full amount you paid from the package price.",
+      "cta": "Send an inquiry",
+      "scopeTitle": "What does the review include?",
+      "scope": "On the chosen example I test keyboard and screen reader use, run an automated check, and look at Core Web Vitals. For React or Next.js applications I also note what can be seen from how the page behaves. To start, I need a link and, if necessary, a test account.",
+      "findings": "The report describes the ten most important problems and estimates the work for each."
     },
-    "leadTitle": "Lead offers",
-    "leads": [
-      {
-        "name": "Accessibility Audit and Fix Plan",
-        "price": "€1,490 / $1,690 · 10 business days",
-        "body": "A WCAG 2.2 AA review of up to 10 templates or one key flow, mapped to EN 301 549. I test with keyboard and screen reader, not only with automated scanners. You get a ticket for every issue with a recommended fix, plus one retest within 60 days. This is a technical review, not a legal conformity statement, certification or signed VPAT.",
-        "provides": "You provide: a staging or test URL, the template list and test data."
+    "scopeLabel": "Review scope",
+    "audits": {
+      "accessibility": {
+        "title": "Accessibility review",
+        "summary": "Can people complete a purchase with a keyboard or a screen reader? You get a description of the barriers and instructions for fixing them.",
+        "days": "10 business days",
+        "scope": "Against WCAG 2.2 Level AA I review up to ten page templates or one key user flow. Alongside automated checks I test manually with a keyboard and a screen reader. For each barrier I describe how to reproduce it and how to fix it. One retest within 60 days is included.",
+        "inputs": "I need a link to a test environment, the list of templates, and test data. The review is technical. Details of the scope and its limits are in the FAQ.",
+        "cta": "I am interested in an accessibility review"
       },
-      {
-        "name": "Core Web Vitals Audit",
-        "price": "€690 / $790 · 7 business days",
-        "body": "A diagnosis of LCP, INP and CLS using field data where available. You get the top 10 fixes with expected impact, a review of rendering, images and scripts, and technical SEO basics (metadata, sitemap, indexability).",
-        "provides": "You provide: the URL and read access to Search Console or analytics if you have it."
+      "performance": {
+        "title": "Speed and responsiveness",
+        "summary": "I find out why content loads slowly, why elements shift, or why the page responds late to a click.",
+        "days": "7 business days",
+        "scope": "Where real-user data is available, I check Core Web Vitals (LCP, INP, and CLS). I present lab results separately. I review rendering, images, scripts, and the technical basics that affect search visibility, including metadata, the sitemap, and indexing. I suggest the ten most important fixes and estimate their effect.",
+        "inputs": "I need a link to the page. If you use Search Console or analytics, you can give me access to that data.",
+        "cta": "I am interested in a speed review"
       },
-      {
-        "name": "Next.js Upgrade Assessment",
-        "price": "€790 / $890 · 7 business days",
-        "body": "A route inventory, the upgrade path to Next.js 16, an incremental App Router plan, a risk list and a fixed quote for the migration. Migrations are quoted separately, typically from €3,900 / {{nextMigrationFrom}} for 10–15 routes. Next.js still supports the Pages Router, so this is a planning decision, not an emergency.",
-        "provides": "You provide: read access to a repository branch."
+      "nextjs": {
+        "title": "Next.js upgrade plan",
+        "summary": "Before an upgrade I check dependencies and risks. You get a step-by-step plan and a separate quote for the implementation.",
+        "days": "7 business days",
+        "scope": "I prepare an upgrade plan for Next.js 16. I review the existing routes and estimate which changes the upgrade requires. I also check whether a gradual move to the App Router would make sense. The implementation is quoted separately at a fixed price.",
+        "migration": "For an application with 10 to 15 routes, implementation usually starts at",
+        "inputs": "I need read access to the relevant branch in the repository.",
+        "cta": "I am interested in an upgrade plan"
       }
-    ],
-    "ongoingTitle": "Fixing and ongoing work",
-    "ongoing": [
-      {
-        "name": "Fix Sprint",
-        "price": "€1,440 / $1,680",
-        "body": "16 hours of fixes from any audit, delivered as pull requests in your repository with one review round. Scheduled within 2 weeks."
-      },
-      {
-        "name": "Frontend Care retainer",
-        "price": "€1,080 / $1,260 a month",
-        "body": "12 hours a month with one active task at a time, acknowledgement within 2 business days and no rollover. A 24-hour tier costs €1,980 / $2,300. Monthly cancellation. Care includes a monthly accessibility and Core Web Vitals regression check in the 24-hour tier."
-      }
-    ],
-    "bundles": "Bundles: Accessibility Audit plus Fix Sprint €2,690 / {{accessibilityBundle}}. Core Web Vitals Audit plus Fix Sprint €1,990 / {{coreWebVitalsBundle}}.",
-    "addonsTitle": "Add-ons",
-    "addons": [
-      "Localization setup (next-intl, locale routing, hreflang) for up to 2 locales and 10 pages: €990 / $1,150",
-      "Refactoring blocks: €90 / $105 per hour",
-      "Technical SEO review: €490 / $560"
-    ],
-    "processTitle": "How it works",
+    },
+    "collaboration": {
+      "title": "Long-term collaboration",
+      "teamTitle": "Engineering in your team",
+      "teamBody": "Do you need an experienced developer in your team? I can take on planning and building the interface, updating existing code, or introducing tests. Before we start we agree the responsibilities, the amount of work, and how we will work together.",
+      "teamCta": "Describe what your team needs",
+      "supportTitle": "Monthly support",
+      "supportBody": "For regular improvements to an existing application. We set the priorities together, then I work through them one by one.",
+      "hours12": "12 hours a month",
+      "hours24": "24 hours a month",
+      "supportNote": "I reply to a message within two business days. Unused hours do not roll over. You can cancel each month.",
+      "supportMore": "Conditions for monthly support",
+      "supportDetail": "The 24-hour tier also includes a monthly check of whether accessibility or performance got worse after changes. These tiers are for ongoing support. They are not a ceiling on a larger engineering engagement.",
+      "supportCta": "I am interested in monthly support"
+    },
+    "implementation": {
+      "title": "Implementation and fixes",
+      "blockTitle": "16 hours of fixes",
+      "blockBody": "We choose the most important findings from a review. I prepare the fixes in your repository and send them to your team as pull requests. One review round is included. A start date is available within two weeks.",
+      "blockCta": "I am interested in the fixes",
+      "bundleTitle": "Review and fixes as a package",
+      "bundleA11y": "Accessibility review and 16 hours of fixes",
+      "bundlePerf": "Speed review and 16 hours of fixes",
+      "extrasTitle": "Additional services",
+      "languages": "A multilingual site. Language versions, redirects, and hreflang for at most two languages and ten pages.",
+      "refactor": "Restructuring existing code",
+      "perHour": " per hour",
+      "seo": "A technical review for better visibility in search engines (SEO)",
+      "aiNote": "If you want the work done without AI tools, fixed-price packages cost 15% more. The hourly rate stays the same.",
+      "aiLink": "How I use AI tools"
+    },
+    "processTitle": "How the work proceeds",
     "process": [
       {
-        "title": "Tell me about your site.",
-        "body": "Send the URL and what worries you. I reply within 2 business days."
+        "title": "You describe the problem.",
+        "body": "Send me a link and say what you want to improve. I reply within two business days and suggest the next step."
       },
       {
-        "title": "Health check or audit.",
-        "body": "Fixed price, paid upfront for the health check and 50% upfront for packages. You get a written report."
+        "title": "We agree the scope and the price.",
+        "body": "You receive a written offer before you pay. After a review you get a report with the order of fixes and an estimate of the work."
       },
       {
-        "title": "Fix plan and quote.",
-        "body": "Every finding gets a priority and an effort estimate, so you can decide what to fix."
-      },
-      {
-        "title": "Fixes in your repository.",
-        "body": "Pull requests on a branch, reviewed by your team. I never deploy to production."
-      },
-      {
-        "title": "Retest and handover.",
-        "body": "I retest the fixed items and hand over notes."
+        "title": "You choose who implements the fixes.",
+        "body": "Your team can do the work, or I can prepare it if we agree. I check the changes and send them for review. Your team publishes them."
       }
     ],
-    "proofTitle": "Proof",
-    "proofYears": "7+ years building React, Next.js and TypeScript products for international teams, including B2B and public-transport ticketing apps (see the <homeLink>work experience</homeLink> on the home page).",
-    "proofNoLogos": "No client logos or testimonials are shown until a client has agreed in writing.",
-    "faqTitle": "FAQ",
+    "proofTitle": "Experience from practice",
+    "proofBody": "I built interfaces for buying tickets online and on vending machines, and tools for managing parcel lockers. Today I help international teams build and update business applications.",
+    "proofCta": "See my work experience",
+    "faqTitle": "Common questions",
     "faq": [
       {
-        "question": "Do you use AI on my code?",
-        "answer": "By default yes. I use AI coding assistants for analysis and drafts, with settings that do not retain your code or train models on it. A human (me) reviews and owns every change. If your policy forbids AI on your code, choose the AI-off option: no AI tools touch your code. The hourly rate stays the same, fixed-price packages carry a 15% surcharge and take longer. You can also name the tools I may use. No client code goes into public prompts or examples."
+        "id": "choose",
+        "question": "Which review should I choose?",
+        "answer": "If you do not yet know what is causing the trouble, I suggest the introductory review. If you already know it is accessibility, slow performance, or an upgrade, you can choose the more detailed review immediately."
       },
       {
+        "id": "fixes",
+        "question": "Can you implement the fixes as well?",
+        "answer": "Yes. After the review we choose the priorities and agree the amount of work. I prepare the changes in your repository, and your team reviews and publishes them."
+      },
+      {
+        "id": "team",
+        "question": "Can you join our team for longer?",
+        "answer": "We can agree that. Describe the application, the team, and the work I would take on. If you mainly need regular smaller improvements, monthly support may fit better."
+      },
+      {
+        "id": "access",
         "question": "What access do you need?",
-        "answer": "For audits: a public URL or a staging or test URL, and a test account if there is a login. For fixes: a branch in your repository and a reviewer on your side. I do not need, and will not ask for, production admin access, secrets or customer data."
+        "answer": "A link is usually enough to review a page. If a login is required, I use a test account. An upgrade estimate needs a look at the code, and implementing fixes needs a way to submit changes for review. Do not send me passwords, keys, or your customers’ data."
       },
       {
-        "question": "Do you deploy to production or work on call?",
-        "answer": "No. Fixes arrive as pull requests, and your team deploys. I do not offer on-call, same-day or urgent work."
+        "id": "included",
+        "question": "What is included in the price, and what is billed separately?",
+        "answer": "The scope is written in the offer. I do extra work only after your written confirmation. Packages do not include hosting, server maintenance, backend work, security testing, or legal advice."
       },
       {
-        "question": "What is not included?",
-        "answer": "Hosting, backend or infrastructure ownership, security testing, legal advice and any work outside frontend, UI and accessibility. Fixed-price scopes are written into the proposal. Extra work is quoted separately instead of added silently."
+        "id": "deploy",
+        "question": "Who publishes the changes? Do you offer on-call support?",
+        "answer": "Your team publishes the changes. I do not offer on-call support or emergency work. I cannot guarantee same-day implementation."
       },
       {
-        "question": "Can you certify that my site is accessible or EAA/BFSG compliant?",
-        "answer": "No. I deliver a technical review and fixes against WCAG 2.2 AA. I do not issue certificates, conformity statements or signed VPATs, and this is not legal advice. Whether the European Accessibility Act applies to you depends on your business, for example, microenterprises that provide services are exempt. Ask a lawyer if you need a legal opinion."
+        "id": "certificate",
+        "question": "Does an accessibility review come with a conformance certificate?",
+        "answer": "The review covers technical findings against WCAG 2.2 Level AA and recommendations for removing barriers. I do not issue certificates, statements of conformance with the European Accessibility Act, or signed VPAT documents. For a legal opinion, speak to a lawyer."
       },
       {
-        "question": "What time zone do you work in?",
-        "answer": "Central European Time. Work is delivered asynchronously, with written reports and recorded walkthroughs. I offer two call windows a week, usually late afternoon or evening CET, which fits US East Coast mornings and afternoons. I do not promise same-day replies."
+        "id": "ai",
+        "question": "Do you use artificial intelligence in the work?",
+        "answer": "I generally use AI tools to analyse code and prepare drafts. I review every change and I am responsible for it. You can name which tools I may use, or we can agree to work without them. In that case the hourly rate stays the same, and fixed-price packages carry a 15% surcharge. The work takes longer."
       },
       {
-        "question": "How are prices and VAT handled?",
-        "answer": "Prices are net. Businesses in Slovenia pay 22% VAT. Businesses in other EU countries with a valid VAT ID pay no VAT under the reverse-charge rule, and clients outside the EU are generally invoiced without Slovenian VAT. Euro prices are the list prices. Dollar prices are shown for clients outside the euro area and can be invoiced in USD by agreement."
+        "id": "timezone",
+        "question": "When are you available to talk?",
+        "answer": "I work in the Central European time zone. Most of the work is coordinated in writing. Two conversation slots are available each week, usually late afternoon or evening in Slovenian time."
       },
       {
-        "question": "How do I pay?",
-        "answer": "The Health Check is paid upfront. Packages are 50% upfront and 50% on delivery. Retainers are paid monthly in advance. Invoices are due in 14 days. My liability is capped at the fees paid, and IP passes to you on full payment. Full terms: <termsLink>terms</termsLink>."
+        "id": "currency",
+        "question": "Which currency can we pay in, and what about VAT?",
+        "answer": "Prices are listed in euros without VAT. If your business is based outside the euro area, we can agree payment in US dollars. The offer states the final amount and any VAT."
       },
       {
-        "question": "Who are you, legally?",
-        "answer": "Rene Krajnc s.p., Maribor, Slovenia. <legalLink>Legal notice</legalLink>."
+        "id": "payment",
+        "question": "How does payment work?",
+        "answer": "You pay the introductory review in advance. For packages you pay half when you order and half on delivery. Monthly support is paid in advance for each month. Invoices are due in 14 days."
+      },
+      {
+        "id": "contract",
+        "question": "Who do we contract with?",
+        "answer": "You contract with me as a sole proprietor. Company details are in the legal notice."
       }
     ],
-    "ctaTitle": "Send me your URL.",
-    "ctaBody": "Tell me which page and which problem worries you, and I'll reply within 2 business days with next steps.",
-    "ctaWrite": "Write to me",
-    "ctaOrEmail": "or email",
+    "faqAnswer": {
+      "payment": "You pay the introductory review in advance. For packages you pay half when you order and half on delivery. Monthly support is paid in advance for each month. Invoices are due in 14 days. Intellectual property passes to you after the full amount is paid. Liability is limited to the amount paid for the work. <termsLink>Terms of business</termsLink>.",
+      "contract": "You contract with me as a sole proprietor. Company details are in the <legalLink>legal notice</legalLink>."
+    },
+    "ctaTitle": "Where are you stuck?",
+    "ctaBody": "Send me a link and describe the problem briefly. If you are looking for longer help, tell me what I would take on in your team. I reply within two business days.",
+    "ctaButton": "Send an inquiry",
     "schema": {
-      "healthCheck": "Frontend Health Check",
-      "accessibilityAudit": "Accessibility Audit and Fix Plan",
-      "coreWebVitalsAudit": "Core Web Vitals Audit",
-      "nextJsAssessment": "Next.js Upgrade Assessment",
-      "fixSprint": "Fix Sprint",
-      "careMonthly": "Frontend Care retainer",
-      "accessibilityBundle": "Accessibility Audit plus Fix Sprint",
-      "coreWebVitalsBundle": "Core Web Vitals Audit plus Fix Sprint"
+      "healthCheck": "Introductory frontend review",
+      "accessibilityAudit": "Accessibility review",
+      "coreWebVitalsAudit": "Speed and responsiveness review",
+      "nextJsAssessment": "Next.js upgrade plan",
+      "fixSprint": "16 hours of fixes",
+      "careMonthly": "Monthly frontend support",
+      "accessibilityBundle": "Accessibility review and 16 hours of fixes",
+      "coreWebVitalsBundle": "Speed review and 16 hours of fixes"
     }
   },
   "legalNotice": {

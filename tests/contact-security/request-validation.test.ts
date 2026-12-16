@@ -30,6 +30,8 @@ const messages = {
     status: 400,
   },
   [ContactRequestProblems.LOCALE]: { message: 'Invalid locale.', status: 400 },
+  [ContactRequestProblems.TOPIC]: { message: 'Invalid inquiry topic.', status: 400 },
+  [ContactRequestProblems.WEBSITE]: { message: 'Invalid website URL.', status: 400 },
   [ContactRequestProblems.TOKEN_MALFORMED]: { message: 'Invalid CAPTCHA token.', status: 400 },
   [ContactRequestProblems.TOKEN_MISSING]: { message: 'Missing CAPTCHA token.', status: 400 },
 } as const;
