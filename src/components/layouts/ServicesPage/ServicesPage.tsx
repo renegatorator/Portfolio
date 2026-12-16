@@ -190,10 +190,8 @@ const ServicesPage = () => {
             </div>
             <p className={classes.exampleTitle}>{t('services.example.title')}</p>
             <div className={classes.diagram} aria-hidden="true">
-              <div className={classes.diagramNode}>
-                <span className={classes.diagramLabel}>{t('services.example.fieldLabel')}</span>
-                <span className={classes.diagramValue}>{t('services.example.fieldValue')}</span>
-              </div>
+              <span className={classes.diagramLabel}>{t('services.example.fieldLabel')}</span>
+              <span className={classes.diagramValue}>{t('services.example.fieldValue')}</span>
               <span className={classes.diagramLink} />
               <p className={classes.diagramNote}>{t('services.example.error')}</p>
             </div>

@@ -185,7 +185,11 @@
 .diagram {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
-  gap: 12px;
+  grid-template-areas:
+    'label label label'
+    'value link note';
+  column-gap: 12px;
+  row-gap: 4px;
   align-items: center;
   margin: 14px 18px 0;
   padding: 14px;
@@ -206,19 +210,16 @@
   background-size: 14px 14px;
 }
 
-.diagramNode {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .diagramLabel {
+  grid-area: label;
+  justify-self: start;
   color: var(--text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
 }
 
 .diagramValue {
+  grid-area: value;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -232,6 +233,8 @@
 }
 
 .diagramLink {
+  grid-area: link;
+  align-self: center;
   position: relative;
   width: 22px;
   height: 2px;
@@ -251,6 +254,8 @@
 }
 
 .diagramNote {
+  grid-area: note;
+  align-self: center;
   margin: 0;
   padding: 10px 12px;
   border-radius: 10px;
@@ -776,6 +781,11 @@
 
   .diagram {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'label'
+      'value'
+      'link'
+      'note';
     justify-items: start;
   }
 
