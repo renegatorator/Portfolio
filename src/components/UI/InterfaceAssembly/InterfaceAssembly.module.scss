@@ -1,0 +1,209 @@
+.slot {
+  width: min(100%, 520px);
+  justify-self: end;
+  pointer-events: none;
+}
+
+.stage {
+  width: 100%;
+  height: 340px;
+  perspective: 1080px;
+  perspective-origin: 50% 42%;
+}
+
+.scene {
+  position: relative;
+  width: 86%;
+  height: 78%;
+  margin: 6% auto 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(46deg - (32deg * var(--pose, 0)) + (var(--py, 0) * -8deg)))
+    rotateZ(calc(-21deg + (18deg * var(--pose, 0)) + (var(--px, 0) * 8deg)));
+}
+
+.plane {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border-primary));
+  border-bottom-width: 7px;
+  border-bottom-color: color-mix(in srgb, var(--text-primary) 22%, var(--bg-secondary));
+  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  box-shadow: 0 calc(22px * (1 - var(--pose, 0))) calc(32px * (1 - var(--pose, 0)))
+    rgba(6, 16, 32, 0.2);
+  transform-style: preserve-3d;
+}
+
+.back {
+  background-color: color-mix(in srgb, var(--bg-tertiary) 82%, transparent);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--divider) 90%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--divider) 90%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 22px 22px;
+  transform: translateZ(calc(var(--sw, 480px) * (-0.165 + (0.15 * var(--pose, 0)))));
+}
+
+.mid {
+  background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+  transform: translateZ(0px);
+}
+
+.front {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-primary) 94%, white);
+  transform: translateZ(calc(var(--sw, 480px) * (0.165 - (0.15 * var(--pose, 0)))));
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.route,
+.link,
+.chartLine {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.node {
+  fill: var(--link);
+}
+
+.module,
+.moduleHot {
+  fill: color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  stroke: color-mix(in srgb, var(--text-primary) 35%, var(--border-primary));
+  stroke-width: 1.5;
+}
+
+.moduleHot {
+  stroke: var(--link);
+  stroke-width: 2;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-tertiary));
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  }
+}
+
+.windowBody {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 10px;
+  border-right: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--bg-tertiary) 80%, transparent);
+
+  span {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
+  }
+
+  span:first-child {
+    background: var(--link);
+    opacity: 0.85;
+  }
+}
+
+.chart {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+}
+
+.chartFill {
+  fill: color-mix(in srgb, var(--link) 18%, transparent);
+  stroke: none;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent calc(22% + (var(--px, 0) * 22%)),
+    color-mix(in srgb, white 70%, transparent) calc(40% + (var(--px, 0) * 22%)),
+    transparent calc(56% + (var(--px, 0) * 22%))
+  );
+  mix-blend-mode: soft-light;
+}
+
+@media (max-width: 1024px) {
+  .slot {
+    justify-self: center;
+    width: min(100%, 440px);
+    margin-top: 8px;
+  }
+
+  .stage {
+    height: 250px;
+  }
+
+  .scene {
+    width: 86%;
+    height: 72%;
+    margin-top: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    transform: rotateX(46deg) rotateZ(-21deg);
+  }
+
+  .back {
+    transform: translateZ(calc(var(--sw, 420px) * -0.165));
+  }
+
+  .front {
+    transform: translateZ(calc(var(--sw, 420px) * 0.165));
+  }
+
+  .sheen {
+    background: linear-gradient(
+      112deg,
+      transparent 30%,
+      color-mix(in srgb, white 45%, transparent) 46%,
+      transparent 62%
+    );
+  }
+}

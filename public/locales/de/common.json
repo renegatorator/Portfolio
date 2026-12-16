@@ -1,20 +1,20 @@
 {
   "role": "Senior Frontend Engineer · unabhängiger Berater",
-  "availability": "Offen für neue Zusammenarbeit.",
-  "availabilityShort": "Offen für neue Zusammenarbeit.",
+  "availability": "Für neue Projekte bin ich nach Absprache verfügbar.",
+  "availabilityShort": "Nach Absprache verfügbar.",
   "hero": {
-    "headline": "Ich entwickle und modernisiere Webanwendungen für Unternehmen.",
-    "support": "Ich helfe Teams, Anwendungen schneller und zugänglicher zu machen und den Code so zu ordnen, dass neue Funktionen leichter dazukommen.",
+    "headline": "Ich übernehme die Frontend-Architektur für komplexe Webanwendungen.",
+    "support": "Für ein US-Technologieunternehmen verantworte ich die Frontends mehrerer Anwendungen. Ich helfe Produktteams, ihre React- und Next.js-Anwendungen zu modernisieren und parallel neue Funktionen zu entwickeln.",
     "cta": {
-      "contact": "Schreiben Sie mir",
+      "contact": "Zusammenarbeit besprechen",
       "projects": "Ausgewählte Arbeiten ansehen",
       "services": "Leistungen ansehen"
     },
-    "stack": "React / Next.js / TypeScript",
+    "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Porträt von Rene Krajnc",
     "proof": {
-      "years": "Mehr als {{count}} Jahre Erfahrung",
-      "collaboration": "Zusammenarbeit mit Teams in Europa und den USA"
+      "years": "{{count}}+ Jahre Frontend-Engineering",
+      "collaboration": "Teams in Europa und den USA"
     }
   },
   "nav": {
@@ -26,7 +26,8 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "menu": "Menü",
-    "services": "Leistungen"
+    "services": "Leistungen",
+    "home": "Startseite"
   },
   "theme": {
     "switchToLight": "Helles Thema",
@@ -34,7 +35,7 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Frontend Engineer",
-    "description": "Ich bin Rene Krajnc, Entwickler von Webanwendungen. Ich helfe internationalen Teams beim Aufbau, bei der Barrierefreiheit und bei der Modernisierung von Anwendungen in React, Next.js und TypeScript."
+    "description": "Ich unterstütze Produktteams bei der Modernisierung von React- und Next.js-Anwendungen, prüfe Barrierefreiheit und Performance und setze Verbesserungen um."
   },
   "about": {
     "title": "Über mich",
@@ -52,19 +53,23 @@
     },
     "capabilities": {
       "design": {
-        "title": "Entwurf von Anwendungen",
-        "description": "Ich plane, wie die Teile einer Anwendung zusammenhängen, wie sie Daten austauschen und welche Komponenten das Team wiederverwenden kann."
+        "title": "Frontend-Architektur",
+        "description": "Ich lege fest, wie die Oberfläche aufgebaut ist, wie sie mit dem Backend spricht und welche Bausteine das Team wiederverwenden kann."
       },
       "modernization": {
-        "title": "Aktualisierung bestehenden Codes",
-        "description": "Schwierigere Änderungen teile ich in kleinere Schritte, die das Team laufend prüfen und einführen kann."
+        "title": "Bestehende Anwendungen modernisieren",
+        "description": "Ich ersetze ältere React- und Next.js-Anteile in kleinen Releases, während das Produkt weiter Funktionen ausliefert."
       },
       "quality": {
-        "title": "Qualität und Barrierefreiheit",
-        "description": "Ich suche die Ursachen für langsames Verhalten, prüfe die Bedienung mit der Tastatur und führe Tests für die zentralen Abläufe ein."
+        "title": "Performance und Barrierefreiheit",
+        "description": "Ich finde heraus, warum Seiten langsam laden oder verzögert auf Eingaben reagieren, und hinterlasse eine konkrete Korrektur."
       }
     },
-    "collaborationLink": "Langfristige Zusammenarbeit"
+    "collaborationLink": "Langfristige Zusammenarbeit",
+    "evidence": "Zu meiner Arbeit gehören der Online-Fahrkartenverkauf, Fahrkartenautomaten an Bahnhöfen und Software für die Verwaltung von Paketstationen.",
+    "skillLabels": {
+      "responsive": "responsives Webdesign"
+    }
   },
   "selectedWork": {
     "title": "Ausgewählte Arbeit"
@@ -239,7 +244,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Was möchten Sie verbessern? Beschreiben Sie das Problem kurz oder sagen Sie, welche Hilfe Sie für Ihr Team suchen. Ich antworte innerhalb von zwei Werktagen.",
+    "invitation": "Was möchten Sie entwickeln oder verbessern? Beschreiben Sie kurz Ihr Vorhaben und die Unterstützung, die Sie brauchen. Ich antworte innerhalb von zwei Werktagen.",
     "name": "Vor- und Nachname",
     "email": "E-Mail-Adresse",
     "message": "Nachricht",
@@ -264,23 +269,23 @@
     "formTitle": "Schicken Sie mir eine Nachricht",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Schreiben Sie mir wegen einer Prüfung, einer Umsetzung oder einer längerfristigen Zusammenarbeit mit Ihrem Team. Internationale Frontend-Arbeit mit React, Next.js und TypeScript."
+      "description": "Schreiben Sie mir zu einer längeren Zusammenarbeit, einer technischen Prüfung oder einer konkreten Korrektur. Ich antworte innerhalb von zwei Werktagen."
     },
     "homeInvitation": "Suchen Sie Hilfe bei der Entwicklung oder eine Prüfung einer bestehenden Anwendung? Beschreiben Sie kurz, was Sie brauchen.",
     "topicLabel": "Wobei kann ich helfen?",
     "topicPlaceholder": "Thema wählen",
     "topics": {
       "general": "Allgemeine Anfrage",
-      "health-check": "Einführende Prüfung",
-      "accessibility": "Prüfung der Barrierefreiheit",
-      "performance": "Prüfung von Geschwindigkeit und Reaktion",
-      "nextjs": "Plan für ein Next.js-Upgrade",
-      "implementation": "Umsetzung der Korrekturen",
-      "monthly-support": "Monatliche Unterstützung",
+      "health-check": "Frontend-Check",
+      "accessibility": "Barrierefreiheitsprüfung",
+      "performance": "Performance-Analyse",
+      "nextjs": "Next.js-Upgrade-Plan",
+      "implementation": "Umsetzung und Fehlerbehebung",
+      "monthly-support": "Monatlicher Support",
       "team": "Langfristige Zusammenarbeit",
       "other": "Sonstiges"
     },
-    "website": "Adresse der Website oder Anwendung",
+    "website": "URL der Website oder Anwendung (optional)",
     "websitePlaceholder": "https://",
     "websiteHint": "Optional. Eine nicht öffentliche Anwendung können Sie in der Nachricht beschreiben. Keine Passwörter eintragen.",
     "helpers": {
@@ -291,7 +296,7 @@
       "nextjs": "Welche Next.js-Version verwenden Sie, und was soll das Upgrade erreichen?",
       "implementation": "Welche Probleme sollen behoben werden? Wenn bereits ein Bericht vorliegt, können Sie die Befunde kurz zusammenfassen.",
       "monthly-support": "Bei welchen Aufgaben brauchen Sie regelmäßige Hilfe, und welchen Umfang stellen Sie sich vor?",
-      "team": "Was entwickeln Sie, wobei brauchen Sie Hilfe, und wann soll die Zusammenarbeit beginnen?",
+      "team": "Welche Aufgaben soll ich in Ihrem Team übernehmen? Ab wann und in welchem Umfang benötigen Sie Unterstützung?",
       "other": "Beschreiben Sie Ihre Frage oder Ihren Vorschlag für eine Zusammenarbeit."
     },
     "servicesLink": "Leistungen und Preise ansehen",
@@ -300,8 +305,8 @@
     "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und manuell kopieren.",
     "aside": {
       "role": "Senior Frontend Engineer, unabhängiger Berater",
-      "place": "Maribor, Slowenien · mitteleuropäische Zeit · Zusammenarbeit aus der Ferne",
-      "languages": "Ich arbeite auf Slowenisch, Englisch und Deutsch.",
+      "place": "Ich arbeite remote von Maribor aus.",
+      "languages": "Sie erreichen mich auf Deutsch, Englisch und Slowenisch.",
       "response": "Ich antworte innerhalb von zwei Werktagen."
     }
   },
@@ -316,7 +321,7 @@
     "summary": {
       "collect": {
         "title": "Was wir erheben",
-        "body": "Nur das, was Sie uns mitteilen — Name, E-Mail-Adresse und Nachricht über das Kontaktformular. Dazu minimale technische Daten zur Sicherheit."
+        "body": "Nur das, was Sie im Formular senden: Name, E-Mail, Nachricht, gewähltes Thema und eine optionale URL der Website oder Anwendung. Dazu minimale technische Daten für die Sicherheit."
       },
       "share": {
         "title": "Wer Daten erhält",
@@ -340,10 +345,11 @@
         "title": "Welche personenbezogenen Daten wir erheben",
         "body": "Wir erheben ausschließlich Daten, die für den Betrieb der Website und die Beantwortung Ihrer Anliegen erforderlich sind. Konkret:",
         "bullets": [
-          "Kontaktformulardaten: Name, E-Mail-Adresse und Nachricht, die Sie über das Kontaktformular übermitteln.",
+          "Formulardaten: Name, E-Mail-Adresse, Nachricht, gewähltes Thema und optionale URL der Website oder Anwendung.",
           "Kommunikationsinhalte: jegliche weitere Korrespondenz, die Sie uns per E-Mail zukommen lassen.",
           "Technische Daten: IP-Adresse, Browser-Kennung (User Agent), Referrer und Zeitstempel, die vom Hosting-Anbieter in den Zugriffs- und Sicherheitsprotokollen erfasst werden.",
           "Missbrauchssignale: ein reCAPTCHA-v3-Token, den der Server vor dem Versand einer E-Mail zum Kontaktformular bei Google prüft.",
+          "Missbrauchsschutz: eine gehashte IP-Adresse und Anfragezähler in Upstash Redis, damit das Formular die Häufigkeit begrenzt. Diese Einträge enthalten nicht Ihre Nachricht.",
           "Präferenzdaten: das von Ihnen gewählte Theme (hell oder dunkel), lokal in Ihrem Browser gespeichert; diese Information verlässt Ihr Gerät nie."
         ]
       },
@@ -473,9 +479,9 @@
         "role": "Senior Frontend Engineer",
         "location": "Remote",
         "highlights": [
-          "Für ein Technologieunternehmen in den USA plane und entwickle ich die Oberfläche einer Geschäftsanwendung.",
-          "Anforderungen zerlege ich in umsetzbare Schritte und stimme mit den Backend-Entwicklern ab, wie die Teile der Anwendung zusammenhängen.",
-          "Ich modernisiere bestehenden Code und führe einheitliche Regeln für Entwicklung und Tests ein."
+          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen bis zur Freigabe.",
+          "Ich entwickle interaktive Diagramme für den Datenvergleich und kläre Schnittstellen mit dem Backend-Team.",
+          "Ich modernisiere bestehenden Code in kleinen Schritten und führe gemeinsame Regeln für Komponenten, Typen und Tests ein."
         ]
       },
       "equaleyes": {
@@ -485,7 +491,7 @@
         "highlights": [
           "Ich habe Webanwendungen mit React, Next.js, TypeScript und React Query entwickelt.",
           "Ich war an der Gestaltung von Anwendungen mit einer großen Zahl von Nutzerinnen und Nutzern beteiligt.",
-          "Während eines Praktikums habe ich einen Studenten begleitet, der ein Projekt abgeschlossen, das Studium beendet und danach bei Equaleyes weitergearbeitet hat."
+          "Ich habe einen Praktikanten begleitet, der nach dem Abschluss bei Equaleyes weitergearbeitet hat."
         ]
       },
       "margento": {
@@ -493,7 +499,7 @@
         "role": "Software Engineer",
         "location": "Maribor, Slowenien",
         "highlights": [
-          "Ich habe Weblösungen für den Ticketkauf und Anwendungen für Fahrgäste im öffentlichen Verkehr entwickelt.",
+          "Ich habe Oberflächen für den Fahrkartenkauf im Web und an Bahnhöfen in ganz Slowenien entwickelt.",
           "Ich habe Oberflächen für Fahrkartenautomaten an Bahnhöfen in Slowenien gebaut.",
           "Die Anwendungen habe ich über APIs mit den Systemen der Verkehrsunternehmen verbunden, darunter Slovenske železnice, Arriva, Nomago und Marprom."
         ]
@@ -512,31 +518,31 @@
   },
   "services": {
     "seo": {
-      "title": "Prüfungen von Webanwendungen und Entwicklung | Rene Krajnc",
-      "description": "Prüfung von Barrierefreiheit, Geschwindigkeit oder einem Next.js-Upgrade. Sehen Sie Preise, Umfang und Möglichkeiten für eine längere Zusammenarbeit."
+      "title": "Senior-Frontend-Beratung und technische Prüfungen | Rene Krajnc",
+      "description": "Holen Sie einen Senior Frontend Engineer in Ihr Team oder beauftragen Sie eine Barrierefreiheitsprüfung, eine Performance-Analyse oder einen Next.js-Upgrade-Plan zum Festpreis."
     },
-    "eyebrow": "Prüfungen und Entwicklung von Webanwendungen",
-    "h1": "Was sollten Sie <accent>zuerst beheben?</accent>",
-    "lead": "Ich prüfe, was die Seite verlangsamt und wo Nutzerinnen und Nutzer hängen bleiben. Sie erhalten einen Plan für die Korrekturen, und nach Absprache setze ich sie auch um.",
-    "primaryCta": "Prüfungen und Preise",
-    "secondaryCta": "Langfristige Zusammenarbeit",
+    "eyebrow": "Frontend-Beratung",
+    "h1": "Frontend-Engineering für Ihr Produktteam",
+    "lead": "Ich übernehme die technische Verantwortung für das Frontend Ihrer Anwendung. Je nach Bedarf unterstütze ich Ihr Team langfristig oder prüfe gezielt die Barrierefreiheit, die Performance oder den Aufwand für ein Next.js-Upgrade.",
+    "primaryCta": "Zusammenarbeit besprechen",
+    "secondaryCta": "Prüfungen zum Festpreis",
     "example": {
-      "kicker": "Beispiel für einen Befund",
+      "kicker": "Beispiel aus einem fiktiven Prüfbericht",
       "meta": "Barrierefreiheit · Anmeldung",
-      "title": "Ein Screenreader sagt den Fehler im E-Mail-Feld nicht an.",
+      "title": "Beim Absenden liest der Screenreader die Fehlermeldung im E-Mail-Feld nicht vor.",
       "fieldLabel": "E-Mail-Adresse",
       "fieldValue": "name@",
       "error": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "fixTitle": "Vorschlag zur Korrektur",
-      "fixBody": "Verknüpfen Sie die Meldung mit dem Feld. Verschieben Sie beim Absenden den Fokus auf das erste ungültige Feld und prüfen Sie, ob der Screenreader auch den Fehler vorliest.",
-      "caption": "Ein illustriertes Beispiel. Kein Ergebnis aus einem Kundenprojekt."
+      "fixBody": "Beim erneuten Absenden liest der Screenreader Feld und Fehlermeldung gemeinsam vor.",
+      "caption": ""
     },
-    "packagesTitle": "Prüfungen und Preise",
+    "packagesTitle": "Prüfungen zum Festpreis",
     "currencyName": "Währung der angezeigten Preise",
     "vatNote": "Die Preise sind ohne MwSt. angegeben. Eine Zahlung in US-Dollar ist nach Absprache für Auftraggeber außerhalb des Euroraums möglich.",
     "health": {
-      "title": "Einführende Prüfung",
-      "audience": "Für Teams, die noch nicht wissen, wo sie anfangen sollen. Ich prüfe eine Seite und einen zentralen Ablauf, zum Beispiel Registrierung oder Kauf.",
+      "title": "Frontend-Check",
+      "audience": "Sie wissen noch nicht, wo Sie anfangen sollen? Ich prüfe eine Seite und einen zentralen Ablauf und schlage den nächsten Schritt vor. Fragen Sie über das Formular. Frühere Einführungsbedingungen gelten für berechtigte Auftraggeber weiter.",
       "points": [
         "Ich prüfe Barrierefreiheit und Geschwindigkeit am gewählten Beispiel.",
         "Ich ordne die Probleme nach Wichtigkeit und schätze den Aufwand.",
@@ -546,7 +552,7 @@
       "introLabel": "Für die ersten fünf Kundinnen und Kunden",
       "delivery": "Bericht in 5 Werktagen",
       "credit": "Wenn Sie innerhalb von 30 Tagen ein Paket beauftragen, ziehe ich den gezahlten Betrag vollständig vom Paketpreis ab.",
-      "cta": "Anfrage senden",
+      "cta": "Frontend-Check anfragen",
       "scopeTitle": "Was umfasst die Prüfung?",
       "scope": "Am gewählten Beispiel prüfe ich Tastatur und Screenreader, führe eine automatische Prüfung durch und sehe mir die Core Web Vitals an. Bei Anwendungen in React oder Next.js halte ich auch fest, was sich aus dem Verhalten der Seite ableiten lässt. Zum Start brauche ich einen Link und bei Bedarf ein Testkonto.",
       "findings": "Im Bericht beschreibe ich die zehn wichtigsten Probleme und schätze den Aufwand für jedes."
@@ -554,50 +560,51 @@
     "scopeLabel": "Umfang der Prüfung",
     "audits": {
       "accessibility": {
-        "title": "Prüfung der Barrierefreiheit",
+        "title": "Barrierefreiheitsprüfung",
         "summary": "Können Nutzerinnen und Nutzer einen Kauf mit Tastatur oder Screenreader abschließen? Sie erhalten eine Beschreibung der Hindernisse und eine Anleitung zur Behebung.",
         "days": "10 Werktage",
         "scope": "Nach WCAG 2.2 auf Stufe AA prüfe ich bis zu zehn Seitenvorlagen oder einen zentralen Ablauf. Neben automatischen Prüfungen teste ich manuell mit Tastatur und Screenreader. Für jedes Hindernis beschreibe ich, wie man es nachvollzieht und behebt. Eine Nachprüfung innerhalb von 60 Tagen ist enthalten.",
         "inputs": "Ich brauche einen Link zu einer Testumgebung, die Liste der Vorlagen und Testdaten. Die Prüfung ist technisch. Einzelheiten zu Umfang und Grenzen stehen in den häufigen Fragen.",
-        "cta": "Ich interessiere mich für eine Prüfung der Barrierefreiheit"
+        "cta": "Barrierefreiheit prüfen lassen"
       },
       "performance": {
-        "title": "Geschwindigkeit und Reaktion",
-        "summary": "Ich finde heraus, warum Inhalte langsam laden, warum sich Elemente verschieben oder warum die Seite verzögert auf einen Klick reagiert.",
+        "title": "Performance-Analyse",
+        "summary": "Ich finde heraus, warum Seiten langsam laden oder verzögert auf Eingaben reagieren.",
         "days": "7 Werktage",
         "scope": "Wo Daten echter Nutzer vorliegen, prüfe ich die Core Web Vitals (LCP, INP und CLS). Ergebnisse aus einer kontrollierten Umgebung stelle ich getrennt dar. Ich prüfe Rendering, Bilder, Skripte und die technischen Grundlagen für die Sichtbarkeit in Suchmaschinen, einschließlich Metadaten, Sitemap und Indexierung. Ich schlage die zehn wichtigsten Korrekturen vor und schätze ihre Wirkung.",
         "inputs": "Ich brauche einen Link zur Seite. Wenn Sie die Search Console oder Webanalyse nutzen, können Sie mir Einblick in die Daten geben.",
-        "cta": "Ich interessiere mich für eine Geschwindigkeitsprüfung"
+        "cta": "Performance prüfen lassen"
       },
       "nextjs": {
-        "title": "Plan für ein Next.js-Upgrade",
-        "summary": "Vor einem Upgrade prüfe ich Abhängigkeiten und Risiken. Sie erhalten einen Plan in Schritten und ein separates Angebot für die Umsetzung.",
+        "title": "Next.js-Upgrade-Plan",
+        "summary": "Sie erhalten einen konkreten Plan für die schrittweise Umstellung. Die Umsetzung wird getrennt angeboten.",
         "days": "7 Werktage",
         "scope": "Ich erstelle einen Plan für das Upgrade auf Next.js 16. Ich prüfe die vorhandenen Routen und schätze, welche Änderungen das Upgrade verlangt. Ich prüfe auch, ob ein schrittweiser Wechsel zum App Router sinnvoll wäre. Die Umsetzung biete ich getrennt zu einem festen Preis an.",
         "migration": "Bei einer Anwendung mit 10 bis 15 Routen beginnt die Umsetzung üblicherweise bei",
         "inputs": "Ich brauche Lesezugriff auf den passenden Branch im Repository.",
-        "cta": "Ich interessiere mich für einen Upgrade-Plan"
-      }
+        "cta": "Upgrade-Plan anfragen"
+      },
+      "aiSupplement": "Prüfungen zum Festpreis kosten 15 % mehr und dauern länger, wenn die Arbeit ohne KI-Werkzeuge erfolgt."
     },
     "collaboration": {
       "title": "Langfristige Zusammenarbeit",
-      "teamTitle": "Entwicklung in Ihrem Team",
-      "teamBody": "Brauchen Sie eine erfahrene Entwicklerin oder einen erfahrenen Entwickler in Ihrem Team? Ich kann die Oberfläche planen und bauen, bestehenden Code aktualisieren oder Tests einführen. Vor dem Start vereinbaren wir Verantwortlichkeiten, Umfang und die Art der Zusammenarbeit.",
-      "teamCta": "Beschreiben Sie, was Ihr Team braucht",
-      "supportTitle": "Monatliche Unterstützung",
-      "supportBody": "Für regelmäßige Verbesserungen einer bestehenden Anwendung. Wir legen die Prioritäten gemeinsam fest, danach arbeite ich sie der Reihe nach ab.",
+      "teamTitle": "Langfristige Verstärkung für Ihr Entwicklungsteam",
+      "teamBody": "Sie möchten eine bestehende Anwendung modernisieren und gleichzeitig neue Funktionen entwickeln? Ich arbeite direkt mit Ihrem Team zusammen, kläre die Schnittstellen mit dem Backend und begleite Änderungen von der Planung bis zum Release. Nach einem ersten Austausch erhalten Sie ein Angebot, das zu Ihren Zielen und zum gewünschten Umfang passt.",
+      "teamCta": "Zusammenarbeit besprechen",
+      "supportTitle": "Monatlicher Support",
+      "supportBody": "Für kleinere laufende Verbesserungen biete ich auch monatliche Unterstützung mit vereinbartem Umfang und Antwortzeit.",
       "hours12": "12 Stunden im Monat",
       "hours24": "24 Stunden im Monat",
-      "supportNote": "Ich antworte innerhalb von zwei Werktagen. Nicht genutzte Stunden werden nicht übertragen. Sie können jeden Monat kündigen.",
+      "supportNote": "Ich antworte innerhalb von zwei Werktagen. Nicht genutzte Zeit wird nicht übertragen. Die monatliche Unterstützung können Sie jeden Monat beenden.",
       "supportMore": "Bedingungen der monatlichen Unterstützung",
-      "supportDetail": "Bei 24 Stunden ist auch eine monatliche Prüfung enthalten, ob sich Barrierefreiheit oder Leistung nach Änderungen verschlechtert hat. Diese Pakete sind laufende Unterstützung und keine Obergrenze für ein größeres Engagement.",
-      "supportCta": "Ich interessiere mich für monatliche Unterstützung"
+      "supportDetail": "Umfang und Antwortzeit stehen im Angebot. Eine monatliche Kontrolle von Barrierefreiheit oder Ladezeiten ist nur Teil eines gesondert vereinbarten Pakets.",
+      "supportCta": "Monatliche Unterstützung besprechen"
     },
     "implementation": {
-      "title": "Umsetzung der Korrekturen",
+      "title": "Umsetzung und Fehlerbehebung",
       "blockTitle": "16 Stunden für Korrekturen",
-      "blockBody": "Wir wählen die wichtigsten Befunde aus der Prüfung. Ich bereite die Korrekturen in Ihrem Repository vor und schicke sie Ihrem Team als Pull Requests zur Prüfung. Eine Prüfrunde ist enthalten. Ein Starttermin ist innerhalb von zwei Wochen möglich.",
-      "blockCta": "Ich interessiere mich für die Korrekturen",
+      "blockBody": "Sobald der Umfang feststeht, bereite ich die Änderungen in Ihrem Repository zur Prüfung vor. Ihr Team prüft sie und übernimmt das Deployment. Das Honorar schlage ich schriftlich vor, wenn die Aufgabe klar ist.",
+      "blockCta": "Korrekturen besprechen",
       "bundleTitle": "Prüfung und Korrekturen im Paket",
       "bundleA11y": "Prüfung der Barrierefreiheit und 16 Stunden Korrekturen",
       "bundlePerf": "Geschwindigkeitsprüfung und 16 Stunden Korrekturen",
@@ -606,10 +613,15 @@
       "refactor": "Neuordnung bestehenden Codes",
       "perHour": " pro Stunde",
       "seo": "Technische Prüfung für bessere Sichtbarkeit in Suchmaschinen (SEO)",
-      "aiNote": "Wenn Sie die Umsetzung ohne KI-Werkzeuge wünschen, sind Pakete mit festem Preis 15 % teurer. Der Stundensatz bleibt gleich.",
-      "aiLink": "Wie ich KI-Werkzeuge verwende"
+      "aiNote": "Prüfungen zum Festpreis kosten 15 % mehr und dauern länger, wenn die Arbeit ohne KI-Werkzeuge erfolgt.",
+      "aiLink": "Wie ich KI-Werkzeuge verwende",
+      "capabilities": [
+        "Änderungen in Ihrem Repository",
+        "Eine Prüfrunde, bevor etwas zusammengeführt wird",
+        "Ihr Team übernimmt das Deployment"
+      ]
     },
-    "processTitle": "Wie die Zusammenarbeit abläuft",
+    "processTitle": "So läuft es ab",
     "process": [
       {
         "title": "Sie beschreiben das Problem.",
@@ -624,8 +636,8 @@
         "body": "Ihr Team kann sie selbst umsetzen, oder ich bereite sie nach Absprache vor. Ich prüfe die Änderungen und schicke sie zur Durchsicht. Ihr Team veröffentlicht sie."
       }
     ],
-    "proofTitle": "Erfahrung aus der Praxis",
-    "proofBody": "Ich habe Oberflächen für den Ticketkauf im Web und an Automaten entwickelt sowie Werkzeuge für die Verwaltung von Paketstationen. Heute helfe ich internationalen Teams beim Aufbau und bei der Aktualisierung von Geschäftsanwendungen.",
+    "proofTitle": "Praxiserfahrung",
+    "proofBody": "Ich habe Oberflächen für den Fahrkartenkauf im Web und an Automaten sowie Werkzeuge für Paketstationen entwickelt. Heute verantworte ich die Frontend-Architektur mehrerer Anwendungen für ein US-Technologieunternehmen.",
     "proofCta": "Meine Berufserfahrung ansehen",
     "faqTitle": "Häufige Fragen",
     "faq": [
@@ -641,12 +653,12 @@
       },
       {
         "id": "team",
-        "question": "Können Sie unserem Team länger beitreten?",
+        "question": "Können Sie unser Team langfristig unterstützen?",
         "answer": "Darüber können wir sprechen. Beschreiben Sie die Anwendung, das Team und die Aufgaben, die ich übernehmen würde. Wenn Sie vor allem regelmäßige kleinere Verbesserungen brauchen, passt die monatliche Unterstützung oft besser."
       },
       {
         "id": "access",
-        "question": "Welchen Zugriff brauchen Sie?",
+        "question": "Welche Zugriffsrechte benötigen Sie?",
         "answer": "Für die Prüfung einer Seite reicht meist ein Link. Wenn eine Anmeldung nötig ist, nutze ich ein Testkonto. Für die Einschätzung eines Upgrades brauche ich Einblick in den Code, für die Umsetzung eine Möglichkeit, Änderungen zur Prüfung einzureichen. Schicken Sie mir keine Passwörter, Schlüssel oder Daten Ihrer Kundinnen und Kunden."
       },
       {
@@ -656,7 +668,7 @@
       },
       {
         "id": "deploy",
-        "question": "Wer veröffentlicht die Änderungen? Bieten Sie Bereitschaft an?",
+        "question": "Wer übernimmt das Deployment? Bieten Sie einen Bereitschaftsdienst an?",
         "answer": "Ihr Team veröffentlicht die Änderungen. Bereitschaft und Noteinsätze biete ich nicht an. Eine Umsetzung noch am selben Tag kann ich nicht zusagen."
       },
       {
@@ -667,7 +679,7 @@
       {
         "id": "ai",
         "question": "Verwenden Sie bei der Arbeit künstliche Intelligenz?",
-        "answer": "Für die Analyse von Code und für Entwürfe verwende ich in der Regel KI-Werkzeuge. Jede Änderung prüfe ich und verantworte sie. Sie können festlegen, welche Werkzeuge ich verwenden darf, oder wir vereinbaren die Arbeit ohne sie. Dann bleibt der Stundensatz gleich, Pakete mit festem Preis kosten 15 % mehr. Die Umsetzung dauert länger."
+        "answer": "Prüfungen zum Festpreis kosten 15 % mehr und dauern länger, wenn die Arbeit ohne KI-Werkzeuge erfolgt."
       },
       {
         "id": "timezone",
@@ -694,18 +706,22 @@
       "payment": "Die einführende Prüfung zahlen Sie im Voraus. Bei Paketen zahlen Sie die Hälfte bei Auftrag und die Hälfte bei Übergabe. Monatliche Unterstützung zahlen Sie im Voraus für den jeweiligen Monat. Rechnungen sind in 14 Tagen fällig. Die Rechte am geistigen Eigentum gehen nach Zahlung des gesamten Betrags auf Sie über. Die Haftung ist auf den für die Arbeit gezahlten Betrag begrenzt. <termsLink>Geschäftsbedingungen</termsLink>.",
       "contract": "Sie schließen den Vertrag mit mir als Einzelunternehmer. Die Unternehmensangaben stehen im <legalLink>Impressum</legalLink>."
     },
-    "ctaTitle": "Wo hakt es?",
-    "ctaBody": "Schicken Sie mir einen Link und beschreiben Sie das Problem kurz. Wenn Sie längerfristige Hilfe suchen, sagen Sie mir, was ich in Ihrem Team übernehmen würde. Ich antworte innerhalb von zwei Werktagen.",
+    "ctaTitle": "Wobei kann ich Sie unterstützen?",
+    "ctaBody": "Schicken Sie mir einen Link und beschreiben Sie kurz das Problem. Für eine längerfristige Zusammenarbeit interessiert mich, welche Aufgaben ich in Ihrem Team übernehmen soll. Ich antworte innerhalb von zwei Werktagen.",
     "ctaButton": "Anfrage senden",
     "schema": {
-      "healthCheck": "Einführende Prüfung",
-      "accessibilityAudit": "Prüfung der Barrierefreiheit",
-      "coreWebVitalsAudit": "Prüfung von Geschwindigkeit und Reaktion",
-      "nextJsAssessment": "Plan für ein Next.js-Upgrade",
+      "healthCheck": "Frontend-Check",
+      "accessibilityAudit": "Barrierefreiheitsprüfung",
+      "coreWebVitalsAudit": "Performance-Analyse",
+      "nextJsAssessment": "Next.js-Upgrade-Plan",
       "fixSprint": "16 Stunden Korrekturen",
       "careMonthly": "Monatliche Unterstützung",
       "accessibilityBundle": "Prüfung der Barrierefreiheit und 16 Stunden Korrekturen",
-      "coreWebVitalsBundle": "Geschwindigkeitsprüfung und 16 Stunden Korrekturen"
+      "coreWebVitalsBundle": "Geschwindigkeitsprüfung und 16 Stunden Korrekturen",
+      "catalog": "Frontend-Engineering und technische Prüfungen",
+      "team": "Langfristige Zusammenarbeit",
+      "implementation": "Umsetzung und Fehlerbehebung",
+      "support": "Monatlicher Support"
     }
   },
   "legalNotice": {
@@ -714,7 +730,7 @@
       "description": "Impressum für renekrajnc.com. Rene Krajnc s.p., Maribor, Slowenien."
     },
     "title": "Impressum",
-    "intro": "Rene Krajnc s.p. betreibt diese Website von Maribor, Slowenien, aus.",
+    "intro": "Betreiber dieser Website ist Rene Krajnc s.p. mit Sitz in Maribor, Slowenien.",
     "businessLabel": "Anbieter",
     "placeLabel": "Sitz",
     "place": "Maribor, Slowenien",
@@ -722,49 +738,58 @@
     "responsibleLabel": "Verantwortlich",
     "odr": "Die Europäische Kommission hat die EU-Plattform zur Online-Streitbeilegung am 20. Juli 2025 eingestellt. Diese Website veröffentlicht keinen ODR-Link."
   },
-  "terms": {
-    "seo": {
-      "title": "Bedingungen | Rene Krajnc",
-      "description": "Bedingungen für Festpreis-Audits und Korrekturen von Rene Krajnc s.p. in Maribor, Slowenien."
-    },
-    "title": "Bedingungen",
-    "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Frontend-Arbeit zum Festpreis.",
-    "sections": {
-      "scope": {
-        "title": "Fester Leistungsumfang",
-        "body": "Ein Festpreispaket umfasst nur den Umfang, der vor der Zahlung schriftlich feststeht. Arbeit außerhalb dieses Umfangs gehört nicht zum Paket."
+  "seo": {
+    "imageAlt": "Porträt von Rene Krajnc, Senior Frontend Engineer, neben dem RK-Monogramm."
+  },
+  "interfaceLab": {
+    "title": "Was passiert, wenn etwas schiefgeht?",
+    "intro": "Wählen Sie ein Szenario, um dieselbe Aktion vor und nach einer Korrektur zu sehen.",
+    "groupLabel": "Szenario",
+    "replay": "Erneut abspielen",
+    "before": "Vorher",
+    "after": "Nachher",
+    "how": "So funktioniert die Lösung",
+    "simulated": "Simulierte Beispiele",
+    "nextPrompt": "Kommt Ihnen das aus Ihrer Anwendung bekannt vor?",
+    "nextCta": "Eine Lösung besprechen",
+    "status": "Vorher. {{before}}. Nachher. {{after}}.",
+    "scenarios": {
+      "duplicate": {
+        "label": "Doppelklick",
+        "event": "Ein Kunde klickt zweimal auf Senden, bevor die erste Anfrage abgeschlossen ist.",
+        "explanation": "Die Schaltfläche sperrt sich sofort, und der Dienst speichert einen Datensatz für eine stabile Vorgangs-ID. Eine Sperre in der Oberfläche allein garantiert keine Eindeutigkeit.",
+        "beforeTitle": "2 Anfragen",
+        "afterTitle": "1 Anfrage",
+        "beforeConsequence": "Zwei Teammitglieder könnten dieselbe Kundin oder denselben Kunden kontaktieren.",
+        "afterConsequence": "Das Team hat eine Anfrage zur weiteren Bearbeitung.",
+        "record": "Anfrage",
+        "ignored": "Ignoriert"
       },
-      "extraWork": {
-        "title": "Zusätzliche Arbeit",
-        "body": "Zusätzliche Arbeit kostet 90 € pro Stunde und beginnt erst nach Ihrer schriftlichen Zustimmung."
+      "offline": {
+        "label": "Verbindungsabbruch",
+        "event": "Die Verbindung bricht ab, während eine geschriebene Nachricht gesendet wird.",
+        "explanation": "Der Entwurf bleibt im Speicher, bis der Versand bestätigt ist. Fehlt die Antwort, verwendet der erneute Versuch dieselbe Vorgangs-ID. Der Entwurf wird nicht dauerhaft gespeichert.",
+        "beforeTitle": "Entwurf verloren",
+        "afterTitle": "Entwurf erhalten",
+        "beforeConsequence": "Die Nachricht ist weg und muss neu geschrieben werden.",
+        "afterConsequence": "Der ursprüngliche Text ist für einen erneuten Versuch bereit.",
+        "draft": "Wir brauchen vor Freitag eine Prüfung des Anmeldevorgangs.",
+        "empty": "Leerer Entwurf",
+        "ready": "Bereit zum erneuten Senden"
       },
-      "vat": {
-        "title": "Preise und Umsatzsteuer",
-        "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen keine slowenische Umsatzsteuer (Reverse Charge). Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet."
-      },
-      "ai": {
-        "title": "Arbeit mit KI",
-        "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Der Stundensatz bleibt gleich. Festpreispakete erhalten einen Aufschlag von 15 % und dauern länger. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
-      },
-      "access": {
-        "title": "Zugang",
-        "body": "Für Audits brauche ich eine öffentliche oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen einen Branch in Ihrem Repository und eine Person für das Review. Ich nehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
-      },
-      "limits": {
-        "title": "Produktion und Bereitschaft",
-        "body": "Korrekturen kommen als Pull Requests, Ihr Team deployt. Ich deploye nicht in die Produktion. Ich biete keinen Bereitschaftsdienst und keine Same-Day- oder Notfalleinsätze."
-      },
-      "audits": {
-        "title": "Audits",
-        "body": "Ein Audit ist eine technische Prüfung und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Es ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
-      },
-      "liability": {
-        "title": "Haftung",
-        "body": "Die Haftung ist auf das für die Arbeit gezahlte Honorar begrenzt."
-      },
-      "law": {
-        "title": "Anwendbares Recht",
-        "body": "Es gilt slowenisches Recht."
+      "search": {
+        "label": "Langsame Suche",
+        "event": "Die Auswahl wechselt von April zu Mai. Mai trifft zuerst ein, danach April.",
+        "explanation": "Eine veraltete Antwort wird verworfen. So bleibt das Ergebnis beim Monat, der ausgewählt ist.",
+        "beforeTitle": "Aprilbericht",
+        "afterTitle": "Maibericht",
+        "beforeConsequence": "Die verspätete April-Antwort hat den ausgewählten Monat ersetzt.",
+        "afterConsequence": "Die veraltete April-Antwort wird ignoriert.",
+        "april": "Aprilbericht",
+        "may": "Maibericht",
+        "selected": "Ausgewählter Monat: Mai",
+        "mismatch": "Entspricht nicht dem ausgewählten Monat.",
+        "match": "Entspricht dem ausgewählten Monat."
       }
     }
   }

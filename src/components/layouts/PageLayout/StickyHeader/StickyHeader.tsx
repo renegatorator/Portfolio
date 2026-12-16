@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { useEffect, useRef, useState } from 'react';
+import { MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import LanguageSwitcher from '@/components/UI/LanguageSwitcher/LanguageSwitcher';
 import Logo from '@/components/UI/Logo/Logo';
@@ -35,6 +35,8 @@ const StickyHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const [indicator, setIndicator] = useState({ x: 0, width: 0, visible: false });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -119,8 +121,21 @@ const StickyHeader = () => {
     };
   }, [isMobileMenuOpen]);
 
+  const onHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (router.pathname !== Routes.LANDING_PAGE) {
+      return;
+    }
+
+    event.preventDefault();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.location.hash) {
+      void router.push(Routes.LANDING_PAGE, undefined, { scroll: false });
+    }
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
   const navigationLinks = [
-    { href: '/#about', label: t('nav.about'), route: Routes.LANDING_PAGE },
+    { href: Routes.LANDING_PAGE, label: t('nav.home'), route: Routes.LANDING_PAGE },
     { href: Routes.SERVICES, label: t('nav.services'), route: Routes.SERVICES },
     ...(publicProjectsVisible
       ? [{ href: Routes.PROJECTS, label: t('nav.projects'), route: Routes.PROJECTS }]
@@ -132,19 +147,50 @@ const StickyHeader = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const isActiveLink = (route: string) => router.pathname === route;
+  const isActiveLink = (route: string) => route !== '' && router.pathname === route;
+
+  useLayoutEffect(() => {
+    const nav = desktopNavRef.current;
+    if (!nav) {
+      return;
+    }
+
+    const place = () => {
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active) {
+        setIndicator((current) => ({ ...current, visible: false }));
+        return;
+      }
+      const navBox = nav.getBoundingClientRect();
+      const box = active.getBoundingClientRect();
+      setIndicator({ x: box.left - navBox.left, width: box.width, visible: true });
+    };
+
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [router.asPath, router.locale]);
 
   return (
     <>
       <header className={`${classes.stickyHeader} ${isScrolled ? classes.scrolled : ''}`}>
         <div className={classes.headerContent}>
           <div className={classes.brand}>
-            <Link href={Routes.LANDING_PAGE} locale={router.locale}>
+            <Link href={Routes.LANDING_PAGE} locale={router.locale} onClick={onHomeClick}>
               <Logo />
             </Link>
           </div>
 
-          <nav className={classes.desktopNav} aria-label={t('nav.menu')}>
+          <nav className={classes.desktopNav} aria-label={t('nav.menu')} ref={desktopNavRef}>
+            <span
+              className={classes.navIndicator}
+              style={{
+                transform: `translateX(${indicator.x}px)`,
+                width: indicator.width,
+                opacity: indicator.visible ? 1 : 0,
+              }}
+              aria-hidden="true"
+            />
             {navigationLinks.map((link) => (
               <Link
                 key={link.href}
@@ -152,6 +198,7 @@ const StickyHeader = () => {
                 locale={router.locale}
                 className={`${classes.navLink} ${isActiveLink(link.route) ? classes.active : ''}`}
                 aria-current={isActiveLink(link.route) ? 'page' : undefined}
+                onClick={link.route === Routes.LANDING_PAGE ? onHomeClick : undefined}
               >
                 {link.label}
               </Link>
@@ -211,7 +258,12 @@ const StickyHeader = () => {
                   locale={router.locale}
                   className={`${classes.mobileNavLink} ${isActiveLink(link.route) ? classes.active : ''}`}
                   aria-current={isActiveLink(link.route) ? 'page' : undefined}
-                  onClick={closeMobileMenu}
+                  onClick={(event) => {
+                    if (link.route === Routes.LANDING_PAGE) {
+                      onHomeClick(event);
+                    }
+                    closeMobileMenu();
+                  }}
                 >
                   {link.label}
                 </Link>

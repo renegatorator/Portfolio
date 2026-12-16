@@ -12,7 +12,9 @@ import {
   OG_IMAGE_TYPE,
   OG_IMAGE_WIDTH,
   OG_LOCALE,
+  personId,
   PROFILE_IMAGE_PATH,
+  websiteId,
 } from '@/constants/seo';
 import { SITE_URL } from '@/constants/site';
 import { SOCIAL_PROFILE_URLS } from '@/constants/social';
@@ -42,10 +44,13 @@ const PageHead = ({
   const pageUrl = buildLocalisedUrl(baseUrl, currentLocale, routePath);
   const imageUrl = `${baseUrl}${OG_IMAGE_PATH}`;
   const profileImageUrl = `${baseUrl}${PROFILE_IMAGE_PATH}`;
+  const personNodeId = personId(baseUrl);
+  const imageAlt = t('seo.imageAlt');
 
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personNodeId,
     name: reneKrajnc,
     url: baseUrl,
     image: profileImageUrl,
@@ -57,15 +62,11 @@ const PageHead = ({
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId(baseUrl),
     name: reneKrajnc,
-    alternateName: 'renekrajnc.com',
     url: baseUrl,
-    inLanguage: SUPPORTED_LOCALES.map((locale) => OG_LOCALE[locale]),
-    author: {
-      '@type': 'Person',
-      name: reneKrajnc,
-      url: baseUrl,
-    },
+    inLanguage: [...SUPPORTED_LOCALES],
+    author: { '@id': personNodeId },
   };
 
   return (
@@ -86,7 +87,7 @@ const PageHead = ({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildProfilePageSchema(pageUrl, reneKrajnc)),
+            __html: JSON.stringify(buildProfilePageSchema(pageUrl, personNodeId)),
           }}
         />
       )}
@@ -109,13 +110,13 @@ const PageHead = ({
       <meta property="og:image:type" content={OG_IMAGE_TYPE} />
       <meta property="og:image:width" content={OG_IMAGE_WIDTH} />
       <meta property="og:image:height" content={OG_IMAGE_HEIGHT} />
-      <meta property="og:image:alt" content={title} />
+      <meta property="og:image:alt" content={imageAlt} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
-      <meta name="twitter:image:alt" content={title} />
+      <meta name="twitter:image:alt" content={imageAlt} />
 
       {!unlisted &&
         SUPPORTED_LOCALES.map((locale) => (

@@ -3,12 +3,15 @@
   flex-direction: column;
   gap: 8px;
   scroll-margin-top: 80px;
+  container-type: inline-size;
+  container-name: experience;
 }
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   align-items: center;
 
   h2 {
@@ -18,10 +21,83 @@
   }
 }
 
+.timelineWrap {
+  position: relative;
+}
+
 .timeline {
   display: flex;
   flex-direction: column;
   margin: 8px 0 0;
-  padding: 0;
+  padding: 0 0 0 16px;
   list-style: none;
+}
+
+.timeline::before,
+.progress {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.timeline::before {
+  background: var(--divider);
+}
+
+.progress {
+  background: var(--primary);
+  transform-origin: top;
+  transform: scaleY(1);
+}
+
+@supports (animation-timeline: view()) {
+  .progress {
+    transform: scaleY(0);
+    animation: experience-read linear both;
+    animation-timeline: view();
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+@keyframes experience-read {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.aboutLink {
+  margin-right: auto;
+}
+
+@container experience (max-width: 42rem) {
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline::before,
+  .progress {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline::before,
+  .progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    animation: none;
+    transform: scaleY(1);
+  }
 }

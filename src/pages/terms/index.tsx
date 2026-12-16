@@ -12,7 +12,7 @@ export default Terms;
 export async function getStaticProps({ locale }: { locale: string }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ['common'], i18nConfig)),
+      ...(await serverSideTranslations(locale, ['common', 'terms'], i18nConfig)),
     },
   };
 }

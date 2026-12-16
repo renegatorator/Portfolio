@@ -14,7 +14,8 @@
 }
 
 .hero::before {
-  content: '';
+  content: none;
+  display: none;
   position: absolute;
   top: -8px;
   right: 0;
@@ -700,6 +701,10 @@
   }
 
   button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     width: calc(100% + 16px);
     margin: 2px -8px;
     padding: 12px 8px;
@@ -805,5 +810,194 @@
 
   .priceLarge {
     font-size: 2rem;
+  }
+}
+
+.auditGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auditSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.auditPrice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0;
+}
+
+.priceAmount {
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.auditPrice {
+  margin-top: auto;
+}
+
+.scopeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auditDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  background: var(--bg-tertiary);
+}
+
+.sample .exampleBadge {
+  align-self: flex-start;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--link);
+  font-size: 0.85rem;
+}
+
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 62ch;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  background: var(--bg-primary);
+}
+
+.sample p,
+.quiet {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.fieldSample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-secondary);
+  border-radius: 10px;
+}
+
+.primary svg,
+.inquire svg,
+.secondary svg {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.primary:hover svg,
+.primary:focus-visible svg,
+.inquire:hover svg,
+.inquire:focus-visible svg,
+.secondary:hover svg,
+.secondary:focus-visible svg {
+  transform: translateX(3px);
+}
+
+.down:hover svg,
+.down:focus-visible svg {
+  transform: translateY(3px);
+}
+
+.chevron,
+.chevronOpen {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.sketchFrame {
+  align-self: stretch;
+  width: 100%;
+}
+
+.sketchFrame svg {
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+@media (min-width: 900px) {
+  .auditGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .audit {
+    display: contents;
+  }
+
+  .auditSummary {
+    grid-row: 1;
+    height: 100%;
+    padding: 22px;
+    border: 1px solid var(--border-primary);
+    border-radius: 18px;
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .audit:nth-child(1) .auditSummary {
+    grid-column: 1;
+  }
+
+  .audit:nth-child(2) .auditSummary {
+    grid-column: 2;
+  }
+
+  .audit:nth-child(3) .auditSummary {
+    grid-column: 3;
+  }
+
+  .auditDetail {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary svg,
+  .inquire svg,
+  .secondary svg,
+  .chevron,
+  .chevronOpen {
+    transition: none;
   }
 }

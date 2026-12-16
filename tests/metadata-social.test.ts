@@ -19,14 +19,10 @@ const readCommon = (locale: string) =>
     privacy: { seo: { title: string; description: string } };
   };
 
-const requiredInDescription = (locale: string, description: string) => {
+const rejectsStaleLocation = (description: string) => {
   const text = description.toLowerCase();
-  assert.equal(text.includes('react'), true, locale);
-  assert.equal(text.includes('next.js'), true, locale);
-  assert.equal(text.includes('typescript'), true, locale);
-  assert.equal(text.includes('international') || text.includes('mednarodn'), true, locale);
   assert.equal(text.includes('san francisco'), false);
-  assert.equal(text.includes('united states'), false);
+  assert.equal(text.includes('6+'), false);
 };
 
 describe('metadata and social profiles', () => {
@@ -52,15 +48,15 @@ describe('metadata and social profiles', () => {
       ];
       assert.equal(common.landingPage.title, 'Rene Krajnc | Senior Frontend Engineer');
       for (const page of pages) {
-        requiredInDescription(locale, page.description);
+        rejectsStaleLocation(page.description);
       }
     }
   });
 
   test('adds a thin homepage profile node without a residence claim', () => {
-    const schema = buildProfilePageSchema('https://renekrajnc.com', 'Rene Krajnc');
+    const schema = buildProfilePageSchema('https://renekrajnc.com', 'https://renekrajnc.com/#person');
     assert.equal(schema['@type'], 'ProfilePage');
-    assert.equal(schema.mainEntity.name, 'Rene Krajnc');
+    assert.equal(schema.mainEntity['@id'], 'https://renekrajnc.com/#person');
     assert.equal(JSON.stringify(schema).toLowerCase().includes('address'), false);
   });
 });

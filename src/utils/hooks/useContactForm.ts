@@ -61,6 +61,30 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
   }, [getValues, setValue, topic]);
 
   useEffect(() => {
+    if (!router.isReady || !appliedRouteRef.current) {
+      return;
+    }
+
+    const current = readInquiryTopic(router.query.service) ?? '';
+    const next = topic || '';
+    if (current === next) {
+      return;
+    }
+
+    const query = { ...router.query };
+    delete query.service;
+    if (next) {
+      query.service = next;
+    }
+
+    const hash = window.location.hash.replace(/^#/, '');
+    void router.replace({ pathname: router.pathname, query, hash }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+  }, [router, topic]);
+
+  useEffect(() => {
     if (!router.isReady || appliedRouteRef.current) {
       return;
     }

@@ -43,8 +43,8 @@ export const useSeo = (route: Route): Seo => {
       };
     case Routes.TERMS:
       return {
-        title: t('terms.seo.title'),
-        description: t('terms.seo.description'),
+        title: t('seo.title', { ns: 'terms' }),
+        description: t('seo.description', { ns: 'terms' }),
       };
     default:
       return {

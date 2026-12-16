@@ -5,6 +5,7 @@ import AboutSection from '@/components/UI/AboutSection/AboutSection';
 import CapabilitySection from '@/components/UI/CapabilitySection/CapabilitySection';
 import ContactBand from '@/components/UI/ContactBand/ContactBand';
 import HeroSection from '@/components/UI/HeroSection/HeroSection';
+import InterfaceLab from '@/components/UI/InterfaceLab/InterfaceLab';
 import WorkExperienceSection from '@/components/UI/WorkExperienceSection/WorkExperienceSection';
 import { publicProjectsVisible } from '@/constants/publicSite';
 import { Routes } from '@/constants/routes';
@@ -37,6 +38,7 @@ const LandingPage = ({ experienceYears }: LandingPageProps) => {
     <PageLayout route={Routes.LANDING_PAGE}>
       <HeroSection experienceYears={experienceYears} />
       <CapabilitySection />
+      <InterfaceLab />
       <WorkExperienceSection />
       <AboutSection />
       <ContactBand />

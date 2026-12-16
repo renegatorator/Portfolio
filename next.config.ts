@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
     locales: [...SUPPORTED_LOCALES],
+    // Explicit /sl and /de URLs stay authoritative. Accept-Language no longer
+    // redirects / to another locale, so shared and indexed URLs stay stable.
+    localeDetection: false,
   },
 
   // Image optimization

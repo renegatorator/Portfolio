@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Pogoji | Rene Krajnc",
+    "description": "Pogoji za revizije in popravke po fiksni ceni pri Rene Krajnc s.p. v Mariboru, Slovenija."
+  },
+  "title": "Pogoji",
+  "lead": "Ti pogoji veljajo za pisno dogovorjeno frontend delo po fiksni ceni.",
+  "sections": {
+    "scope": {
+      "title": "Fiksni obseg paketa",
+      "body": "Paket po fiksni ceni zajema samo obseg, ki je zapisan, preden plačate. Delo zunaj tega obsega ni del paketa."
+    },
+    "extraWork": {
+      "title": "Dodatno delo",
+      "body": "Dodatno delo stane 90 € na uro in se začne šele po vaši pisni odobritvi."
+    },
+    "vat": {
+      "title": "Cene in DDV",
+      "body": "Cene ne vključujejo DDV. Podjetja v Sloveniji plačajo 22 % DDV. Podjetja v drugih državah EU z veljavno ID za DDV slovenskega DDV ne plačajo (obrnjena davčna obveznost). Stranke zunaj EU se praviloma fakturirajo brez slovenskega DDV."
+    },
+    "ai": {
+      "title": "Delo z umetno inteligenco",
+      "body": "Privzeto uporabljam kodne pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, velja možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Urna postavka ostane enaka. Fiksni paketi imajo 15-odstotni pribitek in trajajo dlje. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+    },
+    "access": {
+      "title": "Dostop",
+      "body": "Za revizije potrebujem javni URL ali testni oziroma staging URL in ob prijavi testni račun. Za popravke vejo v vašem repozitoriju in osebo za pregled. Ne prevzamem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank."
+    },
+    "limits": {
+      "title": "Produkcija in dežurstvo",
+      "body": "Popravki pridejo kot pull requesti, namesti jih vaša ekipa. V produkcijo ne nameščam. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
+    },
+    "audits": {
+      "title": "Revizije",
+      "body": "Revizija je tehnični pregled in, kjer je dogovorjeno, popravki po WCAG 2.2 AA. Ni certifikat, izjava o skladnosti, podpisan VPAT ali pravni nasvet."
+    },
+    "liability": {
+      "title": "Odgovornost",
+      "body": "Odgovornost je omejena na nadomestilo, plačano za delo."
+    },
+    "law": {
+      "title": "Pravo",
+      "body": "Velja slovensko pravo."
+    }
+  }
+}
