@@ -42,6 +42,21 @@
   }
 }
 
+.more {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid primary-mix(40%);
+  width: fit-content;
+
+  &:hover,
+  &:focus-visible {
+    border-bottom-color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
 .icon {
   display: inline-flex;
   width: 36px;

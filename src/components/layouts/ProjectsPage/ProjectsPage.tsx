@@ -1,5 +1,6 @@
 import { Typography } from '@mui/material';
-import { useTranslation } from 'next-i18next';
+import Link from 'next/link';
+import { Trans, useTranslation } from 'next-i18next';
 
 import ProjectShowcase from '@/components/UI/ProjectShowcase/ProjectShowcase';
 import Reveal from '@/components/UI/Reveal/Reveal';
@@ -36,6 +37,14 @@ const ProjectsPage = () => {
               <ProjectShowcase key={project.id} project={project} />
             ))}
           </div>
+          <p className={classes.servicesLine}>
+            <Trans
+              i18nKey="projects.servicesLine"
+              components={{
+                servicesLink: <Link href={Routes.SERVICES} />,
+              }}
+            />
+          </p>
         </div>
       </section>
     </PageLayout>

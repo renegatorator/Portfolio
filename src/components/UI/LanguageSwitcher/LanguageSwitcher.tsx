@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
 import { Locale, LOCALE_LABELS, SUPPORTED_LOCALES } from '@/constants/locales';
+import { legalNoticePath, Routes } from '@/constants/routes';
 
 import styles from './LanguageSwitcher.module.scss';
 
@@ -29,7 +30,18 @@ const LanguageSwitcher = ({ disableMenuPortal = false }: LanguageSwitcherProps) 
     if (locale === i18n.language) {
       return;
     }
-    router.push(router.pathname, router.asPath, { locale });
+
+    const pathname =
+      router.pathname === Routes.LEGAL_NOTICE || router.pathname === '/impressum'
+        ? legalNoticePath(locale)
+        : router.pathname;
+
+    if (pathname === router.pathname) {
+      router.push(router.pathname, router.asPath, { locale });
+      return;
+    }
+
+    router.push(pathname, pathname, { locale });
   };
 
   return (

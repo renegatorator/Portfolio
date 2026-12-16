@@ -32,9 +32,10 @@ describe('accessibility remediation', () => {
     assert.equal(layout.includes("t('nav.skip')"), true);
     assert.equal(layout.includes('id="main"'), true);
     assert.equal(
-      layout.includes("aria-current={route === Routes.PRIVACY ? 'page' : undefined}"),
+      layout.includes("aria-current={route === link.current ? 'page' : undefined}"),
       true,
     );
+    assert.equal(layout.includes('Routes.PRIVACY'), true);
     assert.equal(header.includes('aria-expanded={isMobileMenuOpen}'), true);
     assert.equal(header.includes('role="dialog"'), true);
     assert.equal(header.includes('aria-modal="true"'), true);

@@ -34,6 +34,9 @@ type CommonCopy = {
     validation: { nameRequired: string; emailRequired: string; messageRequired: string };
   };
   privacy: { title: string };
+  services: { h1: string };
+  legalNotice: { title: string };
+  terms: { title: string };
 };
 
 const readCommon = (locale: string): CommonCopy =>
@@ -50,6 +53,9 @@ const publicPages = [
   { path: Routes.PROJECTS, heading: en.projects.title },
   { path: Routes.CONTACT, heading: en.contact.title },
   { path: Routes.PRIVACY, heading: en.privacy.title },
+  { path: Routes.SERVICES, heading: en.services.h1 },
+  { path: Routes.LEGAL_NOTICE, heading: en.legalNotice.title },
+  { path: Routes.TERMS, heading: en.terms.title },
 ] as const;
 
 const isBlockedRequest = (url: URL) => {

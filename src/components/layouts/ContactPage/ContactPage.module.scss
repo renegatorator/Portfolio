@@ -25,6 +25,20 @@
   text-align: center;
 }
 
+.servicesLink {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid primary-mix(40%);
+
+  &:hover,
+  &:focus-visible {
+    border-bottom-color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
 .description {
   max-width: 700px;
   color: var(--text-secondary);

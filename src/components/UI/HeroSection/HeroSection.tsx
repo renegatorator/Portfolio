@@ -77,6 +77,16 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
             </Button>
             <Button
               component={Link}
+              href={Routes.SERVICES}
+              locale={router.locale}
+              variant="text"
+              className={classes.tertiaryCta}
+              sx={ctaButtonSx}
+            >
+              {t('hero.cta.services')}
+            </Button>
+            <Button
+              component={Link}
               href={Routes.PROJECTS}
               locale={router.locale}
               variant="outlined"
@@ -107,6 +117,8 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
             width={708}
             height={593}
             priority
+            fetchPriority="high"
+            decoding="sync"
             sizes="(max-width: 1024px) 168px, 280px"
             className={classes.heroPortrait}
           />

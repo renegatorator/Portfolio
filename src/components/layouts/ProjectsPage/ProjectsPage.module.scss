@@ -84,3 +84,23 @@
   flex-direction: column;
   gap: 0;
 }
+
+.servicesLine {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+
+  a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid primary-mix(40%);
+
+    &:hover,
+    &:focus-visible {
+      border-bottom-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+  }
+}

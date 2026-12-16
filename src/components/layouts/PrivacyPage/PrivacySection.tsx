@@ -1,9 +1,11 @@
 import { Typography } from '@mui/material';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Trans, useTranslation } from 'next-i18next';
 
 import Reveal from '@/components/UI/Reveal/Reveal';
 import { PrivacySectionId, PrivacySectionIds } from '@/constants/privacy';
-import { Routes } from '@/constants/routes';
+import { legalNoticePath, Routes } from '@/constants/routes';
 import { formatIndex } from '@/utils/format';
 import { getTranslationArray } from '@/utils/translations';
 
@@ -26,6 +28,7 @@ interface PrivacySectionProps {
 
 const PrivacySection = ({ id, index }: PrivacySectionProps) => {
   const { t } = useTranslation();
+  const router = useRouter();
 
   const bulletList = SECTIONS_WITH_BULLETS.has(id)
     ? getTranslationArray<string>(t(`privacy.sections.${id}.bullets`, { returnObjects: true }))
@@ -67,7 +70,10 @@ const PrivacySection = ({ id, index }: PrivacySectionProps) => {
         rel="noopener noreferrer"
       />
     ),
-    contactLink: <a className={classes.inlineLink} href={Routes.CONTACT} />,
+    contactLink: <Link className={classes.inlineLink} href={Routes.CONTACT} />,
+    legalNoticeLink: (
+      <Link className={classes.inlineLink} href={legalNoticePath(router.locale || 'en')} />
+    ),
   };
 
   return (
