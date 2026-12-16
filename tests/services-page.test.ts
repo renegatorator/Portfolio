@@ -40,8 +40,14 @@ describe('services, legal notice, and terms', () => {
       formatProvisionalDollar('en', provisionalDollarPrices.accessibilityBundle),
       '$3,050',
     );
-    assert.equal(formatProvisionalDollar('de', provisionalDollarPrices.coreWebVitalsBundle).includes('2.300'), true);
-    assert.equal(formatProvisionalDollar('sl', provisionalDollarPrices.nextMigrationFrom).includes('4.400'), true);
+    assert.equal(
+      formatProvisionalDollar('de', provisionalDollarPrices.coreWebVitalsBundle).includes('2.300'),
+      true,
+    );
+    assert.equal(
+      formatProvisionalDollar('sl', provisionalDollarPrices.nextMigrationFrom).includes('4.400'),
+      true,
+    );
     assert.equal(serviceListPricesEur.accessibilityBundle, 2690);
     assert.equal(serviceListPricesEur.coreWebVitalsBundle, 1990);
   });

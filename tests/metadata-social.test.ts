@@ -54,7 +54,10 @@ describe('metadata and social profiles', () => {
   });
 
   test('adds a thin homepage profile node without a residence claim', () => {
-    const schema = buildProfilePageSchema('https://renekrajnc.com', 'https://renekrajnc.com/#person');
+    const schema = buildProfilePageSchema(
+      'https://renekrajnc.com',
+      'https://renekrajnc.com/#person',
+    );
     assert.equal(schema['@type'], 'ProfilePage');
     assert.equal(schema.mainEntity['@id'], 'https://renekrajnc.com/#person');
     assert.equal(JSON.stringify(schema).toLowerCase().includes('address'), false);

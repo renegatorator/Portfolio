@@ -36,7 +36,10 @@ describe('public positioning copy', () => {
     const slovenian = readCommon('sl');
 
     assert.equal(english.role, 'Senior Frontend Engineer · Independent Consultant');
-    assert.equal(english.hero.headline, 'I lead frontend development for complex web applications.');
+    assert.equal(
+      english.hero.headline,
+      'I lead frontend development for complex web applications.',
+    );
     assert.equal(
       english.hero.support,
       'I own the frontend architecture of several applications for a US technology company. I help product teams modernize React and Next.js codebases while continuing to ship features.',
@@ -45,9 +48,15 @@ describe('public positioning copy', () => {
     assert.equal(english.hero.cta.services, 'Explore services');
     assert.equal(german.role, 'Senior Frontend Engineer · unabhängiger Berater');
     assert.equal(german.availability, 'Für neue Projekte bin ich nach Absprache verfügbar.');
-    assert.equal(german.hero.headline, 'Ich übernehme die Frontend-Architektur für komplexe Webanwendungen.');
+    assert.equal(
+      german.hero.headline,
+      'Ich übernehme die Frontend-Architektur für komplexe Webanwendungen.',
+    );
     assert.equal(slovenian.role, 'Senior Frontend Engineer · neodvisni svetovalec');
-    assert.equal(slovenian.hero.headline, 'Skrbim za zasnovo in razvoj zahtevnih spletnih aplikacij.');
+    assert.equal(
+      slovenian.hero.headline,
+      'Skrbim za zasnovo in razvoj zahtevnih spletnih aplikacij.',
+    );
   });
 
   test('keeps AI out of the hero lines and translates the capability titles', () => {
