@@ -6,10 +6,12 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Typography } from '@mui/material';
+import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 
 import Reveal from '@/components/UI/Reveal/Reveal';
 import Section from '@/components/UI/Section/Section';
+import { Routes } from '@/constants/routes';
 
 import classes from './CapabilitySection.module.scss';
 
@@ -43,6 +45,11 @@ const CapabilitySection = () => {
               <Typography variant="body1" component="p">
                 {t(`about.capabilities.${card.key}.description`)}
               </Typography>
+              {card.key === 'quality' && (
+                <Link href={Routes.SERVICES} className={classes.more}>
+                  {t('hero.cta.services')}
+                </Link>
+              )}
             </article>
           </Reveal>
         ))}

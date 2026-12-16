@@ -1,4 +1,4 @@
-export const PRIVACY_LAST_UPDATED = '2026-12-12';
+export const PRIVACY_LAST_UPDATED = '2026-12-16';
 
 export const PrivacySectionIds = {
   INTRO: 'intro',

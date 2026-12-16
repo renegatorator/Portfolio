@@ -10,35 +10,53 @@ const TechBackground = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const [canvasReady, setCanvasReady] = useState(false);
 
-  // Two-stage strategy to maximise perceived speed without hurting LCP:
-  //
-  // 1. Prefetch — import('./BackgroundCanvas') fires immediately after hydration.
-  //    This starts the Three.js chunk download at background priority while the
-  //    hero image (fetchPriority="high") still wins bandwidth. Webpack
-  //    deduplicates the request with the dynamic() import below.
-  //
-  // 2. Render gate — <BackgroundCanvas /> is only mounted once window.load fires,
-  //    which is the first moment we know the LCP resource has finished loading.
-  //    One rAF lets the browser commit that final LCP paint before WebGL
-  //    initialization begins on the main thread.
-  //
-  // Result: the chunk is already cached when the gate opens, so the canvas
-  // appears within a single frame of window.load — much faster than
-  // requestIdleCallback (which depends on CPU availability, not resource timing).
+  // The Three.js chunk stays off the first render. It mounts after the load
+  // event, once the first paint has had the thread, so the scene still appears.
   useEffect(() => {
-    // Fire-and-forget prefetch.
-    import('./BackgroundCanvas').catch(() => {});
+    let cancelled = false;
+    let idleId = 0;
+    let timeoutId = 0;
 
-    const start = () => requestAnimationFrame(() => setCanvasReady(true));
+    const mount = () => {
+      if (!cancelled) {
+        setCanvasReady(true);
+      }
+    };
+
+    const schedule = () => {
+      // Evaluating three.js is one long task. A short idle timeout still ran
+      // inside the load trace and counted that task as blocking time. Wait
+      // until the first paint has settled, then mount on the next idle turn.
+      // The flat field behind the canvas is already painted.
+      const start = () => {
+        if (cancelled) {
+          return;
+        }
+        if (typeof window.requestIdleCallback === 'function') {
+          idleId = window.requestIdleCallback(mount);
+          return;
+        }
+        mount();
+      };
+      timeoutId = window.setTimeout(start, 4000);
+    };
 
     if (document.readyState === 'complete') {
-      // Already loaded — happens on client-side navigation back to this page.
-      start();
-      return;
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
     }
 
-    window.addEventListener('load', start, { once: true });
-    return () => window.removeEventListener('load', start);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedule);
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   // Keep the fixed canvas aligned with the visual viewport — inset: 0 tracks

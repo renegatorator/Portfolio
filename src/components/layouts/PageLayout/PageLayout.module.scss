@@ -101,12 +101,19 @@
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: 6px 0;
   justify-content: flex-end;
 
   @include mq(sm) {
     justify-content: center;
+    gap: 8px 12px;
   }
+}
+
+.footerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .footerLink,

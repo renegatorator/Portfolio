@@ -1,0 +1,51 @@
+@use '@/styles' as *;
+
+.shell {
+  @include page-shell(48px, 32px 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @include mq(xs) {
+    padding: 24px 16px;
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.lead,
+.section p {
+  margin: 0;
+  max-width: 760px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+[data-theme='light'] {
+  .shell {
+    box-shadow: $shadow-section-light;
+  }
+}
+
+[data-theme='dark'] {
+  .shell {
+    box-shadow: $shadow-section-dark;
+  }
+}

@@ -7,7 +7,8 @@
     "support": "Mednarodnim produktnim ekipam pomagam dostaviti razširljivo in vzdrževano programsko opremo z frontend arhitekturo, tehnično odgovornostjo in sodobnimi inženirskimi praksami.",
     "cta": {
       "contact": "Stopite v stik",
-      "projects": "Ogled izbranega dela"
+      "projects": "Ogled izbranega dela",
+      "services": "Ogled storitev"
     },
     "stack": "React / Next.js / TypeScript",
     "portraitAlt": "Portret Rene Krajnca",
@@ -25,7 +26,8 @@
     "skip": "Preskoči na glavno vsebino",
     "openMenu": "Odpri meni",
     "closeMenu": "Zapri meni",
-    "menu": "Meni"
+    "menu": "Meni",
+    "services": "Storitve"
   },
   "theme": {
     "switchToLight": "Svetla tema",
@@ -124,8 +126,14 @@
           }
         ],
         "stats": {
-          "languages": { "value": "Večjezično", "label": "3 jeziki — EN · DE · SL" },
-          "rbac": { "value": "Tristopenjski RBAC", "label": "Uporabnik · Admin · Super Admin" },
+          "languages": {
+            "value": "Večjezično",
+            "label": "3 jeziki — EN · DE · SL"
+          },
+          "rbac": {
+            "value": "Tristopenjski RBAC",
+            "label": "Uporabnik · Admin · Super Admin"
+          },
           "defenseInDepth": {
             "value": "Obramba v globino",
             "label": "RLS v bazi + preverjanje v strežniških akcijah"
@@ -231,7 +239,8 @@
     "seo": {
       "title": "Projekti | Rene Krajnc",
       "description": "Izbrano delo s področja senior frontend razvoja in neodvisnega svetovanja. Mednarodno sodelovanje z React, Next.js in TypeScript."
-    }
+    },
+    "servicesLine": "Potrebujete takšno delo na svojem spletišču? <servicesLink>Oglejte si storitve</servicesLink>"
   },
   "contact": {
     "title": "Kontakt",
@@ -291,11 +300,11 @@
     "sections": {
       "intro": {
         "title": "Uvod",
-        "body": "Ta politika zasebnosti pojasnjuje, kako se obdelujejo osebni podatki ob obisku spletne strani <strong>renekrajnc.com</strong> (»spletna stran«). Spletno stran upravlja fizična oseba s sedežem v Evropski uniji. Spoštujemo vašo zasebnost in obdelujemo le tiste osebne podatke, ki so nujno potrebni za delovanje strani, odgovor na vaša povpraševanja in zagotavljanje varnosti. Z uporabo strani potrjujete, da ste prebrali to politiko. Če se z njo ne strinjate, strani ne uporabljajte."
+        "body": "Ta politika zasebnosti pojasnjuje, kako se obdelujejo osebni podatki ob obisku spletne strani <strong>renekrajnc.com</strong> (»spletna stran«). Spletno stran upravlja Rene Krajnc s.p. s sedežem v Mariboru, Slovenija. Spoštujemo vašo zasebnost in obdelujemo le tiste osebne podatke, ki so nujno potrebni za delovanje strani, odgovor na vaša povpraševanja in zagotavljanje varnosti. Z uporabo strani potrjujete, da ste prebrali to politiko. Če se z njo ne strinjate, strani ne uporabljajte."
       },
       "controller": {
         "title": "Kdo je odgovoren (upravljavec podatkov)",
-        "body": "Upravljavec osebnih podatkov v smislu GDPR je <strong>Rene Krajnc</strong>, s sedežem v <strong>Mariboru, Slovenija</strong>. Za vsa vprašanja, zahteve ali pritožbe, povezane z zasebnostjo, nas lahko kontaktirate na <mailLink>info@renekrajnc.com</mailLink>. Na potrjene zahteve bomo odgovorili brez nepotrebnega odlašanja, najpozneje v 30 dneh, kot to določa 12. člen (3. odstavek) GDPR."
+        "body": "Upravljavec osebnih podatkov v smislu GDPR je <strong>Rene Krajnc s.p.</strong>, s sedežem v <strong>Mariboru, Slovenija</strong>. Podatki o podjetju so na strani <legalNoticeLink>pravno obvestilo</legalNoticeLink>. Za vsa vprašanja, zahteve ali pritožbe, povezane z zasebnostjo, nas lahko kontaktirate na <mailLink>info@renekrajnc.com</mailLink>. Na potrjene zahteve bomo odgovorili brez nepotrebnega odlašanja, najpozneje v 30 dneh, kot to določa 12. člen (3. odstavek) GDPR."
       },
       "data-we-collect": {
         "title": "Osebni podatki, ki jih zbiramo",
@@ -324,7 +333,7 @@
         "body": "Stran shrani izbrano temo in zapis obvestila o piškotkih v localStorage. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
         "bullets": [
           "Nujno potrebni: vrednost »theme«, shranjena v localStorage brskalnika, da si stran zapomni vašo izbiro svetle/temne teme. Za to soglasje ni potrebno, ker je nujno za izvedbo zahtevane storitve.",
-          "Varnost (vedno aktivno): Google reCAPTCHA v3 se na kontaktni strani naloži ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
+          "Varnost: Google reCAPTCHA v3 se naloži, ko fokusirate ali tipkate v kontaktni obrazec, ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
           "Zapis obvestila: majhen vnos »cookie-consent-v1« v localStorage brskalnika zabeleži, da ste obvestilo o piškotkih potrdili. Povezava »Nastavitve piškotkov« v nogi strani to obvestilo znova odpre. Obvestilo ne nalaga in ne blokira skript."
         ]
       },
@@ -333,7 +342,7 @@
         "body": "Osebnih podatkov nikoli ne prodajamo. Delimo jih le z manjšim naborom zaupanja vrednih ponudnikov storitev, ki delujejo kot obdelovalci podatkov v našem imenu in so vezani z ustrezno pogodbo o obdelavi podatkov:",
         "bullets": [
           "Resend (Resend, Inc., ZDA) — dostavi povpraševanje iz kontaktnega obrazca lastniku strani in potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo in ne vključuje vašega imena ali sporočila. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
-          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, ZDA) — zaščita pred boti in zlorabami na kontaktnem obrazcu, vedno aktivna. Več: <googleLink>Googlova politika zasebnosti</googleLink>.",
+          "Google reCAPTCHA (Google Ireland Ltd / Google LLC, ZDA) — zaščita pred boti in zlorabami, ko uporabite kontaktni obrazec. Več: <googleLink>Googlova politika zasebnosti</googleLink>.",
           "Vercel (Vercel Inc., ZDA) — gostovanje, dostava vsebin in strežniško beleženje. Več: <vercelLink>Vercelova politika zasebnosti</vercelLink>."
         ]
       },
@@ -397,7 +406,7 @@
   "cookies": {
     "banner": {
       "title": "Cenimo vašo zasebnost",
-      "body": "Stran uporablja nujno potrebne piškotke za shranjevanje vaših nastavitev. Google reCAPTCHA je vedno aktiven na kontaktni strani za zaščito pred spamom. Podrobnosti so v <privacyLink>politiki zasebnosti</privacyLink>.",
+      "body": "Stran uporablja nujno potrebne piškotke za shranjevanje vaših nastavitev. Google reCAPTCHA se naloži, ko uporabite kontaktni obrazec, za zaščito pred spamom. Podrobnosti so v <privacyLink>politiki zasebnosti</privacyLink>.",
       "accept": "Razumem",
       "ariaLabel": "Soglasje za piškotke"
     }
@@ -408,7 +417,10 @@
       "title": "Pravno",
       "privacy": "Politika zasebnosti",
       "contact": "Kontakt",
-      "cookies": "Nastavitve piškotkov"
+      "cookies": "Nastavitve piškotkov",
+      "services": "Storitve",
+      "legalNotice": "Pravno obvestilo",
+      "terms": "Pogoji"
     }
   },
   "notFound": {
@@ -480,6 +492,204 @@
           "Integriral API-je in razvijal komponente za večkratno uporabo v DotNetNuke CMS",
           "Sodeloval v mednarodnem agilnem timu pri zagotavljanju čezmejnih logističnih rešitev"
         ]
+      }
+    }
+  },
+  "services": {
+    "seo": {
+      "title": "Revizije dostopnosti in zmogljivosti | Rene Krajnc",
+      "description": "Revizije dostopnosti po WCAG 2.2, Core Web Vitals in načrti nadgradnje Next.js po fiksni ceni. Senior frontend inženir. Health check od 390 € / 450 $."
+    },
+    "h1": "Dostopnost, zmogljivost in Next.js. Fiksni obseg, fiksna cena.",
+    "keywords": ["Dostopnost", "Zmogljivost", "Next.js", "Fiksna cena"],
+    "intro": "Sem Rene Krajnc, senior frontend inženir z več kot 7 leti izkušenj v React, Next.js in TypeScript. Vaše spletišče pregledam, povem, kaj je treba urediti najprej, in popravke po želji vnesem v vaš repozitorij s pull requesti. Vsak paket ima fiksno ceno, obseg pa je zapisan, preden plačate.",
+    "priceNote": "Cene v evrih so cenik. Cene v dolarjih so za stranke zunaj evrskega območja in jih je po dogovoru mogoče fakturirati v USD.",
+    "book": "Naročite Frontend Health Check",
+    "seePackages": "Oglejte si pakete",
+    "health": {
+      "title": "Začetek: Frontend Health Check",
+      "price": "390 € / 450 $ · uvodna cena 290 € / 350 $ za prvih pet strank · dobava v 5 delovnih dneh",
+      "body": "En URL in en pomemben tok, na primer blagajna ali registracija. Dobite vzorčni pregled dostopnosti (tipkovnica, vzorec z bralnikom zaslona, samodejni pregled), oceno Core Web Vitals in kratek pogled na strukturo React ali Next.js. Rezultat je prednostni seznam desetih najpomembnejših težav z oceno napora ter 30-minutni klic ali posnet vodič. Če v 30 dneh naročite paket, se celoten znesek všteje vanj.",
+      "provides": "Od vas potrebujem: URL in po potrebi testni račun. Brez skrbniškega dostopa do produkcije."
+    },
+    "leadTitle": "Glavne ponudbe",
+    "leads": [
+      {
+        "name": "Revizija dostopnosti z načrtom popravkov",
+        "price": "1.490 € / 1.690 $ · 10 delovnih dni",
+        "body": "Pregled po WCAG 2.2 AA za do 10 predlog ali en ključni tok, usklajen z EN 301 549. Testiram s tipkovnico in bralnikom zaslona, ne le s samodejnimi orodji. Za vsako težavo dobite nalogo s priporočenim popravkom in en ponovni test v 60 dneh. To je tehnični pregled, ne pravna izjava o skladnosti, ne certifikat in ne podpisan VPAT.",
+        "provides": "Od vas potrebujem: testni ali staging URL, seznam predlog in testne podatke."
+      },
+      {
+        "name": "Revizija Core Web Vitals",
+        "price": "690 € / 790 $ · 7 delovnih dni",
+        "body": "Diagnoza LCP, INP in CLS, kjer so na voljo terenski podatki. Dobite deset najpomembnejših popravkov s pričakovanim učinkom, pregled upodabljanja, slik in skript ter osnove tehničnega SEO (metapodatki, kazalo strani, indeksiranje).",
+        "provides": "Od vas potrebujem: URL in, če ga imate, bralni dostop do Search Console ali analitike."
+      },
+      {
+        "name": "Ocena nadgradnje Next.js",
+        "price": "790 € / 890 $ · 7 delovnih dni",
+        "body": "Popis poti, pot nadgradnje na Next.js 16, postopen načrt za App Router, seznam tveganj in fiksna ponudba za migracijo. Migracije se ponudijo posebej, običajno od 3.900 € / {{nextMigrationFrom}} za 10 do 15 poti. Next.js Pages Router še vedno podpira, zato gre za načrtovalsko odločitev, ne za nujni primer.",
+        "provides": "Od vas potrebujem: bralni dostop do veje v repozitoriju."
+      }
+    ],
+    "ongoingTitle": "Popravki in tekoče delo",
+    "ongoing": [
+      {
+        "name": "Fix Sprint",
+        "price": "1.440 € / 1.680 $",
+        "body": "16 ur popravkov iz katere koli revizije, dostavljenih kot pull requesti v vašem repozitoriju z enim krogom pregleda. Termin v 2 tednih."
+      },
+      {
+        "name": "Frontend Care retainer",
+        "price": "1.080 € / 1.260 $ na mesec",
+        "body": "12 ur na mesec, naenkrat ena aktivna naloga, odziv v 2 delovnih dneh, neizkoriščene ure se ne prenašajo. Različica s 24 urami stane 1.980 € / 2.300 $ in vključuje mesečni regresijski pregled dostopnosti in Core Web Vitals. Odpoved je mesečna."
+      }
+    ],
+    "bundles": "Paketi: revizija dostopnosti plus Fix Sprint 2.690 € / {{accessibilityBundle}}. Revizija Core Web Vitals plus Fix Sprint 1.990 € / {{coreWebVitalsBundle}}.",
+    "addonsTitle": "Dodatki",
+    "addons": [
+      "Večjezičnost (next-intl, usmerjanje jezikov, hreflang) za do 2 jezika in 10 strani: 990 € / 1.150 $",
+      "Bloki refaktoriranja: 90 € / 105 $ na uro",
+      "Tehnični SEO pregled: 490 € / 560 $"
+    ],
+    "processTitle": "Kako poteka",
+    "process": [
+      {
+        "title": "Opišite svoje spletišče.",
+        "body": "Pošljite URL in kaj vas skrbi. Odgovorim v 2 delovnih dneh."
+      },
+      {
+        "title": "Health check ali revizija.",
+        "body": "Fiksna cena. Health check se plača vnaprej, pri paketih polovica vnaprej. Dobite pisno poročilo."
+      },
+      {
+        "title": "Načrt popravkov in ponudba.",
+        "body": "Vsaka ugotovitev dobi prednost in oceno napora, da se odločite, kaj boste popravili."
+      },
+      {
+        "title": "Popravki v vašem repozitoriju.",
+        "body": "Pull requesti na veji, ki jih pregleda vaša ekipa. V produkcijo ne nameščam."
+      },
+      {
+        "title": "Ponovni test in predaja.",
+        "body": "Ponovno preverim popravljeno in predam zapiske."
+      }
+    ],
+    "proofTitle": "Reference",
+    "proofYears": "Več kot 7 let izkušenj z React, Next.js in TypeScript za mednarodne ekipe, vključno z B2B produkti in aplikacijami za vozovnice v javnem prevozu (glejte <homeLink>delovne izkušnje</homeLink> na začetni strani).",
+    "proofNoLogos": "Logotipov strank in priporočil ne prikazujem, dokler stranka pisno ne soglaša.",
+    "faqTitle": "Pogosta vprašanja",
+    "faq": [
+      {
+        "question": "Ali pri moji kodi uporabljate umetno inteligenco?",
+        "answer": "Privzeto da. Za analizo in osnutke uporabljam kodne pomočnike z umetno inteligenco, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje modelov. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, izberite možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Urna postavka ostane enaka, fiksni paketi imajo 15-odstotni pribitek in trajajo dlje. Lahko tudi določite, katera orodja smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+      },
+      {
+        "question": "Kakšen dostop potrebujete?",
+        "answer": "Za revizije: javni URL ali testni oziroma staging URL in ob prijavi testni račun. Za popravke: vejo v vašem repozitoriju in osebo za pregled. Ne potrebujem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank in jih tudi ne zahtevam."
+      },
+      {
+        "question": "Ali nameščate v produkcijo ali dežurate?",
+        "answer": "Ne. Popravki pridejo kot pull requesti, namesti jih vaša ekipa. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
+      },
+      {
+        "question": "Česa ni vključeno?",
+        "answer": "Gostovanja, odgovornosti za zaledje ali infrastrukturo, varnostnega testiranja, pravnega svetovanja in vsega zunaj frontenda, vmesnika in dostopnosti. Fiksni obseg je zapisan v ponudbi. Dodatno delo se ponudi posebej in se ne doda tiho."
+      },
+      {
+        "question": "Ali lahko potrdite, da je moje spletišče dostopno ali skladno z EAA?",
+        "answer": "Ne. Dobite tehnični pregled in popravke po WCAG 2.2 AA. Ne izdajam certifikatov, izjav o skladnosti ali podpisanih VPAT in to ni pravni nasvet. Ali za vas velja evropski akt o dostopnosti, je odvisno od vašega podjetja. Mikropodjetja, ki opravljajo storitve, so na primer izvzeta. Za pravno mnenje vprašajte odvetnika."
+      },
+      {
+        "question": "V katerem časovnem pasu delate?",
+        "answer": "V srednjeevropskem času. Delo poteka asinhrono, s pisnimi poročili in posnetimi vodiči. Na teden ponudim dve okni za klic, običajno pozno popoldne ali zvečer, kar ustreza jutrom in popoldnevom na vzhodni obali ZDA. Odgovora še isti dan ne obljubim."
+      },
+      {
+        "question": "Kako so urejene cene in DDV?",
+        "answer": "Cene so neto. Podjetja v Sloveniji plačajo 22 % DDV. Podjetja v drugih državah EU z veljavno ID za DDV slovenski DDV plačajo po mehanizmu obrnjene davčne obveznosti. Stranke zunaj EU se praviloma fakturirajo brez slovenskega DDV. Cene v evrih so cenik. Cene v dolarjih so za stranke zunaj evrskega območja in jih je po dogovoru mogoče fakturirati v USD."
+      },
+      {
+        "question": "Kako plačam?",
+        "answer": "Health check se plača vnaprej. Paketi se plačajo 50 % vnaprej in 50 % ob dobavi. Retainerji se plačujejo mesečno vnaprej. Računi zapadejo v 14 dneh. Odgovornost je omejena na plačano nadomestilo, pravice intelektualne lastnine preidejo na vas ob polnem plačilu. Celotni pogoji: <termsLink>pogoji</termsLink>."
+      },
+      {
+        "question": "Kdo je vaš pogodbeni partner?",
+        "answer": "Rene Krajnc s.p., Maribor, Slovenija. <legalLink>Pravno obvestilo</legalLink>."
+      }
+    ],
+    "ctaTitle": "Pošljite mi svoj URL.",
+    "ctaBody": "Napišite, katera stran in katera težava vas skrbi. V 2 delovnih dneh odgovorim z naslednjimi koraki.",
+    "ctaWrite": "Pišite mi",
+    "ctaOrEmail": "ali po e-pošti na",
+    "schema": {
+      "healthCheck": "Frontend Health Check",
+      "accessibilityAudit": "Revizija dostopnosti z načrtom popravkov",
+      "coreWebVitalsAudit": "Revizija Core Web Vitals",
+      "nextJsAssessment": "Ocena nadgradnje Next.js",
+      "fixSprint": "Fix Sprint",
+      "careMonthly": "Frontend Care retainer",
+      "accessibilityBundle": "Revizija dostopnosti plus Fix Sprint",
+      "coreWebVitalsBundle": "Revizija Core Web Vitals plus Fix Sprint"
+    }
+  },
+  "legalNotice": {
+    "seo": {
+      "title": "Pravno obvestilo | Rene Krajnc",
+      "description": "Pravno obvestilo za renekrajnc.com. Rene Krajnc s.p., Maribor, Slovenija."
+    },
+    "title": "Pravno obvestilo",
+    "intro": "Rene Krajnc s.p. upravlja to spletno stran iz Maribora v Sloveniji.",
+    "businessLabel": "Podjetje",
+    "placeLabel": "Kraj",
+    "place": "Maribor, Slovenija",
+    "emailLabel": "E-pošta",
+    "responsibleLabel": "Odgovorna oseba",
+    "odr": "Evropska komisija je platformo EU za spletno reševanje sporov ukinila 20. julija 2025. Ta stran povezave na platformo ODR ne objavlja."
+  },
+  "terms": {
+    "seo": {
+      "title": "Pogoji | Rene Krajnc",
+      "description": "Pogoji za revizije in popravke po fiksni ceni pri Rene Krajnc s.p. v Mariboru, Slovenija."
+    },
+    "title": "Pogoji",
+    "lead": "Ti pogoji veljajo za pisno dogovorjeno frontend delo po fiksni ceni.",
+    "sections": {
+      "scope": {
+        "title": "Fiksni obseg paketa",
+        "body": "Paket po fiksni ceni zajema samo obseg, ki je zapisan, preden plačate. Delo zunaj tega obsega ni del paketa."
+      },
+      "extraWork": {
+        "title": "Dodatno delo",
+        "body": "Dodatno delo stane 90 € na uro in se začne šele po vaši pisni odobritvi."
+      },
+      "vat": {
+        "title": "Cene in DDV",
+        "body": "Cene ne vključujejo DDV. Podjetja v Sloveniji plačajo 22 % DDV. Podjetja v drugih državah EU z veljavno ID za DDV slovenskega DDV ne plačajo (obrnjena davčna obveznost). Stranke zunaj EU se praviloma fakturirajo brez slovenskega DDV."
+      },
+      "ai": {
+        "title": "Delo z umetno inteligenco",
+        "body": "Privzeto uporabljam kodne pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, velja možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Urna postavka ostane enaka. Fiksni paketi imajo 15-odstotni pribitek in trajajo dlje. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+      },
+      "access": {
+        "title": "Dostop",
+        "body": "Za revizije potrebujem javni URL ali testni oziroma staging URL in ob prijavi testni račun. Za popravke vejo v vašem repozitoriju in osebo za pregled. Ne prevzamem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank."
+      },
+      "limits": {
+        "title": "Produkcija in dežurstvo",
+        "body": "Popravki pridejo kot pull requesti, namesti jih vaša ekipa. V produkcijo ne nameščam. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
+      },
+      "audits": {
+        "title": "Revizije",
+        "body": "Revizija je tehnični pregled in, kjer je dogovorjeno, popravki po WCAG 2.2 AA. Ni certifikat, izjava o skladnosti, podpisan VPAT ali pravni nasvet."
+      },
+      "liability": {
+        "title": "Odgovornost",
+        "body": "Odgovornost je omejena na nadomestilo, plačano za delo."
+      },
+      "law": {
+        "title": "Pravo",
+        "body": "Velja slovensko pravo."
       }
     }
   }

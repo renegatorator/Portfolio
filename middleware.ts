@@ -14,10 +14,23 @@ import { DEFAULT_LOCALE } from '@/constants/locales';
 const defaultLocalePrefix = `/${DEFAULT_LOCALE}`;
 
 export const middleware = (request: NextRequest): NextResponse => {
-  const { pathname } = request.nextUrl;
+  const { pathname, locale } = request.nextUrl;
+  const redirectUrl = request.nextUrl.clone();
+
+  // i18n removes the locale prefix before this runs, so the public German URL
+  // /de/impressum arrives as pathname /impressum with locale de. getStaticProps
+  // cannot return a redirect while the page is prerendered.
+  if (pathname === '/impressum' && locale !== 'de') {
+    redirectUrl.pathname = '/legal-notice';
+    return NextResponse.redirect(redirectUrl, { status: 308 });
+  }
+
+  if (pathname === '/legal-notice' && locale === 'de') {
+    redirectUrl.pathname = '/impressum';
+    return NextResponse.redirect(redirectUrl, { status: 308 });
+  }
 
   if (pathname === defaultLocalePrefix || pathname.startsWith(`${defaultLocalePrefix}/`)) {
-    const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = pathname.slice(defaultLocalePrefix.length) || '/';
     return NextResponse.redirect(redirectUrl, { status: 308 });
   }
@@ -26,6 +39,7 @@ export const middleware = (request: NextRequest): NextResponse => {
 };
 
 export const config = {
-  // Keep in sync with DEFAULT_LOCALE in src/constants/locales.ts
-  matcher: ['/en', '/en/:path*'],
+  // Keep in sync with DEFAULT_LOCALE in src/constants/locales.ts.
+  // /impressum and /legal-notice match every locale; the locale prefix is already removed.
+  matcher: ['/en', '/en/:path*', '/impressum', '/legal-notice'],
 };
