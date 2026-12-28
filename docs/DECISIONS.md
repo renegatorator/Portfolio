@@ -14,7 +14,7 @@ Use [positioning](POSITIONING.md) for professional context and the [agent guide]
 - **D05 · Earlier release.** Improve the ownership statement and connect it to evidence and the existing team inquiry path. A small, reversible copy change could ship independently of the visual redesign after approval.
 - **D06 · Engagements.** Test “Working together” at the existing `/services` URL. Keep an ongoing role primary and reviews optional. Compare clarity and search intent against the current label. Private estimates may reduce price anchoring but also remove a useful qualification signal. See D10.
 - **D07 · Engineering evidence.** Start with duplicate submissions. Compare an interactive, deterministic simulation with [retry tests](../tests/contact-security/idempotency.test.ts). Explain differences and failure cases. Keep the example isolated from live delivery. Prototype modernization remains a demand hypothesis.
-- **D08 · Implementation choices.** Benchmark the existing stack against the selected design. Compare selective component replacement, styling and motion options only where a specific constraint is demonstrated. Estimate accessibility, delivery, bundle, licensing and maintenance costs before recommending migration.
+- **D08 · Implementation choices.** Benchmark the existing stack against the selected design. Compare selective component replacement, styling and motion options only where a specific constraint is demonstrated. Estimate accessibility, delivery, bundle, licensing and maintenance costs before recommending migration. Phase 04 recorded that benchmark for Direction A. The recommendation awaits review.
 
 ## Awaiting Rene’s approval
 
@@ -45,15 +45,20 @@ These entries record Phase 02 recommendations. They are not approved.
 - **D19 · Early release.** Repair the inquiry path, then apply approved copy and text evidence on the current layout, before visual concepts. Requires separate implementation authorization.
 - **D06 remains proposed.** Phase 02 recommends testing “Working together” at `/services` while keeping prices and review access until D10.
 
+## Direction and technology · 2026-12-28 · Phase 03 choice and Phase 04
+
+- **D20 · Approved by Rene.** Direction A, the cinematic ownership studio, is the chosen visual direction. Direction B remains unselected. This records the Phase 03 choice. It does not approve production visual work, copy, prices, legal terms or a new public title. The live title remains “Senior Frontend Engineer · Independent Consultant”. The senior-software-engineer request is still unconfirmed. Python, backend and system design remain developing expertise. D01 and D12 stand.
+- **D21 · Proposed, awaiting review.** Keep the current Next.js, React, TypeScript, MUI, Emotion and SCSS stack for Direction A. Deliver studio motion with CSS, existing observers and reduced-motion hooks. Do not add Tailwind, shadcn, Framer Motion or Three.js for this direction. Do not install packages. Selective replacement waits for a demonstrated control failure. See [Phase 04](PHASE_04_TECHNOLOGY.md). Phase 05 does not start until this recommendation is reviewed.
+
 ## Proposed sequence
 
 Each step depends on the preceding evidence unless marked optional. The numbers below refer to this redesign only. The sequence is a planning aid, never a current-task pointer.
 
 1. Audit claims, journeys, references, rendered pages and measurement gaps. Agree on proof, audiences and baseline.
 2. Approve content and navigation. Optionally release a narrow localization-safe copy improvement with no change to terms. Phase 02 recommends pairing that copy with inquiry-path repairs. See D19.
-3. Compare a premium editorial portfolio and an interactive engineering experience on the same content and tasks. Rene selects a direction.
-4. Test feasibility and approve architecture, budgets, migration boundaries and rollback.
-5. Establish accessible design primitives, responsive rules and representative states.
+3. Compare a premium editorial portfolio and an interactive engineering experience on the same content and tasks. Rene selects a direction. Direction A, the cinematic ownership studio, is now chosen. See D20.
+4. Test feasibility and approve architecture, budgets, migration boundaries and rollback. Phase 04 recorded the recommendation. See D21. Review is still required.
+5. Establish accessible design primitives, responsive rules and representative states. Phase 05 waits for that review.
 6. Implement localized journeys and one evidence-backed demonstration in small, independently reviewed changes.
 7. Verify accessibility, performance, behavior, SEO, CVs and brand consistency. Resolve release blockers.
 8. Prepare release, rollback and owner checks. Deploy only with separate authorization. Evaluate results before further changes.
