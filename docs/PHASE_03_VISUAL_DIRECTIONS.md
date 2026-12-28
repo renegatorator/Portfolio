@@ -1,89 +1,89 @@
 # Phase 03 · Visual directions
 
-**28 December 2026 · Exploration only · No direction is approved.** Start with [project state](PROJECT_STATE.md). Use [positioning](POSITIONING.md), [decisions](DECISIONS.md), [Phase 02](PHASE_02_CONTENT_STRATEGY.md) and [IMP-13](IMPROVEMENT_REGISTER.md). This document does not approve a visual direction, copy, prices, legal terms, architecture or implementation.
+**28 December 2026 · Revised exploration · No direction is approved.** Start with [project state](PROJECT_STATE.md). Use [positioning](POSITIONING.md), [decisions](DECISIONS.md), [Phase 02](PHASE_02_CONTENT_STRATEGY.md) and [IMP-13](IMPROVEMENT_REGISTER.md). This document does not approve a visual direction, copy, title, prices, legal terms, architecture or implementation.
 
-Application revision inspected: `5180a32` on `development`, after the inquiry-path merge in #181. Concepts used current public English copy. Candidate Phase 02 wording is shown only where marked unapproved. The current client stays anonymous. No clients, metrics or testimonials were invented.
+Application revision inspected: `5180a32` on `development`. Production pages were not changed. The first static concepts were rejected as a step backwards in design and premium UX. This revision replaces that exploration.
 
-Comparison images were generated locally in ignored `tmp/phase-03/`. They are not committed. Desktop captures are 1440 × 900. Mobile captures are 390 × 844. Both themes were captured. Reduced motion was on. These are static HTML concepts, not the production Next.js site.
+Comparison images live in ignored `tmp/phase-03/shots-v2/`. They are not committed. Desktop captures are 1440 × 900. Mobile captures are 390 × 844. Motion is shown with more than one frame: entrance at about 80 ms, a later frame, hover or pulse, and a scrolled state. These are local HTML concepts, not the production Next.js site.
+
+## Owner feedback recorded, not approved
+
+Rene asked the site to focus on a single engineer who owns work end to end: modernizing, optimizing, setting project conventions and rules, and related strengths already supported by the project docs. He wants to market himself as a senior software engineer, not boxed into a narrow frontend title. Python, backend and system design remain developing expertise. They must not be presented as established delivery.
+
+This request needs his confirmation before any public use. Phase 02 and D01 still keep “Senior Frontend Engineer · Independent Consultant” and treat backend work as developing expertise. D12 still rejects established full-stack positioning. The live site keeps the current title. Concepts mark the new title exploration as unapproved.
+
+Services may remain if later planning still recommends the page. It is not the main story.
 
 ## What was compared
 
-Two directions were explored. A third was not added. A hybrid would mix the two starting points before Rene has chosen either one.
+Two directions were rebuilt. A third was not added.
 
-| Direction                                       | Intent                                                                                                   | First screen                                                                    |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **A · Premium editorial engineering portfolio** | Senior reading rhythm. Identity, portrait and a written decision. Interaction is optional.               | Large name, current headline, portrait plate, team action, then numbered notes. |
-| **B · Interactive engineering experience**      | The homepage itself is an inspectable failure-and-fix surface. The same story remains available as text. | Split identity panel and a labeled simulation with scenario controls.           |
+| Direction                          | Intent                                                                                        | First screen                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **A · Cinematic ownership studio** | Premium personal studio. Large type, portrait, animated CTA, scroll-revealed ownership cards. | Name entrance, ownership sentence, portrait with moving ring, team action.  |
+| **B · Living ownership canvas**    | The homepage is a moving diagram of how one engineer owns a change.                           | Identity panel plus an animated path, stage controls and a written readout. |
 
-Both keep the current title, portrait, team inquiry, Services path, hidden Projects decision and current public sentences, including “I lead frontend development for complex web applications.” Neither restores the constellation, gears or Three.js background.
+Both keep the portrait, anonymous client, team inquiry, hidden Projects decision and current public facts. Neither restores the constellation, gears or Three.js background. Neither invents clients, metrics or outcomes.
 
-Unapproved Phase 02 candidate, not used as either concept headline: “I take responsibility for the frontend of an existing product, and I keep features moving while the system improves.”
+Unapproved title exploration, not published: Senior Software Engineer. Current public title remains Senior Frontend Engineer · Independent Consultant until Rene confirms a change.
 
-## Direction A · Premium editorial engineering portfolio
+## Direction A · Cinematic ownership studio
 
-Paper ground, serif display type, numbered sections and a large portrait. The current Interface Lab copy appears as a written note labeled “Simulated examples.” A reader can finish the first task without operating a widget.
+Dark or warm-light studio ground, kinetic name reveal, floating portrait, rotating frame, sheen on the primary button, and ownership cards that rise on scroll. Reduced motion turns those effects off and leaves the same reading order.
 
-**Desktop.** Name, title, current headline and portrait share the first screen. The primary action stays visible. The decision note sits below the three current capability headings.
+**Desktop.** Name, ownership sentence and portrait share the first screen. Modernize, Optimize and Conventions appear after scroll.
 
-**Mobile.** Name, headline and “Discuss working together” appear before the portrait. German length was not reflowed in this pass; that remains a later check if this direction is chosen.
+**Mobile.** Name, sentence and “Discuss working together” come first. The portrait follows. The ownership cards sit below the fold.
 
-**Strength.** Seniority, calm first impression and a short path to contact.
+**Strength.** Premium first impression, clear single-owner story, motion that supports hierarchy.
 
-**Cost.** Less memorable than an operable example. The proof is a note, so a hurried reader can skip it.
+**Cost.** Less inspectable than an operable diagram. A hurried reader still has to scroll for the three ownership cards.
 
-## Direction B · Interactive engineering experience
+## Direction B · Living ownership canvas
 
-A darker instrument layout places identity on the left and the current simulation on the right. Scenario buttons, Replay, Before/After and a written “How the fix works” line stay on the first desktop screen. The simulation remains labeled. The concept also states that the current contact implementation uses a different identity model.
+A split canvas. The left panel holds identity and contact. The right panel animates a path through a change, with Modernize, Optimize, Conventions and Review. The same explanation stays in text. Developing expertise is labeled on the identity panel.
 
-**Desktop.** A CTO can operate Double click, Lost connection or Slow search without leaving Home. The team action stays in the identity panel.
+**Desktop.** A reader can change stage without leaving Home. The team action stays visible.
 
-**Mobile.** Identity and the team action come first. The simulation title peeks into the first screen; the controls sit on the next scroll. That preserves contact, and it also means the distinctive interaction is not fully visible at 390 × 844 without scrolling.
+**Mobile.** Identity and contact come first. The living diagram sits on the next scroll.
 
-**Strength.** Memorability and inspectable evidence.
+**Strength.** Memorability and a visible ownership path.
 
-**Cost.** Higher implementation and maintenance load. The lab can compete with the inquiry path. The current simulation still describes a stable operation ID, which is not the contact identity model.
+**Cost.** Higher motion, maintenance and accessibility load. The diagram must never be the only way to understand the work.
 
 ## Comparison
 
-Scores are judgments from the concept captures and the current public task, not visitor tests. 5 is stronger for this portfolio’s hiring goal.
+Scores are judgments from the revised captures, not visitor tests. 5 is stronger for a premium single-owner story.
 
-| Criterion                        | A · Editorial | B · Interactive | Note                                                                                                                                         |
-| -------------------------------- | ------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Professional seniority           | 5             | 4               | A reads as a senior personal practice. B reads as a product demo with a person attached.                                                     |
-| First impression                 | 5             | 4               | A puts name, title, portrait and action in one calm field. B splits attention immediately.                                                   |
-| Trust                            | 4             | 4               | Both keep the anonymous client, portrait and current claims. B’s simulation can be mistaken for production unless the label stays prominent. |
-| Memorability                     | 3             | 5               | B is easier to recall. A relies on type, portrait and restraint.                                                                             |
-| Clarity of engineering ownership | 4             | 4               | Both still use current “I lead…” copy. Neither yet has approved handover wording.                                                            |
-| Quality of supporting evidence   | 3             | 4               | B lets a reader operate the current simulation. Neither concept yet publishes the retry-test write-up, which still needs copy approval.      |
-| Conversion journey               | 5             | 4               | A keeps one obvious team action. B keeps the action, with a competing panel.                                                                 |
-| Mobile                           | 4             | 3               | A keeps action then portrait. B pushes the distinctive lab below the first screen.                                                           |
-| Desktop                          | 5             | 4               | A uses width for portrait and reading. B uses width for the split lab.                                                                       |
-| Accessibility                    | 4             | 3               | A is ordinary document order. B needs keyboard, live-region, reduced-motion and static-text parity for every scenario.                       |
-| Performance                      | 5             | 3               | A is type, portrait and CSS. B adds interaction state and more first-screen UI.                                                              |
-| Implementation complexity        | 4             | 2               | A can stay close to current sections. B needs a durable lab, static fallback and tests.                                                      |
-| Maintenance                      | 4             | 2               | A is mostly layout and copy. B must keep scenarios, labels and the simulation/implementation distinction aligned.                            |
+| Criterion                        | A · Cinematic | B · Canvas | Note                                                                                                     |
+| -------------------------------- | ------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| Professional seniority           | 5             | 4          | A reads as a senior personal practice. B reads as a crafted instrument.                                  |
+| First impression                 | 5             | 4          | A is calmer and more photographic. B splits attention with the diagram.                                  |
+| Trust                            | 4             | 4          | Both keep anonymous facts and labeled limits. B must keep the diagram from looking like a client result. |
+| Memorability                     | 4             | 5          | B’s moving path is easier to recall. A relies on portrait, type and motion.                              |
+| Clarity of engineering ownership | 4             | 5          | B makes the ownership stages operable. A states them, then shows cards.                                  |
+| Quality of supporting evidence   | 3             | 4          | Neither yet publishes approved retry-test copy. B at least lets a reader inspect stages.                 |
+| Conversion journey               | 5             | 4          | A keeps one obvious team action. B keeps the action beside a competing canvas.                           |
+| Mobile                           | 4             | 3          | A keeps contact then portrait. B pushes the distinctive diagram down.                                    |
+| Desktop                          | 5             | 4          | A uses width for portrait and type. B uses width for the split canvas.                                   |
+| Accessibility                    | 4             | 3          | Both need reduced-motion parity. B also needs keyboard and live-region checks for stages.                |
+| Performance                      | 4             | 3          | Both add motion. B adds more first-screen animation and state.                                           |
+| Implementation complexity        | 3             | 2          | Both exceed the current static layout. B needs a durable diagram and fallbacks.                          |
+| Maintenance                      | 3             | 2          | A is mostly layout and motion tokens. B must keep stages, labels and fallbacks aligned.                  |
 
-No reader study, field performance run or screen-reader sign-off was done. Light and dark concept captures exist for both directions. Production pages were not changed.
+No reader study, field performance run or screen-reader sign-off was done.
 
 ## Recommendation
 
-I would recommend **Direction A, the premium editorial engineering portfolio**, as the stronger default for this site’s current goal: help a founder, CTO or recruiter judge sustained frontend ownership and start a team conversation.
+I would recommend **Direction A, the cinematic ownership studio**, as the stronger default after the rejection of the static concepts. It answers the request for cutting-edge, tasteful motion without making a diagram the product. Direction B remains available if Rene wants the ownership path itself to be the memorable surface.
 
-Reasons:
-
-- The first screen stays about Rene, the title, the portrait and the inquiry.
-- Seniority comes from hierarchy and evidence, not from operating a demo.
-- Mobile, accessibility, performance and maintenance stay closer to the current stack.
-- The current simulation can remain a labeled section lower on Home. A later interactive rebuild is still IMP-16, after the text evidence exists.
-
-Direction B remains a serious alternative if Rene wants the homepage to be remembered as an engineering instrument. If he chooses B, the simulation must stay optional, labeled, keyboard-operable and secondary to contact, and the identity-model difference must stay visible in text.
-
-**The choice is Rene’s.** This phase does not select a final direction. Phase 04 technology decisions wait until that choice is recorded.
+**The choice is Rene’s.** This phase does not select a final direction. The senior-software-engineer title also remains unconfirmed. Phase 04 waits until a direction is chosen.
 
 ## What this phase did not do
 
-- No production page, translation, price, legal or stack change.
+- No production page, translation, price, legal, title or stack change.
 - No package install.
 - No Next.js dev, build or start in the working checkout.
 - No approval of Phase 02 candidate copy.
 - No public use of the current client name.
+- No presentation of Python, backend or system design as established delivery.
