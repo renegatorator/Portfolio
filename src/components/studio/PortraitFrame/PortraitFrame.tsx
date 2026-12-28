@@ -28,7 +28,14 @@ const PortraitFrame = ({
 }: PortraitFrameProps) => (
   <figure className={classNames(classes.frame, className)} data-portrait="home">
     <div className={classes.stage}>
-      <div className={classes.ring} aria-hidden="true" />
+      <div className={classes.plate} aria-hidden="true" />
+      <div className={classes.orbit} aria-hidden="true" />
+      <div className={classes.marks} aria-hidden="true">
+        <span data-corner="tl" />
+        <span data-corner="tr" />
+        <span data-corner="bl" />
+        <span data-corner="br" />
+      </div>
       <div className={classes.clip}>
         <Image
           src={src}

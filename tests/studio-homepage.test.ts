@@ -18,6 +18,10 @@ describe('phase 06 studio homepage', () => {
     const header = read('src/components/layouts/PageLayout/StickyHeader/StickyHeader.module.scss');
     const layout = read('src/components/layouts/PageLayout/PageLayout.module.scss');
     const globals = read('src/styles/globals.css');
+    const studio = read('src/styles/studio.css');
+    const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
+    const frame = read('src/components/studio/PortraitFrame/PortraitFrame.tsx');
+    const frameStyles = read('src/components/studio/PortraitFrame/PortraitFrame.module.scss');
     const app = read('src/pages/_app.tsx');
     const packages = JSON.parse(read('package.json')) as {
       dependencies: Record<string, string>;
@@ -36,7 +40,23 @@ describe('phase 06 studio homepage', () => {
     assert.equal(landing.includes('<InterfaceLab'), true);
     assert.equal(lab.includes("t('interfaceLab.simulated')"), true);
     assert.equal(header.includes('var(--studio-bg)'), true);
+    assert.equal(header.includes('.navLink:hover') || header.includes('&:hover'), true);
+    assert.equal(header.includes('scaleX(0)'), true);
+    assert.equal(header.includes('&.active::after'), true);
+    const navLinkBlock = header.slice(
+      header.indexOf('.navLink {'),
+      header.indexOf('.navIndicator {'),
+    );
+    assert.equal(navLinkBlock.includes('background: var(--hover-primary)'), false);
+    assert.equal(navLinkBlock.includes('background: transparent'), true);
     assert.equal(layout.includes('var(--studio-bg)'), true);
+    assert.equal(studio.includes('--studio-duration-sheen: 6.8s;'), true);
+    assert.equal(buttonStyles.includes('studioSheen var(--studio-duration-sheen)'), true);
+    assert.equal(frame.includes('classes.orbit'), true);
+    assert.equal(frame.includes('classes.plate'), true);
+    assert.equal(frame.includes('classes.marks'), true);
+    assert.equal(frameStyles.includes('studioOrbit'), true);
+    assert.equal(frameStyles.includes('studioRingSpin'), false);
     assert.equal(globals.includes('background-image: none'), true);
     assert.equal(globals.includes('rgba(14, 78, 171'), false);
     assert.equal(app.includes('<TechBackground />'), false);
