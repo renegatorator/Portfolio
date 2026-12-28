@@ -1,6 +1,6 @@
 # Portfolio project state
 
-**Last meaningful update · 2026-12-28 · Phase 03 concepts revised after owner rejection, still awaiting choice.** Cursor is the coordinator. No other editor is assigned.
+**Last meaningful update · 2026-12-28 · Phase 03 concept pages cleaned of planning notes, still awaiting choice.** Cursor is the coordinator. No other editor is assigned.
 
 ## Objective and current assignment
 
@@ -20,7 +20,7 @@ Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`
 ## Verified baseline and open risks
 
 - Work continues on `chore/P3/visual-directions`. Production pages, translations, prices, legal terms, the live title and the stack were not changed. Next.js dev, build and start were not run in this checkout. No packages were installed.
-- Revised comparison captures at 1440 and 390, with multiple motion frames, remain in ignored `tmp/phase-03/shots-v2/`.
+- Revised comparison captures at 1440 and 390, with multiple motion frames, remain in ignored `tmp/phase-03/shots-v3/`. Concept pages now read as the proposed site. Planning notes stay in the Phase 03 document. Tenure copy uses frontend engineering.
 - Strongest public proof remains a concrete ownership decision near the introduction. Keep the portrait, languages, team path and hidden Projects. Keep Python, backend and system design labeled as developing expertise (D12). Keep the current client anonymous.
 - **Review before release.** IMP-01 confidentiality, IMP-08 commitments and IMP-09 identity remain owner checks. Slice B still needs approved copy.
 - **Rene decides** the visual direction, the title request, exact disclosure, translated public copy (D09), commercial and legal policy (D10), the engagement-page label (D06), implementation scope, installations, deployment and publication.

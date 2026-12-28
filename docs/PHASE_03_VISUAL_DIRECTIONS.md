@@ -4,13 +4,13 @@
 
 Application revision inspected: `5180a32` on `development`. Production pages were not changed. The first static concepts were rejected as a step backwards in design and premium UX. This revision replaces that exploration.
 
-Comparison images live in ignored `tmp/phase-03/shots-v2/`. They are not committed. Desktop captures are 1440 × 900. Mobile captures are 390 × 844. Motion is shown with more than one frame: entrance at about 80 ms, a later frame, hover or pulse, and a scrolled state. These are local HTML concepts, not the production Next.js site.
+Comparison images live in ignored `tmp/phase-03/shots-v3/`. They are not committed. Desktop captures are 1440 × 900. Mobile captures are 390 × 844. Motion is shown with more than one frame: entrance at about 80 ms, a later frame, hover or pulse, and a scrolled state. These are local HTML concepts, not the production Next.js site. A thin review banner sits outside each concept page. The page itself reads as the proposed site. Planning notes stay in this document.
 
 ## Owner feedback recorded, not approved
 
 Rene asked the site to focus on a single engineer who owns work end to end: modernizing, optimizing, setting project conventions and rules, and related strengths already supported by the project docs. He wants to market himself as a senior software engineer, not boxed into a narrow frontend title. Python, backend and system design remain developing expertise. They must not be presented as established delivery.
 
-This request needs his confirmation before any public use. Phase 02 and D01 still keep “Senior Frontend Engineer · Independent Consultant” and treat backend work as developing expertise. D12 still rejects established full-stack positioning. The live site keeps the current title. Concepts mark the new title exploration as unapproved.
+This request needs his confirmation before any public use. Phase 02 and D01 still keep “Senior Frontend Engineer · Independent Consultant” and treat backend work as developing expertise. D12 still rejects established full-stack positioning. The live site keeps the current title. The concept pages show the requested title as proposed-site copy. They do not carry an “unapproved title” label. Tenure on the concepts is “more than seven years in frontend engineering,” matching the confirmed record. Developing expertise appears only as a quiet later line.
 
 Services may remain if later planning still recommends the page. It is not the main story.
 
@@ -25,7 +25,7 @@ Two directions were rebuilt. A third was not added.
 
 Both keep the portrait, anonymous client, team inquiry, hidden Projects decision and current public facts. Neither restores the constellation, gears or Three.js background. Neither invents clients, metrics or outcomes.
 
-Unapproved title exploration, not published: Senior Software Engineer. Current public title remains Senior Frontend Engineer · Independent Consultant until Rene confirms a change.
+Proposed concept title, not published: Senior Software Engineer · Independent Consultant. Current public title remains Senior Frontend Engineer · Independent Consultant until Rene confirms a change.
 
 ## Direction A · Cinematic ownership studio
 
@@ -41,7 +41,7 @@ Dark or warm-light studio ground, kinetic name reveal, floating portrait, rotati
 
 ## Direction B · Living ownership canvas
 
-A split canvas. The left panel holds identity and contact. The right panel animates a path through a change, with Modernize, Optimize, Conventions and Review. The same explanation stays in text. Developing expertise is labeled on the identity panel.
+A split canvas. The left panel holds identity and contact. The right panel animates a path through a change, with Modernize, Optimize, Conventions and Review. The same explanation stays in text. Developing expertise is a quiet line below the canvas, not a hero disclaimer.
 
 **Desktop.** A reader can change stage without leaving Home. The team action stays visible.
 
