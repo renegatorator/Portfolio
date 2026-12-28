@@ -55,6 +55,12 @@
     resize: vertical;
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
+
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {

@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { MouseEvent, ReactNode } from 'react';
 
+import CookieConsentBanner from '@/components/UI/CookieConsentBanner';
 import { legalNoticePath, Route, Routes } from '@/constants/routes';
 import { useCookieConsent } from '@/context/CookieConsentContext';
 
@@ -48,6 +49,7 @@ const PageLayout = ({
         {t('nav.skip')}
       </a>
       <StickyHeader />
+      <CookieConsentBanner />
       <main id="main" tabIndex={-1} className={classes.main}>
         {children}
       </main>

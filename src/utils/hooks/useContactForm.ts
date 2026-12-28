@@ -4,30 +4,21 @@ import { useEffect, useRef, useState } from 'react';
 import { FieldErrors, useForm } from 'react-hook-form';
 
 import { ApiRoutes } from '@/constants/apiRoutes';
-import {
-  type InquiryTopicId,
-  inquiryTopicShowsWebsite,
-  readInquiryTopic,
-} from '@/constants/inquiryTopics';
+import { inquiryTopicShowsWebsite, readInquiryTopic } from '@/constants/inquiryTopics';
 import { ApiResult } from '@/types/api';
 import { parseJsonResponse } from '@/utils/api';
+import {
+  applyExplicitContactTopic,
+  buildContactFieldErrorAlert,
+  type ContactFormDraft,
+  emptyContactForm,
+  restoreContactForm,
+} from '@/utils/contactFormState';
 import { resolveContactLocale } from '@/utils/contactRequest';
 
-export interface ContactFormData {
-  name: string;
-  email: string;
-  topic: InquiryTopicId | '';
-  website: string;
-  message: string;
-}
+export type ContactFormData = ContactFormDraft;
 
-const emptyForm: ContactFormData = {
-  name: '',
-  email: '',
-  topic: '',
-  website: '',
-  message: '',
-};
+const emptyForm = emptyContactForm();
 
 let contactDraft: ContactFormData | null = null;
 
@@ -44,6 +35,7 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
   const [fieldErrorAlert, setFieldErrorAlert] = useState<string | null>(null);
   const succeededRef = useRef(false);
   const appliedRouteRef = useRef(false);
+  const appliedQueryRef = useRef<string | null>(null);
 
   const { register, handleSubmit, reset, setFocus, setValue, watch, getValues, formState } =
     useForm<ContactFormData>({
@@ -85,24 +77,42 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
   }, [router, topic]);
 
   useEffect(() => {
-    if (!router.isReady || appliedRouteRef.current) {
+    if (!router.isReady) {
       return;
     }
 
-    appliedRouteRef.current = true;
+    const queryTopic = readInquiryTopic(router.query.service);
+    const queryKey = queryTopic ?? '';
 
-    if (contactDraft) {
-      const draft = contactDraft;
-      contactDraft = null;
-      reset(draft);
+    if (!appliedRouteRef.current) {
+      appliedRouteRef.current = true;
+      appliedQueryRef.current = queryKey;
+
+      if (contactDraft) {
+        const draft = contactDraft;
+        contactDraft = null;
+        reset(restoreContactForm(draft, router.query.service));
+        return;
+      }
+
+      if (queryTopic) {
+        setValue('topic', queryTopic);
+      }
       return;
     }
 
-    const service = readInquiryTopic(router.query.service);
-    if (service) {
-      setValue('topic', service);
+    if (appliedQueryRef.current === queryKey) {
+      return;
     }
-  }, [reset, router.isReady, router.query.service, setValue]);
+
+    appliedQueryRef.current = queryKey;
+
+    if (!queryTopic || queryTopic === getValues('topic')) {
+      return;
+    }
+
+    reset(applyExplicitContactTopic(getValues(), router.query.service));
+  }, [getValues, reset, router.isReady, router.query.service, setValue]);
 
   useEffect(() => {
     return () => {
@@ -130,8 +140,7 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
       parts.push(t('contact.validation.messageRequired'));
     }
 
-    const text = parts.join('. ');
-    setFieldErrorAlert((current) => (current === text ? `${text}.` : text));
+    setFieldErrorAlert(buildContactFieldErrorAlert(parts));
 
     if (formErrors.name) {
       setFocus('name');
