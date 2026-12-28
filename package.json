@@ -28,6 +28,7 @@
     "@upstash/redis": "^1.41.1",
     "classnames": "^2.5.1",
     "country-flag-icons": "^1.5.19",
+    "motion": "^15.0.3",
     "next": "16.4.5",
     "next-i18next": "^15.4.2",
     "react": "19.2.4",

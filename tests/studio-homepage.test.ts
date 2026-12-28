@@ -23,6 +23,9 @@ describe('phase 06 studio homepage', () => {
     const frame = read('src/components/studio/PortraitFrame/PortraitFrame.tsx');
     const frameStyles = read('src/components/studio/PortraitFrame/PortraitFrame.module.scss');
     const app = read('src/pages/_app.tsx');
+    const motion = read('src/components/studio/StudioMotion/StudioMotion.tsx');
+    const card = read('src/components/studio/OwnershipCard/OwnershipCard.tsx');
+    const button = read('src/components/studio/StudioButton/StudioButton.tsx');
     const packages = JSON.parse(read('package.json')) as {
       dependencies: Record<string, string>;
     };
@@ -38,8 +41,22 @@ describe('phase 06 studio homepage', () => {
     assert.equal(hero.includes('StudioButton'), true);
     assert.equal(hero.includes("t('role')"), true);
     assert.equal(hero.includes('Senior Software Engineer'), false);
+    assert.equal(hero.includes('faEnvelope'), true);
+    assert.equal(hero.includes('animate'), true);
     assert.equal(capabilities.includes('OwnershipCard'), true);
+    assert.equal(capabilities.includes('faSitemap'), true);
+    assert.equal(capabilities.includes('faCode'), true);
+    assert.equal(capabilities.includes('faMagnifyingGlass'), true);
     assert.equal(contactBand.includes('StudioButton'), true);
+    assert.equal(contactBand.includes('icon={faEnvelope}'), true);
+    assert.equal(contactBand.includes('animate'), false);
+    assert.equal(landing.includes('<StudioMotion>'), true);
+    assert.equal(motion.includes('LazyMotion'), true);
+    assert.equal(motion.includes('domAnimation'), true);
+    assert.equal(card.includes('whileInView'), true);
+    assert.equal(card.includes('useReducedMotion'), true);
+    assert.equal(card.includes('opacity: 1'), true);
+    assert.equal(button.includes('animate = false'), true);
     assert.equal(landing.includes('<HeroSection'), true);
     assert.equal(landing.includes('<CapabilitySection'), true);
     assert.equal(landing.includes('<InterfaceLab'), true);
@@ -59,7 +76,8 @@ describe('phase 06 studio homepage', () => {
     const activeAfter = navLinkBlock.slice(navLinkBlock.indexOf('&.active::after'));
     assert.equal(activeAfter.includes('transform: scaleX(1)'), true);
     assert.equal(activeAfter.includes('opacity: 0'), false);
-    assert.equal(layout.includes('var(--studio-bg)'), true);
+    assert.equal(layout.includes('background: transparent'), true);
+    assert.equal(studio.includes('--studio-ground:'), true);
     assert.equal(studio.includes('--studio-duration-sheen: 6.8s;'), true);
     assert.equal(buttonStyles.includes('studioSheen var(--studio-duration-sheen)'), true);
     assert.equal(frame.includes('classes.plinth'), true);
@@ -71,11 +89,13 @@ describe('phase 06 studio homepage', () => {
     assert.equal(frameStyles.includes('studioRimPath'), true);
     assert.equal(frameStyles.includes('studioRingSpin'), false);
     assert.equal(frameStyles.includes('studioOrbit'), false);
-    assert.equal(globals.includes('background-image: none'), true);
+    assert.equal(globals.includes('background-image: var(--studio-ground)'), true);
     assert.equal(globals.includes('rgba(14, 78, 171'), false);
     assert.equal(app.includes('<TechBackground />'), false);
     assert.equal(packages.dependencies.tailwindcss, undefined);
     assert.equal(packages.dependencies['framer-motion'], undefined);
+    assert.equal(typeof packages.dependencies.motion, 'string');
+    assert.equal(packages.dependencies.gsap, undefined);
     assert.equal(packages.dependencies.three !== undefined, true);
 
     for (const locale of ['en', 'sl', 'de']) {

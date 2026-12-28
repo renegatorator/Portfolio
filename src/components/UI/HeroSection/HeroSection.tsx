@@ -1,3 +1,4 @@
+import { faArrowRight, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
@@ -37,6 +38,8 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
               <StudioButton
                 href={`${Routes.CONTACT}?service=${InquiryTopics.TEAM}`}
                 locale={router.locale}
+                icon={faEnvelope}
+                animate
               >
                 {t('hero.cta.contact')}
               </StudioButton>
@@ -45,6 +48,9 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
                 locale={router.locale}
                 variant="secondary"
                 sheen={false}
+                icon={faArrowRight}
+                animate
+                delayMs={80}
               >
                 {t('hero.cta.services')}
               </StudioButton>
