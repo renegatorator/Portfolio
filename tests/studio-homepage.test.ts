@@ -43,12 +43,17 @@ describe('phase 06 studio homepage', () => {
     assert.equal(header.includes('.navLink:hover') || header.includes('&:hover'), true);
     assert.equal(header.includes('scaleX(0)'), true);
     assert.equal(header.includes('&.active::after'), true);
-    const navLinkBlock = header.slice(
-      header.indexOf('.navLink {'),
-      header.indexOf('.navIndicator {'),
-    );
+    assert.equal(header.includes('.navIndicator'), false);
+    const navLinkBlock = header.slice(header.indexOf('.navLink {'), header.indexOf('.mobileNav {'));
     assert.equal(navLinkBlock.includes('background: var(--hover-primary)'), false);
     assert.equal(navLinkBlock.includes('background: transparent'), true);
+    assert.equal(navLinkBlock.includes('bottom: 6px'), true);
+    assert.equal(navLinkBlock.includes('height: 2px'), true);
+    assert.equal(navLinkBlock.includes('left: 4px'), true);
+    assert.equal(navLinkBlock.includes('right: 4px'), true);
+    const activeAfter = navLinkBlock.slice(navLinkBlock.indexOf('&.active::after'));
+    assert.equal(activeAfter.includes('transform: scaleX(1)'), true);
+    assert.equal(activeAfter.includes('opacity: 0'), false);
     assert.equal(layout.includes('var(--studio-bg)'), true);
     assert.equal(studio.includes('--studio-duration-sheen: 6.8s;'), true);
     assert.equal(buttonStyles.includes('studioSheen var(--studio-duration-sheen)'), true);
