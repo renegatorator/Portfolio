@@ -1,9 +1,9 @@
-import { faArrowRight, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
+import StudioButton from '@/components/studio/StudioButton/StudioButton';
 import { EmailAddresses } from '@/constants/rene';
 import { Routes } from '@/constants/routes';
 
@@ -18,10 +18,9 @@ const ContactBand = () => {
       <h2 id="home-contact-title">{t('contact.title')}</h2>
       <p>{t('contact.homeInvitation')}</p>
       <div className={classes.actions}>
-        <Link href={Routes.CONTACT} locale={router.locale} className={classes.button}>
+        <StudioButton href={Routes.CONTACT} locale={router.locale}>
           {t('hero.cta.contact')}
-          <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-        </Link>
+        </StudioButton>
         <a className={`text-link ${classes.mail}`} href={`mailto:${EmailAddresses.INFO}`}>
           <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
           {EmailAddresses.INFO}

@@ -52,12 +52,12 @@
   pointer-events: none;
   background: linear-gradient(
     110deg,
-    transparent 28%,
-    color-mix(in srgb, var(--studio-cta-text) 38%, transparent) 50%,
-    transparent 72%
+    transparent 34%,
+    color-mix(in srgb, var(--studio-cta-text) 42%, transparent) 50%,
+    transparent 66%
   );
-  transform: translateX(-120%);
-  animation: studioSheen var(--studio-duration-sheen) ease-in-out infinite;
+  transform: translateX(-140%);
+  animation: studioSheen var(--studio-duration-sheen) cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .button:disabled,
@@ -68,12 +68,12 @@
 
 @keyframes studioSheen {
   0%,
-  55% {
-    transform: translateX(-120%);
+  38% {
+    transform: translateX(-140%);
   }
-  80%,
+  72%,
   100% {
-    transform: translateX(120%);
+    transform: translateX(140%);
   }
 }
 

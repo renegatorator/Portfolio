@@ -2,10 +2,9 @@
 
 .container {
   min-height: 100vh;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  // Base color lives on the fixed TechBackground layer so the canvas shows through.
-  background: transparent;
-  color: var(--text-primary);
+  font-family: var(--studio-font);
+  background: var(--studio-bg);
+  color: var(--studio-text);
   padding-top: $header-height;
   display: flex;
   flex-direction: column;
@@ -20,9 +19,9 @@
   align-items: center;
   min-height: 44px;
   padding: 8px 16px;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 2px solid var(--primary);
+  background: var(--studio-bg-elevated);
+  color: var(--studio-text);
+  border: 2px solid var(--studio-accent);
   border-radius: $border-radius-sm;
   font-weight: 700;
   text-decoration: none;
@@ -30,8 +29,8 @@
   &:focus {
     left: 16px;
     position: fixed;
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
   }
 }
 
@@ -44,7 +43,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 3px solid var(--studio-focus);
     outline-offset: 4px;
   }
   display: flex;
@@ -75,8 +74,8 @@
   z-index: 1;
   margin-top: auto;
   padding: 28px 48px 24px;
-  border-top: 1px solid var(--divider);
-  background: transparent;
+  border-top: 1px solid var(--studio-border);
+  background: var(--studio-bg);
   display: flex;
   flex-direction: column;
   gap: 16px;

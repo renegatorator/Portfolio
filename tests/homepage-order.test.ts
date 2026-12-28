@@ -39,6 +39,6 @@ describe('homepage section order', () => {
     assert.equal(selected.includes('projects.data.opsTracker.description'), false);
     assert.equal(about.includes('TechStack'), true);
     assert.equal(about.includes('about.capabilities.'), false);
-    assert.ok(hero.indexOf('heroContent') < hero.indexOf('heroPortraitWrap'));
+    assert.ok(hero.indexOf('<StudioShell') < hero.indexOf('<PortraitFrame'));
   });
 });

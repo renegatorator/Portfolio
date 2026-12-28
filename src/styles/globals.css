@@ -1,80 +1,80 @@
 @import './studio.css';
 
-/* Color Palette - Light Theme (default)
-   Canvas, surface, and text follow the commercial redesign tokens. */
+/* Live palette follows Direction A studio tokens. */
 :root {
-  --primary: #0e4eab;
-  --primary-text: #ffffff;
-  --link: #0e4eab;
-  --focus-ring: #073e86;
+  --primary: var(--studio-accent);
+  --primary-text: var(--studio-cta-text);
+  --link: var(--studio-accent);
+  --focus-ring: var(--studio-focus);
 
-  --bg-primary: #ffffff;
-  --bg-primary-rgb: 255, 255, 255;
-  --bg-secondary: #f5f7fb;
-  --bg-tertiary: #f3f7fd;
+  --bg-primary: var(--studio-bg-elevated);
+  --bg-primary-rgb: 255, 253, 248;
+  --bg-secondary: var(--studio-bg);
+  --bg-tertiary: var(--studio-bg-elevated);
 
-  --text-primary: #0c1730;
-  --text-secondary: #31445f;
+  --text-primary: var(--studio-text);
+  --text-secondary: var(--studio-text-muted);
 
-  --border-primary: #c5d4e8;
-  --border-secondary: #6e89ab;
-  --divider: #c5d4e8;
+  --border-primary: var(--studio-border);
+  --border-secondary: var(--studio-cta-secondary-border);
+  --divider: var(--studio-border);
 
-  --hover-primary: #e7f0fc;
-  --hover-secondary: #dce8f6;
-  --shadow-panel: 0 16px 36px rgba(16, 40, 78, 0.08);
+  --hover-primary: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-bg-elevated));
+  --hover-secondary: color-mix(in srgb, var(--studio-accent) 18%, var(--studio-bg));
+  --shadow-panel: var(--studio-shadow);
 }
 
 [data-theme='dark'] {
-  --primary: #9ed0ff;
-  --primary-text: #06203a;
-  --link: #9ed0ff;
-  --focus-ring: #c5e4ff;
+  --primary: var(--studio-accent);
+  --primary-text: var(--studio-cta-text);
+  --link: var(--studio-accent);
+  --focus-ring: var(--studio-focus);
 
-  --bg-primary: #122033;
-  --bg-primary-rgb: 18, 32, 51;
-  --bg-secondary: #070e18;
-  --bg-tertiary: #1a2d46;
+  --bg-primary: var(--studio-bg-elevated);
+  --bg-primary-rgb: 22, 24, 29;
+  --bg-secondary: var(--studio-bg);
+  --bg-tertiary: var(--studio-bg-elevated);
 
-  --text-primary: #f7faff;
-  --text-secondary: #d2deee;
+  --text-primary: var(--studio-text);
+  --text-secondary: var(--studio-text-muted);
 
-  --border-primary: #2d4664;
-  --border-secondary: #4d6d92;
-  --divider: #2d4664;
+  --border-primary: var(--studio-border);
+  --border-secondary: var(--studio-cta-secondary-border);
+  --divider: var(--studio-border);
 
-  --hover-primary: #1a2d46;
-  --hover-secondary: #243956;
-  --shadow-panel: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --hover-primary: color-mix(in srgb, var(--studio-accent) 14%, var(--studio-bg-elevated));
+  --hover-secondary: color-mix(in srgb, var(--studio-accent) 18%, var(--studio-bg));
+  --shadow-panel: var(--studio-shadow);
 }
 
 [data-theme='light'] {
-  --primary: #0e4eab;
-  --primary-text: #ffffff;
-  --link: #0e4eab;
-  --focus-ring: #073e86;
+  --primary: var(--studio-accent);
+  --primary-text: var(--studio-cta-text);
+  --link: var(--studio-accent);
+  --focus-ring: var(--studio-focus);
 
-  --bg-primary: #ffffff;
-  --bg-primary-rgb: 255, 255, 255;
-  --bg-secondary: #f5f7fb;
-  --bg-tertiary: #f3f7fd;
+  --bg-primary: var(--studio-bg-elevated);
+  --bg-primary-rgb: 255, 253, 248;
+  --bg-secondary: var(--studio-bg);
+  --bg-tertiary: var(--studio-bg-elevated);
 
-  --text-primary: #0c1730;
-  --text-secondary: #31445f;
+  --text-primary: var(--studio-text);
+  --text-secondary: var(--studio-text-muted);
 
-  --border-primary: #c5d4e8;
-  --border-secondary: #6e89ab;
-  --divider: #c5d4e8;
+  --border-primary: var(--studio-border);
+  --border-secondary: var(--studio-cta-secondary-border);
+  --divider: var(--studio-border);
 
-  --hover-primary: #e7f0fc;
-  --hover-secondary: #dce8f6;
-  --shadow-panel: 0 16px 36px rgba(16, 40, 78, 0.08);
+  --hover-primary: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-bg-elevated));
+  --hover-secondary: color-mix(in srgb, var(--studio-accent) 18%, var(--studio-bg));
+  --shadow-panel: var(--studio-shadow);
 }
 
 body {
   padding-right: 0 !important;
-  background: transparent;
-  color: var(--text-primary);
+  background: var(--studio-bg);
+  color: var(--studio-text);
+  font-family: var(--studio-font);
   font-size: 17px;
   line-height: 1.6;
   transition:
@@ -93,18 +93,9 @@ body {
    by the inline themeInitScript before first paint, so --bg-secondary
    already resolves to the correct dark/light colour at this point. */
 html {
-  background-color: var(--bg-secondary);
-  background-image:
-    radial-gradient(64rem 26rem at 100% -8rem, rgba(14, 78, 171, 0.1), transparent 68%),
-    radial-gradient(42rem 22rem at -6rem 10rem, rgba(14, 78, 171, 0.06), transparent 70%);
-  background-attachment: fixed;
+  background-color: var(--studio-bg);
+  background-image: none;
   scroll-padding-top: 80px;
-}
-
-[data-theme='dark'] {
-  background-image:
-    radial-gradient(64rem 28rem at 100% -10rem, rgba(158, 208, 255, 0.16), transparent 66%),
-    radial-gradient(40rem 24rem at -8rem 16rem, rgba(14, 78, 171, 0.45), transparent 70%);
 }
 
 html,

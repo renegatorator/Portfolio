@@ -3,6 +3,8 @@
   flex-direction: column;
   gap: 14px;
   width: 100%;
+  color: var(--studio-text);
+  font-family: var(--studio-font);
 }
 
 .intro {
@@ -13,20 +15,23 @@
 
   h2 {
     margin: 0;
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    font-size: var(--studio-title);
     letter-spacing: -0.03em;
+    line-height: var(--studio-leading-title);
   }
 
   p {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--studio-text-muted);
   }
 }
 
 .kicker {
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 650;
+  color: var(--studio-accent);
+  font-size: var(--studio-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--studio-tracking-eyebrow);
+  text-transform: uppercase;
 }
 
 .toolbar {

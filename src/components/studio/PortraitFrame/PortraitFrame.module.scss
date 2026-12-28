@@ -2,31 +2,113 @@
 
 .frame {
   margin: 0;
-  width: min(100%, 340px);
+  width: min(100%, 360px);
 }
 
 .stage {
   position: relative;
   width: 100%;
+  padding: 6px 20px 24px 4px;
 }
 
-.ring {
+.glow {
   position: absolute;
-  inset: -14px -18px -10px -12px;
-  border: 1px solid var(--studio-ring);
-  border-radius: 42% 58% 48% 52%;
+  inset: 18% 4% -4% 10%;
   pointer-events: none;
-  animation: studioRingSpin var(--studio-duration-ring) linear infinite;
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--studio-accent) 34%, transparent),
+    transparent 72%
+  );
+  filter: blur(22px);
+}
+
+.plinth {
+  position: absolute;
+  inset: 18px 2px 2px 18px;
+  border-radius: 34px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--studio-bg-elevated) 88%, var(--studio-accent)),
+    var(--studio-bg-elevated)
+  );
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 48%, var(--studio-border));
+  box-shadow:
+    0 30px 56px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 12%, transparent);
+}
+
+.mount {
+  position: relative;
+  padding: 14px;
+  border-radius: 30px;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--studio-bg-elevated) 82%, var(--studio-accent)),
+    var(--studio-bg-elevated) 42%,
+    color-mix(in srgb, var(--studio-bg) 70%, var(--studio-bg-elevated))
+  );
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 36%, var(--studio-border));
+  box-shadow:
+    var(--studio-shadow),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 14%, transparent),
+    inset 0 -18px 28px color-mix(in srgb, #000 18%, transparent);
+  animation: studioPortraitFloat var(--studio-duration-float) ease-in-out infinite;
+}
+
+.rail {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 3px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--studio-text) 8%, transparent);
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--studio-rim-angle),
+    transparent 0 62%,
+    color-mix(in srgb, var(--studio-accent) 20%, transparent) 70%,
+    var(--studio-accent) 78%,
+    color-mix(in srgb, var(--studio-text) 40%, var(--studio-accent)) 84%,
+    transparent 92%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: studioRimPath 16s linear infinite;
 }
 
 .clip {
   position: relative;
   overflow: hidden;
-  border-radius: var(--studio-radius-frame);
-  border: 1px solid var(--studio-border);
-  background: var(--studio-bg-elevated);
-  box-shadow: var(--studio-shadow);
-  animation: studioPortraitFloat var(--studio-duration-float) ease-in-out infinite;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
+  background: var(--studio-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 18%, transparent);
+}
+
+.clip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--studio-accent) 12%, transparent),
+    transparent 26%,
+    transparent 74%,
+    color-mix(in srgb, #000 32%, transparent)
+  );
 }
 
 .portrait {
@@ -51,32 +133,63 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
-@keyframes studioRingSpin {
+@property --studio-rim-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 28deg;
+}
+
+@keyframes studioRimPath {
   from {
-    transform: rotate(-8deg);
+    --studio-rim-angle: 28deg;
   }
   to {
-    transform: rotate(352deg);
+    --studio-rim-angle: 388deg;
   }
 }
 
 @include reduced-motion {
-  .ring,
-  .clip {
+  .mount,
+  .rim {
     animation: none;
   }
 
-  .ring {
-    transform: rotate(-8deg);
+  .rim {
+    --studio-rim-angle: 28deg;
   }
 }
 
 @media (max-width: 900px) {
   .frame {
-    width: min(100%, 240px);
+    width: min(100%, 260px);
+  }
+
+  .stage {
+    padding: 4px 14px 18px 2px;
+  }
+
+  .plinth {
+    inset: 14px 2px 2px 14px;
+  }
+
+  .mount {
+    padding: 11px;
+  }
+}
+
+@media (forced-colors: active) {
+  .glow {
+    display: none;
+  }
+
+  .plinth,
+  .mount,
+  .rail,
+  .clip {
+    border-color: CanvasText;
   }
 }

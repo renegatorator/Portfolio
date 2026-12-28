@@ -23,8 +23,8 @@ describe('homepage hero', () => {
     const hero = read('src/components/UI/HeroSection/HeroSection.tsx');
     const head = read('src/components/layouts/PageLayout/PageHead/PageHead.tsx');
     const order = [
-      'className={classes.heroName}',
-      "t('role')",
+      '<StudioEyebrow>',
+      '<KineticName',
       "t('hero.headline')",
       "t('hero.support')",
       "t('hero.cta.contact')",
@@ -32,7 +32,7 @@ describe('homepage hero', () => {
       "t('hero.proof.years'",
       "t('hero.proof.collaboration')",
       "t('hero.stack')",
-      'heroPortraitWrap',
+      '<PortraitFrame',
     ].map((marker) => hero.indexOf(marker));
 
     assert.deepEqual(
@@ -48,9 +48,10 @@ describe('homepage hero', () => {
     assert.equal(hero.includes('StatCard'), false);
     assert.equal(hero.includes('width={708}'), true);
     assert.equal(hero.includes('height={593}'), true);
-    assert.equal(hero.includes('sizes="(max-width: 900px) 220px, 320px"'), true);
-    assert.equal(hero.includes('<Link'), false);
-    assert.equal(hero.includes('component={Link}'), true);
+    assert.equal(hero.includes('priority'), true);
+    assert.equal(hero.includes('<StudioButton'), true);
+    assert.equal(hero.includes('component={Link}'), false);
+    assert.equal(hero.includes("t('role')"), true);
     assert.equal(head.includes('rene-anime'), false);
     assert.equal(head.includes('rel="preload"'), false);
   });

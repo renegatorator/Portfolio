@@ -33,19 +33,19 @@
   margin-top: 8px;
   padding: 8px 24px;
   border-radius: $border-radius-pill;
-  background: var(--primary);
-  color: var(--primary-text);
+  background: var(--studio-cta-bg);
+  color: var(--studio-cta-text);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: $shadow-glow-primary;
+  box-shadow: var(--studio-shadow);
 
   &:hover {
-    color: var(--primary-text);
+    color: var(--studio-cta-text);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
-    color: var(--primary-text);
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
+    color: var(--studio-cta-text);
   }
 }

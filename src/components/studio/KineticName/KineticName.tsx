@@ -11,10 +11,7 @@ type KineticNameProps = {
 const KineticName = ({ givenName, familyName, className }: KineticNameProps) => (
   <h1 className={classNames(classes.name, className)}>
     <span className={classes.line}>
-      <span className={classes.rise}>{givenName}</span>
-    </span>
-    <span className={classes.line}>
-      <span className={classes.rise}>{familyName}</span>
+      <span className={classes.rise}>{`${givenName} ${familyName}`}</span>
     </span>
   </h1>
 );
