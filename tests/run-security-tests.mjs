@@ -25,6 +25,7 @@ const contactFormState = path.join(repoRoot, 'tests', 'contact-form-state.test.t
 const inquiryPath = path.join(repoRoot, 'tests', 'inquiry-path.test.ts');
 const followUpStructure = path.join(repoRoot, 'tests', 'follow-up-structure.test.ts');
 const designFoundations = path.join(repoRoot, 'tests', 'design-foundations.test.ts');
+const studioHomepage = path.join(repoRoot, 'tests', 'studio-homepage.test.ts');
 
 const allowed = new Set([
   'path',
@@ -92,6 +93,7 @@ const child = spawn(
     inquiryPath,
     followUpStructure,
     designFoundations,
+    studioHomepage,
   ],
   {
     cwd: repoRoot,

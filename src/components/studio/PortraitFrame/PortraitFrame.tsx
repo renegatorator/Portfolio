@@ -10,6 +10,8 @@ type PortraitFrameProps = {
   width?: number;
   height?: number;
   priority?: boolean;
+  fetchPriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'auto' | 'sync';
   className?: string;
 };
 
@@ -20,9 +22,11 @@ const PortraitFrame = ({
   width = 708,
   height = 593,
   priority = false,
+  fetchPriority,
+  decoding,
   className,
 }: PortraitFrameProps) => (
-  <figure className={classNames(classes.frame, className)}>
+  <figure className={classNames(classes.frame, className)} data-portrait="home">
     <div className={classes.stage}>
       <div className={classes.ring} aria-hidden="true" />
       <div className={classes.clip}>
@@ -32,6 +36,8 @@ const PortraitFrame = ({
           width={width}
           height={height}
           priority={priority}
+          fetchPriority={fetchPriority}
+          decoding={decoding}
           sizes="(max-width: 900px) 240px, 340px"
           className={classes.portrait}
         />

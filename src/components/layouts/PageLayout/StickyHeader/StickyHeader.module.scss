@@ -5,8 +5,8 @@
   top: 0;
   left: 0;
   width: 100%;
-  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
-  border-bottom: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--studio-bg) 92%, transparent);
+  border-bottom: 1px solid var(--studio-border);
   @include backdrop-blur(10px);
   z-index: 100;
   box-shadow: var(--shadow-panel);
@@ -16,7 +16,7 @@
   transition: border-bottom $transition-base;
 
   &.scrolled {
-    border-bottom: 1px solid var(--primary);
+    border-bottom: 1px solid var(--studio-accent);
   }
 }
 
@@ -47,8 +47,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 3px;
+      outline: 3px solid var(--studio-focus);
+      outline-offset: 4px;
     }
   }
 }
@@ -66,7 +66,7 @@
 }
 
 .navLink {
-  color: var(--text-primary);
+  color: var(--studio-text);
   text-decoration: none;
   font-weight: 500;
   transition: all $transition-base;
@@ -78,12 +78,12 @@
   border-radius: $border-radius-xs;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
   }
 
   &:hover {
-    color: var(--text-primary);
+    color: var(--studio-text);
     background: var(--hover-primary);
   }
 
@@ -105,7 +105,7 @@
   }
 
   &.active {
-    color: var(--primary);
+    color: var(--studio-accent);
     font-weight: 600;
   }
 }
@@ -115,7 +115,7 @@
   bottom: 0;
   left: 0;
   height: 2px;
-  background: var(--primary);
+  background: var(--studio-accent);
   pointer-events: none;
   transition:
     transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -139,7 +139,7 @@
   align-items: center;
   min-height: 44px;
   padding: 16px 24px;
-  color: var(--text-primary);
+  color: var(--studio-text);
   text-decoration: none;
   font-weight: 500;
   transition: all $transition-base;
@@ -147,13 +147,13 @@
   margin: 4px 0;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 3px solid var(--studio-focus);
     outline-offset: -2px;
   }
 
   &:hover {
     background: var(--hover-primary);
-    color: var(--primary);
+    color: var(--studio-accent);
   }
 
   &::before {
@@ -163,7 +163,7 @@
     top: 0;
     width: 3px;
     height: 100%;
-    background: var(--primary);
+    background: var(--studio-accent);
     transform: scaleY(0);
     transition: width $transition-base;
   }
@@ -173,7 +173,7 @@
   }
 
   &.active {
-    color: var(--primary);
+    color: var(--studio-accent);
     font-weight: 600;
     background: var(--hover-primary);
 
@@ -206,7 +206,7 @@
   display: none;
   background: none;
   border: none;
-  color: var(--text-primary);
+  color: var(--studio-text);
   font-size: 1.5rem;
   cursor: pointer;
   padding: 8px;
@@ -216,12 +216,12 @@
   border-radius: $border-radius-sm;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
   }
 
   &:hover {
-    color: var(--primary);
+    color: var(--studio-accent);
     background: var(--hover-primary);
     transform: scale(1.05);
   }
@@ -270,7 +270,7 @@
 .mobileSidebar {
   width: 280px;
   height: 100%;
-  background: var(--bg-primary);
+  background: var(--studio-bg-elevated);
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
@@ -308,7 +308,7 @@
 .closeButton {
   background: none;
   border: none;
-  color: var(--text-primary);
+  color: var(--studio-text);
   font-size: 1.25rem;
   cursor: pointer;
   padding: 8px;
@@ -318,12 +318,12 @@
   border-radius: $border-radius-xs;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
   }
 
   &:hover {
-    color: var(--primary);
+    color: var(--studio-accent);
     background: var(--hover-primary);
     transform: scale(1.1);
   }

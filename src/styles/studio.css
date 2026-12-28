@@ -1,6 +1,6 @@
-/* Direction A studio tokens. Existing pages keep the current --primary / --bg-*
-   palette. These tokens are consumed by studio primitives and later Phase 06
-   composition. They do not restyle the live homepage by themselves. */
+/* Direction A studio tokens. Phase 06 maps the live --primary / --bg-* palette
+   onto these values so the homepage, header and public pages share one studio
+   language. */
 
 :root {
   --studio-font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;

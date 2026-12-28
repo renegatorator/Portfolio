@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import Link from 'next/link';
 import { ButtonHTMLAttributes, ReactNode } from 'react';
 
 import classes from './StudioButton.module.scss';
@@ -8,6 +9,7 @@ type StudioButtonVariant = 'primary' | 'secondary';
 type StudioButtonProps = {
   children: ReactNode;
   href?: string;
+  locale?: string;
   variant?: StudioButtonVariant;
   sheen?: boolean;
   className?: string;
@@ -16,6 +18,7 @@ type StudioButtonProps = {
 const StudioButton = ({
   children,
   href,
+  locale,
   variant = 'primary',
   sheen = variant === 'primary',
   className,
@@ -30,6 +33,14 @@ const StudioButton = ({
   );
 
   if (href) {
+    if (locale) {
+      return (
+        <Link className={sharedClassName} href={href} locale={locale}>
+          {children}
+        </Link>
+      );
+    }
+
     return (
       <a className={sharedClassName} href={href}>
         {children}

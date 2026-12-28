@@ -4,11 +4,14 @@
   gap: 28px 40px;
   align-items: start;
   scroll-margin-top: 80px;
+  color: var(--studio-text);
+  font-family: var(--studio-font);
 
   h2 {
     margin: 0;
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    font-size: var(--studio-title);
     letter-spacing: -0.03em;
+    line-height: var(--studio-leading-title);
   }
 }
 

@@ -44,26 +44,19 @@ const token = (css: string, name: string, theme: 'light' | 'dark') => {
 };
 
 describe('phase 05 design foundations', () => {
-  test('loads studio tokens without replacing the live page palette', () => {
+  test('loads studio tokens and maps the live page palette onto them', () => {
     const globals = read('src/styles/globals.css');
     const studio = read('src/styles/studio.css');
-    const landing = read('src/components/layouts/LandingPage/LandingPage.tsx');
-    const hero = read('src/components/UI/HeroSection/HeroSection.tsx');
 
     assert.equal(globals.includes("@import './studio.css';"), true);
-    assert.equal(globals.includes('--bg-secondary: #f5f7fb;'), true);
-    assert.equal(globals.includes('--focus-ring: #073e86;'), true);
+    assert.equal(globals.includes('--bg-secondary: var(--studio-bg);'), true);
+    assert.equal(globals.includes('--focus-ring: var(--studio-focus);'), true);
     assert.equal(studio.includes('--studio-font:'), true);
     assert.equal(studio.includes('--studio-display:'), true);
     assert.equal(studio.includes('--studio-touch: 48px;'), true);
     assert.equal(studio.includes("[data-theme='dark']"), true);
     assert.equal(studio.includes("[data-theme='light']"), true);
     assert.equal(studio.includes('prefers-reduced-motion: reduce'), true);
-    assert.equal(landing.includes('StudioButton'), false);
-    assert.equal(landing.includes('KineticName'), false);
-    assert.equal(landing.includes('PortraitFrame'), false);
-    assert.equal(hero.includes('KineticName'), false);
-    assert.equal(hero.includes('<h1 className={classes.heroName}>'), true);
   });
 
   test('keeps studio text and actions above WCAG AA contrast', () => {
@@ -132,8 +125,10 @@ describe('phase 05 design foundations', () => {
     const app = read('src/pages/_app.tsx');
     const role = JSON.parse(read('public/locales/en/common.json')) as { role: string };
 
-    assert.equal(themeUtils.includes("'--bg-secondary': '#f5f7fb'"), true);
+    assert.equal(themeUtils.includes("'--bg-secondary': '#f6f1e8'"), true);
+    assert.equal(themeUtils.includes("'--bg-secondary': '#0c0d10'"), true);
     assert.equal(themeUtils.includes("'--bg-secondary': '#d7e6f6'"), false);
+    assert.equal(themeUtils.includes("'--bg-secondary': '#f5f7fb'"), false);
     assert.equal(packages.dependencies.tailwindcss, undefined);
     assert.equal(packages.dependencies['framer-motion'], undefined);
     assert.equal(packages.devDependencies.tailwindcss, undefined);

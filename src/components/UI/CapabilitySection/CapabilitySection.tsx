@@ -1,16 +1,14 @@
-import { faArrowRight, faCode, faGaugeHigh, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
+import OwnershipCard from '@/components/studio/OwnershipCard/OwnershipCard';
+
 import classes from './CapabilitySection.module.scss';
 
-const capabilityCards = [
-  { key: 'design', icon: faLayerGroup },
-  { key: 'modernization', icon: faCode },
-  { key: 'quality', icon: faGaugeHigh },
-] as const;
+const capabilityCards = [{ key: 'design' }, { key: 'modernization' }, { key: 'quality' }] as const;
 
 const CapabilitySection = () => {
   const { t } = useTranslation();
@@ -26,12 +24,14 @@ const CapabilitySection = () => {
         </Link>
       </div>
       <div className={classes.grid}>
-        {capabilityCards.map((card) => (
-          <article key={card.key} className={classes.item}>
-            <FontAwesomeIcon icon={card.icon} aria-hidden="true" />
-            <h3>{t(`about.capabilities.${card.key}.title`)}</h3>
-            <p>{t(`about.capabilities.${card.key}.description`)}</p>
-          </article>
+        {capabilityCards.map((card, index) => (
+          <OwnershipCard
+            key={card.key}
+            title={t(`about.capabilities.${card.key}.title`)}
+            delayMs={index * 90}
+          >
+            {t(`about.capabilities.${card.key}.description`)}
+          </OwnershipCard>
         ))}
       </div>
       <p className={classes.evidence}>{t('about.evidence')}</p>

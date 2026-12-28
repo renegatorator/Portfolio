@@ -1,12 +1,12 @@
 # Portfolio project state
 
-**Last meaningful update · 2026-12-28 · Phase 05 design foundations recorded, awaiting review.** Cursor is the coordinator. No other editor is assigned.
+**Last meaningful update · 2026-12-28 · Phase 06 studio homepage implemented, awaiting review.** Cursor is the coordinator. No other editor is assigned.
 
 ## Objective and current assignment
 
 Help international product teams evaluate Rene for sustained engineering ownership. The live title remains “Senior Frontend Engineer · Independent Consultant” until Rene confirms a change. Make decisions and limits verifiable. See [positioning](POSITIONING.md), [decisions](DECISIONS.md), [Phase 02 strategy](PHASE_02_CONTENT_STRATEGY.md), [Phase 03 directions](PHASE_03_VISUAL_DIRECTIONS.md), [Phase 04 technology](PHASE_04_TECHNOLOGY.md), [Phase 05 design system](PHASE_05_DESIGN_SYSTEM.md), [remaining plan](REMAINING_IMPLEMENTATION_PLAN.md) and [operating guide](../AGENTS.md).
 
-Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`. Slice B narrative copy is not started. Candidate copy remains unapproved. Phase 03 is merged in #182 at `8968421`. Rene chose Direction A, the cinematic ownership studio. Phase 04 is merged in #183 at `e358b82`. The current stack stays. Phase 05 adds studio tokens and primitives. It does not replace the homepage. The request to market as a senior software engineer is recorded and still needs Rene’s confirmation.
+Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`. Slice B narrative copy is not started. Candidate copy remains unapproved. Phase 03 is merged in #182 at `8968421`. Rene chose Direction A, the cinematic ownership studio. Phase 04 is merged in #183 at `e358b82`. The current stack stays. Phase 05 studio foundations merged in #184 at `2b0dbf5`. Phase 06 mounts those foundations on the homepage and carries the studio language through the header and public pages. The request to market as a senior software engineer is recorded and still needs Rene’s confirmation.
 
 ## Roadmap and approvals
 
@@ -16,21 +16,22 @@ Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`
 - **Early release · Slice A merged.** Inquiry-path repairs landed on `development` in #181 at `5180a32`. Slice B waits for copy approval.
 - **03 · Merged.** Visual directions landed on `development` in #182 at `8968421`. Rene chose Direction A. See D20.
 - **04 · Merged.** Technology recommendation landed on `development` in #183 at `e358b82`. Keep Next.js, React, MUI, Emotion and SCSS. See D21.
-- **05 · Documented and implemented as foundations, in review.** Studio tokens, type, focus, reduced motion, responsive rules and primitives. See [Phase 05](PHASE_05_DESIGN_SYSTEM.md).
-- **06–08 · Not started.** Phase 06 is homepage and journey implementation. Do not start Phase 06 from this handoff.
+- **05 · Merged.** Studio tokens, type, focus, reduced motion, responsive rules and primitives landed on `development` in #184 at `2b0dbf5`. See [Phase 05](PHASE_05_DESIGN_SYSTEM.md).
+- **06 · Implemented, in review.** Direction A homepage, studio header and shared public-page language. Services stay available and secondary. Interface Lab stays labeled as simulation.
+- **07–08 · Not started.** Phase 07 is verification. Phase 08 is release preparation.
 
 ## Verified baseline and open risks
 
-- Work continues on `feat/P5/design-foundations` from `development` at `e358b82`. Production pages keep the current composition. Translations, prices, legal terms and the live title were not changed. Next.js dev, build and start were not run in this checkout. No packages were installed.
-- Studio primitives live under `src/components/studio` and are not mounted on current pages. Specimen captures are local and ignored.
+- Work continues on `feat/P6/studio-homepage` from `development` at `2b0dbf5`. Current public copy, translations, prices, legal terms, contact security and the live title stay in place. Unapproved Phase 02 copy is unpublished. Next.js dev, build and start were not run in this checkout. No packages were installed.
+- Homepage first screen uses the studio shell, kinetic name, portrait frame, sheen actions and current role line. Ownership cards reuse the existing capability copy and rise on scroll. Reduced motion keeps the same reading order.
 - Strongest public proof remains a concrete ownership decision near the introduction. Keep the portrait, languages, team path and hidden Projects. Keep Python, backend and system design labeled as developing expertise (D12). Keep the current client anonymous.
 - **Review before release.** IMP-01 confidentiality, IMP-08 commitments and IMP-09 identity remain owner checks. Slice B still needs approved copy.
-- **Rene decides** the Phase 05 foundations, the title request, exact disclosure, translated public copy (D09), commercial and legal policy (D10), the engagement-page label (D06), implementation scope, installations, deployment and publication.
+- **Rene decides** the Phase 06 homepage, the title request, exact disclosure, translated public copy (D09), commercial and legal policy (D10), the engagement-page label (D06), implementation scope, installations, deployment and publication.
 
 ## Next ordinary step on “Continue”
 
-Rene reviews the Phase 05 pull request. He also confirms or rejects the senior-software-engineer title request. Do not start Slice B, Phase 06 or a homepage restyle from this handoff.
+Rene reviews the Phase 06 pull request. He also confirms or rejects the senior-software-engineer title request. Do not start Slice B, Phase 07 or a public release from this handoff.
 
-**Acceptance for Phase 05.** Studio tokens, type, focus, reduced motion, responsive rules and Direction A primitives are in the repository. Light and dark, keyboard, touch and German length are covered. Existing pages keep working. Tests cover the new foundations. The homepage is not replaced. No package is installed. The live title is unchanged. Phase 06 is not marked started.
+**Acceptance for Phase 06.** The local homepage shows Direction A: dark editorial first screen, large name, portrait in the studio frame, ownership story, animated buttons, scroll reveals and a reduced-motion fallback. Header and other public pages share the studio language. Services remain available and secondary. Interface Lab stays labeled as simulation. EN, SL and DE remain. Prices, legal terms, contact security and inquiry-path repairs stay. The live title is unchanged. No package is installed.
 
-**Authorization.** Phase 05 allowed foundations, tests and documentation, then commits and pushes on a feature branch from updated `development`. Do not commit to `development` or `master`. Do not merge, deploy or publish. Never change Git configuration or access secrets.
+**Authorization.** Phase 06 allowed homepage and journey implementation on the current stack, tests and documentation, then commits and pushes on a feature branch from updated `development`. Do not commit to `development` or `master`. Do not merge, deploy or publish. Never change Git configuration or access secrets.
