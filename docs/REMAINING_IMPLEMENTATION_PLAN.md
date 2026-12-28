@@ -1,6 +1,6 @@
 # Remaining implementation plan
 
-**28 December 2026 · Planning only · Updated after the Direction A choice and Phase 04 recommendation.** Start with [project state](PROJECT_STATE.md). This sequence does not authorize implementation, copy publication, a new public title, installations, deployment or production visual work.
+**28 December 2026 · Planning only · Updated after Phase 05 foundations.** Start with [project state](PROJECT_STATE.md). This sequence does not authorize copy publication, a new public title, installations, deployment or a homepage restyle.
 
 ## Already merged
 
@@ -9,6 +9,7 @@
 - **Phase 02.** Content strategy. Merged in #180 at `c4aa062`. Candidate copy is still unapproved. The recorded title remains Senior Frontend Engineer · Independent Consultant.
 - **Slice A.** Inquiry-path repairs. Merged in #181 at `5180a32`.
 - **Phase 03.** Visual directions. Merged in #182 at `8968421`. Rene chose Direction A, the cinematic ownership studio.
+- **Phase 04.** Technology recommendation. Merged in #183 at `e358b82`. Keep the current stack.
 
 ## Open owner decisions
 
@@ -16,7 +17,7 @@ These stay with Rene. Listing them grants no implementation authority.
 
 | ID              | Decision                                                                                                                                                | Needed before                          |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Phase 04 review | Accept, revise or reject the recommendation to keep the current stack for Direction A                                                                   | Phase 05                               |
+| Phase 05 review | Accept, revise or reject the studio tokens and primitives                                                                                               | Phase 06                               |
 | Title and scope | Confirm or reject marketing as Senior Software Engineer. Keep backend, Python and system design labeled as developing expertise unless evidence changes | Any public title or positioning change |
 | D09             | Disclosure, exact public wording and localized copy                                                                                                     | Slice B and any narrative release      |
 | D06             | Keep “Services” or test “Working together” at `/services`                                                                                               | Engagement-page label change           |
@@ -30,9 +31,9 @@ Keep current prices, terms, URLs, hidden Projects, the anonymous client and the 
 
 ## Remaining work, in order
 
-### 1. Phase 04 close · owner review
+### 1. Phase 05 close · owner review
 
-Rene reviews [Phase 04](PHASE_04_TECHNOLOGY.md). The recommendation is to keep Next.js, React, MUI, Emotion and SCSS, and to deliver Direction A motion with CSS and the existing observers. He accepts, revises or rejects that recommendation. He also confirms or rejects the senior-software-engineer title request. No production visual work starts from the recommendation alone.
+Rene reviews [Phase 05](PHASE_05_DESIGN_SYSTEM.md). The foundations keep Next.js, React, MUI, Emotion and SCSS. He accepts, revises or rejects the studio tokens and primitives. He also confirms or rejects the senior-software-engineer title request. Homepage composition stays in Phase 06.
 
 ### 2. Slice B · approved narrative on the current layout
 
@@ -42,7 +43,7 @@ Slice B does not wait for the visual redesign. It does wait for approved copy. U
 
 ### 3. Phase 05 · design system
 
-Start only after the Phase 04 decision is reviewed. Establish accessible primitives, tokens, motion rules, responsive rules and representative states for Direction A. Keep light and dark, keyboard, touch, reduced motion and German length in scope. Do not restore the constellation, gears or Three.js background. Do not install packages without separate authorization.
+Foundations are in review. Studio tokens, type, focus, reduced motion, responsive rules and Direction A primitives are recorded in [Phase 05](PHASE_05_DESIGN_SYSTEM.md). Existing pages keep the current composition. Do not restore the constellation, gears or Three.js background. Do not install packages without separate authorization.
 
 ### 4. Phase 06 · implementation
 
@@ -61,8 +62,8 @@ Prepare release notes, rollback and owner checks. Deploy or publish only with se
 - Production restyle, new homepage composition or concept implementation.
 - Publishing Senior Software Engineer, or any other new title, on the live site.
 - Slice B copy changes, while candidate wording is unapproved.
-- Phase 05 design-system work, before the Phase 04 decision is reviewed.
-- Phase 04 stack migration or new dependencies.
+- Phase 06 homepage composition, before the Phase 05 foundations are reviewed.
+- Stack migration or new dependencies.
 - Price, legal, CV or public-profile edits.
 - Restoring Projects as public proof.
 - Restoring the former moving background.
@@ -70,4 +71,4 @@ Prepare release notes, rollback and owner checks. Deploy or publish only with se
 
 ## Suggested next owner action
 
-Review the Phase 04 technology recommendation. Reply with acceptance, requested changes, or a rejection. Confirm or reject the title request. Slice B remains blocked on copy approval. Phase 05 stays closed until the Phase 04 review is recorded.
+Review the Phase 05 foundations. Reply with acceptance, requested changes, or a rejection. Confirm or reject the title request. Slice B remains blocked on copy approval. Phase 06 stays closed until the Phase 05 review is recorded.

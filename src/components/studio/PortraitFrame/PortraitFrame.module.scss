@@ -1,0 +1,82 @@
+@use '@/styles' as *;
+
+.frame {
+  margin: 0;
+  width: min(100%, 340px);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+}
+
+.ring {
+  position: absolute;
+  inset: -14px -18px -10px -12px;
+  border: 1px solid var(--studio-ring);
+  border-radius: 42% 58% 48% 52%;
+  pointer-events: none;
+  animation: studioRingSpin var(--studio-duration-ring) linear infinite;
+}
+
+.clip {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--studio-radius-frame);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-bg-elevated);
+  box-shadow: var(--studio-shadow);
+  animation: studioPortraitFloat var(--studio-duration-float) ease-in-out infinite;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+}
+
+.caption {
+  margin-top: var(--studio-space-sm);
+  color: var(--studio-text-muted);
+  font-family: var(--studio-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@keyframes studioPortraitFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes studioRingSpin {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(352deg);
+  }
+}
+
+@include reduced-motion {
+  .ring,
+  .clip {
+    animation: none;
+  }
+
+  .ring {
+    transform: rotate(-8deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .frame {
+    width: min(100%, 240px);
+  }
+}

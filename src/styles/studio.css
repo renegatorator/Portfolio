@@ -1,0 +1,103 @@
+/* Direction A studio tokens. Existing pages keep the current --primary / --bg-*
+   palette. These tokens are consumed by studio primitives and later Phase 06
+   composition. They do not restyle the live homepage by themselves. */
+
+:root {
+  --studio-font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --studio-display: clamp(3rem, 8vw, 5.5rem);
+  --studio-title: clamp(1.5rem, 2.6vw, 2.15rem);
+  --studio-body: 1.0625rem;
+  --studio-eyebrow: 0.75rem;
+  --studio-leading-display: 0.95;
+  --studio-leading-title: 1.2;
+  --studio-leading-body: 1.6;
+  --studio-tracking-display: -0.04em;
+  --studio-tracking-eyebrow: 0.16em;
+
+  --studio-space-xs: 8px;
+  --studio-space-sm: 12px;
+  --studio-space-md: 20px;
+  --studio-space-lg: 32px;
+  --studio-space-xl: 48px;
+  --studio-space-2xl: 72px;
+  --studio-measure: 38rem;
+  --studio-container: 1120px;
+  --studio-header: 64px;
+  --studio-touch: 48px;
+  --studio-radius-pill: 999px;
+  --studio-radius-frame: 28px;
+  --studio-radius-card: 20px;
+
+  --studio-duration-fast: 180ms;
+  --studio-duration-rise: 700ms;
+  --studio-duration-reveal: 600ms;
+  --studio-duration-sheen: 2.8s;
+  --studio-duration-float: 5.6s;
+  --studio-duration-ring: 18s;
+  --studio-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --studio-bg: #f6f1e8;
+  --studio-bg-elevated: #fffdf8;
+  --studio-text: #161410;
+  --studio-text-muted: #4a453c;
+  --studio-accent: #6f4e24;
+  --studio-border: #d4cbbd;
+  --studio-focus: #6f4e24;
+  --studio-cta-bg: #161410;
+  --studio-cta-text: #f6f1e8;
+  --studio-cta-secondary-border: #4a453c;
+  --studio-ring: #8a6230;
+  --studio-shadow: 0 18px 40px rgba(22, 20, 16, 0.12);
+}
+
+[data-theme='dark'] {
+  --studio-bg: #0c0d10;
+  --studio-bg-elevated: #16181d;
+  --studio-text: #f3efe6;
+  --studio-text-muted: #c9c2b4;
+  --studio-accent: #e0c08a;
+  --studio-border: #3a3832;
+  --studio-focus: #f0d7a8;
+  --studio-cta-bg: #f3efe6;
+  --studio-cta-text: #141210;
+  --studio-cta-secondary-border: #c9c2b4;
+  --studio-ring: #c4a574;
+  --studio-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme='light'] {
+  --studio-bg: #f6f1e8;
+  --studio-bg-elevated: #fffdf8;
+  --studio-text: #161410;
+  --studio-text-muted: #4a453c;
+  --studio-accent: #6f4e24;
+  --studio-border: #d4cbbd;
+  --studio-focus: #6f4e24;
+  --studio-cta-bg: #161410;
+  --studio-cta-text: #f6f1e8;
+  --studio-cta-secondary-border: #4a453c;
+  --studio-ring: #8a6230;
+  --studio-shadow: 0 18px 40px rgba(22, 20, 16, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --studio-duration-fast: 0ms;
+    --studio-duration-rise: 0ms;
+    --studio-duration-reveal: 0ms;
+    --studio-duration-sheen: 0ms;
+    --studio-duration-float: 0ms;
+    --studio-duration-ring: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --studio-focus: CanvasText;
+    --studio-cta-bg: ButtonFace;
+    --studio-cta-text: ButtonText;
+    --studio-border: CanvasText;
+  }
+}

@@ -18,6 +18,18 @@
   }
 }
 
+@mixin studio-focus {
+  &:focus-visible {
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
+  }
+}
+
+@mixin studio-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 // Colour helpers
 
 // Shorthand for primary-tinted color-mix; `$base` is the colour the primary

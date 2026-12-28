@@ -38,4 +38,8 @@ export const breakpoints = {
   xl: 1440,
 } as const;
 
+export const studioBreakpoints = {
+  stack: 900,
+} as const;
+
 export type Breakpoint = keyof typeof breakpoints;

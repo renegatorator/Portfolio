@@ -53,6 +53,10 @@ $transition-fast: 200ms ease;
 $transition-base: 300ms ease;
 $transition-card: 260ms ease;
 
+// Direction A studio layout. Live pages keep $container-max-width until Phase 06.
+$studio-container-max-width: 1120px;
+$studio-touch-target: 48px;
+
 // ─── Breakpoints ──────────────────────────────────────────────────────────────
 
 $breakpoints: (
