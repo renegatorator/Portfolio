@@ -15,16 +15,16 @@ Local `development` and `origin/development` were both `5180a32eafa57cda0eba6fb0
 
 These stay with Rene. Listing them grants no implementation authority.
 
-| ID | Decision | Needed before |
-| -- | -------- | ------------- |
-| Phase 03 choice | Select Direction A, Direction B, or neither | Phase 04 |
-| D09 | Disclosure, exact public wording and localized copy | Slice B and any narrative release |
-| D06 | Keep “Services” or test “Working together” at `/services` | Engagement-page label change |
-| D10 | Prices, currency display and AI-term prominence | Any commercial change |
-| IMP-01 | Confidentiality disposition for assets and history | Any public release |
-| IMP-08 | Public commitments, reply window, providers and terms | Related copy or legal release |
-| IMP-09 | CV titles, dates and public email | Recruiter-facing release |
-| D11 / later | Implementation scope, installations, deployment, publication | Each later phase |
+| ID              | Decision                                                     | Needed before                     |
+| --------------- | ------------------------------------------------------------ | --------------------------------- |
+| Phase 03 choice | Select Direction A, Direction B, or neither                  | Phase 04                          |
+| D09             | Disclosure, exact public wording and localized copy          | Slice B and any narrative release |
+| D06             | Keep “Services” or test “Working together” at `/services`    | Engagement-page label change      |
+| D10             | Prices, currency display and AI-term prominence              | Any commercial change             |
+| IMP-01          | Confidentiality disposition for assets and history           | Any public release                |
+| IMP-08          | Public commitments, reply window, providers and terms        | Related copy or legal release     |
+| IMP-09          | CV titles, dates and public email                            | Recruiter-facing release          |
+| D11 / later     | Implementation scope, installations, deployment, publication | Each later phase                  |
 
 Keep current prices, terms, URLs, hidden Projects and the anonymous client until those decisions are recorded.
 

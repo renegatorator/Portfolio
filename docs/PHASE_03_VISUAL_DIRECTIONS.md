@@ -10,10 +10,10 @@ Comparison images were generated locally in ignored `tmp/phase-03/`. They are no
 
 Two directions were explored. A third was not added. A hybrid would mix the two starting points before Rene has chosen either one.
 
-| Direction | Intent | First screen |
-| --------- | ------ | ------------ |
-| **A · Premium editorial engineering portfolio** | Senior reading rhythm. Identity, portrait and a written decision. Interaction is optional. | Large name, current headline, portrait plate, team action, then numbered notes. |
-| **B · Interactive engineering experience** | The homepage itself is an inspectable failure-and-fix surface. The same story remains available as text. | Split identity panel and a labeled simulation with scenario controls. |
+| Direction                                       | Intent                                                                                                   | First screen                                                                    |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **A · Premium editorial engineering portfolio** | Senior reading rhythm. Identity, portrait and a written decision. Interaction is optional.               | Large name, current headline, portrait plate, team action, then numbered notes. |
+| **B · Interactive engineering experience**      | The homepage itself is an inspectable failure-and-fix surface. The same story remains available as text. | Split identity panel and a labeled simulation with scenario controls.           |
 
 Both keep the current title, portrait, team inquiry, Services path, hidden Projects decision and current public sentences, including “I lead frontend development for complex web applications.” Neither restores the constellation, gears or Three.js background.
 
@@ -47,21 +47,21 @@ A darker instrument layout places identity on the left and the current simulatio
 
 Scores are judgments from the concept captures and the current public task, not visitor tests. 5 is stronger for this portfolio’s hiring goal.
 
-| Criterion | A · Editorial | B · Interactive | Note |
-| --------- | ------------- | --------------- | ---- |
-| Professional seniority | 5 | 4 | A reads as a senior personal practice. B reads as a product demo with a person attached. |
-| First impression | 5 | 4 | A puts name, title, portrait and action in one calm field. B splits attention immediately. |
-| Trust | 4 | 4 | Both keep the anonymous client, portrait and current claims. B’s simulation can be mistaken for production unless the label stays prominent. |
-| Memorability | 3 | 5 | B is easier to recall. A relies on type, portrait and restraint. |
-| Clarity of engineering ownership | 4 | 4 | Both still use current “I lead…” copy. Neither yet has approved handover wording. |
-| Quality of supporting evidence | 3 | 4 | B lets a reader operate the current simulation. Neither concept yet publishes the retry-test write-up, which still needs copy approval. |
-| Conversion journey | 5 | 4 | A keeps one obvious team action. B keeps the action, with a competing panel. |
-| Mobile | 4 | 3 | A keeps action then portrait. B pushes the distinctive lab below the first screen. |
-| Desktop | 5 | 4 | A uses width for portrait and reading. B uses width for the split lab. |
-| Accessibility | 4 | 3 | A is ordinary document order. B needs keyboard, live-region, reduced-motion and static-text parity for every scenario. |
-| Performance | 5 | 3 | A is type, portrait and CSS. B adds interaction state and more first-screen UI. |
-| Implementation complexity | 4 | 2 | A can stay close to current sections. B needs a durable lab, static fallback and tests. |
-| Maintenance | 4 | 2 | A is mostly layout and copy. B must keep scenarios, labels and the simulation/implementation distinction aligned. |
+| Criterion                        | A · Editorial | B · Interactive | Note                                                                                                                                         |
+| -------------------------------- | ------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Professional seniority           | 5             | 4               | A reads as a senior personal practice. B reads as a product demo with a person attached.                                                     |
+| First impression                 | 5             | 4               | A puts name, title, portrait and action in one calm field. B splits attention immediately.                                                   |
+| Trust                            | 4             | 4               | Both keep the anonymous client, portrait and current claims. B’s simulation can be mistaken for production unless the label stays prominent. |
+| Memorability                     | 3             | 5               | B is easier to recall. A relies on type, portrait and restraint.                                                                             |
+| Clarity of engineering ownership | 4             | 4               | Both still use current “I lead…” copy. Neither yet has approved handover wording.                                                            |
+| Quality of supporting evidence   | 3             | 4               | B lets a reader operate the current simulation. Neither concept yet publishes the retry-test write-up, which still needs copy approval.      |
+| Conversion journey               | 5             | 4               | A keeps one obvious team action. B keeps the action, with a competing panel.                                                                 |
+| Mobile                           | 4             | 3               | A keeps action then portrait. B pushes the distinctive lab below the first screen.                                                           |
+| Desktop                          | 5             | 4               | A uses width for portrait and reading. B uses width for the split lab.                                                                       |
+| Accessibility                    | 4             | 3               | A is ordinary document order. B needs keyboard, live-region, reduced-motion and static-text parity for every scenario.                       |
+| Performance                      | 5             | 3               | A is type, portrait and CSS. B adds interaction state and more first-screen UI.                                                              |
+| Implementation complexity        | 4             | 2               | A can stay close to current sections. B needs a durable lab, static fallback and tests.                                                      |
+| Maintenance                      | 4             | 2               | A is mostly layout and copy. B must keep scenarios, labels and the simulation/implementation distinction aligned.                            |
 
 No reader study, field performance run or screen-reader sign-off was done. Light and dark concept captures exist for both directions. Production pages were not changed.
 
