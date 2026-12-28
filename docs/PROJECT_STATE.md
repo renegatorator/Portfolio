@@ -1,6 +1,6 @@
 # Portfolio project state
 
-**Last meaningful update · 2026-12-28 · Phase 06 review fixes for nav, sheen and portrait, awaiting re-review.** Cursor is the coordinator. No other editor is assigned.
+**Last meaningful update · 2026-12-28 · Phase 06 portrait remounted as a studio plinth, awaiting re-review.** Cursor is the coordinator. No other editor is assigned.
 
 ## Objective and current assignment
 
@@ -23,7 +23,7 @@ Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`
 ## Verified baseline and open risks
 
 - Work continues on `feat/P6/studio-homepage` from `development` at `2b0dbf5`. Current public copy, translations, prices, legal terms, contact security and the live title stay in place. Unapproved Phase 02 copy is unpublished. Next.js dev, build and start were not run in this checkout. No packages were installed.
-- Homepage first screen uses the studio shell, kinetic name, portrait frame, sheen actions and current role line. Ownership cards reuse the existing capability copy and rise on scroll. Reduced motion keeps the same reading order. Header hover uses an animated underline instead of a fill. The primary-button sheen is slower. The portrait sits in a layered studio mount with crop marks and a slow orbit arc.
+- Homepage first screen uses the studio shell, kinetic name, portrait frame, sheen actions and current role line. Ownership cards reuse the existing capability copy and rise on scroll. Reduced motion keeps the same reading order. Header hover uses an animated underline instead of a fill. The primary-button sheen is slower. The portrait sits in a studio plinth with a mat, a precise rail, and a slow rim light.
 - Strongest public proof remains a concrete ownership decision near the introduction. Keep the portrait, languages, team path and hidden Projects. Keep Python, backend and system design labeled as developing expertise (D12). Keep the current client anonymous.
 - **Review before release.** IMP-01 confidentiality, IMP-08 commitments and IMP-09 identity remain owner checks. Slice B still needs approved copy.
 - **Rene decides** the Phase 06 homepage, the title request, exact disclosure, translated public copy (D09), commercial and legal policy (D10), the engagement-page label (D06), implementation scope, installations, deployment and publication.
