@@ -2,6 +2,7 @@
 
 .name {
   margin: 0;
+  max-width: 100%;
   color: var(--studio-text);
   font-family: var(--studio-font);
   font-size: var(--studio-display);
@@ -13,16 +14,14 @@
 .line {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 
 .rise {
   display: block;
   transform: translateY(0);
   animation: studioNameRise var(--studio-duration-rise) var(--studio-ease) both;
-}
-
-.line:nth-child(2) .rise {
-  animation-delay: 90ms;
 }
 
 @keyframes studioNameRise {
@@ -35,8 +34,7 @@
 }
 
 @include reduced-motion {
-  .rise,
-  .line:nth-child(2) .rise {
+  .rise {
     animation: none;
     transform: none;
   }

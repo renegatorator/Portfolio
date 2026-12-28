@@ -28,6 +28,11 @@ describe('phase 06 studio homepage', () => {
     };
 
     assert.equal(hero.includes('KineticName'), true);
+    const name = read('src/components/studio/KineticName/KineticName.tsx');
+    const nameStyles = read('src/components/studio/KineticName/KineticName.module.scss');
+    assert.equal(name.includes('`${givenName} ${familyName}`'), true);
+    assert.equal(nameStyles.includes('padding-bottom: 0.22em'), true);
+    assert.equal(nameStyles.includes('nth-child(2)'), false);
     assert.equal(hero.includes('PortraitFrame'), true);
     assert.equal(hero.includes('StudioShell'), true);
     assert.equal(hero.includes('StudioButton'), true);

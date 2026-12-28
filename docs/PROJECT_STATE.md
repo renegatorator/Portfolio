@@ -1,6 +1,6 @@
 # Portfolio project state
 
-**Last meaningful update · 2026-12-28 · Phase 06 nav underlines aligned, awaiting re-review.** Cursor is the coordinator. No other editor is assigned.
+**Last meaningful update · 2026-12-29 · Phase 06 kinetic name on one line with a visible j, awaiting re-review.** Cursor is the coordinator. No other editor is assigned.
 
 ## Objective and current assignment
 
@@ -23,14 +23,14 @@ Phase 02 is merged. Slice A inquiry-path repairs are merged in #181 at `5180a32`
 ## Verified baseline and open risks
 
 - Work continues on `feat/P6/studio-homepage` from `development` at `2b0dbf5`. Current public copy, translations, prices, legal terms, contact security and the live title stay in place. Unapproved Phase 02 copy is unpublished. Next.js dev, build and start were not run in this checkout. No packages were installed.
-- Homepage first screen uses the studio shell, kinetic name, portrait frame, sheen actions and current role line. Ownership cards reuse the existing capability copy and rise on scroll. Reduced motion keeps the same reading order. Header hover uses an animated underline instead of a fill. Hover and current-page underlines share the same position, thickness and inset. The primary-button sheen is slower. The portrait sits in a studio plinth with a mat, a precise rail, and a slow rim light.
+- Homepage first screen uses the studio shell, kinetic name, portrait frame, sheen actions and current role line. The name reads as one line, `Rene Krajnc`, and the j descender stays visible. Ownership cards reuse the existing capability copy and rise on scroll. Reduced motion keeps the same reading order. Header hover uses an animated underline instead of a fill. Hover and current-page underlines share the same position, thickness and inset. The primary-button sheen is slower. The portrait sits in a studio plinth with a mat, a precise rail, and a slow rim light.
 - Strongest public proof remains a concrete ownership decision near the introduction. Keep the portrait, languages, team path and hidden Projects. Keep Python, backend and system design labeled as developing expertise (D12). Keep the current client anonymous.
 - **Review before release.** IMP-01 confidentiality, IMP-08 commitments and IMP-09 identity remain owner checks. Slice B still needs approved copy.
 - **Rene decides** the Phase 06 homepage, the title request, exact disclosure, translated public copy (D09), commercial and legal policy (D10), the engagement-page label (D06), implementation scope, installations, deployment and publication.
 
 ## Next ordinary step on “Continue”
 
-Rene re-reviews the Phase 06 pull request after the nav underline alignment, sheen and portrait fixes. He also confirms or rejects the senior-software-engineer title request. Do not start Slice B, Phase 07 or a public release from this handoff.
+Rene re-reviews the Phase 06 pull request after the kinetic-name, nav underline, sheen and portrait fixes. He also confirms or rejects the senior-software-engineer title request. Do not start Slice B, Phase 07 or a public release from this handoff.
 
 **Acceptance for Phase 06.** The local homepage shows Direction A: dark editorial first screen, large name, portrait in the studio frame, ownership story, animated buttons, scroll reveals and a reduced-motion fallback. Header and other public pages share the studio language. Services remain available and secondary. Interface Lab stays labeled as simulation. EN, SL and DE remain. Prices, legal terms, contact security and inquiry-path repairs stay. The live title is unchanged. No package is installed.
 
