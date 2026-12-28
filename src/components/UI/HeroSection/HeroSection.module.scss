@@ -42,3 +42,13 @@
   color: var(--studio-text-muted);
   font-size: 0.95rem;
 }
+
+@media (max-width: 480px) {
+  .headline {
+    font-size: 1.25rem;
+  }
+
+  .support {
+    line-height: 1.35;
+  }
+}

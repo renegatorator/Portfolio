@@ -32,3 +32,9 @@
     order: 2;
   }
 }
+
+@media (max-width: 480px) {
+  .copy {
+    gap: 4px;
+  }
+}
