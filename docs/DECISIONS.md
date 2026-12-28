@@ -1,0 +1,46 @@
+# Portfolio decisions
+
+Use [positioning](POSITIONING.md) for professional context and the [agent guide](../AGENTS.md) for operating rules. These entries are dated **2026-12-28**. For later decisions add the date, ID, status, reason, evidence and any superseded ID. Record who approved a change. Proposals and open questions never authorize implementation.
+
+## Approved by Rene
+
+- **D01 · Professional direction.** Retain “Senior Frontend Engineer · Independent Consultant”. Prioritize long-term frontend ownership. The title reflects demonstrated work and leaves room for growth.
+- **D02 · Evidence and privacy.** Keep client details private and distinguish simulations, tested behavior and production outcomes. Keep Projects hidden until evidence and publication rights justify reconsideration.
+- **D03 · Workflow.** Use the repository for shared context, one editor, independent review and explicit owner approvals. Keep unpublished content local. Preserve credential isolation so verification cannot use live services.
+- **D04 · Design before technology.** Explore at least two distinct responsive concepts before choosing architecture. Learning and content opportunities must serve a demonstrable product need. Phase 00 authorizes setup and evaluation only.
+
+## Proposed for investigation
+
+- **D05 · Earlier release.** Improve the ownership statement and connect it to evidence and the existing team inquiry path. A small, reversible copy change could ship independently of the visual redesign after approval.
+- **D06 · Engagements.** Test “Working together” at the existing `/services` URL. Keep an ongoing role primary and reviews optional. Compare clarity and search intent against the current label. Private estimates may reduce price anchoring but also remove a useful qualification signal. See D10.
+- **D07 · Engineering evidence.** Start with duplicate submissions. Compare an interactive, deterministic simulation with [retry tests](../tests/contact-security/idempotency.test.ts). Explain differences and failure cases. Keep the example isolated from live delivery. Prototype modernization remains a demand hypothesis.
+- **D08 · Implementation choices.** Benchmark the existing stack against the selected design. Compare selective component replacement, styling and motion options only where a specific constraint is demonstrated. Estimate accessibility, delivery, bundle, licensing and maintenance costs before recommending migration.
+
+## Awaiting Rene’s approval
+
+- **D09 · Disclosure and release scope.** Which details of the current role may be shared? Approve exact wording, evidence and localized copy before public use. Confirm any early release separately.
+- **D10 · Commercial policy.** Decide whether to retain or move published review fees, currency selection and AI-related terms into proposals. Separate display changes from changes to the underlying terms. Check [Services](../src/components/layouts/ServicesPage/ServicesPage.tsx), [Terms](../src/components/layouts/TermsPage/TermsPage.tsx), localized copy, inquiry links, schema, SEO and tests together. Preserve current behavior pending approval.
+- **D11 · Future work.** Confirm the next phase and its scope. Final design, technical adoption, installations, version control actions, deployment and publication are separate decisions.
+
+## Rejected for current positioning
+
+- **D12 · Established full-stack positioning and unverified success claims.** Rene ruled these out. They exceed the evidence. Revisit capabilities only with demonstrated work. No candidate UI technology has been rejected.
+
+## Coordination update · 2026-12-28
+
+- **D13 · Approved by Rene.** Phase 00 accepted. Phase 01 covers the audit, safe local evidence and project records only. No application edits, installations, Git writes, deployment or publication in this phase. This resolves the Phase 01 scope question in D11. D04 stands. Test the case for an early release after content planning before committing to the full redesign effort.
+- **D14 · Approved by Rene.** Use [project state](PROJECT_STATE.md) as the current handoff and [the shared guide](../AGENTS.md) for continuation. Codex coordinates and verifies work. A short confirmation starts the last recommended ordinary step within scope. This extends D03 and replaces repeated prompts for routine work in D11. Keep separate approvals for restricted actions.
+- **D15 · Approved by Rene.** The existing base is `development`, confirmed against the local branch and remote-tracking ref. When an approved change reaches its commit and PR step, Codex creates a feature branch from that base, stages only in-scope changes, commits, pushes the branch and opens the PR into `development`. Rene reviews and merges, then signals continuation. This is the standing Git authorization within D11. D13 still applies to Phase 01.
+
+## Proposed sequence
+
+Each step depends on the preceding evidence unless marked optional. The numbers below refer to this redesign only. The sequence is a planning aid, never a current-task pointer.
+
+1. Audit claims, journeys, references, rendered pages and measurement gaps. Agree on proof, audiences and baseline.
+2. Approve content and navigation. Optionally release a narrow localization-safe copy improvement with no change to terms.
+3. Compare a premium editorial portfolio and an interactive engineering experience on the same content and tasks. Rene selects a direction.
+4. Test feasibility and approve architecture, budgets, migration boundaries and rollback.
+5. Establish accessible design primitives, responsive rules and representative states.
+6. Implement localized journeys and one evidence-backed demonstration in small, independently reviewed changes.
+7. Verify accessibility, performance, behavior, SEO, CVs and brand consistency. Resolve release blockers.
+8. Prepare release, rollback and owner checks. Deploy only with separate authorization. Evaluate results before further changes.
