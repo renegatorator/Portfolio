@@ -6,19 +6,47 @@
   gap: var(--studio-space-sm);
   min-width: 0;
   padding: var(--studio-space-lg);
-  border: 1px solid var(--studio-border);
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
   border-radius: var(--studio-radius-card);
-  background: var(--studio-bg-elevated);
-  box-shadow: var(--studio-shadow);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--studio-bg-elevated) 88%, var(--studio-accent)),
+    var(--studio-bg-elevated) 46%
+  );
+  box-shadow:
+    var(--studio-shadow),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 10%, transparent);
   color: var(--studio-text);
   font-family: var(--studio-font);
   opacity: 1;
-  transform: translateY(24px);
-  transition: transform var(--studio-duration-reveal) var(--studio-ease);
+  transition:
+    border-color var(--studio-duration-fast) var(--studio-ease),
+    box-shadow var(--studio-duration-fast) var(--studio-ease);
 }
 
-.raised {
-  transform: translateY(0);
+.card:hover,
+.card:focus-within {
+  border-color: color-mix(in srgb, var(--studio-accent) 58%, var(--studio-border));
+  box-shadow:
+    0 22px 44px color-mix(in srgb, #000 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 14%, transparent);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 36%, var(--studio-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-bg-elevated));
+  color: var(--studio-accent);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .title {
@@ -37,9 +65,14 @@
 }
 
 @include reduced-motion {
-  .card,
-  .raised {
-    transform: none;
+  .card {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .mark {
+    border-color: CanvasText;
   }
 }

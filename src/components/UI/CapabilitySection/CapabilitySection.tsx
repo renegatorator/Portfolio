@@ -1,4 +1,9 @@
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowRight,
+  faCode,
+  faMagnifyingGlass,
+  faSitemap,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -8,7 +13,11 @@ import OwnershipCard from '@/components/studio/OwnershipCard/OwnershipCard';
 
 import classes from './CapabilitySection.module.scss';
 
-const capabilityCards = [{ key: 'design' }, { key: 'modernization' }, { key: 'quality' }] as const;
+const capabilityCards = [
+  { key: 'design', icon: faSitemap },
+  { key: 'modernization', icon: faCode },
+  { key: 'quality', icon: faMagnifyingGlass },
+] as const;
 
 const CapabilitySection = () => {
   const { t } = useTranslation();
@@ -28,6 +37,7 @@ const CapabilitySection = () => {
           <OwnershipCard
             key={card.key}
             title={t(`about.capabilities.${card.key}.title`)}
+            icon={card.icon}
             delayMs={index * 90}
           >
             {t(`about.capabilities.${card.key}.description`)}

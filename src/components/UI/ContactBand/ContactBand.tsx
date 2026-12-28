@@ -18,7 +18,7 @@ const ContactBand = () => {
       <h2 id="home-contact-title">{t('contact.title')}</h2>
       <p>{t('contact.homeInvitation')}</p>
       <div className={classes.actions}>
-        <StudioButton href={Routes.CONTACT} locale={router.locale}>
+        <StudioButton href={Routes.CONTACT} locale={router.locale} icon={faEnvelope}>
           {t('hero.cta.contact')}
         </StudioButton>
         <a className={`text-link ${classes.mail}`} href={`mailto:${EmailAddresses.INFO}`}>

@@ -3,7 +3,7 @@
 .container {
   min-height: 100vh;
   font-family: var(--studio-font);
-  background: var(--studio-bg);
+  background: transparent;
   color: var(--studio-text);
   padding-top: $header-height;
   display: flex;

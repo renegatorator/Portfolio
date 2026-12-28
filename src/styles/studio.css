@@ -4,6 +4,22 @@
 
 :root {
   --studio-font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --studio-ground:
+    radial-gradient(
+      ellipse 70% 46% at 8% -8%,
+      color-mix(in srgb, var(--studio-accent) 16%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 52% 38% at 96% 4%,
+      color-mix(in srgb, var(--studio-accent) 10%, transparent),
+      transparent 54%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--studio-bg-elevated) 42%, var(--studio-bg)),
+      var(--studio-bg) 38%
+    );
   --studio-display: clamp(3rem, 8vw, 5.5rem);
   --studio-title: clamp(1.5rem, 2.6vw, 2.15rem);
   --studio-body: 1.0625rem;

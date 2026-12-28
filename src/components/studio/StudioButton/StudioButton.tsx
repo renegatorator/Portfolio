@@ -1,6 +1,11 @@
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
+import { m } from 'motion/react';
 import Link from 'next/link';
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode, useSyncExternalStore } from 'react';
+
+import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 
 import classes from './StudioButton.module.scss';
 
@@ -12,8 +17,13 @@ type StudioButtonProps = {
   locale?: string;
   variant?: StudioButtonVariant;
   sheen?: boolean;
+  icon?: IconDefinition;
+  animate?: boolean;
+  delayMs?: number;
   className?: string;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>;
+
+const subscribeToNothing = () => () => undefined;
 
 const StudioButton = ({
   children,
@@ -21,10 +31,20 @@ const StudioButton = ({
   locale,
   variant = 'primary',
   sheen = variant === 'primary',
+  icon,
+  animate = false,
+  delayMs = 0,
   className,
   type = 'button',
   ...buttonProps
 }: StudioButtonProps) => {
+  const prefersReducedMotion = useReducedMotion();
+  const canAnimate = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+
   const sharedClassName = classNames(
     classes.button,
     classes[variant],
@@ -32,26 +52,49 @@ const StudioButton = ({
     className,
   );
 
-  if (href) {
-    if (locale) {
-      return (
-        <Link className={sharedClassName} href={href} locale={locale}>
-          {children}
-        </Link>
-      );
-    }
+  const content = (
+    <>
+      {icon ? <FontAwesomeIcon icon={icon} aria-hidden="true" /> : null}
+      {children}
+    </>
+  );
 
-    return (
+  const control = href ? (
+    locale ? (
+      <Link className={sharedClassName} href={href} locale={locale}>
+        {content}
+      </Link>
+    ) : (
       <a className={sharedClassName} href={href}>
-        {children}
+        {content}
       </a>
-    );
+    )
+  ) : (
+    <button className={sharedClassName} type={type} {...buttonProps}>
+      {content}
+    </button>
+  );
+
+  if (!animate) {
+    return control;
   }
 
+  const animateEntrance = canAnimate && !prefersReducedMotion;
+
   return (
-    <button className={sharedClassName} type={type} {...buttonProps}>
-      {children}
-    </button>
+    <m.span
+      className={classes.motion}
+      initial={animateEntrance ? { y: 10 } : false}
+      animate={animateEntrance ? { y: 0 } : undefined}
+      transition={{
+        duration: 0.45,
+        delay: delayMs / 1000,
+        ease: [0.2, 0.8, 0.2, 1],
+      }}
+      style={{ opacity: 1 }}
+    >
+      {control}
+    </m.span>
   );
 };
 

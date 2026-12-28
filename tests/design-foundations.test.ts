@@ -92,7 +92,8 @@ describe('phase 05 design foundations', () => {
     const shellStyles = read('src/components/studio/StudioShell/StudioShell.module.scss');
 
     assert.equal(button.includes("type = 'button'"), true);
-    assert.equal(button.includes('<a className={sharedClassName} href={href}>'), true);
+    assert.equal(button.includes('className={sharedClassName}'), true);
+    assert.equal(button.includes('href={href}'), true);
     assert.equal(buttonStyles.includes('min-height: var(--studio-touch)'), true);
     assert.equal(buttonStyles.includes('white-space: normal'), true);
     assert.equal(buttonStyles.includes('overflow-wrap: anywhere'), true);
@@ -107,7 +108,8 @@ describe('phase 05 design foundations', () => {
     assert.equal(frame.includes('priority={priority}'), true);
     assert.equal(frame.includes('aria-hidden="true"'), true);
     assert.equal(frameStyles.includes('reduced-motion'), true);
-    assert.equal(card.includes('IntersectionObserver'), true);
+    assert.equal(card.includes('whileInView'), true);
+    assert.equal(card.includes('useReducedMotion'), true);
     assert.equal(cardStyles.includes('reduced-motion'), true);
     assert.equal(cardStyles.includes('opacity: 1'), true);
     assert.equal(cardStyles.includes('opacity: 0'), false);

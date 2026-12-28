@@ -1,9 +1,15 @@
 @use '@/styles' as *;
 
+.motion {
+  display: inline-flex;
+  max-width: 100%;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   box-sizing: border-box;
   max-width: 100%;
   min-height: var(--studio-touch);
@@ -24,7 +30,14 @@
     transform var(--studio-duration-fast) var(--studio-ease),
     background-color var(--studio-duration-fast) ease,
     border-color var(--studio-duration-fast) ease,
+    box-shadow var(--studio-duration-fast) var(--studio-ease),
     color var(--studio-duration-fast) ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+  }
 }
 
 .button:focus-visible {
@@ -37,12 +50,30 @@
   overflow: hidden;
   background: var(--studio-cta-bg);
   color: var(--studio-cta-text);
+  border-color: color-mix(in srgb, var(--studio-cta-text) 16%, transparent);
+  box-shadow:
+    0 10px 22px color-mix(in srgb, #000 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 18%, transparent);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, #000 26%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 22%, transparent);
 }
 
 .secondary {
-  background: transparent;
+  background: color-mix(in srgb, var(--studio-bg-elevated) 72%, transparent);
   color: var(--studio-text);
   border-color: var(--studio-cta-secondary-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--studio-text) 8%, transparent);
+}
+
+.secondary:hover {
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-accent) 10%, var(--studio-bg-elevated));
 }
 
 .sheen::after {
@@ -78,8 +109,10 @@
 }
 
 @include reduced-motion {
-  .button {
+  .button,
+  .primary:hover {
     transition: none;
+    transform: none;
   }
 
   .sheen::after {
