@@ -1,6 +1,6 @@
 # Portfolio improvement register
 
-**2026-12-28 · Baseline `6bf055c` · Proposed work.** [Audit](PHASE_01_AUDIT.md) supplies the evidence and conditions. [Decisions](DECISIONS.md) controls approvals. Preserve IDs and append results when verified. Listing an item grants no implementation or publication authority.
+**2026-12-28 · Baseline `6bf055c` · Proposed work.** [Audit](PHASE_01_AUDIT.md) supplies the evidence and conditions. [Decisions](DECISIONS.md) controls approvals. [Phase 02](PHASE_02_CONTENT_STRATEGY.md) records the content recommendation. Preserve IDs and append results when verified. Listing an item grants no implementation or publication authority.
 
 **Priorities.** P0 means potential confidentiality exposure requiring immediate review. P1 covers inquiry defects, high-value positioning and release checks. P2 supports the next design or engineering decision. P3 is optional. Deferred work needs a new justification. Estimates are focused engineering or editorial hours, including scoped checks, excluding external review, waiting and translation sign-off. Overlapping items should be estimated together.
 
@@ -30,17 +30,17 @@
 - **Action and dependencies.** Associate hint and error, normalize alert text, set theme-aware placeholder colors. Exercise the same synthetic tests as IMP-03.
 - **Risk and acceptance.** Prevent duplicate announcements. Confirm name, email, optional website and message errors, first-invalid focus, correction and failed CAPTCHA with keyboard and assistive technology. Normal placeholder text reaches 4.5:1 or better in both themes.
 
-### IMP-05 · P1 · Professional narrative · Phase 02 then early release · 3–5 h
+### IMP-05 · P1 · Professional narrative · Phase 02 then early release · 2–4 h after copy approval
 
-- **Evidence and impact.** The hero repeats ownership and stack. Shared decisions and visualization work sit in experience. Repeated ticket and unsourced audience claims dilute seniority.
-- **Action and dependencies.** Keep the title and dated tenure. Bring one concrete decision and its user consequence forward. Show collaboration, testing and incremental delivery. Use approved facts only, with D09 clearance.
+- **Evidence and impact.** The hero repeats ownership and stack. Shared decisions and visualization work sit in experience. Repeated ticket and unsourced audience claims dilute seniority. Phase 02 drafted candidate copy. It is unapproved.
+- **Action and dependencies.** Keep the title and dated tenure. Bring one concrete decision and its user consequence forward. Show collaboration, testing and incremental delivery. Use approved facts only, with D09 clearance. Prefer the Phase 02 homepage order.
 - **Risk and acceptance.** Avoid implying people management, client scale or backend seniority. All three languages communicate what a team can hand over, one defensible example, its limit and a direct team inquiry. No new terms.
 
-### IMP-06 · P1 · Demonstrable engineering judgment · Phase 02 then early release · 2–4 h for a text example
+### IMP-06 · P1 · Demonstrable engineering judgment · Phase 02 then early release · 2–3 h for a text example
 
-- **Evidence and impact.** The illustration of duplicate requests and the implementation use different identity models. Readers cannot easily distinguish simulation from verified behavior.
+- **Evidence and impact.** The illustration of duplicate requests and the implementation use different identity models. The lab describes a stable operation ID. `createContactFingerprints` hashes normalized content. Readers cannot easily distinguish simulation from verified behavior. Phase 02 selected this retry path as the public demonstration.
 - **Action and dependencies.** Beside the story link one safe test and explain the controlled failure, chosen approach, rejected shortcut and limitation. Depends on IMP-01 and IMP-05. Keep deeper interaction for IMP-16.
-- **Risk and acceptance.** No sensitive operational detail or absolute reliability promise. A reviewer can reproduce the bounded claim with synthetic tests. A reader can see the conclusion without playing the simulation.
+- **Risk and acceptance.** No sensitive operational detail or absolute reliability promise. A reviewer can reproduce the bounded claim with synthetic tests. A reader can see the conclusion without playing the simulation. Do not claim a production outcome.
 
 ### IMP-07 · P1 · Regression coverage · Alongside IMP-02–04 · 3–6 h
 
@@ -64,8 +64,8 @@
 
 ### IMP-10 · P2 · Engagements and pricing · Phase 02 comparison · 2–4 h
 
-- **Evidence and impact.** Reviews have richer detail than sustained work. The German Services page reaches 9,306 px at 320. Fees may qualify leads or divert attention. No conversion effect is proven.
-- **Action and dependencies.** Compare labels and a shorter team-first journey on the existing Services URL. Preserve review access and price behavior pending D10. Test the shared detail panel with a screen reader.
+- **Evidence and impact.** Reviews have richer detail than sustained work. The German Services page reaches 9,306 px at 320. Fees may qualify leads or divert attention. No conversion effect is proven. Phase 02 compared retaining Services, renaming to Working together, reducing review prominence and moving prices into proposals.
+- **Action and dependencies.** Prefer a team-first journey on the existing Services URL, with Working together as the visible name pending D06. Keep current prices and AI terms pending D10. Preserve review access. Test the shared detail panel with a screen reader.
 - **Risk and acceptance.** Keep review findability, canonical URLs, selected currency and inquiry mapping. Both routes have a clear next action. Review changes announce the correct context. Any fee decision accounts for every linked surface.
 
 ### IMP-11 · P2 · Semantics and localization · Early companion if scoped · 1–2 h
@@ -120,4 +120,4 @@
 
 ## Earliest useful release
 
-After Phase 02, decide whether to release a small set of changes using the current layout. Triage IMP-01 first. Pair IMP-02–04 with IMP-07 in an inquiry repair. Follow with IMP-05–06 and aligned metadata, checking IMP-08–09 for any affected statements. Keep unrelated commercial, CV, visual and infrastructure decisions separate. Estimate **14–26 focused hours** for the two implementation slices together if existing tools suffice and reviews uncover no new blockers. Shared verification reduces overlap. Re-estimate after Phase 02. Each approved PR targets `development` and waits for Rene's merge and continuation. Deployment requires separate authorization.
+Phase 02 recommends an early release on the current layout after owner review. Triage IMP-01 first. Pair IMP-02–04 with IMP-07 in an inquiry repair. Follow with IMP-05–06 and aligned metadata, checking IMP-08–09 and IMP-11 for any affected statements. Keep unrelated commercial, CV, visual and infrastructure decisions separate. Re-estimated **16–28 focused hours** for the two implementation slices together if existing tools suffice and reviews uncover no new blockers. Shared verification reduces overlap. A copy-only release that leaves the inquiry path unrepaired is not recommended. Each approved PR targets `development` and waits for Rene's merge and continuation. Deployment requires separate authorization. Implementation is not authorized by this register update.

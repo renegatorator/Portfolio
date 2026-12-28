@@ -20,7 +20,7 @@ Use [positioning](POSITIONING.md) for professional context and the [agent guide]
 
 - **D09 · Disclosure and release scope.** Which details of the current role may be shared? Approve exact wording, evidence and localized copy before public use. Confirm any early release separately.
 - **D10 · Commercial policy.** Decide whether to retain or move published review fees, currency selection and AI-related terms into proposals. Separate display changes from changes to the underlying terms. Check [Services](../src/components/layouts/ServicesPage/ServicesPage.tsx), [Terms](../src/components/layouts/TermsPage/TermsPage.tsx), localized copy, inquiry links, schema, SEO and tests together. Preserve current behavior pending approval.
-- **D11 · Future work.** Confirm the next phase and its scope. Final design, technical adoption, installations, version control actions, deployment and publication are separate decisions.
+- **D11 · Future work.** Confirm the next phase and its scope. Final design, technical adoption, installations, version control actions, deployment and publication are separate decisions. Phase 02 documentation does not resolve D11 for implementation.
 
 ## Rejected for current positioning
 
@@ -29,15 +29,28 @@ Use [positioning](POSITIONING.md) for professional context and the [agent guide]
 ## Coordination update · 2026-12-28
 
 - **D13 · Approved by Rene.** Phase 00 accepted. Phase 01 covers the audit, safe local evidence and project records only. No application edits, installations, Git writes, deployment or publication in this phase. This resolves the Phase 01 scope question in D11. D04 stands. Test the case for an early release after content planning before committing to the full redesign effort.
-- **D14 · Approved by Rene.** Use [project state](PROJECT_STATE.md) as the current handoff and [the shared guide](../AGENTS.md) for continuation. Codex coordinates and verifies work. A short confirmation starts the last recommended ordinary step within scope. This extends D03 and replaces repeated prompts for routine work in D11. Keep separate approvals for restricted actions.
-- **D15 · Approved by Rene.** The existing base is `development`, confirmed against the local branch and remote-tracking ref. When an approved change reaches its commit and PR step, Codex creates a feature branch from that base, stages only in-scope changes, commits, pushes the branch and opens the PR into `development`. Rene reviews and merges, then signals continuation. This is the standing Git authorization within D11. D13 still applies to Phase 01.
+- **D14 · Approved by Rene.** Use [project state](PROJECT_STATE.md) as the current handoff and [the shared guide](../AGENTS.md) for continuation. Codex coordinated and verified Phases 00 and 01. A short confirmation starts the last recommended ordinary step within scope. This extends D03 and replaces repeated prompts for routine work in D11. Keep separate approvals for restricted actions. D16 later moved coordination to Cursor.
+- **D15 · Approved by Rene.** The existing base is `development`, confirmed against the local branch and remote-tracking ref. When an approved change reaches its commit and PR step, the coordinator creates a feature branch from that base, stages only in-scope changes, commits, pushes the branch and opens the PR into `development`. Rene reviews and merges, then signals continuation. This is the standing Git authorization within D11. D13 still applies to Phase 01. D16 assigns the coordinator role to Cursor.
+
+## Coordination update · 2026-12-28 · Phase 02
+
+- **D16 · Approved by Rene.** Cursor is the primary coordinator and execution agent. Rene retains final authority over positioning, public claims, commercial strategy, pricing, legal terms, final visual direction, major architecture, dependency installations, infrastructure, deployment, publication and external communications. This supersedes the Codex coordination role in D14. D03, D13 and D15 stand, with Cursor performing the Git steps previously assigned to Codex when an approved change reaches commit and PR.
+- **D17 · Phase 02 authorization.** Phase 02 covers narrative, evidence, information architecture, journeys, commercial comparison, candidate copy, localization requirements and an early-release recommendation. No application source, translations, assets, CVs, dependencies or configuration changes. After verification, Rene authorized a feature branch, a documentation commit, a push and a pull request into `development`. Do not merge. Do not treat candidate copy as approved.
+
+## Proposed after Phase 02
+
+These entries record Phase 02 recommendations. They are not approved.
+
+- **D18 · Narrative and proof.** Lead with frontend handover. Use the contact retry decision as the first public example. Keep the Interface Lab labeled as simulation. Requires D09 before publication.
+- **D19 · Early release.** Repair the inquiry path, then apply approved copy and text evidence on the current layout, before visual concepts. Requires separate implementation authorization.
+- **D06 remains proposed.** Phase 02 recommends testing “Working together” at `/services` while keeping prices and review access until D10.
 
 ## Proposed sequence
 
 Each step depends on the preceding evidence unless marked optional. The numbers below refer to this redesign only. The sequence is a planning aid, never a current-task pointer.
 
 1. Audit claims, journeys, references, rendered pages and measurement gaps. Agree on proof, audiences and baseline.
-2. Approve content and navigation. Optionally release a narrow localization-safe copy improvement with no change to terms.
+2. Approve content and navigation. Optionally release a narrow localization-safe copy improvement with no change to terms. Phase 02 recommends pairing that copy with inquiry-path repairs. See D19.
 3. Compare a premium editorial portfolio and an interactive engineering experience on the same content and tasks. Rene selects a direction.
 4. Test feasibility and approve architecture, budgets, migration boundaries and rollback.
 5. Establish accessible design primitives, responsive rules and representative states.

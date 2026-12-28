@@ -26,6 +26,8 @@ The goal is sustained frontend ownership on international product teams, includi
 
 Lead with what Rene can take responsibility for. Follow with one decision about shipping features while improving shared UI, testing or maintainability. Give technical readers a way to inspect evidence and busy readers a direct route to contact. Keep focused reviews available as a possible first step.
 
+Phase 02 recommends this site’s contact retry behavior as the first public decision, with the homepage simulation labeled separately. See [Phase 02](PHASE_02_CONTENT_STRATEGY.md). Candidate wording there is unapproved.
+
 Explore prototype modernization, including review of AI-generated code, as one application of those skills. Validate demand and obtain a publishable example before claiming a specialization. Avoid dismissive language about how a product was built.
 
 ## Evidence and approval
