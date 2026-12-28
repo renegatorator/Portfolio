@@ -185,6 +185,16 @@
   }
 }
 
+@media (max-width: 480px) {
+  .page {
+    gap: 16px;
+  }
+
+  .intro {
+    gap: 8px;
+  }
+}
+
 @media (max-width: 380px) {
   .intro h1 {
     font-size: 1.85rem;

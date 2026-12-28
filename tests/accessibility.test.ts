@@ -71,10 +71,14 @@ describe('accessibility remediation', () => {
 
     assert.equal(form.includes('role="alert"'), true);
     assert.equal(form.includes('fieldErrorAlert'), true);
+    assert.equal(form.includes('contact-message-error'), true);
+    assert.equal(form.includes('contact-message-hint contact-message-error'), true);
     assert.equal(form.includes('<h2'), true);
     assert.equal(form.includes('noValidate'), true);
     assert.equal(hook.includes('setFocus'), true);
     assert.equal(hook.includes('onInvalid'), true);
+    assert.equal(hook.includes('buildContactFieldErrorAlert'), true);
+    assert.equal(hook.includes('`${text}.`'), false);
   });
 
   test('keeps a project heading and restores carousel focus', () => {

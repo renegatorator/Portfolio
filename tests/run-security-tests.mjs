@@ -21,6 +21,8 @@ const deadCode = path.join(repoRoot, 'tests', 'dead-code.test.ts');
 const notFound = path.join(repoRoot, 'tests', 'not-found.test.ts');
 const servicesPage = path.join(repoRoot, 'tests', 'services-page.test.ts');
 const contactInquiry = path.join(repoRoot, 'tests', 'contact-inquiry.test.ts');
+const contactFormState = path.join(repoRoot, 'tests', 'contact-form-state.test.ts');
+const inquiryPath = path.join(repoRoot, 'tests', 'inquiry-path.test.ts');
 const followUpStructure = path.join(repoRoot, 'tests', 'follow-up-structure.test.ts');
 
 const allowed = new Set([
@@ -85,6 +87,8 @@ const child = spawn(
     notFound,
     servicesPage,
     contactInquiry,
+    contactFormState,
+    inquiryPath,
     followUpStructure,
   ],
   {

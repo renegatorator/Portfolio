@@ -37,7 +37,6 @@ type CommonCopy = {
   privacy: { title: string };
   services: { h1: string };
   legalNotice: { title: string };
-  terms: { title: string };
 };
 
 const readCommon = (locale: string): CommonCopy =>
@@ -45,9 +44,17 @@ const readCommon = (locale: string): CommonCopy =>
     readFileSync(path.join(repoRoot, 'public', 'locales', locale, 'common.json'), 'utf8'),
   ) as CommonCopy;
 
+const readTermsTitle = (locale: string): string =>
+  (
+    JSON.parse(
+      readFileSync(path.join(repoRoot, 'public', 'locales', locale, 'terms.json'), 'utf8'),
+    ) as { title: string }
+  ).title;
+
 const en = readCommon('en');
 const sl = readCommon('sl');
 const de = readCommon('de');
+const enTermsTitle = readTermsTitle('en');
 
 const publicPages = [
   { path: Routes.LANDING_PAGE, heading: 'Rene Krajnc' },
@@ -55,7 +62,7 @@ const publicPages = [
   { path: Routes.PRIVACY, heading: en.privacy.title },
   { path: Routes.SERVICES, heading: en.services.h1 },
   { path: Routes.LEGAL_NOTICE, heading: en.legalNotice.title },
-  { path: Routes.TERMS, heading: en.terms.title },
+  { path: Routes.TERMS, heading: enTermsTitle },
 ] as const;
 
 const isBlockedRequest = (url: URL) => {
@@ -231,7 +238,7 @@ test('hero contact action opens the contact page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(Routes.LANDING_PAGE);
   await page.locator('#main').getByRole('link', { name: en.hero.cta.contact }).first().click();
-  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page).toHaveURL(/\/contact\?service=team$/);
   await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
 });
 
@@ -246,29 +253,26 @@ test('empty contact submit does not call the send URL', async ({ page, contactSe
   await page.goto(Routes.CONTACT);
 
   const send = page.getByRole('button', { name: en.contact.send });
-  await expect(
-    page.getByRole('alert').filter({ hasText: en.contact.captchaLoadError }),
-  ).toBeVisible();
-  await expect(send).toBeDisabled();
-
-  // The local server has no site key, so the control stays disabled.
-  // Submitting the form directly reaches the client checks without a CAPTCHA token.
-  await page.locator('form').evaluate((form) => {
-    if (!(form instanceof HTMLFormElement)) {
-      throw new Error('Contact form is missing.');
-    }
-    const button = form.querySelector('button[type="submit"]');
-    if (!(button instanceof HTMLButtonElement)) {
-      throw new Error('Contact form has no submit button.');
-    }
-    button.disabled = false;
-    form.requestSubmit(button);
-  });
+  await expect(send).toBeEnabled();
+  await send.click();
 
   const validation = page
     .getByRole('alert')
     .filter({ hasText: en.contact.validation.nameRequired });
   await expect(validation).toContainText(en.contact.validation.emailRequired);
   await expect(validation).toContainText(en.contact.validation.messageRequired);
+  await expect(validation).not.toContainText('..');
+  await expect(page.locator('#contact-name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#contact-message')).toHaveAttribute(
+    'aria-describedby',
+    'contact-message-hint contact-message-error',
+  );
+
+  await page.locator('#contact-name').fill('Ada Lovelace');
+  await page.locator('#contact-email').fill('ada@example.test');
+  await page.locator('#contact-message').fill('Please review the checkout flow.');
+  await expect(page.locator('#contact-name-error')).toHaveCount(0);
+  await expect(page.locator('#contact-email-error')).toHaveCount(0);
+  await expect(page.locator('#contact-message-error')).toHaveCount(0);
   expect(contactSends.count).toBe(0);
 });

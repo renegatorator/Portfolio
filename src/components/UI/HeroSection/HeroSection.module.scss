@@ -253,3 +253,14 @@
     max-width: none;
   }
 }
+
+@media (max-width: 480px) {
+  .heroActions {
+    order: 1;
+  }
+
+  .heroSupport,
+  .proof {
+    order: 2;
+  }
+}

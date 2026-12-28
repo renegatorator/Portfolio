@@ -140,7 +140,9 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
             autoComplete="url"
             placeholder={t('contact.websitePlaceholder')}
             aria-invalid={errors.website ? true : undefined}
-            aria-describedby={errors.website ? 'contact-website-error' : 'contact-website-hint'}
+            aria-describedby={
+              errors.website ? 'contact-website-hint contact-website-error' : 'contact-website-hint'
+            }
             {...register('website', {
               validate: (value) => value.trim() === '' || isAllowedWebsiteUrl(value.trim()),
             })}
@@ -162,14 +164,18 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
           id="contact-message"
           rows={6}
           aria-invalid={errors.message ? true : undefined}
-          aria-describedby="contact-message-hint"
+          aria-describedby={
+            errors.message ? 'contact-message-hint contact-message-error' : 'contact-message-hint'
+          }
           {...register('message', { required: true })}
         />
         <p id="contact-message-hint" className={classes.hint}>
           {t(helperKey)}
         </p>
         {errors.message ? (
-          <p className={classes.error}>{t('contact.validation.messageRequired')}</p>
+          <p id="contact-message-error" className={classes.error}>
+            {t('contact.validation.messageRequired')}
+          </p>
         ) : null}
       </div>
 

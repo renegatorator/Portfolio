@@ -1,6 +1,6 @@
 # Portfolio improvement register
 
-**2026-12-28 · Baseline `6bf055c` · Proposed work.** [Audit](PHASE_01_AUDIT.md) supplies the evidence and conditions. [Decisions](DECISIONS.md) controls approvals. [Phase 02](PHASE_02_CONTENT_STRATEGY.md) records the content recommendation. Preserve IDs and append results when verified. Listing an item grants no implementation or publication authority.
+**2026-12-28 · Baseline `6bf055c` · Slice A results appended.** [Audit](PHASE_01_AUDIT.md) supplies the evidence and conditions. [Decisions](DECISIONS.md) controls approvals. [Phase 02](PHASE_02_CONTENT_STRATEGY.md) records the content recommendation. Preserve IDs and append results when verified. Listing an item grants no implementation or publication authority.
 
 **Priorities.** P0 means potential confidentiality exposure requiring immediate review. P1 covers inquiry defects, high-value positioning and release checks. P2 supports the next design or engineering decision. P3 is optional. Deferred work needs a new justification. Estimates are focused engineering or editorial hours, including scoped checks, excluding external review, waiting and translation sign-off. Overlapping items should be estimated together.
 
@@ -17,18 +17,21 @@
 - **Evidence and impact.** The 320 px notice covers the focused hero action in all languages. The tablet Send button can also disappear behind it. Keyboard users can lose their position.
 - **Action and dependencies.** Prefer in-flow placement or reserve sufficient space. Clarify acknowledgment and the footer label with the owner. Preserve existing behavior of scripts and storage.
 - **Risk and acceptance.** Avoid layout jumps, new focus traps and misleading consent controls. From clean storage and on reopen, tab forward and back in both themes and three locales at 320, 390, 768 and 1440, including zoom and touch. All focused controls, dismissal and focus return remain visible and usable.
+- **Slice A result · 2026-12-28.** The notice now sits in document flow under the header as an opaque card. Isolated Chromium checks at 320, 390, 768 and 1440, three locales and both themes found the introduction and primary action visible on first visit, and the focused hero action, first contact field and Send control unobscured. On widths up to 480 px the hero action sits above the support paragraph so it stays in the first viewport. Dismissal returns focus to main, and reopening from the footer returns focus to that control. Consent storage and the single acknowledgment action are unchanged. Zoom, touch and assistive-technology sign-off remain owner-side.
 
 ### IMP-03 · P1 · Contact intent · Before early release · 2–5 h
 
 - **Evidence and impact.** Contact → Services → Health Check can leave an empty or team topic, hide the website input or rewrite the URL. A visitor can prepare the wrong inquiry.
 - **Action and dependencies.** Give valid explicit intent precedence in [form state](../src/utils/hooks/useContactForm.ts). Preserve compatible unsent fields. Define ordinary return, intentional topic change, invalid query and success behavior.
 - **Risk and acceptance.** Avoid lost work, stale hidden values and navigation loops. Cover fresh, pristine, edited, back/forward and locale changes. Assert URL, selection, prompt, conditional field and synthetic payload agree. Plain returns restore an appropriate draft. No live sends.
+- **Slice A result · 2026-12-28.** A valid `?service=` topic now wins over a restored in-tab draft and keeps typed name, email and message. A compatible website value stays when the winning topic still asks for one. An invalid or missing query leaves the draft topic unchanged. Isolated smoke coverage restored an edited draft on a plain Contact return and applied Health Check after Services. Locale remounts reuse the same restore helper. No live sends.
 
 ### IMP-04 · P1 · Accessible contact · Early release · 1.5–3 h
 
 - **Evidence and impact.** The message field lacks a linked error, alerts repeat punctuation and the dark placeholder measures 3.56:1. Visitors may miss instructions or fail to recover.
 - **Action and dependencies.** Associate hint and error, normalize alert text, set theme-aware placeholder colors. Exercise the same synthetic tests as IMP-03.
 - **Risk and acceptance.** Prevent duplicate announcements. Confirm name, email, optional website and message errors, first-invalid focus, correction and failed CAPTCHA with keyboard and assistive technology. Normal placeholder text reaches 4.5:1 or better in both themes.
+- **Slice A result · 2026-12-28.** The message field now points at both the hint and the error. The summary alert joins the existing sentences once and no longer appends a second period. Placeholder color uses `--text-secondary` at full opacity: 9.89:1 on light `#ffffff` and 12.05:1 on dark `#122033`. Isolated empty submit focused the name field and kept the send count at zero. After the empty fields were filled, the field errors cleared. Screen-reader sign-off remains owner-side.
 
 ### IMP-05 · P1 · Professional narrative · Phase 02 then early release · 2–4 h after copy approval
 
@@ -47,6 +50,7 @@
 - **Evidence and impact.** Passing Node checks exclude legacy canvas assertions. Smoke expects a different hero URL and CAPTCHA state. Seeded storage misses first-visit overlap. A green check can mask a broken journey.
 - **Action and dependencies.** Align supported browser expectations with current product decisions. Add unseeded and returning paths. Isolate fakes. Use existing tooling without install side effects or seek explicit installation approval.
 - **Risk and acceptance.** Preserve security coverage and useful historical checks. Reproduce the two defects before fixes and pass afterward. Assert current URL semantics, invalid submit without forced enablement and zero real sends. Document exactly which suites CI executes.
+- **Slice A result · 2026-12-28.** CI still runs lint, Prettier, types, `npm test` and build. It does not run `test:smoke` or `test:browser`. The isolated smoke suite now covers an unseeded notice path, Health Check intent, the current `/contact?service=team` hero URL, invalid submit without forced enablement, and zero `/api/contact/send` calls. Terms heading expectations read `terms.json`.
 
 ### IMP-08 · P1 · Public commitments · Owner review before relevant release · 1–3 h to reconcile
 
@@ -120,4 +124,4 @@
 
 ## Earliest useful release
 
-Phase 02 recommends an early release on the current layout after owner review. Triage IMP-01 first. Pair IMP-02–04 with IMP-07 in an inquiry repair. Follow with IMP-05–06 and aligned metadata, checking IMP-08–09 and IMP-11 for any affected statements. Keep unrelated commercial, CV, visual and infrastructure decisions separate. Re-estimated **16–28 focused hours** for the two implementation slices together if existing tools suffice and reviews uncover no new blockers. Shared verification reduces overlap. A copy-only release that leaves the inquiry path unrepaired is not recommended. Each approved PR targets `development` and waits for Rene's merge and continuation. Deployment requires separate authorization. Implementation is not authorized by this register update.
+Phase 02 recommends an early release on the current layout after owner review. Slice A repaired IMP-02–04 with IMP-07 coverage on the current layout. Slice B still needs approved copy. Triage IMP-01 before publication. Follow with IMP-05–06 and aligned metadata, checking IMP-08–09 and IMP-11 for any affected statements. Keep unrelated commercial, CV, visual and infrastructure decisions separate. Each approved PR targets `development` and waits for Rene's merge and continuation. Deployment requires separate authorization. This register update does not authorize Slice B, Phase 03 or publication.
