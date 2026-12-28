@@ -1,0 +1,45 @@
+@use '@/styles' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-sm);
+  min-width: 0;
+  padding: var(--studio-space-lg);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius-card);
+  background: var(--studio-bg-elevated);
+  box-shadow: var(--studio-shadow);
+  color: var(--studio-text);
+  font-family: var(--studio-font);
+  opacity: 1;
+  transform: translateY(24px);
+  transition: transform var(--studio-duration-reveal) var(--studio-ease);
+}
+
+.raised {
+  transform: translateY(0);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--studio-title);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: var(--studio-leading-title);
+}
+
+.body {
+  color: var(--studio-text-muted);
+  font-size: var(--studio-body);
+  line-height: var(--studio-leading-body);
+  overflow-wrap: anywhere;
+}
+
+@include reduced-motion {
+  .card,
+  .raised {
+    transform: none;
+    transition: none;
+  }
+}

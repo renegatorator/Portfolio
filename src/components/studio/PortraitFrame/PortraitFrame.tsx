@@ -1,0 +1,44 @@
+import classNames from 'classnames';
+import Image from 'next/image';
+
+import classes from './PortraitFrame.module.scss';
+
+type PortraitFrameProps = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  className?: string;
+};
+
+const PortraitFrame = ({
+  src,
+  alt,
+  caption,
+  width = 708,
+  height = 593,
+  priority = false,
+  className,
+}: PortraitFrameProps) => (
+  <figure className={classNames(classes.frame, className)}>
+    <div className={classes.stage}>
+      <div className={classes.ring} aria-hidden="true" />
+      <div className={classes.clip}>
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          priority={priority}
+          sizes="(max-width: 900px) 240px, 340px"
+          className={classes.portrait}
+        />
+      </div>
+    </div>
+    {caption ? <figcaption className={classes.caption}>{caption}</figcaption> : null}
+  </figure>
+);
+
+export default PortraitFrame;

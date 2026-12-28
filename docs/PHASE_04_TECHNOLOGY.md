@@ -1,6 +1,6 @@
 # Phase 04 · Technology decisions
 
-**28 December 2026 · Documentation only · Awaiting review.** Start with [project state](PROJECT_STATE.md). Use [positioning](POSITIONING.md), [decisions](DECISIONS.md), [Phase 03](PHASE_03_VISUAL_DIRECTIONS.md) and the [remaining plan](REMAINING_IMPLEMENTATION_PLAN.md). This document records a technology recommendation for Direction A. It does not approve implementation, copy, a new public title, installations, deployment or publication.
+**28 December 2026 · Merged in #183 · Kept as the stack record.** Start with [project state](PROJECT_STATE.md). Use [positioning](POSITIONING.md), [decisions](DECISIONS.md), [Phase 03](PHASE_03_VISUAL_DIRECTIONS.md) and the [remaining plan](REMAINING_IMPLEMENTATION_PLAN.md). This document records the technology recommendation for Direction A. Phase 05 foundations follow it. It does not approve copy, a new public title, installations, deployment or publication.
 
 Application revision inspected: `8968421` on `development`. Production pages, translations, prices, legal terms, the live title and `package.json` were not changed. Next.js dev, build and start were not run in this checkout. No packages were installed. No isolated production build or field performance run was made in this phase.
 

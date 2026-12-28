@@ -25,7 +25,7 @@ export const getCssVarWithTheme = (token: ColorToken, isDark: boolean): string =
     '--primary': '#0e4eab',
     '--primary-text': '#ffffff',
     '--bg-primary': '#ffffff',
-    '--bg-secondary': '#d7e6f6',
+    '--bg-secondary': '#f5f7fb',
     '--bg-tertiary': '#f3f7fd',
     '--text-primary': '#0c1730',
     '--text-secondary': '#31445f',

@@ -1,3 +1,5 @@
+@import './studio.css';
+
 /* Color Palette - Light Theme (default)
    Canvas, surface, and text follow the commercial redesign tokens. */
 :root {
