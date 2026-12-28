@@ -15,6 +15,8 @@ describe('inquiry path repairs', () => {
 
     assert.equal(banner.includes('position: fixed'), false);
     assert.equal(banner.includes('bottom: 0'), false);
+    assert.equal(banner.includes('backdrop-filter'), false);
+    assert.equal(banner.includes('background: var(--bg-primary)'), true);
     assert.equal(layout.includes('<CookieConsentBanner />'), true);
     assert.equal(app.includes('CookieConsentBanner'), false);
   });

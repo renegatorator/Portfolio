@@ -4,13 +4,13 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 16px 16px 0;
+  padding: 12px 16px 0;
   display: flex;
   justify-content: center;
   animation: fadeIn 240ms ease-out;
 
   @include mq(xs) {
-    padding: 12px 12px 0;
+    padding: 8px 12px 0;
   }
 }
 
@@ -19,26 +19,27 @@
   width: 100%;
   max-width: 920px;
   display: flex;
-  // align-items: center;
-  gap: 20px;
-  padding: 16px 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
   border-radius: $border-radius-md;
   border: 1px solid;
   @include primary-border(28%);
-  @include card-glass-bg;
-  @include backdrop-blur(12px);
-  box-shadow: $shadow-card-hover;
+  background: var(--bg-primary);
+  box-shadow: $shadow-card;
   @include top-accent-bar($border-radius-md);
 
   @include mq(sm) {
-    text-align: center;
-    align-items: center;
+    text-align: left;
+    align-items: stretch;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
+    padding: 10px 12px;
   }
 
   @include mq(xs) {
-    padding: 16px 14px;
+    gap: 8px;
+    padding: 8px 10px;
   }
 }
 
@@ -67,6 +68,10 @@
   border: 1px solid;
   @include primary-border(32%);
   flex-shrink: 0;
+
+  @include mq(sm) {
+    display: none;
+  }
 }
 
 .icon {
@@ -76,19 +81,24 @@
 
 .body {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
 
-  @include mq(md) {
-    gap: 16px;
+  @include mq(sm) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
 }
 
 .copy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .title {
@@ -100,6 +110,11 @@
 .description {
   color: var(--text-secondary);
   line-height: 1.45;
+
+  @include mq(xs) {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
 }
 
 .inlineLink {
@@ -123,24 +138,17 @@
   justify-content: flex-end;
   gap: 6px;
   flex-shrink: 0;
-  min-width: 180px;
+  min-width: 0;
 
   @include mq(sm) {
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  @include mq(xs) {
-    flex-direction: column;
     width: 100%;
-    min-width: 0;
   }
 }
 
 .button {
   @include pill-button(8px 18px, 600);
 
-  @include mq(xs) {
+  @include mq(sm) {
     width: 100%;
   }
 }

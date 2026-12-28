@@ -17,7 +17,7 @@
 - **Evidence and impact.** The 320 px notice covers the focused hero action in all languages. The tablet Send button can also disappear behind it. Keyboard users can lose their position.
 - **Action and dependencies.** Prefer in-flow placement or reserve sufficient space. Clarify acknowledgment and the footer label with the owner. Preserve existing behavior of scripts and storage.
 - **Risk and acceptance.** Avoid layout jumps, new focus traps and misleading consent controls. From clean storage and on reopen, tab forward and back in both themes and three locales at 320, 390, 768 and 1440, including zoom and touch. All focused controls, dismissal and focus return remain visible and usable.
-- **Slice A result · 2026-12-28.** The notice now sits in document flow under the header. Isolated Chromium checks at 320, 390, 768 and 1440, three locales and both themes found the focused hero action, first contact field and Send control unobscured. Dismissal returns focus to main, and reopening from the footer returns focus to that control. Consent storage and the single acknowledgment action are unchanged. Zoom, touch and assistive-technology sign-off remain owner-side.
+- **Slice A result · 2026-12-28.** The notice now sits in document flow under the header as an opaque card. Isolated Chromium checks at 320, 390, 768 and 1440, three locales and both themes found the introduction and primary action visible on first visit, and the focused hero action, first contact field and Send control unobscured. On widths up to 480 px the hero action sits above the support paragraph so it stays in the first viewport. Dismissal returns focus to main, and reopening from the footer returns focus to that control. Consent storage and the single acknowledgment action are unchanged. Zoom, touch and assistive-technology sign-off remain owner-side.
 
 ### IMP-03 · P1 · Contact intent · Before early release · 2–5 h
 
@@ -31,7 +31,7 @@
 - **Evidence and impact.** The message field lacks a linked error, alerts repeat punctuation and the dark placeholder measures 3.56:1. Visitors may miss instructions or fail to recover.
 - **Action and dependencies.** Associate hint and error, normalize alert text, set theme-aware placeholder colors. Exercise the same synthetic tests as IMP-03.
 - **Risk and acceptance.** Prevent duplicate announcements. Confirm name, email, optional website and message errors, first-invalid focus, correction and failed CAPTCHA with keyboard and assistive technology. Normal placeholder text reaches 4.5:1 or better in both themes.
-- **Slice A result · 2026-12-28.** The message field now points at both the hint and the error. The summary alert joins the existing sentences once and no longer appends a second period. Placeholder color uses `--text-secondary` at full opacity: 9.89:1 on light `#ffffff` and 12.05:1 on dark `#122033`. Isolated empty submit focused the name field and kept the send count at zero. Screen-reader sign-off remains owner-side.
+- **Slice A result · 2026-12-28.** The message field now points at both the hint and the error. The summary alert joins the existing sentences once and no longer appends a second period. Placeholder color uses `--text-secondary` at full opacity: 9.89:1 on light `#ffffff` and 12.05:1 on dark `#122033`. Isolated empty submit focused the name field and kept the send count at zero. After the empty fields were filled, the field errors cleared. Screen-reader sign-off remains owner-side.
 
 ### IMP-05 · P1 · Professional narrative · Phase 02 then early release · 2–4 h after copy approval
 

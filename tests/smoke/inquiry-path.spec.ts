@@ -106,11 +106,24 @@ const boxesOverlap = (
   b: { x: number; y: number; width: number; height: number },
 ) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 
+const expectInViewport = async (page: Page, control: Locator) => {
+  const box = await control.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).toBeTruthy();
+  expect(viewport).toBeTruthy();
+  if (!box || !viewport) {
+    return;
+  }
+
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+};
+
 const expectUnobscured = async (page: Page, control: Locator, notice: Locator) => {
-  await control.scrollIntoViewIfNeeded();
   await control.focus();
   await expect(control).toBeFocused();
   await expect(control).toBeVisible();
+  await expectInViewport(page, control);
 
   const controlBox = await control.boundingBox();
   const noticeBox = await notice.boundingBox();
@@ -152,21 +165,24 @@ test('first visit keeps the notice from covering primary and contact controls', 
         const notice = page.getByRole('dialog', { name: copy.cookies.banner.ariaLabel });
         await expect(notice).toBeVisible();
 
+        await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
+        await expectInViewport(page, page.getByRole('heading', { level: 1, name: 'Rene Krajnc' }));
+
         const heroAction = page
           .locator('#main')
           .getByRole('link', { name: copy.hero.cta.contact })
           .first();
+        await expectInViewport(page, heroAction);
         await expectUnobscured(page, heroAction, notice);
 
         await page.goto(locale.contact);
         const contactNotice = page.getByRole('dialog', { name: copy.cookies.banner.ariaLabel });
         await expect(contactNotice).toBeVisible();
+        await page.locator('#contact-name').scrollIntoViewIfNeeded();
         await expectUnobscured(page, page.locator('#contact-name'), contactNotice);
-        await expectUnobscured(
-          page,
-          page.getByRole('button', { name: copy.contact.send }),
-          contactNotice,
-        );
+        const send = page.getByRole('button', { name: copy.contact.send });
+        await send.scrollIntoViewIfNeeded();
+        await expectUnobscured(page, send, contactNotice);
       }
     }
   }

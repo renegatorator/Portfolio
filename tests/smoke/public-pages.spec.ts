@@ -267,5 +267,12 @@ test('empty contact submit does not call the send URL', async ({ page, contactSe
     'aria-describedby',
     'contact-message-hint contact-message-error',
   );
+
+  await page.locator('#contact-name').fill('Ada Lovelace');
+  await page.locator('#contact-email').fill('ada@example.test');
+  await page.locator('#contact-message').fill('Please review the checkout flow.');
+  await expect(page.locator('#contact-name-error')).toHaveCount(0);
+  await expect(page.locator('#contact-email-error')).toHaveCount(0);
+  await expect(page.locator('#contact-message-error')).toHaveCount(0);
   expect(contactSends.count).toBe(0);
 });

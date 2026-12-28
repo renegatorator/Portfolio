@@ -1,6 +1,6 @@
 # Portfolio project state
 
-**Last meaningful update · 2026-12-28 · Slice A inquiry-path repairs ready for owner review.** Cursor is the coordinator. No other editor is assigned.
+**Last meaningful update · 2026-12-28 · Slice A first-visit layout corrected, still awaiting push and owner review.** Cursor is the coordinator. No other editor is assigned.
 
 ## Objective and current assignment
 
@@ -19,7 +19,7 @@ Phase 02 is merged. Slice A repairs the inquiry path on the current layout: firs
 ## Verified baseline and open risks
 
 - Local `development` was at `c4aa06294c69d9d3281cf696a26fb193179c5832` with a clean tree on 28 December 2026. `git fetch origin development` failed with an SSL certificate error. GitHub reported `origin/development` at the same SHA, so no fast-forward was required. Preserve Phase 00–02 records. Keep private notes excluded.
-- Slice A verification: 120 Node tests, lint and types on the changed files, Prettier, and the isolated smoke suite (15 Chromium tests) against an allowlisted copy. CI still runs lint, format, types, `npm test` and build. Browser suites remain outside CI. Screen-reader sign-off and live pages were not re-run. No inquiry was sent.
+- Slice A verification: 120 Node tests, types, Prettier, and the isolated smoke suite (15 Chromium tests) against an allowlisted copy. First-visit screenshots at 320, 390, 768 and 1440 in light and dark show the notice under the header, with the introduction and primary action visible. Empty-submit errors clear after the fields are filled. CI still runs lint, format, types, `npm test` and build. Browser suites remain outside CI. Screen-reader sign-off and live pages were not re-run. No inquiry was sent. The repair branch is still unpushed because Git HTTPS failed with a certificate error.
 - Strongest public proof remains a concrete ownership decision near the introduction. Keep the portrait, languages, team path and hidden Projects. Keep backend learning separate from demonstrated frontend expertise (D01–D04, D12).
 - **Review before release.** IMP-01 confidentiality, IMP-08 commitments and IMP-09 identity remain owner checks. Slice B still needs approved copy. IMP-02–04 and IMP-07 are repaired on the Slice A branch and wait for merge.
 - **Rene decides** exact disclosure, translated public copy and any early release (D09), commercial and legal policy (D10), the engagement-page label (D06), final design, implementation scope, installations, deployment and publication. Keep the current terms and architecture while options are assessed.
