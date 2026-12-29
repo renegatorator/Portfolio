@@ -1,8 +1,8 @@
 import { ExpandMore } from '@mui/icons-material';
-import { FormControl, MenuItem, Select, SelectChangeEvent, Typography } from '@mui/material';
 import { DE, GB, SI } from 'country-flag-icons/react/3x2';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
+import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { Locale, LOCALE_LABELS, SUPPORTED_LOCALES } from '@/constants/locales';
 import { legalNoticePath, Routes } from '@/constants/routes';
@@ -24,9 +24,21 @@ interface LanguageSwitcherProps {
 const LanguageSwitcher = ({ disableMenuPortal = false }: LanguageSwitcherProps) => {
   const router = useRouter();
   const { i18n, t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+  const selected = languages.find((lang) => lang.code === i18n.language) ?? languages[0];
 
-  const handleChange = (event: SelectChangeEvent) => {
-    const locale = event.target.value;
+  const close = (restoreFocus: boolean) => {
+    setOpen(false);
+    if (restoreFocus) {
+      buttonRef.current?.focus();
+    }
+  };
+
+  const chooseLocale = (locale: string) => {
+    close(true);
     if (locale === i18n.language) {
       return;
     }
@@ -37,60 +49,150 @@ const LanguageSwitcher = ({ disableMenuPortal = false }: LanguageSwitcherProps) 
         : router.pathname;
 
     if (pathname === router.pathname) {
-      router.push(router.pathname, router.asPath, { locale });
+      void router.push(router.pathname, router.asPath, { locale });
       return;
     }
 
-    router.push(pathname, pathname, { locale });
+    void router.push(pathname, pathname, { locale });
+  };
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [open]);
+
+  const focusOption = (index: number) => {
+    const options = rootRef.current?.querySelectorAll<HTMLElement>('[role="option"]');
+    options?.[index]?.focus();
+  };
+
+  const handleButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'Escape' && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+      return;
+    }
+
+    if (
+      event.key === 'ArrowDown' ||
+      event.key === 'ArrowUp' ||
+      event.key === 'Enter' ||
+      event.key === ' '
+    ) {
+      event.preventDefault();
+      setOpen(true);
+      const selectedIndex = Math.max(
+        0,
+        languages.findIndex((lang) => lang.code === selected.code),
+      );
+      window.requestAnimationFrame(() => focusOption(selectedIndex));
+    }
+  };
+
+  const handleListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    const currentIndex = languages.findIndex((lang) => lang.code === selected.code);
+    const activeIndex = languages.findIndex(
+      (lang) => lang.code === (document.activeElement as HTMLElement | null)?.dataset.locale,
+    );
+    const index = activeIndex >= 0 ? activeIndex : currentIndex;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      focusOption((index + 1) % languages.length);
+      return;
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      focusOption((index - 1 + languages.length) % languages.length);
+      return;
+    }
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      focusOption(0);
+      return;
+    }
+
+    if (event.key === 'End') {
+      event.preventDefault();
+      focusOption(languages.length - 1);
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      close(false);
+    }
   };
 
   return (
-    <>
-      <div className={styles.globalStyles}></div>
-      <FormControl size="small" className={styles.languageSwitcher}>
-        <Select
-          value={i18n.language}
-          onChange={handleChange}
-          displayEmpty
-          IconComponent={ExpandMore}
-          className={styles.select}
-          inputProps={{ 'aria-label': t('nav.languageSelector') }}
-          renderValue={(value) => {
-            const selected = languages.find((lang) => lang.code === value) ?? languages[0];
-            return (
-              <span className={styles.value}>
-                <selected.Flag className={styles.flag} />
-                <span className={styles.shortLabel}>{selected.code.toUpperCase()}</span>
-                <span className={styles.fullLabel}>{selected.label}</span>
-              </span>
-            );
-          }}
-          MenuProps={{
-            disablePortal: disableMenuPortal,
-            PaperProps: {
-              style: {
-                maxHeight: 200,
-              },
-            },
-            anchorOrigin: {
-              vertical: 'bottom',
-              horizontal: 'left',
-            },
-            transformOrigin: {
-              vertical: 'top',
-              horizontal: 'left',
-            },
-          }}
+    <div
+      ref={rootRef}
+      className={`${styles.languageSwitcher} ${disableMenuPortal ? styles.inPlace : ''}`}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className={styles.trigger}
+        role="combobox"
+        aria-label={t('nav.languageSelector')}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-controls={listId}
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={handleButtonKeyDown}
+      >
+        <span className={styles.value}>
+          <selected.Flag className={styles.flag} aria-hidden="true" />
+          <span className={styles.shortLabel}>{selected.code.toUpperCase()}</span>
+          <span className={styles.fullLabel}>{selected.label}</span>
+        </span>
+        <ExpandMore className={styles.chevron} aria-hidden="true" />
+      </button>
+      {open ? (
+        <ul
+          id={listId}
+          className={styles.menu}
+          role="listbox"
+          aria-label={t('nav.languageSelector')}
+          onKeyDown={handleListKeyDown}
         >
           {languages.map((lang) => (
-            <MenuItem key={lang.code} value={lang.code} className={styles.menuItem}>
-              <lang.Flag className={styles.flag} />
-              <Typography variant="body2">{lang.label}</Typography>
-            </MenuItem>
+            <li key={lang.code} role="presentation">
+              <button
+                type="button"
+                role="option"
+                data-locale={lang.code}
+                aria-selected={lang.code === selected.code}
+                className={`${styles.menuItem} ${lang.code === selected.code ? styles.selected : ''}`}
+                onClick={() => chooseLocale(lang.code)}
+              >
+                <lang.Flag className={styles.flag} aria-hidden="true" />
+                <span>{lang.label}</span>
+              </button>
+            </li>
           ))}
-        </Select>
-      </FormControl>
-    </>
+        </ul>
+      ) : null}
+    </div>
   );
 };
 

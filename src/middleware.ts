@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { publicProjectsVisible } from '@/constants/publicSite';
-import { publicPathForDefaultLocaleRedirect } from '@/utils/defaultLocaleRedirect';
+import {
+  isHostedOnVercel,
+  publicPathForDefaultLocaleRedirect,
+} from '@/utils/defaultLocaleRedirect';
 
 // Next.js i18n routing serves the default locale (/en) at root (/) — any request
 // that reaches /en or /en/* is a duplicate that must be permanently redirected to
@@ -11,6 +14,10 @@ import { publicPathForDefaultLocaleRedirect } from '@/utils/defaultLocaleRedirec
 //
 // The file sits in src/ because pages live in src/pages. Next only detects
 // middleware beside that directory. A copy at the repository root is ignored.
+//
+// skipProxyUrlNormalize lets middleware see a public /en prefix. Vercel also
+// rewrites default-locale pages and public files onto /en, so a /en redirect
+// on that host would send / and /images/* back to themselves.
 //
 // config.matcher only accepts static strings, so it cannot reference DEFAULT_LOCALE
 // at build time. Keep the matcher below in sync with src/constants/locales.ts
@@ -42,12 +49,12 @@ export const middleware = (request: NextRequest): NextResponse => {
 
   // i18n prefixes other matchers with a locale, so /en would never match itself.
   // locale: false on those sources keeps the public /en path visible here.
-  // Vercel already prefixes the default locale internally, so this check would
-  // treat / as /en. vercel.json redirects the public /en URLs on that host.
+  // Vercel already prefixes the default locale internally, including public files.
+  // A /en redirect there would send / and /images/* back to themselves.
   const incomingPath = new URL(request.url).pathname;
   const canonicalPath = publicPathForDefaultLocaleRedirect(
     incomingPath,
-    process.env.VERCEL === '1',
+    isHostedOnVercel(process.env.VERCEL, request.headers.get('x-vercel-id')),
   );
   if (canonicalPath) {
     redirectUrl.pathname = canonicalPath;

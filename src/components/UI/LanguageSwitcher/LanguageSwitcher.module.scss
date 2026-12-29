@@ -1,96 +1,103 @@
 .languageSwitcher {
-  min-width: 150px !important;
+  position: relative;
+  min-width: 150px;
 }
 
-.select {
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
   min-height: 44px;
-
-  :global(.MuiSelect-select) {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    min-height: 44px;
-    box-sizing: border-box;
-    padding: 8px 12px !important;
-    flex-direction: row !important;
-  }
-
-  :global(.MuiOutlinedInput-notchedOutline) {
-    border-color: var(--border-primary);
-  }
-
-  &:hover :global(.MuiOutlinedInput-notchedOutline) {
-    border-color: var(--primary);
-  }
-
-  &:global(.Mui-focused) :global(.MuiOutlinedInput-notchedOutline) {
-    border-color: var(--primary);
-  }
-
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  padding: 8px 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: 12px;
+  background: var(--studio-bg-elevated);
+  color: var(--studio-text);
+  font: inherit;
+  cursor: pointer;
 }
 
-// Global styles that need to be wrapped in a local class for CSS modules
-.globalStyles {
-  // Prevent layout shift by ensuring the dropdown doesn't affect document flow
-  :global(.MuiPopover-root) {
-    position: fixed !important;
-  }
+.trigger:hover {
+  border-color: var(--studio-accent);
+}
 
-  :global(.MuiPaper-root) {
-    margin-top: 4px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    border: 1px solid var(--border-primary);
-    background-color: var(--bg-primary);
-  }
+.trigger:focus-visible,
+.menuItem:focus-visible {
+  outline: 3px solid var(--studio-focus);
+  outline-offset: 3px;
+}
 
-  // Prevent Material-UI from adding padding-right and overflow:hidden to body
-  :global(body) {
-    padding-right: 0 !important;
-    overflow: auto !important;
-  }
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--studio-border);
+  border-radius: 14px;
+  background: var(--studio-bg-elevated);
+  box-shadow: var(--studio-shadow);
+}
+
+.inPlace .menu {
+  position: static;
+  margin-top: 8px;
+  box-shadow: none;
 }
 
 .menuItem {
-  display: flex !important;
-  gap: 8px;
-  padding: 8px 12px;
-  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--studio-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 
-  // Hover effect only on non-selected items
-  &:not(:global(.Mui-selected)):hover {
-    background-color: var(--hover-primary);
-  }
+.menuItem:hover {
+  background: var(--hover-primary);
+}
 
-  // Selected item styling with better contrast
-  &:global(.Mui-selected) {
-    background-color: var(--primary) !important;
-    color: var(--primary-text);
-    font-weight: 500;
-
-    // No hover effect on selected item
-    &:hover {
-      background-color: var(--primary);
-    }
-
-    // Ensure text has good contrast
-    :global(.MuiTypography-root) {
-      color: var(--primary-text);
-      font-weight: 500;
-    }
-  }
+.selected {
+  background: color-mix(in srgb, var(--studio-accent) 18%, var(--studio-bg-elevated));
+  color: var(--studio-text);
+  font-weight: 600;
 }
 
 .flag {
-  width: 20px;
-  height: 15px;
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio-border) 80%, transparent);
 }
 
 .value {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--studio-text-muted);
 }
 
 .shortLabel {
@@ -100,7 +107,7 @@
 
 @media (max-width: 768px) {
   .languageSwitcher {
-    min-width: 0 !important;
+    min-width: 0;
   }
 
   .shortLabel {
@@ -109,5 +116,12 @@
 
   .fullLabel {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .menuItem {
+    transition: none;
   }
 }
