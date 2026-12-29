@@ -108,7 +108,7 @@ describe('published experience facts', () => {
     );
     assert.equal(
       german.equaleyes.highlights[2],
-      'Ich habe einen Praktikanten begleitet, der nach dem Abschluss bei Equaleyes weitergearbeitet hat.',
+      'Ich habe einen Praktikanten betreut, der nach dem Abschluss bei Equaleyes weitergearbeitet hat.',
     );
 
     const mentoring = [
@@ -126,6 +126,38 @@ describe('published experience facts', () => {
     const published = JSON.stringify({ english, slovenian, german }).toLowerCase();
     assert.equal(published.includes('biotech'), false);
     assert.equal(published.includes('biotechnolog'), false);
+  });
+
+  test('keeps the CV language out of the visible download label', () => {
+    const download = readFileSync(
+      path.join(repoRoot, 'src/components/UI/DownloadCV/DownloadCV.tsx'),
+      'utf8',
+    );
+    assert.equal(download.includes('country-flag-icons/react/3x2'), true);
+    assert.equal(download.includes("t('workExperience.downloadCvLabel')"), true);
+    assert.equal(download.includes('aria-hidden="true"'), true);
+
+    const expected = {
+      en: { visible: 'Download CV (PDF)', label: 'Download CV (PDF, English)' },
+      sl: {
+        visible: 'Prenesite življenjepis (PDF)',
+        label: 'Prenesite življenjepis (PDF, slovenščina)',
+      },
+      de: {
+        visible: 'Lebenslauf herunterladen (PDF)',
+        label: 'Lebenslauf herunterladen (PDF, Deutsch)',
+      },
+    } as const;
+
+    for (const locale of ['en', 'sl', 'de'] as const) {
+      const file = path.join(repoRoot, 'public', 'locales', locale, 'common.json');
+      const copy = JSON.parse(readFileSync(file, 'utf8')) as {
+        workExperience: { downloadCv: string; downloadCvLabel: string };
+      };
+      assert.equal(copy.workExperience.downloadCv, expected[locale].visible);
+      assert.equal(copy.workExperience.downloadCvLabel, expected[locale].label);
+      assert.equal(/\b(?:EN|DE|SL|SI)\b/.test(copy.workExperience.downloadCv), false);
+    }
   });
 
   test('renders a text timeline without the current-client logo', () => {

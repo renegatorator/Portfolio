@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Pogoji | Rene Krajnc",
-    "description": "Pogoji za pisno dogovorjeni razvoj uporabniških vmesnikov z izvajalcem Rene Krajnc s.p. iz Maribora v Sloveniji."
+    "description": "Pogoji za pisno dogovorjen razvoj uporabniških vmesnikov z Rene Krajnc s.p. iz Maribora v Sloveniji."
   },
   "title": "Pogoji",
-  "lead": "Ti pogoji veljajo za pisno dogovorjena dela pri razvoju uporabniških vmesnikov.",
+  "lead": "Ti pogoji veljajo za razvoj uporabniških vmesnikov, dogovorjen v pisni obliki.",
   "sections": {
     "scope": {
       "title": "Obseg dela in plačilo",
@@ -12,31 +12,31 @@
     },
     "extraWork": {
       "title": "Dodatno delo",
-      "body": "Za dodatna dela in plačilo zanje se pisno dogovorimo pred začetkom teh del."
+      "body": "Dodatno delo in plačilo zanj pisno dogovorimo, preden se to delo začne."
     },
     "vat": {
       "title": "Cene in DDV",
-      "body": "Cene ne vključujejo DDV. Podjetja v Sloveniji plačajo 22 % DDV. Podjetja v drugih državah EU z veljavno ID za DDV slovenskega DDV ne plačajo (obrnjena davčna obveznost). Stranke zunaj EU se praviloma fakturirajo brez slovenskega DDV."
+      "body": "Cene ne vključujejo DDV. Podjetja v Sloveniji plačajo 22 % DDV. Podjetja v drugih državah EU z veljavno identifikacijsko številko za DDV slovenskega DDV ne plačajo zaradi obrnjene davčne obveznosti. Strankam zunaj EU praviloma izdamo račun brez slovenskega DDV."
     },
     "ai": {
       "title": "Delo z umetno inteligenco",
-      "body": "Privzeto uporabljam kodne pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, velja možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+      "body": "Privzeto uporabljam pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje modelov. Vsako spremembo pregledam in zanjo odgovarjam sam. Če vaša pravila umetno inteligenco na vaši kodi prepovedujejo, velja možnost brez nje: nobeno takšno orodje se vaše kode ne dotakne. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
     },
     "access": {
       "title": "Dostop",
-      "body": "Za revizije potrebujem javni URL ali testni oziroma staging URL in ob prijavi testni račun. Za popravke vejo v vašem repozitoriju in osebo za pregled. Ne prevzamem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank."
+      "body": "Za pregled potrebujem javni naslov ali naslov testnega oziroma staging okolja in, če je prijava, testni račun. Za popravke potrebujem vejo v vašem repozitoriju in osebo, ki pregleda spremembe. Ne prevzamem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank."
     },
     "limits": {
       "title": "Produkcija in dežurstvo",
-      "body": "Popravki pridejo kot pull requesti, namesti jih vaša ekipa. V produkcijo ne nameščam. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
+      "body": "Popravke oddam kot pull requeste, namesti jih vaša ekipa. V produkcijo ne nameščam. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
     },
     "audits": {
-      "title": "Revizije",
-      "body": "Revizija je tehnični pregled in, kjer je dogovorjeno, popravki po WCAG 2.2 AA. Ni certifikat, izjava o skladnosti, podpisan VPAT ali pravni nasvet."
+      "title": "Pregledi",
+      "body": "Pregled je tehnični pregled in, kjer je dogovorjeno, popravki po WCAG 2.2 AA. Ni certifikat, izjava o skladnosti, podpisan VPAT ali pravni nasvet."
     },
     "liability": {
       "title": "Odgovornost",
-      "body": "Odgovornost je omejena na nadomestilo, plačano za delo."
+      "body": "Odgovornost je omejena na znesek, plačan za delo."
     },
     "law": {
       "title": "Pravo",

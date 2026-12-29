@@ -3,3 +3,13 @@
 .btn {
   @include pill-button;
 }
+
+.flag {
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio-border) 80%, transparent);
+}

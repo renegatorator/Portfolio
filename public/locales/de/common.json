@@ -1,19 +1,19 @@
 {
   "role": "Senior Software Engineer · unabhängiger Berater",
-  "availability": "Für neue Projekte bin ich nach Absprache verfügbar.",
-  "availabilityShort": "Nach Absprache verfügbar.",
+  "availability": "Offen für neue Zusammenarbeit.",
+  "availabilityShort": "Offen für neue Zusammenarbeit.",
   "hero": {
-    "headline": "Ich verantworte das Frontend von der Architektur bis zum Release.",
-    "support": "Gemeinsam mit Produktteams modernisiere ich React- und Next.js-Anwendungen und entwickle laufend neue Funktionen.",
+    "headline": "Ich übernehme das Frontend, von der Architektur bis zum Release.",
+    "support": "Mit Produktteams modernisiere ich React- und Next.js-Anwendungen und entwickle parallel neue Funktionen.",
     "cta": {
       "contact": "Zusammenarbeit besprechen",
-      "projects": "Ausgewählte Arbeiten ansehen",
+      "projects": "Ausgewählte Arbeiten",
       "services": "So arbeite ich"
     },
     "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Porträt von Rene Krajnc",
     "proof": {
-      "years": "{{count}}+ Jahre Frontend-Engineering",
+      "years": "{{count}}+ Jahre Erfahrung in der Frontend-Entwicklung",
       "collaboration": "Teams in Europa und den USA"
     }
   },
@@ -30,32 +30,32 @@
     "home": "Startseite"
   },
   "theme": {
-    "switchToLight": "Helles Thema",
-    "switchToDark": "Dunkles Thema"
+    "switchToLight": "Helles Design",
+    "switchToDark": "Dunkles Design"
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Ich unterstütze Produktteams bei der Modernisierung von React- und Next.js-Anwendungen, prüfe Barrierefreiheit und Performance und setze Verbesserungen um."
+    "description": "Ich helfe Produktteams, React- und Next.js-Anwendungen zu modernisieren, Barrierefreiheit und Performance zu verbessern und neue Funktionen auszuliefern."
   },
   "about": {
     "title": "Über mich",
-    "capabilitiesTitle": "Wie ich helfen kann",
-    "description": "Heute arbeite ich mit Teams in Europa und den USA. Ich arbeite auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleinere Schritte, damit das Team das Ergebnis laufend prüfen kann.",
-    "military": "Bevor ich mich beruflich der Softwareentwicklung zugewandt habe, habe ich beim Militär gedient. Dort habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu handeln.",
-    "methodology": "Bei der Arbeit verwende ich auch KI-Werkzeuge, darunter Cursor und ChatGPT. Ich halte mich an die Regeln des Auftraggebers und prüfe jede Änderung selbst.",
-    "practiceTitle": "Entwicklungspraxis",
+    "capabilitiesTitle": "Wobei ich helfen kann",
+    "description": "Ich arbeite mit Teams in Europa und den USA, auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleinere Schritte, damit das Team das Ergebnis laufend prüfen kann.",
+    "military": "Bevor ich beruflich Software entwickelt habe, habe ich Wehrdienst geleistet. Dort habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu bleiben.",
+    "methodology": "In der Arbeit nutze ich auch KI-Werkzeuge, darunter Cursor und ChatGPT. Ich halte mich an die Vorgaben des Auftraggebers und prüfe jede Änderung selbst.",
+    "practiceTitle": "Arbeitsweise in der Entwicklung",
     "practice": {
       "systems": {
         "title": "Designsysteme",
-        "description": "Aus wiederkehrenden UI-Mustern entwickle ich barrierefreie Komponenten, die Teams in mehreren Produkten einsetzen können."
+        "description": "Wiederkehrende Oberflächenmuster überführe ich in barrierefreie Komponenten, die Teams in mehreren Produkten einsetzen können."
       },
       "data": {
         "title": "Datenvisualisierung",
-        "description": "Ich entwickle interaktive Diagramme und Tabellen, mit denen Nutzer Ergebnisse vergleichen und die zugrunde liegenden Daten untersuchen können."
+        "description": "Ich baue interaktive Diagramme und Tabellen, damit sich Ergebnisse vergleichen und die zugrunde liegenden Daten prüfen lassen."
       },
       "testing": {
         "title": "Automatisierte Tests",
-        "description": "Ich teste zentrale Abläufe auch für den Fall, dass eine Anfrage zu lange dauert oder jemand ein Formular zweimal abschickt."
+        "description": "Bei zentralen Abläufen prüfe ich auch, was passiert, wenn eine Anfrage zu lange dauert oder jemand ein Formular zweimal absendet."
       }
     },
     "capabilities": {
@@ -64,69 +64,69 @@
         "description": "Ich lege fest, wie die Oberfläche aufgebaut ist, wie sie mit dem Backend spricht und welche Bausteine das Team wiederverwenden kann."
       },
       "modernization": {
-        "title": "Bestehende Anwendungen modernisieren",
-        "description": "Ich ersetze ältere React- und Next.js-Anteile in kleinen Releases, während das Produkt weiter Funktionen ausliefert."
+        "title": "Schrittweise Modernisierung",
+        "description": "Älteren React- und Next.js-Code ersetze ich in kleinen Releases, während das Team weiter neue Funktionen ausliefert."
       },
       "quality": {
         "title": "Performance und Barrierefreiheit",
-        "description": "Ich finde heraus, warum Seiten langsam laden oder verzögert auf Eingaben reagieren, und hinterlasse eine konkrete Korrektur."
+        "description": "Ich kläre, warum eine Seite langsam oder schwer zu bedienen ist, und hinterlasse eine konkrete Korrektur, die das Team ausliefern kann."
       }
     },
-    "collaborationLink": "Zusammenarbeit im Team",
+    "collaborationLink": "Zusammenarbeit mit Ihrem Team",
     "evidence": "Zu meiner Arbeit gehören der Online-Fahrkartenverkauf, Fahrkartenautomaten an Bahnhöfen und Software für die Verwaltung von Paketstationen."
   },
   "selectedWork": {
-    "title": "Ausgewählte Arbeit"
+    "title": "Ausgewählte Arbeiten"
   },
   "projects": {
     "title": "Projekte",
     "data": {
       "opsTracker": {
-        "tagline": "Ein Demonstrations-Issue-Tracker, der Next.js-Architektur mit Supabase, rollenbasierter Zugriffskontrolle und den verwendeten Engineering-Mustern zeigt.",
+        "tagline": "Ein Demonstrations-Issue-Tracker mit Next.js und Supabase, rollenbasierter Zugriffskontrolle und den Mustern, mit denen die Anwendung aufgebaut ist.",
         "keyProps": [
-          "Server Components + React Query hybrides Datenmodell",
-          "RBAC auf DB-Ebene via Supabase RLS durchgesetzt",
-          "Große Datensätze reibungslos mit TanStack Virtual"
+          "Hybrides Datenmodell aus Server Components und React Query",
+          "Rollenbasierte Rechte in der Datenbank über Supabase RLS",
+          "Große Datenmengen mit TanStack Virtual"
         ],
-        "description": "Ops Tracker ist ein <highlight>Demonstrationsprojekt</highlight> für Issue-Tracking. Es zeigt <highlight>Full-Stack</highlight>-Frontend-Arbeit auf einer <highlight>Supabase</highlight>-Datenbank (PostgreSQL), einschließlich Authentifizierung, <highlight>rollenbasierter Zugriffskontrolle</highlight>, <highlight>Kanban-Boards</highlight>, projektbezogener Issues, <highlight>Audit-Protokollen</highlight>, <highlight>transaktionaler E-Mails</highlight> und <highlight>Internationalisierung</highlight> in Englisch, Deutsch und Slowenisch. Es ist eine persönliche Demonstration und kein Produkt mit Kunden.",
+        "description": "Ops Tracker ist ein <highlight>Demonstrationsprojekt</highlight> für Issue-Tracking. Es zeigt Frontend- und Backend-Arbeit auf einer <highlight>Supabase</highlight>-Datenbank (PostgreSQL), einschließlich Authentifizierung, <highlight>rollenbasierter Zugriffskontrolle</highlight>, <highlight>Kanban-Boards</highlight>, projektbezogener Issues, <highlight>Audit-Protokollen</highlight>, <highlight>transaktionaler E-Mails</highlight> und <highlight>Internationalisierung</highlight> in Englisch, Deutsch und Slowenisch. Es ist eine persönliche Demonstration und kein Produkt mit Kunden.",
         "highlights": [
           {
             "title": "Next.js 16 App Router",
-            "description": "Server-Komponenten, Server-Actions und Proxy-Middleware treiben sowohl Authentifizierung als auch i18n end-to-end."
+            "description": "Server Components, Server Actions und Proxy-Middleware steuern Authentifizierung und Internationalisierung durchgängig."
           },
           {
-            "title": "Row Level Security in der DB",
-            "description": "Supabase RLS erzwingt jeden Lese- und Schreibzugriff auf Datenbankebene — standardmäßig Zero Trust."
+            "title": "Row Level Security in der Datenbank",
+            "description": "Supabase RLS prüft jeden Lese- und Schreibzugriff in der Datenbank. Dem Client wird die Zugriffskontrolle nicht überlassen."
           },
           {
-            "title": "Dreistufiges RBAC",
-            "description": "Die Rollen Benutzer, Admin und Super-Admin sind als typisiertes Postgres app_role Enum gespeichert und werden serverseitig validiert."
+            "title": "Dreistufiges Rollenmodell",
+            "description": "Die Rollen Benutzer, Admin und Super-Admin liegen als typisiertes Postgres-Enum app_role vor und werden serverseitig geprüft."
           },
           {
             "title": "Virtualisierte Issue-Tabelle",
-            "description": "TanStack Table v8 zusammen mit @tanstack/react-virtual hält große Issue-Listen bei jeder Zeilenanzahl flüssig."
+            "description": "TanStack Table v8 zusammen mit @tanstack/react-virtual hält große Issue-Listen auch bei wachsender Zeilenzahl bedienbar."
           },
           {
-            "title": "Playwright E2E-Abdeckung",
-            "description": "Kritische Authentifizierungs- und Issue-Workflows sind durch End-to-End Playwright-Tests abgesichert."
+            "title": "Playwright-E2E-Tests",
+            "description": "Kritische Abläufe bei Anmeldung und Issues sind durch End-to-End-Tests mit Playwright abgesichert."
           }
         ],
         "architectureSnapshot": [
           {
-            "title": "Feature-basierte Module",
-            "description": "Jede Domain liegt unter src/features/<Domain>/ mit ihren Komponenten, Hooks, Actions, Service und Zod-Schemas an einem Ort."
+            "title": "Module nach Fachbereich",
+            "description": "Jede Domain liegt unter src/features/<Domain>/, zusammen mit Komponenten, Hooks, Actions, Service und Zod-Schemas."
           },
           {
-            "title": "Server-first Datenabruf",
-            "description": "Server-Komponenten übernehmen den ersten Render; TanStack Query übernimmt anschließend auf dem Client für Listen, Filter und optimistische Mutationen."
+            "title": "Daten zuerst vom Server",
+            "description": "Server Components übernehmen den ersten Aufbau. TanStack Query übernimmt danach auf dem Client Listen, Filter und optimistische Updates."
           },
           {
-            "title": "Verteidigung in der Tiefe",
-            "description": "Supabase RLS plus Server-Action-Rollenprüfungen erzwingen Berechtigungen zweifach — dem Client wird für Autorisierung nie vertraut."
+            "title": "Doppelte Zugriffskontrolle",
+            "description": "Supabase RLS und Rollenprüfungen in den Server Actions setzen Berechtigungen zweimal durch. Der Client gilt für die Autorisierung nicht als vertrauenswürdig."
           },
           {
-            "title": "Append-only Audit-Log",
-            "description": "Jede Mutation wird in eine PostgreSQL audit_logs Tabelle mit typisierten Action-Keys, Akteur, Entität und Metadaten geschrieben."
+            "title": "Audit-Log nur zum Anhängen",
+            "description": "Jede Änderung wird in die PostgreSQL-Tabelle audit_logs geschrieben, mit typisierten Action-Keys, Akteur, Entität und Metadaten."
           }
         ],
         "stats": {
@@ -135,74 +135,74 @@
             "label": "3 Sprachen — EN · DE · SL"
           },
           "rbac": {
-            "value": "Dreistufiges RBAC",
+            "value": "Dreistufiges Rollenmodell",
             "label": "Benutzer · Admin · Super-Admin"
           },
           "defenseInDepth": {
-            "value": "Verteidigung in der Tiefe",
-            "label": "RLS in der DB + Server-Action-Prüfungen"
+            "value": "Doppelte Kontrolle",
+            "label": "RLS in der Datenbank und Prüfungen in Server Actions"
           },
           "e2e": {
             "value": "End-to-End getestet",
-            "label": "Playwright deckt kritische Pfade ab"
+            "label": "Playwright deckt die kritischen Pfade ab"
           }
         },
         "decisions": {
           "rlsAtDb": {
             "challengeShort": "Autorisierung auf dem Client ist fragil",
-            "challenge": "Autorisierung auf dem Client ist fragil — jedes geleakte Token oder handgebaute Request kann UI-Wächter umgehen.",
-            "solution": "Die Autorisierung wurde in PostgreSQL via Supabase Row Level Security verlagert; Server-Actions führen vor jeder Mutation eine zweite Rollenprüfung durch.",
-            "tradeoff": "RLS-Policies sind schwerer zu debuggen als `if`-Statements und jede Tabelle braucht explizite Abdeckung — dafür ist das System Zero-Trust und der Client erhält nie Autorisierungsvertrauen."
+            "challenge": "Autorisierung auf dem Client ist fragil. Ein geleaktes Token oder eine selbst gebaute Anfrage kann die Schutzmechanismen der Oberfläche umgehen.",
+            "solution": "Die Autorisierung liegt in PostgreSQL über Supabase Row Level Security. Server Actions prüfen die Rolle vor jeder Änderung ein zweites Mal.",
+            "tradeoff": "RLS-Policies sind schwerer zu debuggen als `if`-Anweisungen, und jede Tabelle braucht eine ausdrückliche Abdeckung. Der Client erhält keine Berechtigungen."
           },
           "rscVsClient": {
-            "challengeShort": "Server-Tempo gegen Client-Interaktivität",
-            "challenge": "Server-Komponenten liefern einen schnellen, SEO-freundlichen ersten Render, doch Listen, Filter und Inline-Editing brauchen echte Client-Interaktivität.",
-            "solution": "Hybrides Modell: Server-Komponenten holen Daten vor und dehydrieren sie in eine HydrationBoundary, anschließend übernimmt TanStack Query auf dem Client für Filter, Sortierung und optimistische Updates.",
-            "tradeoff": "Zwei Datenebenen erhöhen den mentalen Aufwand — jedes Feature muss entscheiden, wo seine Daten leben — aber der erste Render bleibt schnell und das UI fühlt sich nie statisch an."
+            "challengeShort": "Schneller Serveraufbau und Interaktion im Client",
+            "challenge": "Server Components liefern einen schnellen ersten Aufbau, der auch für Suchmaschinen geeignet ist. Listen, Filter und Inline-Bearbeitung brauchen echte Interaktion im Client.",
+            "solution": "Hybrides Modell: Server Components laden die Daten vor und übergeben sie an eine HydrationBoundary. Danach übernimmt TanStack Query auf dem Client Filter, Sortierung und optimistische Updates.",
+            "tradeoff": "Zwei Datenebenen erhöhen den Aufwand. Jedes Feature muss festlegen, wo seine Daten liegen. Der erste Aufbau bleibt schnell, die Oberfläche wirkt nicht statisch."
           },
           "auditLog": {
-            "challengeShort": "Änderungen nachvollziehen ohne Kopplung",
-            "challenge": "Eine Spur, wer wann was an welcher Entität geändert hat, muss außerhalb des Feature-Codes bleiben.",
-            "solution": "Eine append-only PostgreSQL audit_logs Tabelle wird aus einem einzigen, typisierten Audit-Service beschrieben. Action-Keys sind eine Literal-Union, sodass jede Mutation ihre Absicht auf Typebene deklarieren muss.",
-            "tradeoff": "Schreib-Verstärkung und Speicherwachstum sind real, aber das Audit-Log unterstützt Debugging und die In-App-Aktivitätszeitleisten."
+            "challengeShort": "Änderungen nachvollziehen, ohne Features zu koppeln",
+            "challenge": "Die Spur, wer wann was an welcher Entität geändert hat, muss außerhalb des Feature-Codes bleiben.",
+            "solution": "Eine PostgreSQL-Tabelle audit_logs, in die nur angehängt wird, schreibt ein einzelner typisierter Audit-Service. Action-Keys sind eine Literal-Union, deshalb muss jede Änderung ihre Absicht schon auf Typebene festlegen.",
+            "tradeoff": "Schreibvorgänge verdoppeln sich, und der Speicherbedarf wächst. Das Audit-Log hilft beim Debugging und bei den Aktivitätsverläufen in der Anwendung."
           },
           "monorepoFeatures": {
-            "challengeShort": "Flache Ordner kollabieren bei Skalierung",
-            "challenge": "Eine flache src/components + src/hooks-Struktur kollabiert unter ihrem eigenen Gewicht, sobald ein Projekt mehrere Bounded Contexts hat.",
-            "solution": "Code ist nach Feature organisiert (src/features/<Domain>/), mit Komponenten, Hooks, Server-Actions, Services und Schemas neben der Domain, zu der sie gehören.",
-            "tradeoff": "Cross-Feature-Wiederverwendung erfordert eine bewusste Promotion nach shared/, dafür ist Eigentümerschaft offensichtlich und Refactorings einer Domain berühren selten etwas außerhalb ihres Ordners."
+            "challengeShort": "Flache Ordner tragen bei Wachstum nicht",
+            "challenge": "Eine flache Struktur aus src/components und src/hooks wird unübersichtlich, sobald ein Projekt mehrere Fachbereiche hat.",
+            "solution": "Der Code ist nach Feature organisiert (src/features/<Domain>/). Komponenten, Hooks, Server Actions, Services und Schemas liegen bei der Domain, zu der sie gehören.",
+            "tradeoff": "Wiederverwendung über Features hinweg braucht einen bewussten Schritt nach shared/. Die Zuständigkeit bleibt klar, und ein Refactoring einer Domain berührt selten etwas außerhalb ihres Ordners."
           }
         },
         "techCategories": {
           "frontend": "Frontend",
-          "dataState": "Daten & Status",
-          "backendDb": "Backend & DB",
+          "dataState": "Daten und Zustand",
+          "backendDb": "Backend und Datenbank",
           "infrastructure": "Infrastruktur"
         },
         "features": {
           "kanbanBoard": {
-            "label": "Drag-and-Drop Kanban-Board",
-            "description": "Projektbezogenes Kanban-Board mit @dnd-kit, Spalten durch konfigurierbare Workflow-Status gesteuert."
+            "label": "Kanban-Board per Drag-and-drop",
+            "description": "Kanban-Board je Projekt mit @dnd-kit. Die Spalten folgen konfigurierbaren Workflow-Status."
           },
           "rbac": {
             "label": "Rollenbasierte Zugriffskontrolle",
-            "description": "Dreistufiges RBAC — Benutzer, Admin, Super-Admin — auf Datenbankebene via Supabase RLS durchgesetzt."
+            "description": "Drei Rollen — Benutzer, Admin, Super-Admin — in der Datenbank über Supabase RLS durchgesetzt."
           },
           "virtualTable": {
             "label": "Virtualisierte Issue-Tabelle",
-            "description": "Große Issue-Listen mit TanStack Table v8 und @tanstack/react-virtual für reibungslose Performance bei hoher Datenmenge."
+            "description": "Große Issue-Listen mit TanStack Table v8 und @tanstack/react-virtual, damit die Tabelle bei wachsender Liste bedienbar bleibt."
           },
           "auditTrail": {
-            "label": "Vollständiges Audit-Trail",
-            "description": "Jede Mutation wird in PostgreSQL audit_logs mit farbcodierten Action-Badges und aussagekräftigen Zusammenfassungen gespeichert."
+            "label": "Vollständiges Audit-Protokoll",
+            "description": "Jede Änderung wird in PostgreSQL audit_logs festgehalten, mit farblich markierten Aktionen und verständlichen Zusammenfassungen."
           },
           "i18n": {
             "label": "Internationalisierung",
-            "description": "Vollständige i18n via next-intl für Englisch, Deutsch und Slowenisch einschließlich aller Validierungsmeldungen und Fehlertexte."
+            "description": "Vollständige Internationalisierung mit next-intl für Englisch, Deutsch und Slowenisch, einschließlich aller Validierungs- und Fehlermeldungen."
           },
           "adminPanel": {
-            "label": "Admin-Kontrollpanel",
-            "description": "Dedizierter /admin-Bereich für Benutzerrollen-Verwaltung, Issue-Status-CRUD, globales Audit-Protokoll und Super-Admin-Einstellungen."
+            "label": "Admin-Bereich",
+            "description": "Eigener Bereich /admin für Benutzerrollen, Issue-Status, das globale Audit-Protokoll und Super-Admin-Einstellungen."
           }
         }
       }
@@ -210,18 +210,18 @@
     "page": {
       "description": "Ausgewählte Frontend- und Full-Stack-Arbeiten, darunter ein Demonstrations-Issue-Tracker.",
       "viewOnGithub": "Auf GitHub ansehen",
-      "liveDemo": "Live Demo",
+      "liveDemo": "Live-Demo",
       "openSource": "Open Source",
-      "engineeringHighlights": "Engineering Highlights",
-      "architectureSnapshot": "Architektur-Überblick",
-      "decisionsTitle": "Herausforderungen & Entscheidungen",
-      "decisionsSubtitle": "Wichtige architektonische Herausforderungen, Trade-offs und Entscheidungen beim Bau von {{project}}.",
+      "engineeringHighlights": "Technische Schwerpunkte",
+      "architectureSnapshot": "Architekturüberblick",
+      "decisionsTitle": "Herausforderungen und Entscheidungen",
+      "decisionsSubtitle": "Wichtige architektonische Herausforderungen, Abwägungen und Entscheidungen beim Aufbau von {{project}}.",
       "ctaTrust": "Enthält End-to-End-Tests und ein Supabase-Backend. Das ist eine Demonstration, kein Produkt mit Kunden.",
-      "techStack": "Tech Stack",
+      "techStack": "Technologien",
       "decision": {
         "challenge": "Herausforderung",
         "solution": "Lösung",
-        "tradeoff": "Trade-off"
+        "tradeoff": "Abwägung"
       },
       "status": {
         "live": "Live",
@@ -234,7 +234,7 @@
         "slideLabel": "Screenshot {{current}} von {{total}}",
         "goToLabel": "Zu Screenshot {{index}} gehen",
         "openLightboxLabel": "{{caption}} im Vollbild ansehen",
-        "lightboxLabel": "Screenshot-Lightbox",
+        "lightboxLabel": "Vergrößerter Screenshot",
         "closeLightboxLabel": "Vergrößertes Bild schließen",
         "prevLightboxLabel": "Vorheriger Screenshot",
         "nextLightboxLabel": "Nächster Screenshot"
@@ -242,40 +242,40 @@
     },
     "seo": {
       "title": "Projekte | Rene Krajnc",
-      "description": "Ausgewählte Arbeiten aus der Senior-Frontend-Entwicklung und unabhängigen Beratung. Internationale Zusammenarbeit mit React, Next.js und TypeScript."
+      "description": "Ausgewählte Arbeiten aus Softwareentwicklung und unabhängiger Beratung. Internationale Zusammenarbeit mit React, Next.js und TypeScript."
     },
-    "servicesLine": "Brauchen Sie diese Art von Arbeit auf Ihrer Website? <servicesLink>Leistungen ansehen</servicesLink>"
+    "servicesLine": "Brauchen Sie diese Art von Arbeit auf Ihrer Website? <servicesLink>So arbeite ich</servicesLink>"
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Woran arbeitet Ihr Team und wo wünschen Sie sich Unterstützung durch einen erfahrenen Entwickler?",
+    "invitation": "Woran arbeitet Ihr Team, und wo soll ein erfahrener Softwareentwickler Verantwortung übernehmen?",
     "name": "Vor- und Nachname",
     "email": "E-Mail-Adresse",
     "message": "Nachricht",
     "namePlaceholder": "Janez Novak",
     "emailPlaceholder": "janez.novak@example.com",
-    "messagePlaceholder": "Ihre Nachricht hier...",
-    "recaptchaNotice": "Diese Website ist durch reCAPTCHA geschützt. Es gelten die <tosLink>Nutzungsbedingungen</tosLink> und die <privacyLink>Datenschutzerklärung</privacyLink> von Google.",
+    "messagePlaceholder": "Beschreiben Sie kurz Ihr Produkt und wobei ich helfen kann.",
+    "recaptchaNotice": "Diese Website ist durch reCAPTCHA geschützt. Es gelten die <privacyLink>Datenschutzerklärung</privacyLink> und die <tosLink>Nutzungsbedingungen</tosLink> von Google.",
     "send": "Nachricht senden",
     "validation": {
-      "nameRequired": "Geben Sie Vor- und Nachname ein.",
+      "nameRequired": "Geben Sie Vor- und Nachnamen ein.",
       "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein.",
       "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "messageRequired": "Beschreiben Sie kurz, wobei ich helfen kann.",
       "websiteInvalid": "Geben Sie eine vollständige Adresse ein, die mit https:// oder http:// beginnt."
     },
-    "captchaVerifyError": "CAPTCHA-Überprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "captchaVerifyError": "Die CAPTCHA-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "captchaLoadError": "CAPTCHA konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
-    "sending": "Sende …",
+    "sending": "Wird gesendet …",
     "sendSuccess": "Vielen Dank für Ihre Nachricht. Ich antworte innerhalb von zwei Werktagen.",
     "sendError": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut oder schreiben Sie mir per E-Mail.",
     "rateLimitError": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
-    "formTitle": "Schicken Sie mir eine Nachricht",
+    "formTitle": "Schreiben Sie mir",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Kontaktieren Sie Rene Krajnc für eine langfristige Zusammenarbeit, für Fragen zur Frontend-Architektur oder zur Modernisierung Ihrer Anwendung."
+      "description": "Schreiben Sie Rene Krajnc zu einer langfristigen Zusammenarbeit, zur Frontend-Architektur oder zur Modernisierung einer bestehenden Anwendung."
     },
-    "homeInvitation": "Erzählen Sie mir von Ihrem Produkt und Ihrem Team. Für welchen Teil des Frontends soll ich die Verantwortung übernehmen?",
+    "homeInvitation": "Erzählen Sie mir von Ihrem Produkt, Ihrem Team und dem Teil des Frontends, den ich übernehmen soll.",
     "topicLabel": "Wobei kann ich helfen?",
     "topicPlaceholder": "Thema wählen",
     "topics": {
@@ -291,33 +291,33 @@
     },
     "website": "URL der Website oder Anwendung (optional)",
     "websitePlaceholder": "https://",
-    "websiteHint": "Optional. Eine nicht öffentliche Anwendung können Sie in der Nachricht beschreiben. Keine Passwörter eintragen.",
+    "websiteHint": "Optional. Eine nicht öffentliche Anwendung können Sie in der Nachricht beschreiben. Bitte keine Passwörter eintragen.",
     "helpers": {
       "general": "Beschreiben Sie kurz, wobei ich helfen kann.",
       "health-check": "Was wird mit dem Wachstum Ihres Produkts schwieriger zu warten?",
-      "accessibility": "Welcher Teil der Anwendung ist für wen schwer zu bedienen?",
-      "performance": "Wo reagiert die Anwendung langsam?",
-      "nextjs": "Was möchten Sie modernisieren und was muss weiterhin funktionieren?",
+      "accessibility": "Welcher Teil der Anwendung ist schwer zu bedienen, und für wen?",
+      "performance": "Wo wirkt die Oberfläche langsam?",
+      "nextjs": "Was möchten Sie modernisieren, und was muss weiter funktionieren?",
       "implementation": "An welcher Funktion oder welchem Ablauf arbeitet Ihr Team?",
-      "monthly-support": "Wo braucht Ihr Team längerfristig Unterstützung?",
-      "team": "Wofür soll ich die Verantwortung übernehmen und mit wem würde ich zusammenarbeiten?",
+      "monthly-support": "Wo würde Ihrem Team laufende technische Unterstützung helfen?",
+      "team": "Wofür soll ich Verantwortung übernehmen, und mit wem würde ich arbeiten?",
       "other": "Beschreiben Sie Ihre Frage oder Ihren Vorschlag für eine Zusammenarbeit."
     },
     "servicesLink": "So arbeite ich",
     "copyEmail": "E-Mail-Adresse kopieren",
     "emailCopied": "E-Mail-Adresse wurde kopiert.",
-    "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und manuell kopieren.",
+    "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und selbst kopieren.",
     "aside": {
       "role": "Senior Software Engineer, unabhängiger Berater",
-      "place": "Ich arbeite remote von Maribor aus.",
-      "languages": "Sie erreichen mich auf Deutsch, Englisch und Slowenisch.",
+      "place": "Maribor, Slowenien · mitteleuropäische Zeit · Zusammenarbeit remote",
+      "languages": "Ich arbeite auf Slowenisch, Englisch und Deutsch.",
       "response": "Ich antworte innerhalb von zwei Werktagen."
     }
   },
   "privacy": {
     "chip": "Personenbezogene Daten",
     "title": "Datenschutzerklärung",
-    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt, in verständlicher Sprache.",
+    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt — in verständlicher Sprache.",
     "lastUpdated": "Zuletzt aktualisiert: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Auf dieser Seite",
@@ -325,130 +325,130 @@
     "summary": {
       "collect": {
         "title": "Was wir erheben",
-        "body": "Nur das, was Sie im Formular senden: Name, E-Mail, Nachricht, gewähltes Thema und eine optionale URL der Website oder Anwendung. Dazu minimale technische Daten für die Sicherheit."
+        "body": "Nur das, was Sie im Kontaktformular senden: Name, E-Mail, Nachricht, gewähltes Thema und optional die URL der Website oder Anwendung. Dazu kommen minimale technische Daten für die Sicherheit."
       },
       "share": {
-        "title": "Wer Daten erhält",
-        "body": "Ein kleiner Kreis vertrauenswürdiger Auftragsverarbeiter: Resend für E-Mails, Vercel für Hosting und Google reCAPTCHA für den Spamschutz."
+        "title": "Wer die Daten erhält",
+        "body": "Ein kleiner Kreis von Auftragsverarbeitern: Resend für E-Mails, Vercel für das Hosting und Google reCAPTCHA zum Schutz vor unerwünschten Nachrichten."
       },
       "rights": {
         "title": "Ihre Rechte",
-        "body": "Auskunft, Berichtigung, Löschung, Übertragbarkeit oder Einschränkung Ihrer Daten — Sie können Ihre Einwilligung jederzeit widerrufen oder eine Beschwerde bei einer Aufsichtsbehörde einreichen."
+        "body": "Sie können Auskunft verlangen, Daten berichtigen, löschen, übertragen oder die Verarbeitung einschränken. Eine Einwilligung können Sie jederzeit widerrufen oder sich bei einer Aufsichtsbehörde beschweren."
       }
     },
     "sections": {
       "intro": {
         "title": "Einleitung",
-        "body": "Diese Datenschutzerklärung beschreibt, wie personenbezogene Daten verarbeitet werden, wenn Sie <strong>renekrajnc.com</strong> (die »Website«) besuchen. Die Website ist ein persönliches Portfolio von Rene Krajnc s.p. mit Sitz in Maribor, Slowenien. Wir respektieren Ihre Privatsphäre und verarbeiten nur diejenigen personenbezogenen Daten, die für den Betrieb der Website, die Beantwortung Ihrer Anfragen und die Aufrechterhaltung der Sicherheit unbedingt erforderlich sind. Mit der Nutzung der Website bestätigen Sie, dass Sie diese Erklärung gelesen haben. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht."
+        "body": "Diese Datenschutzerklärung beschreibt, wie personenbezogene Daten verarbeitet werden, wenn Sie <strong>renekrajnc.com</strong> (die »Website«) besuchen. Die Website ist ein persönliches Portfolio von Rene Krajnc s.p. mit Sitz in Maribor, Slowenien. Wir verarbeiten nur die personenbezogenen Daten, die für den Betrieb der Website, die Beantwortung Ihrer Anfragen und die Sicherheit der Website erforderlich sind. Mit der Nutzung der Website bestätigen Sie, dass Sie diese Erklärung gelesen haben. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht."
       },
       "controller": {
         "title": "Verantwortlicher",
-        "body": "Verantwortlicher im Sinne der DSGVO ist <strong>Rene Krajnc s.p.</strong> mit Sitz in <strong>Maribor, Slowenien</strong>. Angaben zum Unternehmen stehen im <legalNoticeLink>Impressum</legalNoticeLink>. Für datenschutzbezogene Fragen, Anliegen oder Beschwerden erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink>. Bestätigte Anfragen beantworten wir unverzüglich, spätestens innerhalb von 30 Tagen, gemäß Art. 12 Abs. 3 DSGVO."
+        "body": "Verantwortlicher im Sinne der DSGVO ist <strong>Rene Krajnc s.p.</strong> mit Sitz in <strong>Maribor, Slowenien</strong>. Angaben zum Unternehmen stehen im <legalNoticeLink>Impressum</legalNoticeLink>. Für Fragen, Anliegen oder Beschwerden zum Datenschutz erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink>. Bestätigte Anfragen beantworten wir unverzüglich, spätestens innerhalb von 30 Tagen, gemäß Art. 12 Abs. 3 DSGVO."
       },
       "data-we-collect": {
         "title": "Welche personenbezogenen Daten wir erheben",
-        "body": "Wir erheben ausschließlich Daten, die für den Betrieb der Website und die Beantwortung Ihrer Anliegen erforderlich sind. Konkret:",
+        "body": "Wir erheben nur Daten, die für den Betrieb der Website und die Beantwortung Ihrer Anfrage nötig sind. Im Einzelnen:",
         "bullets": [
           "Formulardaten: Name, E-Mail-Adresse, Nachricht, gewähltes Thema und optionale URL der Website oder Anwendung.",
-          "Kommunikationsinhalte: jegliche weitere Korrespondenz, die Sie uns per E-Mail zukommen lassen.",
-          "Technische Daten: IP-Adresse, Browser-Kennung (User Agent), Referrer und Zeitstempel, die vom Hosting-Anbieter in den Zugriffs- und Sicherheitsprotokollen erfasst werden.",
-          "Missbrauchssignale: ein reCAPTCHA-v3-Token, den der Server vor dem Versand einer E-Mail zum Kontaktformular bei Google prüft.",
-          "Missbrauchsschutz: eine gehashte IP-Adresse und Anfragezähler in Upstash Redis, damit das Formular die Häufigkeit begrenzt. Diese Einträge enthalten nicht Ihre Nachricht.",
-          "Präferenzdaten: das von Ihnen gewählte Theme (hell oder dunkel), lokal in Ihrem Browser gespeichert; diese Information verlässt Ihr Gerät nie."
+          "Kommunikationsinhalte: weitere Nachrichten, die Sie uns per E-Mail senden.",
+          "Technische Daten: IP-Adresse, User Agent, Referrer und Zeitstempel in den Zugriffs- und Sicherheitsprotokollen des Hosting-Anbieters.",
+          "Signale gegen Missbrauch: ein reCAPTCHA-v3-Token, das der Server beim Absenden des Kontaktformulars bei Google prüft, bevor eine E-Mail versendet wird.",
+          "Einträge gegen Missbrauch: eine gehashte IP-Adresse und Anfragezähler in Upstash Redis, damit das Formular die Häufigkeit begrenzt. Diese Einträge enthalten Ihre Nachricht nicht.",
+          "Einstellungen: das gewählte Erscheinungsbild (hell oder dunkel), lokal im Browser gespeichert. Diese Angabe verlässt Ihr Gerät nicht."
         ]
       },
       "purposes-and-legal-bases": {
         "title": "Zwecke und Rechtsgrundlagen",
-        "body": "Wir verarbeiten Ihre personenbezogenen Daten nur für klar definierte Zwecke und nur, wenn eine gültige Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO vorliegt:",
+        "body": "Wir verarbeiten Ihre personenbezogenen Daten nur für klar bestimmte Zwecke und nur, wenn eine gültige Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO vorliegt:",
         "bullets": [
-          "Zur Beantwortung Ihrer über das Kontaktformular gesendeten Anfrage und zum Versand einer Bestätigungs-E-Mail an die von Ihnen angegebene Adresse. Die Bestätigung verwendet einen festen Text. Sie enthält weder Ihren Namen noch Ihre Nachricht und belegt nicht, dass Sie über diese Adresse verfügen — Rechtsgrundlage: vorvertragliche bzw. vertragliche Maßnahmen sowie unser berechtigtes Interesse an der Beantwortung von Nachrichten (Art. 6 Abs. 1 lit. b und f DSGVO).",
-          "Zum Schutz des Kontaktformulars vor Spam und Missbrauch. Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail zum Kontaktformular gesendet wird. Schlägt diese Prüfung fehl, wird keine E-Mail gesendet — Rechtsgrundlage: unser berechtigtes Interesse an der Sicherheit des Kontaktformulars und der Verhinderung automatisierten Missbrauchs (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Zur Sicherstellung der Verfügbarkeit und Sicherheit der Website (Serverprotokolle) — Rechtsgrundlage: unser berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Zum Merken Ihrer Theme-Auswahl — diese Information wird lokal gespeichert und stellt aus Sicht der DSGVO keine Verarbeitung personenbezogener Daten durch uns dar, beruht jedoch auf einem unbedingt erforderlichen technischen Mechanismus.",
-          "Zur Erfüllung rechtlicher Pflichten wie der Reaktion auf bestätigte Betroffenenanfragen oder rechtmäßige Behördenanfragen — Rechtsgrundlage: rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO)."
+          "Zur Beantwortung Ihrer Anfrage über das Kontaktformular und zum Versand einer Bestätigungs-E-Mail an die angegebene Adresse. Die Bestätigung verwendet einen festen Text. Sie enthält weder Ihren Namen noch Ihre Nachricht und belegt nicht, dass Sie über diese Adresse verfügen. Rechtsgrundlage: vorvertragliche oder vertragliche Maßnahmen sowie unser berechtigtes Interesse an der Beantwortung von Nachrichten (Art. 6 Abs. 1 lit. b und f DSGVO).",
+          "Zum Schutz des Kontaktformulars vor Spam und Missbrauch. Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail versendet wird. Schlägt die Prüfung fehl, wird keine E-Mail gesendet. Rechtsgrundlage: unser berechtigtes Interesse an der Sicherheit des Formulars und an der Verhinderung automatisierten Missbrauchs (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Zur Verfügbarkeit und Sicherheit der Website (Serverprotokolle). Rechtsgrundlage: unser berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Zum Merken Ihrer Auswahl des Erscheinungsbilds. Diese Angabe wird lokal gespeichert. Aus Sicht der DSGVO verarbeiten wir dabei keine personenbezogenen Daten; es handelt sich um einen unbedingt erforderlichen technischen Mechanismus.",
+          "Zur Erfüllung rechtlicher Pflichten, etwa bei bestätigten Betroffenenanfragen oder rechtmäßigen Behördenanfragen. Rechtsgrundlage: rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO)."
         ]
       },
       "cookies": {
         "title": "Cookies und ähnliche Technologien",
-        "body": "Die Website speichert Ihr Theme und den Vermerk zum Cookie-Hinweis im localStorage. Wir setzen weder Werbe-Cookies noch seitenübergreifendes Tracking oder Verhaltensprofiling ein.",
+        "body": "Die Website speichert Ihr Erscheinungsbild und den Vermerk zum Cookie-Hinweis im localStorage. Wir setzen weder Werbe-Cookies noch seitenübergreifendes Tracking oder Verhaltensprofiling ein.",
         "bullets": [
-          "Unbedingt erforderlich: ein »theme«-Wert im localStorage Ihres Browsers, damit die Website Ihre hell/dunkel-Auswahl behält. Eine Einwilligung ist hierfür nicht erforderlich, da dies unbedingt notwendig ist, um den von Ihnen angeforderten Dienst bereitzustellen.",
-          "Sicherheit: Google reCAPTCHA v3 wird geladen, wenn Sie das Kontaktformular fokussieren oder darin tippen, unabhängig davon, ob Sie den Cookie-Hinweis bestätigt haben. Der Hinweis schaltet dieses Laden weder ein noch aus.",
-          "Hinweisvermerk: ein kleiner Eintrag »cookie-consent-v1« im localStorage Ihres Browsers hält fest, dass Sie den Cookie-Hinweis bestätigt haben. Der Link »Cookie-Einstellungen« im Footer öffnet diesen Hinweis erneut. Der Hinweis lädt und blockiert keine Skripte."
+          "Unbedingt erforderlich: ein Wert »theme« im localStorage Ihres Browsers, damit die Website Ihre Wahl zwischen hell und dunkel behält. Eine Einwilligung ist dafür nicht nötig, weil die Speicherung für den angeforderten Dienst erforderlich ist.",
+          "Sicherheit: Google reCAPTCHA v3 wird geladen, sobald Sie das Kontaktformular fokussieren oder darin schreiben, unabhängig davon, ob Sie den Cookie-Hinweis bestätigt haben. Der Hinweis schaltet dieses Laden weder ein noch aus.",
+          "Hinweisvermerk: Im localStorage Ihres Browsers wird ein kurzer Eintrag »cookie-consent-v1« gespeichert, wenn Sie den Cookie-Hinweis bestätigen. Der Link »Cookie-Einstellungen« in der Fußzeile öffnet den Hinweis erneut. Der Hinweis lädt und blockiert keine Skripte."
         ]
       },
       "third-parties": {
         "title": "Dienstleister und Empfänger",
-        "body": "Wir verkaufen personenbezogene Daten nicht. Wir geben sie ausschließlich an eine kleine Zahl vertrauenswürdiger Dienstleister weiter, die als Auftragsverarbeiter in unserem Auftrag tätig sind und jeweils durch einen Auftragsverarbeitungsvertrag gebunden sind:",
+        "body": "Wir verkaufen personenbezogene Daten nicht. Wir geben sie nur an einen kleinen Kreis von Dienstleistern weiter, die als Auftragsverarbeiter in unserem Auftrag tätig und jeweils durch einen Vertrag zur Auftragsverarbeitung gebunden sind:",
         "bullets": [
-          "Resend (Resend, Inc., USA) — übermittelt die Kontaktformularanfrage an den Betreiber der Website und die Bestätigungs-E-Mail an die von Ihnen angegebene Adresse. Die Bestätigung verwendet einen festen Text und enthält weder Ihren Namen noch Ihre Nachricht. Siehe <resendLink>Datenschutzerklärung von Resend</resendLink>.",
+          "Resend (Resend, Inc., USA) — übermittelt die Anfrage aus dem Kontaktformular an den Betreiber der Website und die Bestätigungs-E-Mail an die angegebene Adresse. Die Bestätigung verwendet einen festen Text und enthält weder Ihren Namen noch Ihre Nachricht. Siehe <resendLink>Datenschutzerklärung von Resend</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, USA) — Schutz vor Bots und Missbrauch, sobald Sie das Kontaktformular nutzen. Siehe <googleLink>Datenschutzerklärung von Google</googleLink>.",
-          "Vercel (Vercel Inc., USA) — Hosting, Content-Auslieferung und Serverprotokollierung. Siehe <vercelLink>Datenschutzerklärung von Vercel</vercelLink>."
+          "Vercel (Vercel Inc., USA) — Hosting, Auslieferung der Inhalte und Serverprotokollierung. Siehe <vercelLink>Datenschutzerklärung von Vercel</vercelLink>."
         ]
       },
       "international-transfers": {
         "title": "Internationale Datenübermittlungen",
-        "body": "Einige der oben genannten Auftragsverarbeiter haben ihren Sitz in den Vereinigten Staaten. Werden personenbezogene Daten in Länder außerhalb des Europäischen Wirtschaftsraums übermittelt, ist die Übermittlung durch geeignete Garantien gemäß Kapitel V DSGVO geschützt — in der Regel durch die Standardvertragsklauseln der Europäischen Kommission und, sofern anwendbar, durch das EU-US Data Privacy Framework. Eine Kopie der bestehenden Garantien können Sie unter <mailLink>info@renekrajnc.com</mailLink> anfordern."
+        "body": "Einige der oben genannten Auftragsverarbeiter haben ihren Sitz in den Vereinigten Staaten. Werden personenbezogene Daten außerhalb des Europäischen Wirtschaftsraums übermittelt, schützen geeignete Garantien nach Kapitel V DSGVO die Übermittlung — in der Regel die Standardvertragsklauseln der Europäischen Kommission und, soweit anwendbar, das EU-US Data Privacy Framework. Eine Kopie der geltenden Garantien können Sie unter <mailLink>info@renekrajnc.com</mailLink> anfordern."
       },
       "retention": {
         "title": "Wie lange wir Daten speichern",
-        "body": "Wir speichern personenbezogene Daten nur so lange, wie es für den Zweck der Erhebung erforderlich ist oder gesetzlich vorgeschrieben:",
+        "body": "Wir speichern personenbezogene Daten nur so lange, wie es für den Zweck der Erhebung nötig ist oder gesetzlich vorgeschrieben:",
         "bullets": [
-          "Kontaktformularnachrichten und zugehörige E-Mail-Korrespondenz: bis zu 12 Monate nach dem letzten Austausch, sofern keine fortlaufende Geschäftsbeziehung oder gesetzliche Pflicht eine längere Aufbewahrung erfordert.",
-          "Server-Zugriffs- und Sicherheitsprotokolle: bis zu 30 Tage, danach werden sie vom Hosting-Anbieter gelöscht oder anonymisiert.",
-          "reCAPTCHA-Auswertungen: werden von Google gemäß deren Datenschutzerklärung aufbewahrt; den Roh-Token speichern wir nach der Prüfung nicht.",
-          "Vermerk zum Cookie-Hinweis: wird lokal in Ihrem Browser gespeichert, bis Sie ihn löschen."
+          "Nachrichten aus dem Kontaktformular und zugehörige E-Mails: bis zu 12 Monate nach dem letzten Austausch, sofern keine fortlaufende Geschäftsbeziehung oder gesetzliche Pflicht eine längere Aufbewahrung erfordert.",
+          "Zugriffs- und Sicherheitsprotokolle des Servers: bis zu 30 Tage, danach löscht oder anonymisiert sie der Hosting-Anbieter.",
+          "reCAPTCHA-Bewertungen: Google speichert sie nach der eigenen Datenschutzerklärung. Das Roh-Token speichern wir nach der Prüfung nicht.",
+          "Vermerk zum Cookie-Hinweis: lokal in Ihrem Browser, bis Sie ihn löschen."
         ]
       },
       "your-rights": {
         "title": "Ihre Rechte nach der DSGVO",
-        "body": "Unter den Voraussetzungen der DSGVO stehen Ihnen hinsichtlich Ihrer personenbezogenen Daten folgende Rechte zu:",
+        "body": "Unter den Voraussetzungen der DSGVO stehen Ihnen zu Ihren personenbezogenen Daten folgende Rechte zu:",
         "bullets": [
           "Auskunftsrecht (Art. 15) — Bestätigung, ob wir Sie betreffende Daten verarbeiten, und eine Kopie davon.",
           "Recht auf Berichtigung (Art. 16) — Korrektur unrichtiger oder unvollständiger Daten.",
           "Recht auf Löschung (Art. 17) — Löschung Ihrer Daten, wenn die Rechtsgrundlage der Verarbeitung entfällt.",
-          "Recht auf Einschränkung der Verarbeitung (Art. 18) — Einschränkung in bestimmten Fällen, z. B. während Sie die Richtigkeit bestreiten.",
+          "Recht auf Einschränkung der Verarbeitung (Art. 18) — Einschränkung in bestimmten Fällen, zum Beispiel während Sie die Richtigkeit bestreiten.",
           "Recht auf Datenübertragbarkeit (Art. 20) — Erhalt der von Ihnen bereitgestellten Daten in einem strukturierten, gängigen und maschinenlesbaren Format.",
-          "Widerspruchsrecht (Art. 21) — Widerspruch gegen Verarbeitungen, die auf berechtigten Interessen beruhen, einschließlich direkter Ansprache.",
-          "Recht auf Widerruf der Einwilligung (Art. 7 Abs. 3) — Sie können jede erteilte Einwilligung jederzeit widerrufen, ohne dass die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung berührt wird.",
-          "Beschwerderecht — Sie können sich bei einer Aufsichtsbehörde beschweren, insbesondere beim slowenischen Informationsbeauftragten (<dpaLink>Informacijski pooblaščenec</dpaLink>) oder bei der Aufsichtsbehörde Ihres EU-Wohnsitzlandes."
+          "Widerspruchsrecht (Art. 21) — Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen, einschließlich direkter Ansprache.",
+          "Recht auf Widerruf der Einwilligung (Art. 7 Abs. 3) — Sie können eine erteilte Einwilligung jederzeit widerrufen, ohne dass die Rechtmäßigkeit der Verarbeitung bis zum Widerruf berührt wird.",
+          "Beschwerderecht — Sie können sich bei einer Aufsichtsbehörde beschweren, insbesondere beim slowenischen Informationsbeauftragten (<dpaLink>Informacijski pooblaščenec</dpaLink>) oder bei der Behörde Ihres EU-Wohnsitzlandes."
         ]
       },
       "security": {
         "title": "Wie wir Ihre Daten schützen",
-        "body": "Wir setzen branchenübliche Maßnahmen ein, um Daten bei Übertragung und Speicherung zu schützen:",
+        "body": "Wir setzen übliche Maßnahmen ein, um Daten bei Übertragung und Speicherung zu schützen:",
         "bullets": [
           "Der gesamte Datenverkehr zur Website ist per TLS (HTTPS) verschlüsselt.",
-          "Eine strikte Content Security Policy, HSTS und weitere Sicherheits-Header sind auf Framework-Ebene konfiguriert.",
-          "Geheimnisse wie API-Schlüssel werden in Umgebungsvariablen der Hosting-Plattform gespeichert und sind dem Browser niemals zugänglich.",
-          "Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail zum Kontaktformular gesendet wird. Schlägt diese Prüfung fehl, wird keine E-Mail gesendet.",
-          "Über die Website werden weder Zahlungsdaten noch besondere Kategorien personenbezogener Daten noch staatliche Identifikationsnummern erhoben."
+          "Eine strikte Content Security Policy, HSTS und weitere Sicherheitsheader sind auf Framework-Ebene konfiguriert.",
+          "Geheimnisse wie API-Schlüssel liegen in Umgebungsvariablen der Hosting-Plattform und sind für den Browser nicht zugänglich.",
+          "Der Server prüft das Google-reCAPTCHA-v3-Token, bevor eine E-Mail zum Kontaktformular gesendet wird. Schlägt die Prüfung fehl, wird keine E-Mail gesendet.",
+          "Über die Website erheben wir weder Zahlungsdaten noch besondere Kategorien personenbezogener Daten noch staatliche Identifikationsnummern."
         ]
       },
       "children": {
         "title": "Datenschutz für Kinder",
-        "body": "Die Website richtet sich an ein allgemeines, berufliches Publikum und nicht an Kinder unter 16 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern. Sollten Sie der Ansicht sein, dass ein Kind über die Website personenbezogene Daten übermittelt hat, kontaktieren Sie uns bitte unter <mailLink>info@renekrajnc.com</mailLink>; wir werden die Daten unverzüglich löschen."
+        "body": "Die Website richtet sich an ein berufliches Publikum und nicht an Kinder unter 16 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern. Wenn Sie annehmen, dass ein Kind über die Website personenbezogene Daten übermittelt hat, schreiben Sie uns an <mailLink>info@renekrajnc.com</mailLink>. Wir löschen die Daten unverzüglich."
       },
       "changes": {
         "title": "Änderungen dieser Erklärung",
-        "body": "Wir können diese Datenschutzerklärung gelegentlich aktualisieren, um Änderungen unserer Praktiken, der eingesetzten Drittanbieter oder gesetzlicher Vorgaben zu berücksichtigen. Die aktuelle Fassung ist stets auf dieser Seite verfügbar, das Datum <strong>Zuletzt aktualisiert</strong> oben auf der Seite ist die maßgebliche Versionsangabe. Wesentliche Änderungen werden vor ihrem Inkrafttreten auf der Website hervorgehoben."
+        "body": "Wir können diese Datenschutzerklärung gelegentlich anpassen, wenn sich unsere Praxis, eingesetzte Dienste oder rechtliche Vorgaben ändern. Die aktuelle Fassung steht immer auf dieser Seite. Das Datum <strong>Zuletzt aktualisiert</strong> oben auf der Seite kennzeichnet die geltende Fassung. Wesentliche Änderungen heben wir auf der Website hervor, bevor sie gelten."
       },
       "contact": {
         "title": "Kontakt",
-        "body": "Bei Fragen zu dieser Datenschutzerklärung, zur Wahrnehmung Ihrer Betroffenenrechte oder bei Bedenken erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink> oder über die <contactLink>Kontaktseite</contactLink>. Wir bemühen uns, alle bestätigten Anfragen innerhalb von 30 Tagen gemäß Art. 12 Abs. 3 DSGVO zu beantworten."
+        "body": "Bei Fragen zu dieser Datenschutzerklärung, zur Ausübung Ihrer Betroffenenrechte oder bei Bedenken erreichen Sie uns unter <mailLink>info@renekrajnc.com</mailLink> oder über die <contactLink>Kontaktseite</contactLink>. Bestätigte Anfragen beantworten wir innerhalb von 30 Tagen gemäß Art. 12 Abs. 3 DSGVO."
       }
     },
     "seo": {
       "title": "Datenschutzerklärung | Rene Krajnc",
-      "description": "Datenschutzerklärung für renekrajnc.com. Senior-Frontend-Entwicklung und unabhängige Beratung für internationale Teams, mit React, Next.js und TypeScript. Welche personenbezogenen Daten erhoben werden, warum und an wen sie weitergegeben werden."
+      "description": "Datenschutzerklärung für renekrajnc.com. Welche personenbezogenen Daten erhoben werden, warum und an wen sie weitergegeben werden."
     }
   },
   "cookies": {
     "banner": {
-      "title": "Ihre Privatsphäre ist uns wichtig",
-      "body": "Für das Speichern von Einstellungen verwende ich notwendige Cookies. Wenn Sie das Kontaktformular nutzen, wird Google reCAPTCHA geladen, um unerwünschte Nachrichten zu verringern. Mehr dazu steht in der <privacyLink>Datenschutzerklärung</privacyLink>.",
+      "title": "Cookies auf dieser Website",
+      "body": "Zum Speichern von Einstellungen verwende ich notwendige Cookies. Wenn Sie das Kontaktformular nutzen, wird Google reCAPTCHA geladen, um unerwünschte Nachrichten zu verringern. Mehr dazu steht in der <privacyLink>Datenschutzerklärung</privacyLink>.",
       "accept": "Verstanden",
-      "ariaLabel": "Cookie-Zustimmung"
+      "ariaLabel": "Cookie-Hinweis"
     }
   },
   "footer": {
@@ -474,18 +474,19 @@
   },
   "workExperience": {
     "title": "Berufserfahrung",
-    "subtitle": "Arbeit an Oberflächen für Produktteams.",
+    "subtitle": "Frontend-Arbeit für Produktteams.",
     "present": "heute",
-    "downloadCv": "Lebenslauf herunterladen (PDF, DE)",
+    "downloadCv": "Lebenslauf herunterladen (PDF)",
+    "downloadCvLabel": "Lebenslauf herunterladen (PDF, Deutsch)",
     "experiences": {
       "consulting": {
         "company": "Selbstständige Beratung",
         "role": "Senior Frontend Engineer",
         "location": "Remote",
         "highlights": [
-          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen bis zur Freigabe.",
-          "Ich entwickle interaktive Diagramme für den Datenvergleich und kläre Schnittstellen mit dem Backend-Team.",
-          "Ich modernisiere bestehenden Code in kleinen Schritten und führe gemeinsame Regeln für Komponenten, Typen und Tests ein."
+          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen durch Review und Release.",
+          "Ich entwickle interaktive Diagramme zum Vergleich von Daten und stimme API-Verträge mit Backend-Engineers ab.",
+          "Bestehenden Code modernisiere ich in kleinen Schritten und führe gemeinsame Regeln für Komponenten, Typen und Tests ein."
         ]
       },
       "equaleyes": {
@@ -494,8 +495,8 @@
         "location": "Maribor, Slowenien",
         "highlights": [
           "Ich habe Webanwendungen mit React, Next.js, TypeScript und React Query entwickelt.",
-          "Ich war an der Gestaltung von Anwendungen mit einer großen Zahl von Nutzerinnen und Nutzern beteiligt.",
-          "Ich habe einen Praktikanten begleitet, der nach dem Abschluss bei Equaleyes weitergearbeitet hat."
+          "Ich war an der Konzeption von Anwendungen beteiligt, die von vielen Menschen genutzt werden.",
+          "Ich habe einen Praktikanten betreut, der nach dem Abschluss bei Equaleyes weitergearbeitet hat."
         ]
       },
       "margento": {
@@ -504,7 +505,7 @@
         "location": "Maribor, Slowenien",
         "highlights": [
           "Ich habe Oberflächen für den Fahrkartenkauf im Web und an Bahnhöfen in ganz Slowenien entwickelt.",
-          "Ich habe Oberflächen für Fahrkartenautomaten an Bahnhöfen in Slowenien gebaut.",
+          "Ich habe Oberflächen für Fahrkartenautomaten an diesen Bahnhöfen gebaut.",
           "Die Anwendungen habe ich über APIs mit den Systemen der Verkehrsunternehmen verbunden, darunter Slovenske železnice, Arriva, Nomago und Marprom."
         ]
       },
@@ -526,28 +527,28 @@
       "description": "So arbeite ich mit Produktteams an React- und Next.js-Anwendungen, von der Frontend-Architektur über Datenvisualisierung und Tests bis zum Release."
     },
     "h1": "Langfristige Verantwortung für Ihr Frontend",
-    "lead": "Ich arbeite eng mit Entwicklung und Design zusammen und begleite Ihr Produkt, während es wächst. Gemeinsam entscheiden wir, was wir jetzt verbessern und was bis zur nächsten passenden Funktion warten kann.",
-    "primaryCta": "Über Ihr Team sprechen",
+    "lead": "Ich arbeite mit Entwicklung und Design zusammen und übernehme Verantwortung für das Frontend, während Ihr Produkt wächst. Gemeinsam entscheiden wir, was wir jetzt verbessern und was warten kann, bis die nächste Funktion es braucht.",
+    "primaryCta": "Erzählen Sie mir von Ihrem Team",
     "experience": "Zur Berufserfahrung",
     "ownership": "Was ich übernehme",
-    "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit dem Backend-Team stimme ich API-Schnittstellen ab und entwickle interaktive Diagramme für Datenvergleiche.",
-    "practice": "Wenn mehrere Ansichten dieselbe Interaktion brauchen, prüfe ich zuerst, wo sich die Anforderungen unterscheiden. So entsteht eine gemeinsame Komponente, die das Team erweitern kann, ohne alle Ansichten gleichzeitig anpassen zu müssen.",
+    "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit Backend-Engineers stimme ich API-Verträge ab und entwickle interaktive Diagramme zum Vergleich von Daten.",
+    "practice": "Wenn mehrere Ansichten dieselbe Interaktion brauchen, prüfe ich zuerst, wo sich die Anforderungen unterscheiden. So entsteht ein gemeinsames Muster, das das Team erweitern kann, ohne alle Ansichten gleichzeitig anzupassen.",
     "decisions": "Technische Entscheidungen",
-    "intro": "An drei Beispielen zeige ich, wie ich Ursachen eingrenze und das Ergebnis überprüfe.",
+    "intro": "Drei Situationen, mit denen Teams oft zu mir kommen. Zu jeder beschreibe ich, was ich prüfen würde und wie ich das Ergebnis absichere.",
     "examples": {
       "accessibility": {
-        "title": "Ein Formular lässt sich nicht absenden",
-        "approach": "Ich würde das Formular mit Tastatur und Screenreader bedienen. Selbst wenn die Fehlermeldung sichtbar ist, bleibt mitunter unklar, welches Feld betroffen ist.",
+        "title": "Ein Formular schlägt fehl, ohne den Grund zu nennen",
+        "approach": "Ich würde das Formular mit Tastatur und Screenreader bedienen. Auch wenn die Fehlermeldung sichtbar ist, bleibt oft unklar, welches Feld gemeint ist.",
         "check": "Ich würde die Meldung mit dem Feld verknüpfen und prüfen, ob sich der Fehler finden und beheben lässt, ohne die übrigen Angaben erneut einzugeben."
       },
       "performance": {
         "title": "Ein Dashboard reagiert träge",
-        "approach": "Ich würde den Ablauf vom Klick auf einen Filter bis zum aktualisierten Diagramm verfolgen. Nacheinander ausgeführte Anfragen erfordern eine andere Lösung als ein Diagramm, das bei jedem Tastendruck neu gezeichnet wird.",
-        "check": "Ich würde den Vorgang mit denselben Daten wiederholen und prüfen, ob auch nach schnellen Filterwechseln das zuletzt gewählte Ergebnis erscheint."
+        "approach": "Ich würde den Ablauf vom Klick auf einen Filter bis zum aktualisierten Diagramm verfolgen. Nacheinander laufende Anfragen brauchen eine andere Lösung als ein Diagramm, das bei jedem Tastendruck neu gezeichnet wird.",
+        "check": "Ich würde denselben Vorgang mit denselben Daten wiederholen und prüfen, ob auch nach schnellen Filterwechseln das zuletzt gewählte Ergebnis erscheint."
       },
       "nextjs": {
         "title": "Ein Upgrade konkurriert mit neuen Funktionen",
-        "approach": "Ich würde eine typische Seite auswählen, ihr bisheriges Verhalten mit Tests absichern und sie zuerst auf die neue Version umstellen.",
+        "approach": "Ich würde eine typische Seite auswählen, ihr bisheriges Verhalten mit Tests festhalten und sie zuerst auf die neue Version umstellen, bevor der Rest der Anwendung folgt.",
         "check": "Mit dem Team würde ich Navigation, gespeicherte Eingaben und Fehlerfälle prüfen. Danach wissen wir, welche Schritte wir wiederholen können und wo wir anders vorgehen müssen."
       }
     }
@@ -588,10 +589,10 @@
       "duplicate": {
         "label": "Doppelklick",
         "event": "Ein Kunde klickt zweimal auf Senden, bevor die erste Anfrage abgeschlossen ist.",
-        "explanation": "Die Schaltfläche sperrt sich sofort, und der Dienst speichert einen Datensatz für eine stabile Vorgangs-ID. Eine Sperre in der Oberfläche allein garantiert keine Eindeutigkeit.",
+        "explanation": "Die Schaltfläche sperrt sofort, und der Dienst speichert einen Datensatz für eine stabile Vorgangs-ID. Eine Sperre in der Oberfläche allein garantiert keine Eindeutigkeit.",
         "beforeTitle": "2 Anfragen",
         "afterTitle": "1 Anfrage",
-        "beforeConsequence": "Zwei Teammitglieder könnten dieselbe Kundin oder denselben Kunden kontaktieren.",
+        "beforeConsequence": "Zwei Teammitglieder könnten denselben Kunden kontaktieren.",
         "afterConsequence": "Das Team hat eine Anfrage zur weiteren Bearbeitung.",
         "record": "Anfrage",
         "ignored": "Ignoriert"
@@ -611,7 +612,7 @@
       "search": {
         "label": "Langsame Suche",
         "event": "Die Auswahl wechselt von April zu Mai. Mai trifft zuerst ein, danach April.",
-        "explanation": "Eine veraltete Antwort wird verworfen. So bleibt das Ergebnis beim Monat, der ausgewählt ist.",
+        "explanation": "Eine Antwort für einen älteren Monat wird verworfen. So bleibt der Bericht beim ausgewählten Monat.",
         "beforeTitle": "Aprilbericht",
         "afterTitle": "Maibericht",
         "beforeConsequence": "Die verspätete April-Antwort hat den ausgewählten Monat ersetzt.",

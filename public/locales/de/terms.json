@@ -4,35 +4,35 @@
     "description": "Bedingungen für schriftlich vereinbarte Frontend-Entwicklung mit Rene Krajnc s.p. in Maribor, Slowenien."
   },
   "title": "Bedingungen",
-  "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Leistungen in der Frontend-Entwicklung.",
+  "lead": "Diese Bedingungen gelten für Frontend-Arbeit, die schriftlich vereinbart wird.",
   "sections": {
     "scope": {
       "title": "Leistungsumfang und Vergütung",
-      "body": "Den Leistungsumfang und die Vergütung vereinbaren wir vor Beginn der Arbeiten schriftlich."
+      "body": "Leistungsumfang und Vergütung vereinbaren wir schriftlich, bevor die Arbeit beginnt."
     },
     "extraWork": {
       "title": "Zusätzliche Arbeit",
-      "body": "Zusätzliche Leistungen und deren Vergütung vereinbaren wir vor ihrer Ausführung schriftlich."
+      "body": "Zusätzliche Leistungen und deren Vergütung vereinbaren wir schriftlich, bevor diese Arbeit beginnt."
     },
     "vat": {
       "title": "Preise und Umsatzsteuer",
-      "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen keine slowenische Umsatzsteuer (Reverse Charge). Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet."
+      "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen nach dem Reverse-Charge-Verfahren keine slowenische Umsatzsteuer. Kunden außerhalb der EU erhalten in der Regel eine Rechnung ohne slowenische Umsatzsteuer."
     },
     "ai": {
       "title": "Arbeit mit KI",
-      "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+      "body": "Standardmäßig nutze ich KI-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training von Modellen verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Vorgaben KI an Ihrem Code untersagen, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Sie können festlegen, welche Werkzeuge ich verwenden darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
     },
     "access": {
       "title": "Zugang",
-      "body": "Für Audits brauche ich eine öffentliche oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen einen Branch in Ihrem Repository und eine Person für das Review. Ich nehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
+      "body": "Für Prüfungen brauche ich eine öffentliche URL oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen brauche ich einen Branch in Ihrem Repository und eine Person, die die Änderungen prüft. Ich übernehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
     },
     "limits": {
       "title": "Produktion und Bereitschaft",
-      "body": "Korrekturen kommen als Pull Requests, Ihr Team deployt. Ich deploye nicht in die Produktion. Ich biete keinen Bereitschaftsdienst und keine Same-Day- oder Notfalleinsätze."
+      "body": "Korrekturen kommen als Pull Requests, Ihr Team spielt sie ein. Ich spiele nichts in die Produktion ein. Bereitschaftsdienst, Arbeit am selben Tag oder Einsätze in Eile biete ich nicht an."
     },
     "audits": {
-      "title": "Audits",
-      "body": "Ein Audit ist eine technische Prüfung und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Es ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
+      "title": "Prüfungen",
+      "body": "Eine Prüfung ist eine technische Durchsicht und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Sie ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
     },
     "liability": {
       "title": "Haftung",
