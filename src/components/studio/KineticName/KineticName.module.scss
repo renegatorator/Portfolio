@@ -1,41 +1,24 @@
-@use '@/styles' as *;
+.signature {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  width: 3.04em;
+  user-select: text;
 
-.name {
-  margin: 0;
-  max-width: 100%;
-  color: var(--studio-text);
-  font-family: var(--studio-font);
-  font-size: var(--studio-display);
-  font-weight: 650;
-  letter-spacing: var(--studio-tracking-display);
-  line-height: var(--studio-leading-display);
-}
-
-.line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.22em;
-  margin-bottom: -0.22em;
-}
-
-.rise {
-  display: block;
-  transform: translateY(0);
-  animation: studioNameRise var(--studio-duration-rise) var(--studio-ease) both;
-}
-
-@keyframes studioNameRise {
-  from {
-    transform: translateY(110%);
+  svg {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: -0.176em;
+    color: var(--studio-accent);
+    pointer-events: none;
   }
-  to {
-    transform: translateY(0);
-  }
-}
 
-@include reduced-motion {
-  .rise {
-    animation: none;
-    transform: none;
+  @media (forced-colors: active) {
+    color: CanvasText;
+    width: auto;
+    svg {
+      display: none;
+    }
   }
 }

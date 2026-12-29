@@ -5,7 +5,25 @@
   font-family: var(--studio-font);
   font-size: var(--studio-eyebrow);
   font-weight: 700;
-  letter-spacing: var(--studio-tracking-eyebrow);
+  letter-spacing: 0.105em;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  @media (max-width: 540px) {
+    font-size: 0.69rem;
+    letter-spacing: 0.075em;
+    &::before {
+      width: 18px;
+    }
+  }
   line-height: 1.4;
   text-transform: uppercase;
   overflow-wrap: anywhere;

@@ -22,7 +22,7 @@ type InquiryCopy = {
     servicesLink: string;
     validation: { nameRequired: string; emailRequired: string; messageRequired: string };
   };
-  services: { health: { cta: string } };
+  services: { primaryCta: string };
   footer: { links: { cookies: string } };
 };
 
@@ -216,18 +216,19 @@ test('an explicit topic wins over a restored draft and keeps typed fields', asyn
   await page.goto(Routes.CONTACT);
   await page.locator('#contact-name').fill('Ada Lovelace');
   await page.locator('#contact-email').fill('ada@example.test');
+  await page.locator('#contact-topic').selectOption(InquiryTopics.NEXTJS);
   await page.locator('#contact-message').fill('Please keep this draft.');
 
   await page.getByRole('link', { name: copy.contact.servicesLink }).click();
   await expect(page).toHaveURL(/\/services$/);
-  await page.getByRole('link', { name: copy.services.health.cta }).click();
+  await page.getByRole('link', { name: copy.services.primaryCta }).click();
 
-  await expect(page).toHaveURL(new RegExp(`/contact\\?service=${InquiryTopics.HEALTH_CHECK}$`));
-  await expect(page.locator('#contact-topic')).toHaveValue(InquiryTopics.HEALTH_CHECK);
+  await expect(page).toHaveURL(new RegExp(`/contact\\?service=${InquiryTopics.TEAM}$`));
+  await expect(page.locator('#contact-topic')).toHaveValue(InquiryTopics.TEAM);
   await expect(page.locator('#contact-name')).toHaveValue('Ada Lovelace');
   await expect(page.locator('#contact-email')).toHaveValue('ada@example.test');
   await expect(page.locator('#contact-message')).toHaveValue('Please keep this draft.');
-  await expect(page.getByLabel(copy.contact.website)).toBeVisible();
+  await expect(page.getByLabel(copy.contact.website)).toBeHidden();
 
   await page.getByRole('button', { name: copy.contact.send }).click();
   expect(contactSends.count).toBe(0);

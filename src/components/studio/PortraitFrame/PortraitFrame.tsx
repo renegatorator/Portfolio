@@ -1,6 +1,10 @@
 import classNames from 'classnames';
 import Image from 'next/image';
+import { useRef } from 'react';
 
+import { useViewportPose } from '@/utils/hooks/useViewportPose';
+
+import Contour from './Contour';
 import classes from './PortraitFrame.module.scss';
 
 type PortraitFrameProps = {
@@ -25,32 +29,36 @@ const PortraitFrame = ({
   fetchPriority,
   decoding,
   className,
-}: PortraitFrameProps) => (
-  <figure className={classNames(classes.frame, className)} data-portrait="home">
-    <div className={classes.stage}>
-      <div className={classes.glow} aria-hidden="true" />
-      <div className={classes.plinth} aria-hidden="true" />
-      <div className={classes.mount}>
-        <div className={classes.rail} aria-hidden="true">
-          <div className={classes.rim} />
-        </div>
-        <div className={classes.clip}>
-          <Image
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            priority={priority}
-            fetchPriority={fetchPriority}
-            decoding={decoding}
-            sizes="(max-width: 900px) 240px, 340px"
-            className={classes.portrait}
-          />
+}: PortraitFrameProps) => {
+  const stage = useRef<HTMLDivElement>(null);
+  useViewportPose(stage);
+  return (
+    <figure className={classNames(classes.frame, className)} data-portrait="home">
+      <div ref={stage} className={classes.stage}>
+        <div className={classes.glow} aria-hidden="true" />
+        <Contour />
+        <div className={classes.mount}>
+          <div className={classes.rail} aria-hidden="true">
+            <div className={classes.rim} />
+          </div>
+          <div className={classes.clip}>
+            <Image
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              priority={priority}
+              fetchPriority={fetchPriority}
+              decoding={decoding}
+              sizes="(max-width: 760px) 214px, (max-width: 1200px) 26vw, 320px"
+              className={classes.portrait}
+            />
+          </div>
         </div>
       </div>
-    </div>
-    {caption ? <figcaption className={classes.caption}>{caption}</figcaption> : null}
-  </figure>
-);
+      {caption ? <figcaption className={classes.caption}>{caption}</figcaption> : null}
+    </figure>
+  );
+};
 
 export default PortraitFrame;

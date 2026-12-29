@@ -1,57 +1,30 @@
+import { faChartLine, faCodeBranch, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 
-import { SkillGroups, skills, skillsByGroup } from '@/constants/rene';
+import { engineeringPractices } from '@/constants/rene';
 
 import classes from './TechStack.module.scss';
 
+const icons = { systems: faLayerGroup, data: faChartLine, testing: faCodeBranch };
+
 const TechStack = () => {
   const { t } = useTranslation();
-
   return (
-    <div className={classes.embedded}>
-      <Typography variant="h4" component="h2">
-        {t('about.techStack')}
-      </Typography>
-      <div className={classes.techGroups}>
-        {skillsByGroup
-          .filter((entry) => entry.group !== SkillGroups.SUPPORTING)
-          .map((entry) =>
-            entry.group === SkillGroups.DELIVERY
-              ? {
-                  ...entry,
-                  skills: [...entry.skills, ...skills.filter((skill) => skill.label === 'Docker')],
-                }
-              : entry,
-          )
-          .map((entry) => (
-            <div
-              key={entry.group}
-              className={`${classes.techGroup} ${
-                entry.group === SkillGroups.CORE ? classes.techGroupCore : classes.techGroupQuiet
-              }`}
-            >
-              <Typography variant="h5" component="h4" className={classes.techGroupTitle}>
-                {t(`about.skillGroups.${entry.group}`)}
-              </Typography>
-              <ul className={classes.techStack}>
-                {entry.skills.map((skill) => (
-                  <li key={skill.label} className={classes.techBadge}>
-                    <FontAwesomeIcon icon={skill.icon} aria-hidden="true" />
-                    <span>
-                      {skill.label === 'Responsive Design'
-                        ? t('about.skillLabels.responsive')
-                        : skill.label}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+    <div className={classes.practice}>
+      <h2 data-enter="section">{t('about.practiceTitle')}</h2>
+      <ul className={classes.examples}>
+        {engineeringPractices.map((key) => (
+          <li key={key}>
+            <FontAwesomeIcon icon={icons[key]} aria-hidden="true" />
+            <div>
+              <h3>{t(`about.practice.${key}.title`)}</h3>
+              <p>{t(`about.practice.${key}.description`)}</p>
             </div>
-          ))}
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
-
 export default TechStack;

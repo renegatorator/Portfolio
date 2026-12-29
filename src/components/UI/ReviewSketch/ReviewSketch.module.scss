@@ -1,7 +1,11 @@
 .sketch {
   position: relative;
+  @media (prefers-reduced-motion: no-preference) {
+    transform: perspective(580px) rotateY(calc(var(--px, 0) * 6deg))
+      rotateX(calc((var(--pose, 0.5) - 0.5) * 15deg - var(--py, 0) * 5deg));
+  }
   width: 100%;
-  height: 136px;
+  aspect-ratio: 280 / 150;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -26,8 +30,8 @@
 .focusRing {
   position: absolute;
   left: 5.5%;
-  top: 15%;
-  width: 24%;
+  top: 16%;
+  width: 24.7%;
   height: 28%;
   border: 2px solid var(--link);
   border-radius: 10px;
@@ -127,12 +131,6 @@
   top: 22%;
 }
 
-@media (max-width: 720px) {
-  .sketch {
-    height: 104px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .focusRing,
   .keyCap,
@@ -147,8 +145,6 @@
   .sketch[data-playing='true'] .bar,
   .sketch[data-playing='true'] .module,
   .sketch[data-playing='true'] .route {
-    left: unset;
-    top: unset;
     transform: none;
     stroke-dashoffset: 180;
   }

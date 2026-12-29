@@ -15,7 +15,9 @@ const ContactBand = () => {
 
   return (
     <section className={classes.band} aria-labelledby="home-contact-title">
-      <h2 id="home-contact-title">{t('contact.title')}</h2>
+      <h2 data-enter="section" id="home-contact-title">
+        {t('contact.title')}
+      </h2>
       <p>{t('contact.homeInvitation')}</p>
       <div className={classes.actions}>
         <StudioButton href={Routes.CONTACT} locale={router.locale} icon={faEnvelope}>

@@ -1,3 +1,7 @@
+import { useRef } from 'react';
+
+import { useViewportPose } from '@/utils/hooks/useViewportPose';
+
 import classes from './ReviewSketch.module.scss';
 
 type ReviewKind = 'accessibility' | 'performance' | 'nextjs';
@@ -7,18 +11,23 @@ type ReviewSketchProps = {
   playing: boolean;
 };
 
-const ReviewSketch = ({ kind, playing }: ReviewSketchProps) => (
-  <div
-    className={classes.sketch}
-    data-kind={kind}
-    data-playing={playing ? 'true' : 'false'}
-    aria-hidden="true"
-  >
-    {kind === 'accessibility' ? <AccessibilityArt /> : null}
-    {kind === 'performance' ? <PerformanceArt /> : null}
-    {kind === 'nextjs' ? <UpgradeArt /> : null}
-  </div>
-);
+const ReviewSketch = ({ kind, playing }: ReviewSketchProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useViewportPose(ref);
+  return (
+    <div
+      ref={ref}
+      className={classes.sketch}
+      data-kind={kind}
+      data-playing={playing ? 'true' : 'false'}
+      aria-hidden="true"
+    >
+      {kind === 'accessibility' ? <AccessibilityArt /> : null}
+      {kind === 'performance' ? <PerformanceArt /> : null}
+      {kind === 'nextjs' ? <UpgradeArt /> : null}
+    </div>
+  );
+};
 
 const AccessibilityArt = () => (
   <>

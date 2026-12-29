@@ -4,7 +4,9 @@ Working reference for copy, design and review. See [decisions](DECISIONS.md) for
 
 ## Identity and audience
 
-**Rene Krajnc — Senior Frontend Engineer · Independent Consultant**
+**Rene Krajnc — Senior Software Engineer · Independent Consultant**
+
+Rene approved this website title on 29 December 2026. Lead with React and Next.js frontend ownership from architecture through release. Preserve the actual job titles in the employment history and handle CV updates separately.
 
 The goal is sustained frontend ownership on international product teams, including US startups and established technology companies. Help each reader answer a concrete question.
 
@@ -20,11 +22,11 @@ The goal is sustained frontend ownership on international product teams, includi
 - Current work includes architecture and feature delivery across applications, shared UI and design system ownership, modernization, interactive visualization, API collaboration, automated testing, conventions and technical decisions.
 - Earlier work spans online ticketing, ticket vending machines and parcel locker management. Military service can provide brief context for communication and teamwork. Working languages are Slovenian, English and German.
 - React, Next.js and TypeScript are established tools. Explain why a decision helped the product. Make AI use concrete through constraints, human review and verification.
-- **Developing** capabilities include Python, backend engineering, PostgreSQL, database and system design, infrastructure and end-to-end delivery. Describe learning through specific, demonstrated work. Keep the frontend title.
+- **Developing** capabilities include Python, backend engineering, PostgreSQL, database and system design, infrastructure and end-to-end delivery. Describe learning through specific, demonstrated work.
 
 ## Proposed narrative
 
-Lead with what Rene can take responsibility for. Follow with one decision about shipping features while improving shared UI, testing or maintainability. Give technical readers a way to inspect evidence and busy readers a direct route to contact. Keep focused reviews available as a possible first step.
+Lead with what Rene can take responsibility for. Follow with one decision about shipping features while improving shared UI, testing or maintainability. Give technical readers a way to inspect evidence and busy readers a direct route to contact. Use “Working together” to explain how Rene works with a team over time. Ground the discussion in specific decisions about a product. Keep estimates, fees and scope in individual written agreements.
 
 Phase 02 recommends this site’s contact retry behavior as the first public decision, with the homepage simulation labeled separately. See [Phase 02](PHASE_02_CONTENT_STRATEGY.md). Candidate wording there is unapproved.
 

@@ -1,172 +1,113 @@
 import { RefObject, useEffect } from 'react';
 
-type PoseOptions = {
-  range?: number;
-  pointerRoot?: RefObject<HTMLElement | null>;
-};
-
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-/**
- * Writes scroll progress and a damped fine-pointer offset onto the target.
- * Scroll progress is independent of hover capability so touch can drive it.
- * `--pose` runs from 0 (separated) to 1 (settled). `--px` and `--py` run from -1 to 1.
- */
-export const useViewportPose = (
-  targetRef: RefObject<HTMLElement | null>,
-  { range = 280, pointerRoot }: PoseOptions = {},
-) => {
+// Subscribe every layer to the same preference change, even during a layout update.
+let motionQuery: MediaQueryList | undefined;
+let pointerQuery: MediaQueryList | undefined;
+
+// All artwork shares the viewport as its pointer coordinate system. Scroll is local
+// to the time each piece spends on screen, including artwork below the first fold.
+export const useViewportPose = (targetRef: RefObject<HTMLElement | null>) => {
   useEffect(() => {
     const target = targetRef.current;
-    if (!target) {
-      return;
-    }
+    if (!target) return;
 
-    const pointerEl = pointerRoot?.current ?? target;
-    const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const fineQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    let scrollFrame = 0;
-    let pointerFrame = 0;
-    let currentX = 0;
-    let currentY = 0;
+    const reduced = (motionQuery ??= window.matchMedia('(prefers-reduced-motion: reduce)'));
+    const fine = (pointerQuery ??= window.matchMedia('(any-hover: hover) and (any-pointer: fine)'));
+    let frame = 0;
+    let visible = false;
+    let measure = true;
+    let x = 0;
+    let y = 0;
     let goalX = 0;
     let goalY = 0;
-    let visible = true;
 
-    const writePointer = (x: number, y: number) => {
+    const write = () => {
       target.style.setProperty('--px', x.toFixed(4));
       target.style.setProperty('--py', y.toFixed(4));
     };
 
-    const measure = () => {
-      const width = target.clientWidth;
-      if (width > 0) {
-        target.style.setProperty('--sw', `${width}px`);
+    const update = () => {
+      frame = 0;
+      if (!visible || document.hidden || reduced.matches) return;
+      if (measure) {
+        measure = false;
+        const rect = target.getBoundingClientRect();
+        // Heroes start at rest. Later illustrations start as they enter the viewport.
+        const top = rect.top + window.scrollY;
+        const start = Math.max(0, top - window.innerHeight);
+        const travel = Math.max(1, top + rect.height - start);
+        const progress = clamp((window.scrollY - start) / travel, 0, 1);
+        target.style.setProperty('--pose', progress.toFixed(4));
       }
+      if (x === goalX && y === goalY) return;
+      x = Math.abs(goalX - x) < 0.006 ? goalX : x + (goalX - x) * 0.16;
+      y = Math.abs(goalY - y) < 0.006 ? goalY : y + (goalY - y) * 0.16;
+      write();
+      if (x !== goalX || y !== goalY) frame = requestAnimationFrame(update);
+    };
 
-      if (reducedQuery.matches) {
-        target.dataset.reduced = 'true';
+    const schedule = () => {
+      if (!frame && visible && !document.hidden && !reduced.matches) {
+        frame = requestAnimationFrame(update);
+      }
+    };
+    const refresh = () => {
+      measure = true;
+      schedule();
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || reduced.matches || !fine.matches) return;
+      goalX = clamp((2 * event.clientX) / window.innerWidth - 1, -1, 1);
+      goalY = clamp((2 * event.clientY) / window.innerHeight - 1, -1, 1);
+      schedule();
+    };
+    const leave = () => {
+      goalX = goalY = 0;
+      schedule();
+    };
+    const preferences = () => {
+      if (reduced.matches || !fine.matches) {
+        x = y = goalX = goalY = 0;
+        write();
+      }
+      if (reduced.matches) {
         target.style.setProperty('--pose', '0');
-        writePointer(0, 0);
-        return;
       }
-
-      delete target.dataset.reduced;
-      const rect = target.getBoundingClientRect();
-      const viewport = window.innerHeight || 1;
-      const docTop = rect.top + window.scrollY;
-      const pose =
-        docTop < viewport * 0.62
-          ? clamp(window.scrollY / range, 0, 1)
-          : clamp((viewport * 0.82 - rect.top) / range, 0, 1);
-      target.style.setProperty('--pose', pose.toFixed(4));
+      refresh();
     };
-
-    const requestMeasure = () => {
-      if (scrollFrame || document.hidden || !visible) {
-        return;
-      }
-      scrollFrame = window.requestAnimationFrame(() => {
-        scrollFrame = 0;
-        measure();
-      });
-    };
-
-    const damp = () => {
-      pointerFrame = 0;
-      if (reducedQuery.matches || !fineQuery.matches) {
-        currentX = 0;
-        currentY = 0;
-        goalX = 0;
-        goalY = 0;
-        writePointer(0, 0);
-        return;
-      }
-
-      currentX += (goalX - currentX) * 0.16;
-      currentY += (goalY - currentY) * 0.16;
-      if (Math.abs(goalX - currentX) < 0.012) {
-        currentX = goalX;
-      }
-      if (Math.abs(goalY - currentY) < 0.012) {
-        currentY = goalY;
-      }
-      writePointer(currentX, currentY);
-      if (currentX !== goalX || currentY !== goalY) {
-        pointerFrame = window.requestAnimationFrame(damp);
-      }
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' || reducedQuery.matches || !fineQuery.matches) {
-        return;
-      }
-      const box = pointerEl.getBoundingClientRect();
-      if (box.width === 0 || box.height === 0) {
-        return;
-      }
-      goalX = clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1);
-      goalY = clamp(((event.clientY - box.top) / box.height) * 2 - 1, -1, 1);
-      if (!pointerFrame) {
-        pointerFrame = window.requestAnimationFrame(damp);
-      }
-    };
-
-    const onPointerLeave = () => {
-      goalX = 0;
-      goalY = 0;
-      if (!pointerFrame) {
-        pointerFrame = window.requestAnimationFrame(damp);
-      }
-    };
-
-    const onMotionChange = () => {
-      if (reducedQuery.matches) {
-        goalX = 0;
-        goalY = 0;
-        currentX = 0;
-        currentY = 0;
-      }
-      measure();
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
-        if (visible) {
-          requestMeasure();
-        }
-      },
-      { rootMargin: '120px' },
-    );
-
-    target.dataset.motion = 'ready';
-    measure();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    const resize = new ResizeObserver(([entry]) => {
+      target.style.setProperty('--sw', `${entry.contentRect.width}px`);
+      refresh();
+    });
     observer.observe(target);
-    window.addEventListener('scroll', requestMeasure, { passive: true });
-    window.addEventListener('resize', requestMeasure);
-    document.addEventListener('visibilitychange', requestMeasure);
-    reducedQuery.addEventListener('change', onMotionChange);
-    fineQuery.addEventListener('change', onMotionChange);
-    pointerEl.addEventListener('pointermove', onPointerMove);
-    pointerEl.addEventListener('pointerleave', onPointerLeave);
-
+    resize.observe(target);
+    preferences();
+    window.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh);
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('blur', leave);
+    document.documentElement.addEventListener('pointerleave', leave);
+    document.addEventListener('visibilitychange', refresh);
+    reduced.addEventListener('change', preferences);
+    fine.addEventListener('change', preferences);
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', requestMeasure);
-      window.removeEventListener('resize', requestMeasure);
-      document.removeEventListener('visibilitychange', requestMeasure);
-      reducedQuery.removeEventListener('change', onMotionChange);
-      fineQuery.removeEventListener('change', onMotionChange);
-      pointerEl.removeEventListener('pointermove', onPointerMove);
-      pointerEl.removeEventListener('pointerleave', onPointerLeave);
-      if (scrollFrame) {
-        window.cancelAnimationFrame(scrollFrame);
-      }
-      if (pointerFrame) {
-        window.cancelAnimationFrame(pointerFrame);
-      }
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', refresh);
+      window.removeEventListener('resize', refresh);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('blur', leave);
+      document.documentElement.removeEventListener('pointerleave', leave);
+      document.removeEventListener('visibilitychange', refresh);
+      reduced.removeEventListener('change', preferences);
+      fine.removeEventListener('change', preferences);
     };
-  }, [pointerRoot, range, targetRef]);
+  }, [targetRef]);
 };

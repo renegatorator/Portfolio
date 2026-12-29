@@ -4,12 +4,7 @@ import path from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { buildLocalisedUrl, buildServiceCatalogSchema } from '@/constants/seo';
-import {
-  formatProvisionalDollar,
-  provisionalDollarPrices,
-  serviceListPricesEur,
-} from '@/constants/servicePrices';
+import { buildLocalisedUrl, buildServiceSchema } from '@/constants/seo';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -20,69 +15,55 @@ const readCommon = (locale: string) =>
     services: {
       seo: { title: string; description: string };
       h1: string;
-      proofBody: string;
+      examples: Record<string, { title: string; approach: string; check: string }>;
     };
     legalNotice: { title: string; odr: string };
-    terms: { title: string; sections: { extraWork: { body: string } } };
-    workExperience: { experiences: { opteryx: { company: string; highlights: string[] } } };
+    workExperience: { experiences: Record<string, unknown> };
   };
 
 const hiddenMarkers = ['PLACEHOLDER', 'PLATZHALTER', '[[', 'TODO:', 'CONFIRM'];
 
 describe('services, legal notice, and terms', () => {
-  test('keeps the three provisional dollar prices in one config', () => {
-    assert.deepEqual(provisionalDollarPrices, {
-      accessibilityBundle: 3050,
-      coreWebVitalsBundle: 2300,
-      nextMigrationFrom: 4400,
-    });
-    assert.equal(
-      formatProvisionalDollar('en', provisionalDollarPrices.accessibilityBundle),
-      '$3,050',
-    );
-    assert.equal(
-      formatProvisionalDollar('de', provisionalDollarPrices.coreWebVitalsBundle).includes('2.300'),
-      true,
-    );
-    assert.equal(
-      formatProvisionalDollar('sl', provisionalDollarPrices.nextMigrationFrom).includes('4.400'),
-      true,
-    );
-    assert.equal(serviceListPricesEur.accessibilityBundle, 2690);
-    assert.equal(serviceListPricesEur.coreWebVitalsBundle, 1990);
-  });
-
-  test('uses the approved English and German services titles', () => {
+  test('presents long-term collaboration and examples without a public rate card', () => {
     const english = readCommon('en');
-    const german = readCommon('de');
-    const slovenian = readCommon('sl');
-
-    assert.equal(
-      english.services.seo.title,
-      'Senior frontend consulting and technical audits | Rene Krajnc',
-    );
-    assert.equal(
-      german.services.seo.title,
-      'Senior-Frontend-Beratung und technische Prüfungen | Rene Krajnc',
-    );
-    assert.equal(english.services.h1.includes('product team'), true);
-    assert.equal(german.services.h1.includes('Produktteam'), true);
-    assert.notEqual(slovenian.services.h1, english.services.h1);
-    assert.equal(slovenian.services.h1.includes('Opteryx'), false);
-    assert.equal(/testimonial|strank/i.test(english.services.proofBody), false);
-    assert.equal(
-      read('src/components/layouts/ServicesPage/ServicesPage.tsx').includes('ops-tracker'),
-      false,
-    );
-
+    assert.equal(english.services.h1, 'A long-term partner for your frontend');
+    assert.notEqual(readCommon('de').services.h1, english.services.h1);
+    assert.notEqual(readCommon('sl').services.h1, english.services.h1);
     for (const locale of ['en', 'de', 'sl']) {
-      const serialized = JSON.stringify(readCommon(locale).services);
+      const common = readCommon(locale);
+      const serialized = JSON.stringify(common.services);
+      const terms = read(`public/locales/${locale}/terms.json`);
+      const forbidden =
+        /[€$]|\b(?:EUR|USD)\b|fixed.price|Festpreis|fiksn\w* (?:cen|paket)|15[- ]?(?:%|odstotni)|health check/i;
+      assert.doesNotMatch(serialized, forbidden);
+      assert.doesNotMatch(terms, forbidden);
+      assert.deepEqual(Object.keys(common.services.examples), [
+        'accessibility',
+        'performance',
+        'nextjs',
+      ]);
+      for (const entry of Object.values(common.services.examples)) {
+        assert.ok(entry.title && entry.approach && entry.check);
+      }
       for (const marker of hiddenMarkers) {
         assert.equal(serialized.includes(marker), false, `${locale} ${marker}`);
       }
       assert.equal(serialized.includes('Opteryx'), false, locale);
       assert.equal(serialized.includes('Ops Tracker'), false, locale);
       assert.equal(serialized.includes('ops-tracker'), false, locale);
+    }
+  });
+
+  test('keeps prices and packaged offers out of the whole inquiry journey', () => {
+    for (const locale of ['en', 'sl', 'de']) {
+      const { nav, hero, contact, footer, interfaceLab } = JSON.parse(
+        read(`public/locales/${locale}/common.json`),
+      );
+      assert.equal(nav.services, footer.links.services);
+      assert.doesNotMatch(
+        JSON.stringify({ nav, hero, contact, footer, interfaceLab }),
+        /\d\s*€|[$€]\s*\d|prices|preisliste|festpreis|cenik|fixed.price|health check/i,
+      );
     }
   });
 
@@ -96,18 +77,15 @@ describe('services, legal notice, and terms', () => {
       'https://renekrajnc.com/sl/services',
     );
 
-    const schema = buildServiceCatalogSchema({
+    const schema = buildServiceSchema({
       pageUrl: 'https://renekrajnc.com/services',
       providerId: 'https://renekrajnc.com/#person',
       name: 'Rene Krajnc',
-      description: 'Audits',
-      pricedOffers: [{ name: 'Accessibility audit', price: 1490, priceCurrency: 'EUR' }],
-      unpricedServices: [{ name: 'Long-term collaboration' }],
+      description: 'Working together',
     });
     const serialized = JSON.stringify(schema);
     assert.equal(schema['@type'], 'Service');
-    assert.equal(serialized.includes('"price":0'), false);
-    assert.equal(serialized.includes('390'), false);
+    assert.doesNotMatch(serialized, /price|Offer|currency/i);
     assert.equal(serialized.includes('Review'), false);
     assert.equal(serialized.includes('aggregateRating'), false);
     assert.equal(serialized.includes('review'), false);
@@ -140,10 +118,10 @@ describe('services, legal notice, and terms', () => {
     assert.equal(terms.includes('Payment terms stay unpublished'), true);
     assert.equal(readCommon('en').workExperience.experiences.opteryx, undefined);
     assert.equal(readCommon('sl').legalNotice.title, 'Pravno obvestilo');
-    const germanTerms = JSON.parse(read('public/locales/de/terms.json')) as {
-      sections: { extraWork: { body: string } };
-    };
-    assert.equal(germanTerms.sections.extraWork.body.includes('90 €'), true);
-    assert.equal(read('public/locales/en/common.json').includes('€90'), false);
+    for (const locale of ['en', 'sl', 'de']) {
+      const terms = JSON.parse(read(`public/locales/${locale}/terms.json`));
+      assert.ok(terms.sections.scope.body && terms.sections.extraWork.body);
+      assert.ok(terms.sections.vat.body && terms.sections.liability.body);
+    }
   });
 });

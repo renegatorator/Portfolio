@@ -1,40 +1,46 @@
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
-  gap: var(--studio-space-xl);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 56px);
   align-items: center;
-  width: min(100%, var(--studio-container));
+  width: 100%;
   color: var(--studio-text);
   font-family: var(--studio-font);
 }
-
 .copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--studio-space-md);
+  gap: clamp(16px, 1.55vw, 24px);
+  container-type: inline-size;
   min-width: 0;
 }
-
 .portrait {
-  justify-self: end;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
   min-width: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 780px) {
   .shell {
     grid-template-columns: 1fr;
-    gap: var(--studio-space-lg);
+    gap: 18px;
   }
-
+  .copy {
+    gap: 14px;
+  }
   .portrait {
-    justify-self: start;
     order: 2;
+    width: min(80%, 340px);
   }
 }
 
 @media (max-width: 480px) {
   .copy {
-    gap: 4px;
+    gap: 12px;
+  }
+  .portrait {
+    width: min(86%, 324px);
   }
 }

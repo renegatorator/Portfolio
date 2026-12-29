@@ -26,7 +26,9 @@ const CapabilitySection = () => {
   return (
     <section className={classes.section} aria-labelledby="capabilities-title">
       <div className={classes.heading}>
-        <h2 id="capabilities-title">{t('about.capabilitiesTitle')}</h2>
+        <h2 data-enter="section" id="capabilities-title">
+          {t('about.capabilitiesTitle')}
+        </h2>
         <Link href="/services#collaboration" locale={router.locale} className={classes.more}>
           {t('about.collaborationLink')}
           <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
@@ -36,6 +38,7 @@ const CapabilitySection = () => {
         {capabilityCards.map((card, index) => (
           <OwnershipCard
             key={card.key}
+            study={card.key}
             title={t(`about.capabilities.${card.key}.title`)}
             icon={card.icon}
             delayMs={index * 90}

@@ -256,7 +256,9 @@ const InterfaceLab = () => {
     <section className={classes.section} aria-labelledby="interface-lab-title">
       <header className={classes.intro}>
         <p className={classes.kicker}>{t('interfaceLab.simulated')}</p>
-        <h2 id="interface-lab-title">{t('interfaceLab.title')}</h2>
+        <h2 data-enter="section" id="interface-lab-title">
+          {t('interfaceLab.title')}
+        </h2>
         <p>{t('interfaceLab.intro')}</p>
       </header>
 
@@ -345,6 +347,17 @@ const InterfaceLab = () => {
         <summary>{t('interfaceLab.how')}</summary>
         <p>{selected?.explanation}</p>
       </details>
+
+      {scenario === ScenarioIds.DUPLICATE && (
+        <section className={classes.proof}>
+          <h3>{t('interfaceLab.proofTitle')}</h3>
+          <p>{t('interfaceLab.proofBody')}</p>
+          <a href="https://github.com/renegatorator/Portfolio/blob/development/tests/contact-security/idempotency.test.ts">
+            {t('interfaceLab.proofLink')}
+            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+          </a>
+        </section>
+      )}
 
       <div className={classes.next}>
         <p>{t('interfaceLab.nextPrompt')}</p>

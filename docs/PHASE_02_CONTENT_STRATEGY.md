@@ -1,5 +1,7 @@
 # Phase 02 · Professional content strategy
 
+**29 December 2026 update.** D27–28 supersede the earlier recommendation to keep prices and fixed reviews visible. The current [implementation plan](REMAINING_IMPLEMENTATION_PLAN.md) keeps the existing URL under “Working together”. Experience remains a homepage section. Keep fees, scope and delivery estimates in individual discussions and written agreements. The comparisons below describe the earlier strategy.
+
 **28 December 2026 · Documentation only · Candidate copy awaits owner review.** Start with [project state](PROJECT_STATE.md). Use [positioning](POSITIONING.md) for confirmed facts, [decisions](DECISIONS.md) for approvals, the [Phase 01 audit](PHASE_01_AUDIT.md) as the historical baseline and the [improvement register](IMPROVEMENT_REGISTER.md) for identifiers. This document does not approve publication, prices, legal terms, design or implementation.
 
 Application revision inspected: `6bf055c` on `development` at `4350680`. Phase 01 documents are present. Live pages, field performance and visitor research were not re-measured in this phase.

@@ -11,44 +11,94 @@
 }
 
 .headline {
-  max-width: var(--studio-measure);
-  color: var(--studio-text);
-  font-size: var(--studio-title);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: var(--studio-leading-title);
+  max-width: 24ch;
+  font-size: clamp(1.42rem, 5.85cqi, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.038em;
+  line-height: 1.18;
+  text-wrap: balance;
 }
 
 .support {
-  max-width: var(--studio-measure);
+  max-width: 48ch;
   color: var(--studio-text-muted);
-  font-size: var(--studio-body);
-  line-height: var(--studio-leading-body);
+  font-size: clamp(1rem, 3.4cqi, 1.17rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
+  gap: 8px 18px;
+  margin-top: 8px;
 }
 
 .proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 0;
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 22px 0;
+  margin-top: clamp(24px, 3.5vw, 52px);
+  border-block: 1px solid var(--studio-border);
   color: var(--studio-text-muted);
-  font-size: 0.95rem;
+  font-size: 0.99rem;
+  font-weight: 500;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 2px 12px;
+  }
+  li + li {
+    border-inline-start: 1px solid var(--studio-border);
+  }
+  svg {
+    color: var(--studio-accent);
+    font-size: 1.13rem;
+    flex: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .proof {
+    grid-template-columns: 1fr;
+    font-size: 0.94rem;
+    gap: 9px;
+    li {
+      justify-content: flex-start;
+      padding-inline: 0;
+    }
+    li + li {
+      border: none;
+    }
+    svg {
+      width: 22px;
+    }
+  }
+
+  .actions {
+    margin-top: 0;
+  }
+  .support {
+    line-height: 1.42;
+  }
+  .headline {
+    max-width: 28ch;
+  }
 }
 
 @media (max-width: 480px) {
-  .headline {
-    font-size: 1.25rem;
+  .heroSection {
+    padding-top: 12px;
   }
-
-  .support {
-    line-height: 1.35;
+  .actions {
+    gap: 4px 12px;
+  }
+  .headline {
+    font-size: 1.32rem;
   }
 }

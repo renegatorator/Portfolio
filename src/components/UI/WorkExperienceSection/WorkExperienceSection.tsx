@@ -10,9 +10,16 @@ const WorkExperienceSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section className={classes.shell} id="experience" aria-labelledby="experience-title">
+    <section
+      className={classes.shell}
+      id="experience"
+      tabIndex={-1}
+      aria-labelledby="experience-title"
+    >
       <header className={classes.header}>
-        <h2 id="experience-title">{t('workExperience.title')}</h2>
+        <h2 data-enter="section" id="experience-title">
+          {t('workExperience.title')}
+        </h2>
         <a className={`text-link ${classes.aboutLink}`} href="#about">
           {t('nav.about')}
         </a>

@@ -30,33 +30,27 @@ const readCommon = (locale: string) => {
 const retired = ['Open to Work', 'Open to New Opportunities', 'Auf Jobsuche'];
 
 describe('public positioning copy', () => {
-  test('uses the approved English lines and the suggested German and Slovenian drafts', () => {
+  test('presents software engineering with a frontend specialty in all three languages', () => {
     const english = readCommon('en');
     const german = readCommon('de');
     const slovenian = readCommon('sl');
 
-    assert.equal(english.role, 'Senior Frontend Engineer · Independent Consultant');
-    assert.equal(
-      english.hero.headline,
-      'I lead frontend development for complex web applications.',
-    );
+    assert.equal(english.role, 'Senior Software Engineer · Independent Consultant');
+    assert.equal(english.hero.headline, 'I own the frontend, from architecture to release.');
     assert.equal(
       english.hero.support,
-      'I own the frontend architecture of several applications for a US technology company. I help product teams modernize React and Next.js codebases while continuing to ship features.',
+      'I work with product teams to modernize React and Next.js applications while shipping new features.',
     );
     assert.equal(english.hero.cta.contact, 'Discuss working together');
-    assert.equal(english.hero.cta.services, 'Explore services');
-    assert.equal(german.role, 'Senior Frontend Engineer · unabhängiger Berater');
+    assert.equal(english.hero.cta.services, 'How I work');
+    assert.equal(german.role, 'Senior Software Engineer · unabhängiger Berater');
     assert.equal(german.availability, 'Für neue Projekte bin ich nach Absprache verfügbar.');
     assert.equal(
       german.hero.headline,
-      'Ich übernehme die Frontend-Architektur für komplexe Webanwendungen.',
+      'Ich verantworte das Frontend von der Architektur bis zum Release.',
     );
-    assert.equal(slovenian.role, 'Senior Frontend Engineer · neodvisni svetovalec');
-    assert.equal(
-      slovenian.hero.headline,
-      'Skrbim za zasnovo in razvoj zahtevnih spletnih aplikacij.',
-    );
+    assert.equal(slovenian.role, 'Senior Software Engineer · neodvisni svetovalec');
+    assert.equal(slovenian.hero.headline, 'Za frontend skrbim od zasnove arhitekture do objave.');
   });
 
   test('keeps AI out of the hero lines and translates the capability titles', () => {

@@ -2,194 +2,139 @@
 
 .frame {
   margin: 0;
-  width: min(100%, 360px);
+  width: 100%;
 }
 
 .stage {
   position: relative;
-  width: 100%;
-  padding: 6px 20px 24px 4px;
+  isolation: isolate;
+  aspect-ratio: 1;
+  perspective: 850px;
+}
+
+.glow,
+.contour,
+.mount,
+.rail,
+.clip,
+.rim {
+  position: absolute;
+  pointer-events: none;
 }
 
 .glow {
-  position: absolute;
-  inset: 18% 4% -4% 10%;
-  pointer-events: none;
+  inset: -10%;
   background: radial-gradient(
-    circle at 50% 40%,
-    color-mix(in srgb, var(--studio-accent) 34%, transparent),
-    transparent 72%
+    closest-side,
+    color-mix(in srgb, var(--studio-ring) 36%, transparent),
+    transparent
   );
-  filter: blur(22px);
 }
 
-.plinth {
-  position: absolute;
-  inset: 18px 2px 2px 18px;
-  border-radius: 34px;
-  pointer-events: none;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--studio-bg-elevated) 88%, var(--studio-accent)),
-    var(--studio-bg-elevated)
+.contour {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  color: var(--studio-accent);
+  transform: rotateX(calc(var(--py, 0) * -13deg)) rotateY(calc(var(--px, 0) * 16deg));
+  animation: unfurl 1.1s var(--studio-ease) backwards;
+}
+
+.traces {
+  transform: translate(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -9px))
+    rotate(calc(var(--pose, 0) * -14deg));
+}
+.dial {
+  transform: rotate(calc(var(--pose, 0) * 68deg + var(--px, 0) * 9deg));
+}
+.orbit {
+  transform: rotate(
+    calc(-32deg - var(--pose, 0) * 108deg - var(--px, 0) * 16deg + var(--py, 0) * 8deg)
   );
-  border: 1px solid color-mix(in srgb, var(--studio-accent) 48%, var(--studio-border));
-  box-shadow:
-    0 30px 56px rgba(0, 0, 0, 0.46),
-    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 12%, transparent);
 }
 
 .mount {
-  position: relative;
-  padding: 14px;
-  border-radius: 30px;
-  background: linear-gradient(
-    165deg,
-    color-mix(in srgb, var(--studio-bg-elevated) 82%, var(--studio-accent)),
-    var(--studio-bg-elevated) 42%,
-    color-mix(in srgb, var(--studio-bg) 70%, var(--studio-bg-elevated))
-  );
-  border: 1px solid color-mix(in srgb, var(--studio-accent) 36%, var(--studio-border));
+  inset: 18.5%;
+  border-radius: 50%;
+  background: var(--studio-bg);
   box-shadow:
     var(--studio-shadow),
-    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 14%, transparent),
-    inset 0 -18px 28px color-mix(in srgb, #000 18%, transparent);
-  animation: studioPortraitFloat var(--studio-duration-float) ease-in-out infinite;
+    0 0 0 1px var(--studio-border);
+  transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px), 0);
 }
 
 .rail {
-  position: absolute;
-  inset: 7px;
-  overflow: hidden;
-  border-radius: 24px;
-  padding: 3px;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--studio-text) 8%, transparent);
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 50%, transparent);
 }
 
 .rim {
-  position: absolute;
-  inset: 0;
+  inset: -4px;
   border-radius: inherit;
-  padding: 3px;
-  background: conic-gradient(
-    from var(--studio-rim-angle),
-    transparent 0 62%,
-    color-mix(in srgb, var(--studio-accent) 20%, transparent) 70%,
-    var(--studio-accent) 78%,
-    color-mix(in srgb, var(--studio-text) 40%, var(--studio-accent)) 84%,
-    transparent 92%
+  background: conic-gradient(from 220deg, transparent 62%, var(--studio-accent), transparent 84%);
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(100% - 5px),
+    black calc(100% - 4px) calc(100% - 3px),
+    transparent calc(100% - 2px)
   );
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: studioRimPath 16s linear infinite;
+  animation: studioRimPath 3s var(--studio-ease) backwards;
 }
 
 .clip {
-  position: relative;
+  inset: 5px;
+  border-radius: 50%;
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
-  background: var(--studio-bg);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 18%, transparent);
-}
-
-.clip::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--studio-accent) 12%, transparent),
-    transparent 26%,
-    transparent 74%,
-    color-mix(in srgb, #000 32%, transparent)
-  );
 }
 
 .portrait {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   opacity: 1;
+  filter: saturate(0.78);
 }
 
 .caption {
-  margin-top: var(--studio-space-sm);
   color: var(--studio-text-muted);
-  font-family: var(--studio-font);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-@keyframes studioPortraitFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@property --studio-rim-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 28deg;
 }
 
 @keyframes studioRimPath {
   from {
-    --studio-rim-angle: 28deg;
+    transform: rotate(-210deg);
   }
   to {
-    --studio-rim-angle: 388deg;
+    transform: rotate(0);
+  }
+}
+
+@keyframes unfurl {
+  from {
+    scale: 0.8;
+    rotate: -25deg;
+    opacity: 0.25;
   }
 }
 
 @include reduced-motion {
+  .traces,
+  .dial,
+  .orbit,
   .mount,
+  .contour,
   .rim {
     animation: none;
-  }
-
-  .rim {
-    --studio-rim-angle: 28deg;
-  }
-}
-
-@media (max-width: 900px) {
-  .frame {
-    width: min(100%, 260px);
-  }
-
-  .stage {
-    padding: 4px 14px 18px 2px;
-  }
-
-  .plinth {
-    inset: 14px 2px 2px 14px;
-  }
-
-  .mount {
-    padding: 11px;
+    transform: none;
   }
 }
 
 @media (forced-colors: active) {
-  .glow {
+  .glow,
+  .contour,
+  .rail {
     display: none;
-  }
-
-  .plinth,
-  .mount,
-  .rail,
-  .clip {
-    border-color: CanvasText;
   }
 }

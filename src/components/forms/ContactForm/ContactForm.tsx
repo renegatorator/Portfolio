@@ -6,7 +6,7 @@ import Script from 'next/script';
 import { Trans, useTranslation } from 'next-i18next';
 
 import { isSingleContactEmail } from '@/constants/formRules';
-import { InquiryTopicIds, inquiryTopicShowsWebsite } from '@/constants/inquiryTopics';
+import { conversationTopics, inquiryTopicShowsWebsite } from '@/constants/inquiryTopics';
 import { RecaptchaActions } from '@/constants/recaptcha';
 import { EmailAddresses } from '@/constants/rene';
 import { isAllowedWebsiteUrl } from '@/utils/contactRequest';
@@ -50,6 +50,10 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
     clearCaptchaError,
   });
 
+  const topics =
+    topic && !conversationTopics.includes(topic)
+      ? [...conversationTopics, topic]
+      : conversationTopics;
   const showWebsite = inquiryTopicShowsWebsite(topic);
   const helperKey = topic ? `contact.helpers.${topic}` : 'contact.helpers.general';
 
@@ -120,9 +124,9 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
 
       <div className={classes.field}>
         <label htmlFor="contact-topic">{t('contact.topicLabel')}</label>
-        <select id="contact-topic" {...register('topic')}>
+        <select id="contact-topic" value={topic ?? ''} {...register('topic')}>
           <option value="">{t('contact.topicPlaceholder')}</option>
-          {InquiryTopicIds.map((id) => (
+          {topics.map((id) => (
             <option key={id} value={id}>
               {t(`contact.topics.${id}`)}
             </option>

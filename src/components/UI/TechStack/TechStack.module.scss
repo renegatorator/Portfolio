@@ -1,75 +1,37 @@
-@use '@/styles' as *;
-
-.embedded {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  width: 100%;
+.practice {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-
-.techGroups {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  width: 100%;
-}
-
-.techGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  width: 100%;
-}
-
-.techGroupTitle {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.techStack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+.examples {
   list-style: none;
-}
-
-.techBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-
+  margin: 20px 0 0;
+  li {
+    display: grid;
+    grid-template-columns: 1.15rem 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+  li + li {
+    border-top: 1px solid var(--studio-border);
+    margin-top: 16px;
+    padding-top: 16px;
+  }
   svg {
-    display: none;
+    margin-top: 0.26rem;
+    color: var(--studio-accent);
   }
-}
-
-.techGroupCore {
-  .techGroupTitle {
-    color: var(--text-primary);
-    font-size: 0.85rem;
+  h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
   }
-
-  .techBadge {
-    color: var(--text-primary);
-    font-weight: 650;
-  }
-}
-
-.techGroupQuiet {
-  .techBadge {
-    color: var(--text-secondary);
+  p {
+    margin: 4px 0 0;
+    color: var(--studio-text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
   }
 }

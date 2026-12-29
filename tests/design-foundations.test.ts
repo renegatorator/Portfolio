@@ -83,7 +83,8 @@ describe('phase 05 design foundations', () => {
     const button = read('src/components/studio/StudioButton/StudioButton.tsx');
     const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
     const name = read('src/components/studio/KineticName/KineticName.tsx');
-    const nameStyles = read('src/components/studio/KineticName/KineticName.module.scss');
+    const title = read('src/components/studio/StudioTitle/StudioTitle.tsx');
+    const titleStyles = read('src/components/studio/StudioTitle/StudioTitle.module.scss');
     const frame = read('src/components/studio/PortraitFrame/PortraitFrame.tsx');
     const frameStyles = read('src/components/studio/PortraitFrame/PortraitFrame.module.scss');
     const card = read('src/components/studio/OwnershipCard/OwnershipCard.tsx');
@@ -100,10 +101,11 @@ describe('phase 05 design foundations', () => {
     assert.equal(buttonStyles.includes(':focus-visible'), true);
     assert.equal(buttonStyles.includes('reduced-motion'), true);
     assert.equal(buttonStyles.includes('content: none'), true);
-    assert.equal(name.includes('<h1'), true);
-    assert.equal(nameStyles.includes('overflow: hidden'), true);
-    assert.equal(nameStyles.includes('opacity: 0'), false);
-    assert.equal(nameStyles.includes('translateY(110%)'), true);
+    assert.equal(name.includes('<StudioTitle'), true);
+    assert.equal(title.includes('<h1'), true);
+    assert.equal(titleStyles.includes('overflow: hidden'), true);
+    assert.equal(titleStyles.includes('opacity: 0;'), false);
+    assert.equal(titleStyles.includes('translateY(min(110%, 1.3em))'), true);
     assert.equal(frame.includes('opacity: 1') || frameStyles.includes('opacity: 1'), true);
     assert.equal(frame.includes('priority={priority}'), true);
     assert.equal(frame.includes('aria-hidden="true"'), true);
@@ -135,6 +137,6 @@ describe('phase 05 design foundations', () => {
     assert.equal(packages.dependencies['framer-motion'], undefined);
     assert.equal(packages.devDependencies.tailwindcss, undefined);
     assert.equal(app.includes('<TechBackground />'), false);
-    assert.equal(role.role, 'Senior Frontend Engineer · Independent Consultant');
+    assert.equal(role.role, 'Senior Software Engineer · Independent Consultant');
   });
 });
