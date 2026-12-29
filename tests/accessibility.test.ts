@@ -51,6 +51,22 @@ describe('accessibility remediation', () => {
     assert.equal(headerStyles.includes('min-width: 44px'), true);
   });
 
+  test('keeps the language selector named, keyboard reachable, and visibly focused', () => {
+    const switcher = read('src/components/UI/LanguageSwitcher/LanguageSwitcher.tsx');
+    const styles = read('src/components/UI/LanguageSwitcher/LanguageSwitcher.module.scss');
+
+    assert.equal(switcher.includes("t('nav.languageSelector')"), true);
+    assert.equal(switcher.includes('role="combobox"'), true);
+    assert.equal(switcher.includes('role="listbox"'), true);
+    assert.equal(switcher.includes('aria-expanded={open}'), true);
+    assert.equal(switcher.includes("event.key === 'Escape'"), true);
+    assert.equal(switcher.includes('event.stopPropagation()'), true);
+    assert.equal(switcher.includes("event.key === 'ArrowDown'"), true);
+    assert.equal(styles.includes('outline: 3px solid var(--studio-focus)'), true);
+    assert.equal(styles.includes('display: flex'), true);
+    assert.equal(styles.includes('align-items: center'), true);
+  });
+
   test('names the theme control and keeps a visible focus style', () => {
     const theme = read('src/components/UI/ThemeToggle/ThemeToggle.tsx');
     const globals = read('src/styles/globals.css');
