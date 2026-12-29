@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Pogoji | Rene Krajnc",
-    "description": "Pogoji za pisno dogovorjen razvoj uporabniških vmesnikov z Rene Krajnc s.p. iz Maribora v Sloveniji."
+    "description": "Pogoji za pisno dogovorjen razvoj uporabniških vmesnikov z Renetom Krajncem s.p. iz Maribora v Sloveniji."
   },
   "title": "Pogoji",
   "lead": "Ti pogoji veljajo za razvoj uporabniških vmesnikov, dogovorjen v pisni obliki.",
@@ -24,7 +24,7 @@
     },
     "access": {
       "title": "Dostop",
-      "body": "Za pregled potrebujem javni naslov ali naslov testnega okolja in, če je prijava, testni račun. Za popravke potrebujem vejo v vašem repozitoriju in osebo, ki pregleda spremembe. Ne prevzamem skrbniškega dostopa do produkcije, skrivnosti ali podatkov strank."
+      "body": "Za pregled potrebujem javni naslov ali naslov testnega okolja in, če je potrebna prijava, testni račun. Za popravke potrebujem vejo v vašem repozitoriju in osebo, ki pregleda spremembe. Ne prevzamem skrbniškega dostopa do produkcije, skrivnih ključev ali podatkov strank."
     },
     "limits": {
       "title": "Produkcija in dežurstvo",
