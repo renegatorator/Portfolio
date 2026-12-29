@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { DEFAULT_LOCALE } from '@/constants/locales';
 import { publicProjectsVisible } from '@/constants/publicSite';
+import { publicPathForDefaultLocaleRedirect } from '@/utils/defaultLocaleRedirect';
 
 // Next.js i18n routing serves the default locale (/en) at root (/) — any request
 // that reaches /en or /en/* is a duplicate that must be permanently redirected to
@@ -15,8 +15,6 @@ import { publicProjectsVisible } from '@/constants/publicSite';
 // config.matcher only accepts static strings, so it cannot reference DEFAULT_LOCALE
 // at build time. Keep the matcher below in sync with src/constants/locales.ts
 // if the default locale ever changes.
-const defaultLocalePrefix = `/${DEFAULT_LOCALE}`;
-
 export const middleware = (request: NextRequest): NextResponse => {
   const { pathname, locale } = request.nextUrl;
   const redirectUrl = request.nextUrl.clone();
@@ -44,9 +42,15 @@ export const middleware = (request: NextRequest): NextResponse => {
 
   // i18n prefixes other matchers with a locale, so /en would never match itself.
   // locale: false on those sources keeps the public /en path visible here.
+  // Vercel already prefixes the default locale internally, so this check would
+  // treat / as /en. vercel.json redirects the public /en URLs on that host.
   const incomingPath = new URL(request.url).pathname;
-  if (incomingPath === defaultLocalePrefix || incomingPath.startsWith(`${defaultLocalePrefix}/`)) {
-    redirectUrl.pathname = incomingPath.slice(defaultLocalePrefix.length) || '/';
+  const canonicalPath = publicPathForDefaultLocaleRedirect(
+    incomingPath,
+    process.env.VERCEL === '1',
+  );
+  if (canonicalPath) {
+    redirectUrl.pathname = canonicalPath;
     return NextResponse.redirect(redirectUrl, { status: 308 });
   }
 

@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
 
   // The locale redirect in src/middleware.ts compares the original request URL
   // with the locale-aware nextUrl. Normalizing both loses an explicit /en prefix.
+  // Vercel rewrites default-locale routes onto /en before middleware, so the
+  // public /en redirect on that host lives in vercel.json instead.
   skipProxyUrlNormalize: true,
 
   i18n: {

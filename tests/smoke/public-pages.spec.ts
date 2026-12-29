@@ -277,6 +277,10 @@ test('explicit English URLs redirect once and preserve inquiry context', async (
     expect(target.pathname + target.search).toBe(path);
     expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
   }
+
+  for (const path of ['/', '/services', '/contact', '/sl', '/de']) {
+    expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
+  }
 });
 
 test('hidden projects route returns to experience on the homepage', async ({ page }) => {

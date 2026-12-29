@@ -1,12 +1,15 @@
 # Portfolio project state
 
-**29 December 2026 · Phase 07 evidence in review · Merged redesign on `development`**
+**29 December 2026 · Production English redirect loop · Fix in review**
 
 ## Objective and current assignment
 
 Show international product teams what Rene can own over a sustained engagement. Cursor is the coordinator and the current editor. Rene reviews, merges and separately approves any release.
 
-- `development` is at squash merge `87ae413f1057f0e25c62c0c6ea7cdd26285648fa` (#188). The pull-request head was `0f7bb14103ce201323a3a4754a629e3f7158c4ab` on `feat/P7/interactive-portfolio`. Both commits share tree `a03593ea7fca04ef0c802736e43a71b51145b956`. GitHub recorded the merge at 02:37 Europe/Ljubljana.
+- Production English URLs on https://renekrajnc.com loop after #190 (`2151ca3`). `/`, `/services` and `/contact` return 308 to themselves. `/sl` and `/de` still return 200. The repair is on `cursor/fix-english-redirect-loop-0501` and must land on `development` first. Do not merge, deploy or open a pull request into `master` from this handoff.
+- `development` is at `d764bd7542e98d2ec11e08c3579ea31569748180`. `master` is at `2151ca3db22acf2c8725ba5f9ce9948bc320459f`.
+- Cause: #188 added `skipProxyUrlNormalize` so middleware could see a public `/en` prefix. Vercel already rewrites default-locale routes onto `/en`, so `/` arrived as `/en` and middleware redirected it back to `/`. Isolated `next start` does not apply that Vercel rewrite, which is why local `/` stayed 200 while production looped.
+- Isolated before, `127.0.0.1:4191`: `/` 200, `/en` 308 `/`, `/services` 200, `/contact` 200, `/sl` 200, `/de` 200. Isolated after the same codes. With `VERCEL=1`, middleware leaves `/en` in place so `vercel.json` can own the public `/en` redirect. `npm test` passed 128. Production stays broken until this change is reviewed, merged through `development`, and released.
 - [Remaining plan](REMAINING_IMPLEMENTATION_PLAN.md) records the Phase 07 evidence gathered after that merge. Phase 08 stays closed until Rene accepts Phase 07.
 - See [positioning](POSITIONING.md), [decisions D23–29](DECISIONS.md), [improvement register](IMPROVEMENT_REGISTER.md), [content strategy](PHASE_02_CONTENT_STRATEGY.md) and [operating guide](../AGENTS.md). The approved website title is Senior Software Engineer · Independent Consultant. Historical job titles, CV files, client anonymity and written fee agreements stay unchanged.
 

@@ -26,6 +26,7 @@ const inquiryPath = path.join(repoRoot, 'tests', 'inquiry-path.test.ts');
 const followUpStructure = path.join(repoRoot, 'tests', 'follow-up-structure.test.ts');
 const designFoundations = path.join(repoRoot, 'tests', 'design-foundations.test.ts');
 const studioHomepage = path.join(repoRoot, 'tests', 'studio-homepage.test.ts');
+const defaultLocaleRedirect = path.join(repoRoot, 'tests', 'default-locale-redirect.test.ts');
 
 const allowed = new Set([
   'path',
@@ -94,6 +95,7 @@ const child = spawn(
     followUpStructure,
     designFoundations,
     studioHomepage,
+    defaultLocaleRedirect,
   ],
   {
     cwd: repoRoot,
