@@ -8,7 +8,7 @@ Show international product teams what Rene can own over a sustained engagement. 
 
 - Slovenian and German copy on the public pages read as translated English. This change rewrites that copy so it sounds native, keeps English as the source of meaning, and leaves layout unchanged. CV download buttons now show the language as a flag instead of a language code in the visible label. The work is on `cursor/natural-sl-de-copy-8732` and opens a pull request into `development`. Do not merge or deploy from this handoff.
 - Base is `development` at `8c86209eebab4668c77e874e5841837f5d0ac721`. Production header-asset repair from #197 is already on that base.
-- Isolated `next start` at `127.0.0.1:4197` served Slovenian and German home, services, contact, privacy, legal notice, terms and 404 on desktop and a 390px width. English was spot-checked. Language switching worked. Rewritten strings did not overflow. `npm test` passed 130.
+- A second copy pass restored more natural Slovenian and German lines on the first screens, contact, headings, terms and confirmation email. Isolated `next start` at `127.0.0.1:4198` rechecked Slovenian and German home and contact on desktop and a 390px width. CV flags still show. `npm test` passed 130.
 - See [positioning](POSITIONING.md), [decisions D23–29](DECISIONS.md), [improvement register](IMPROVEMENT_REGISTER.md), [content strategy](PHASE_02_CONTENT_STRATEGY.md) and [operating guide](../AGENTS.md). The approved website title is Senior Software Engineer · Independent Consultant. Historical job titles, CV files, client anonymity and written fee agreements stay unchanged.
 
 ## Merged redesign

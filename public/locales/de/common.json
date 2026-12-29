@@ -1,9 +1,9 @@
 {
   "role": "Senior Software Engineer · unabhängiger Berater",
-  "availability": "Offen für neue Zusammenarbeit.",
-  "availabilityShort": "Offen für neue Zusammenarbeit.",
+  "availability": "Ich bin offen für neue Zusammenarbeit.",
+  "availabilityShort": "Ich bin offen für neue Zusammenarbeit.",
   "hero": {
-    "headline": "Ich übernehme das Frontend, von der Architektur bis zum Release.",
+    "headline": "Ich verantworte das Frontend von der Architektur bis zum Release.",
     "support": "Mit Produktteams modernisiere ich React- und Next.js-Anwendungen und entwickle parallel neue Funktionen.",
     "cta": {
       "contact": "Zusammenarbeit besprechen",
@@ -39,11 +39,11 @@
   },
   "about": {
     "title": "Über mich",
-    "capabilitiesTitle": "Wobei ich helfen kann",
-    "description": "Ich arbeite mit Teams in Europa und den USA, auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleinere Schritte, damit das Team das Ergebnis laufend prüfen kann.",
+    "capabilitiesTitle": "Wie ich helfen kann",
+    "description": "Ich arbeite mit Teams in Europa und den USA, und zwar auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleinere Schritte auf, damit das Team das Ergebnis laufend prüfen kann.",
     "military": "Bevor ich beruflich Software entwickelt habe, habe ich Wehrdienst geleistet. Dort habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu bleiben.",
     "methodology": "In der Arbeit nutze ich auch KI-Werkzeuge, darunter Cursor und ChatGPT. Ich halte mich an die Vorgaben des Auftraggebers und prüfe jede Änderung selbst.",
-    "practiceTitle": "Arbeitsweise in der Entwicklung",
+    "practiceTitle": "Arbeitsweise",
     "practice": {
       "systems": {
         "title": "Designsysteme",
@@ -61,7 +61,7 @@
     "capabilities": {
       "design": {
         "title": "Frontend-Architektur",
-        "description": "Ich lege fest, wie die Oberfläche aufgebaut ist, wie sie mit dem Backend spricht und welche Bausteine das Team wiederverwenden kann."
+        "description": "Ich lege fest, wie die Oberfläche aufgebaut ist, wie sie mit dem Backend verbunden ist und welche Bausteine das Team wiederverwenden kann."
       },
       "modernization": {
         "title": "Schrittweise Modernisierung",
@@ -254,14 +254,14 @@
     "message": "Nachricht",
     "namePlaceholder": "Janez Novak",
     "emailPlaceholder": "janez.novak@example.com",
-    "messagePlaceholder": "Beschreiben Sie kurz Ihr Produkt und wobei ich helfen kann.",
+    "messagePlaceholder": "Beschreiben Sie kurz Ihr Produkt und wie ich Ihnen helfen kann.",
     "recaptchaNotice": "Diese Website ist durch reCAPTCHA geschützt. Es gelten die <privacyLink>Datenschutzerklärung</privacyLink> und die <tosLink>Nutzungsbedingungen</tosLink> von Google.",
     "send": "Nachricht senden",
     "validation": {
       "nameRequired": "Geben Sie Vor- und Nachnamen ein.",
       "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein.",
       "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
-      "messageRequired": "Beschreiben Sie kurz, wobei ich helfen kann.",
+      "messageRequired": "Beschreiben Sie kurz, wie ich Ihnen helfen kann.",
       "websiteInvalid": "Geben Sie eine vollständige Adresse ein, die mit https:// oder http:// beginnt."
     },
     "captchaVerifyError": "Die CAPTCHA-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
@@ -293,8 +293,8 @@
     "websitePlaceholder": "https://",
     "websiteHint": "Optional. Eine nicht öffentliche Anwendung können Sie in der Nachricht beschreiben. Bitte keine Passwörter eintragen.",
     "helpers": {
-      "general": "Beschreiben Sie kurz, wobei ich helfen kann.",
-      "health-check": "Was wird mit dem Wachstum Ihres Produkts schwieriger zu warten?",
+      "general": "Beschreiben Sie kurz, wie ich Ihnen helfen kann.",
+      "health-check": "Was wird mit dem Wachstum Ihres Produkts schwieriger zu pflegen?",
       "accessibility": "Welcher Teil der Anwendung ist schwer zu bedienen, und für wen?",
       "performance": "Wo wirkt die Oberfläche langsam?",
       "nextjs": "Was möchten Sie modernisieren, und was muss weiter funktionieren?",
@@ -309,7 +309,7 @@
     "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und selbst kopieren.",
     "aside": {
       "role": "Senior Software Engineer, unabhängiger Berater",
-      "place": "Maribor, Slowenien · mitteleuropäische Zeit · Zusammenarbeit remote",
+      "place": "Maribor, Slowenien · mitteleuropäische Zeit · Zusammenarbeit auf Distanz",
       "languages": "Ich arbeite auf Slowenisch, Englisch und Deutsch.",
       "response": "Ich antworte innerhalb von zwei Werktagen."
     }
@@ -317,7 +317,7 @@
   "privacy": {
     "chip": "Personenbezogene Daten",
     "title": "Datenschutzerklärung",
-    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt — in verständlicher Sprache.",
+    "lead": "Wie diese Website personenbezogene Daten erhebt, verwendet und schützt, in verständlicher Sprache.",
     "lastUpdated": "Zuletzt aktualisiert: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Auf dieser Seite",
@@ -482,10 +482,10 @@
       "consulting": {
         "company": "Selbstständige Beratung",
         "role": "Senior Frontend Engineer",
-        "location": "Remote",
+        "location": "auf Distanz",
         "highlights": [
-          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen durch Review und Release.",
-          "Ich entwickle interaktive Diagramme zum Vergleich von Daten und stimme API-Verträge mit Backend-Engineers ab.",
+          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen durch Prüfung und Auslieferung.",
+          "Ich entwickle interaktive Diagramme zum Vergleich von Daten und stimme Schnittstellen mit den Backend-Entwicklern ab.",
           "Bestehenden Code modernisiere ich in kleinen Schritten und führe gemeinsame Regeln für Komponenten, Typen und Tests ein."
         ]
       },
@@ -531,7 +531,7 @@
     "primaryCta": "Erzählen Sie mir von Ihrem Team",
     "experience": "Zur Berufserfahrung",
     "ownership": "Was ich übernehme",
-    "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit Backend-Engineers stimme ich API-Verträge ab und entwickle interaktive Diagramme zum Vergleich von Daten.",
+    "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit den Backend-Entwicklern stimme ich die Schnittstellen ab und entwickle interaktive Diagramme zum Vergleich von Daten.",
     "practice": "Wenn mehrere Ansichten dieselbe Interaktion brauchen, prüfe ich zuerst, wo sich die Anforderungen unterscheiden. So entsteht ein gemeinsames Muster, das das Team erweitern kann, ohne alle Ansichten gleichzeitig anzupassen.",
     "decisions": "Technische Entscheidungen",
     "intro": "Drei Situationen, mit denen Teams oft zu mir kommen. Zu jeder beschreibe ich, was ich prüfen würde und wie ich das Ergebnis absichere.",
@@ -547,7 +547,7 @@
         "check": "Ich würde denselben Vorgang mit denselben Daten wiederholen und prüfen, ob auch nach schnellen Filterwechseln das zuletzt gewählte Ergebnis erscheint."
       },
       "nextjs": {
-        "title": "Ein Upgrade konkurriert mit neuen Funktionen",
+        "title": "Eine Aktualisierung konkurriert mit neuen Funktionen",
         "approach": "Ich würde eine typische Seite auswählen, ihr bisheriges Verhalten mit Tests festhalten und sie zuerst auf die neue Version umstellen, bevor der Rest der Anwendung folgt.",
         "check": "Mit dem Team würde ich Navigation, gespeicherte Eingaben und Fehlerfälle prüfen. Danach wissen wir, welche Schritte wir wiederholen können und wo wir anders vorgehen müssen."
       }

@@ -3,7 +3,7 @@
   "availability": "Na voljo sem za nova sodelovanja.",
   "availabilityShort": "Na voljo sem za nova sodelovanja.",
   "hero": {
-    "headline": "Za frontend odgovarjam od arhitekture do izdaje.",
+    "headline": "Za frontend skrbim od arhitekture do izdaje.",
     "support": "S produktnimi ekipami posodabljam aplikacije v Reactu in Next.js ter ob tem razvijam nove funkcije.",
     "cta": {
       "contact": "Pogovorimo se o sodelovanju",
@@ -11,7 +11,7 @@
       "services": "Kako delam"
     },
     "stack": "React · Next.js · TypeScript",
-    "portraitAlt": "Portret Reneja Krajnca",
+    "portraitAlt": "Portret Reneta Krajnca",
     "proof": {
       "years": "{{count}}+ let izkušenj z razvojem uporabniških vmesnikov",
       "collaboration": "Ekipe v Evropi in ZDA"
@@ -61,7 +61,7 @@
     "capabilities": {
       "design": {
         "title": "Arhitektura uporabniškega vmesnika",
-        "description": "Odločim, kako je vmesnik sestavljen, kako komunicira z zaledjem in katere dele lahko ekipa znova uporabi."
+        "description": "Odločim, kako je vmesnik sestavljen, kako se povezuje z zaledjem in katere dele lahko ekipa znova uporabi."
       },
       "modernization": {
         "title": "Postopna posodobitev",
@@ -248,7 +248,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Kaj razvija vaša ekipa in kje bi izkušen inženir lahko prevzel odgovornost?",
+    "invitation": "Kaj razvija vaša ekipa in kje bi potrebovali izkušenega inženirja?",
     "name": "Ime in priimek",
     "email": "E-poštni naslov",
     "message": "Sporočilo",
@@ -273,9 +273,9 @@
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Pišite Reneju Krajncu o dolgoročnem sodelovanju, arhitekturi uporabniškega vmesnika ali posodobitvi obstoječe aplikacije."
+      "description": "Pišite Renetu Krajncu o dolgoročnem sodelovanju, arhitekturi uporabniškega vmesnika ali posodobitvi obstoječe aplikacije."
     },
-    "homeInvitation": "Povejte mi, kaj razvijate, s kom delate in kateri del uporabniškega vmesnika bi želeli, da prevzamem.",
+    "homeInvitation": "Povejte mi, kaj razvijate, s kom delate in kateri del uporabniškega vmesnika naj prevzamem.",
     "topicLabel": "Kako vam lahko pomagam?",
     "topicPlaceholder": "Izberite temo",
     "topics": {
@@ -317,7 +317,7 @@
   "privacy": {
     "chip": "Osebni podatki",
     "title": "Politika zasebnosti",
-    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, zapisano v razumljivem jeziku.",
+    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, v razumljivem jeziku.",
     "lastUpdated": "Zadnja posodobitev: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Na tej strani",
@@ -526,12 +526,12 @@
       "title": "Sodelovanje | Rene Krajnc",
       "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in prikaza podatkov do testiranja in izdaje."
     },
-    "h1": "Dolgoročno prevzamem vaš frontend",
-    "lead": "Z razvijalci in oblikovalci sodelujem tudi takrat, ko izdelek raste. Skupaj presodimo, kaj je smiselno izboljšati zdaj in kaj lahko počaka, dokler tega ne potrebuje naslednja funkcija.",
+    "h1": "Dolgoročno prevzamem skrb za vaš frontend",
+    "lead": "Z razvijalci in oblikovalci sodelujem tudi takrat, ko izdelek raste. Skupaj presodimo, kaj je smiselno izboljšati zdaj in kaj lahko počaka do naslednje funkcije.",
     "primaryCta": "Povejte mi o svoji ekipi",
     "experience": "Moje delovne izkušnje",
     "ownership": "Kaj prevzamem",
-    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniškega vmesnika več aplikacij v Reactu in Next.js. Z razvijalci zaledja usklajujem pogodbe API in izdelujem interaktivne grafe za primerjavo podatkov.",
+    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniškega vmesnika več aplikacij v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in izdelujem interaktivne grafe za primerjavo podatkov.",
     "practice": "Ko več zaslonov potrebuje isto opravilo, najprej preverim, v čem se zahteve razlikujejo. Ekipa tako dobi vzorec, ki ga lahko razširi, ne da bi morala hkrati spreminjati vse zaslone.",
     "decisions": "Tehnične odločitve",
     "intro": "Trije primeri, s katerimi se ekipe pogosto srečajo. Pri vsakem povem, kaj bi preveril in kako bi potrdil rešitev.",
@@ -568,7 +568,7 @@
     "odr": "Evropska komisija je platformo EU za spletno reševanje sporov ukinila 20. julija 2025. Ta stran povezave na platformo ODR ne objavlja."
   },
   "seo": {
-    "imageAlt": "Portret Reneja Krajnca, Senior Software Engineer, ob oznaki RK."
+    "imageAlt": "Portret Reneta Krajnca, Senior Software Engineer, ob oznaki RK."
   },
   "interfaceLab": {
     "proofTitle": "Kako ta stran obravnava ponovno pošiljanje",

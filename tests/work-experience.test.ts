@@ -87,7 +87,7 @@ describe('published experience facts', () => {
     assert.equal(german.consulting.company, 'Selbstständige Beratung');
     assert.equal(english.consulting.location, 'Remote');
     assert.equal(slovenian.consulting.location, 'na daljavo');
-    assert.equal(german.consulting.location, 'Remote');
+    assert.equal(german.consulting.location, 'auf Distanz');
     assert.equal(JSON.stringify(english.consulting).includes('Opteryx'), false);
     assert.equal(JSON.stringify(slovenian.consulting).includes('Opteryx'), false);
     assert.equal(JSON.stringify(german.consulting).includes('Opteryx'), false);

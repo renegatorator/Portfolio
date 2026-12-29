@@ -24,11 +24,11 @@
     },
     "access": {
       "title": "Zugang",
-      "body": "Für Prüfungen brauche ich eine öffentliche URL oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen brauche ich einen Branch in Ihrem Repository und eine Person, die die Änderungen prüft. Ich übernehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
+      "body": "Für Prüfungen brauche ich eine öffentliche URL oder eine Test-URL und bei einer Anmeldung ein Testkonto. Für Korrekturen brauche ich einen Zweig in Ihrem Repository und eine Person, die die Änderungen prüft. Ich übernehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
     },
     "limits": {
       "title": "Produktion und Bereitschaft",
-      "body": "Korrekturen kommen als Pull Requests, Ihr Team spielt sie ein. Ich spiele nichts in die Produktion ein. Bereitschaftsdienst, Arbeit am selben Tag oder Einsätze in Eile biete ich nicht an."
+      "body": "Korrekturen kommen als Pull Requests, Ihr Team spielt sie ein. Ich spiele nichts in die Produktion ein. Bereitschaftsdienst, Arbeit am selben Tag oder eilige Einsätze biete ich nicht an."
     },
     "audits": {
       "title": "Prüfungen",
