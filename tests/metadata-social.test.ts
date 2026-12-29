@@ -37,7 +37,7 @@ describe('metadata and social profiles', () => {
     assert.equal(/facebook/i.test(linksSource), false);
   });
 
-  test('uses the senior frontend title and consulting descriptions on the public routes', () => {
+  test('uses the senior software title and consulting descriptions on the public routes', () => {
     for (const locale of ['en', 'sl', 'de']) {
       const common = readCommon(locale);
       const pages = [
@@ -46,7 +46,7 @@ describe('metadata and social profiles', () => {
         common.contact.seo,
         common.privacy.seo,
       ];
-      assert.equal(common.landingPage.title, 'Rene Krajnc | Senior Frontend Engineer');
+      assert.equal(common.landingPage.title, 'Rene Krajnc | Senior Software Engineer');
       for (const page of pages) {
         rejectsStaleLocation(page.description);
       }

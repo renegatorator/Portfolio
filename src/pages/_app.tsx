@@ -7,7 +7,6 @@ import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { appWithTranslation } from 'next-i18next';
 
-import CookieConsentBanner from '@/components/UI/CookieConsentBanner';
 import { i18nConfig } from '@/constants/i18n';
 import { CookieConsentProvider } from '@/context/CookieConsentContext';
 import { ThemeProviderCustom } from '@/context/ThemeContext';
@@ -36,7 +35,6 @@ const AppWithTheme = ({ Component, pageProps, router, ...rest }: AppProps) => {
       </Head>
       <CssBaseline />
       <Component {...pageProps} router={router} {...rest} />
-      <CookieConsentBanner />
     </ThemeProvider>
   );
 };

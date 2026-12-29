@@ -24,6 +24,14 @@ export const InquiryTopicIds = [
   InquiryTopics.OTHER,
 ] as const;
 
+// Preserve old inbound topic IDs, but lead new conversations with the product and team.
+export const conversationTopics: readonly InquiryTopicId[] = [
+  InquiryTopics.TEAM,
+  InquiryTopics.IMPLEMENTATION,
+  InquiryTopics.NEXTJS,
+  InquiryTopics.OTHER,
+];
+
 const websiteTopics = new Set<InquiryTopicId>([
   InquiryTopics.HEALTH_CHECK,
   InquiryTopics.ACCESSIBILITY,
@@ -47,12 +55,12 @@ export const readInquiryTopic = (value: unknown): InquiryTopicId | null => {
 /** Fixed English labels for the owner email subject. Never built from free text. */
 export const inquirySubjectLabels: Record<InquiryTopicId, string> = {
   [InquiryTopics.GENERAL]: 'General inquiry',
-  [InquiryTopics.HEALTH_CHECK]: 'Frontend Health Check',
-  [InquiryTopics.ACCESSIBILITY]: 'Accessibility audit',
-  [InquiryTopics.PERFORMANCE]: 'Performance audit',
-  [InquiryTopics.NEXTJS]: 'Next.js upgrade assessment',
-  [InquiryTopics.IMPLEMENTATION]: 'Implementation and fixes',
-  [InquiryTopics.MONTHLY_SUPPORT]: 'Monthly frontend support',
+  [InquiryTopics.HEALTH_CHECK]: 'Frontend architecture',
+  [InquiryTopics.ACCESSIBILITY]: 'Accessibility',
+  [InquiryTopics.PERFORMANCE]: 'Application performance',
+  [InquiryTopics.NEXTJS]: 'React and Next.js modernization',
+  [InquiryTopics.IMPLEMENTATION]: 'Product development',
+  [InquiryTopics.MONTHLY_SUPPORT]: 'Ongoing engineering support',
   [InquiryTopics.TEAM]: 'Long-term collaboration',
   [InquiryTopics.OTHER]: 'Other',
 };

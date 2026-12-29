@@ -1,18 +1,18 @@
 {
   "seo": {
     "title": "Bedingungen | Rene Krajnc",
-    "description": "Bedingungen für Festpreis-Audits und Korrekturen von Rene Krajnc s.p. in Maribor, Slowenien."
+    "description": "Bedingungen für schriftlich vereinbarte Frontend-Entwicklung mit Rene Krajnc s.p. in Maribor, Slowenien."
   },
   "title": "Bedingungen",
-  "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Frontend-Arbeit zum Festpreis.",
+  "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Leistungen in der Frontend-Entwicklung.",
   "sections": {
     "scope": {
-      "title": "Fester Leistungsumfang",
-      "body": "Ein Festpreispaket umfasst nur den Umfang, der vor der Zahlung schriftlich feststeht. Arbeit außerhalb dieses Umfangs gehört nicht zum Paket."
+      "title": "Leistungsumfang und Vergütung",
+      "body": "Den Leistungsumfang und die Vergütung vereinbaren wir vor Beginn der Arbeiten schriftlich."
     },
     "extraWork": {
       "title": "Zusätzliche Arbeit",
-      "body": "Zusätzliche Arbeit kostet 90 € pro Stunde und beginnt erst nach Ihrer schriftlichen Zustimmung."
+      "body": "Zusätzliche Leistungen und deren Vergütung vereinbaren wir vor ihrer Ausführung schriftlich."
     },
     "vat": {
       "title": "Preise und Umsatzsteuer",
@@ -20,7 +20,7 @@
     },
     "ai": {
       "title": "Arbeit mit KI",
-      "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Der Stundensatz bleibt gleich. Festpreispakete erhalten einen Aufschlag von 15 % und dauern länger. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+      "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
     },
     "access": {
       "title": "Zugang",

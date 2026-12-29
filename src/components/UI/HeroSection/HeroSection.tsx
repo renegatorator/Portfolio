@@ -1,16 +1,22 @@
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowRight,
+  faCode,
+  faEnvelope,
+  faGlobe,
+  faLayerGroup,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Button } from '@mui/material';
-import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { useRef } from 'react';
 
+import KineticName from '@/components/studio/KineticName/KineticName';
+import PortraitFrame from '@/components/studio/PortraitFrame/PortraitFrame';
+import StudioButton from '@/components/studio/StudioButton/StudioButton';
+import StudioEyebrow from '@/components/studio/StudioEyebrow/StudioEyebrow';
+import StudioShell from '@/components/studio/StudioShell/StudioShell';
 import { InquiryTopics } from '@/constants/inquiryTopics';
 import { reneKrajnc } from '@/constants/rene';
 import { Routes } from '@/constants/routes';
-import { useViewportPose } from '@/utils/hooks/useViewportPose';
 
 import classes from './HeroSection.module.scss';
 
@@ -18,72 +24,76 @@ type HeroSectionProps = {
   experienceYears: number;
 };
 
+const nameParts = reneKrajnc.split(' ');
+const givenName = nameParts[0] ?? reneKrajnc;
+const familyName = nameParts.slice(1).join(' ') || reneKrajnc;
+
 const HeroSection = ({ experienceYears }: HeroSectionProps) => {
   const { t } = useTranslation();
   const router = useRouter();
-  const heroRef = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  useViewportPose(portraitRef, { pointerRoot: heroRef, range: 280 });
 
   return (
-    <section className={classes.heroSection} ref={heroRef}>
-      <div className={classes.heroGrid}>
-        <div className={classes.heroContent}>
-          <h1 className={classes.heroName}>{reneKrajnc}</h1>
-          <p className={classes.heroRole}>{t('role')}</p>
-          <p className={classes.heroTagline}>{t('hero.headline')}</p>
-          <p className={classes.heroSupport}>{t('hero.support')}</p>
-          <div className={classes.heroActions}>
-            <Button
-              component={Link}
-              href={`${Routes.CONTACT}?service=${InquiryTopics.TEAM}`}
-              locale={router.locale}
-              variant="contained"
-              className={classes.primaryCta}
-              endIcon={<FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />}
-            >
-              {t('hero.cta.contact')}
-            </Button>
-            <Button
-              component={Link}
-              href={Routes.SERVICES}
-              locale={router.locale}
-              variant="text"
-              className={classes.secondaryCta}
-              endIcon={<FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />}
-            >
-              {t('hero.cta.services')}
-            </Button>
-          </div>
-          <ul className={classes.proof}>
-            <li>{t('hero.proof.years', { count: experienceYears })}</li>
-            <li>{t('hero.proof.collaboration')}</li>
-            <li>{t('hero.stack')}</li>
-          </ul>
-        </div>
-        <div className={classes.heroPortraitWrap} ref={portraitRef} data-portrait="home">
-          <div className={classes.registration} aria-hidden="true">
-            <span data-corner="tl" />
-            <span data-corner="tr" />
-            <span data-corner="bl" />
-            <span data-corner="br" />
-          </div>
-          <div className={classes.edgeLight} aria-hidden="true" />
-          <div className={classes.portraitClip}>
-            <Image
-              src="/images/rene-profile.jpg"
-              alt={t('hero.portraitAlt')}
-              width={708}
-              height={593}
-              priority
-              fetchPriority="high"
-              decoding="sync"
-              sizes="(max-width: 900px) 220px, 320px"
-              className={classes.heroPortrait}
-            />
-          </div>
-        </div>
-      </div>
+    <section className={classes.heroSection}>
+      <StudioShell
+        copy={
+          <>
+            <StudioEyebrow>{t('role')}</StudioEyebrow>
+            <KineticName givenName={givenName} familyName={familyName} />
+            <p className={classes.headline} data-enter="lead">
+              {t('hero.headline')}
+            </p>
+            <p className={classes.support} data-enter="detail">
+              {t('hero.support')}
+            </p>
+            <div className={classes.actions}>
+              <StudioButton
+                href={`${Routes.CONTACT}?service=${InquiryTopics.TEAM}`}
+                locale={router.locale}
+                icon={faEnvelope}
+                animate
+              >
+                {t('hero.cta.contact')}
+              </StudioButton>
+              <StudioButton
+                href={Routes.SERVICES}
+                locale={router.locale}
+                variant="secondary"
+                sheen={false}
+                icon={faArrowRight}
+                animate
+                delayMs={80}
+              >
+                {t('hero.cta.services')}
+              </StudioButton>
+            </div>
+          </>
+        }
+        portrait={
+          <PortraitFrame
+            src="/images/rene-profile.jpg"
+            alt={t('hero.portraitAlt')}
+            width={708}
+            height={593}
+            priority
+            fetchPriority="high"
+            decoding="sync"
+          />
+        }
+      />
+      <ul className={classes.proof} data-enter="proof">
+        <li>
+          <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
+          {t('hero.proof.years', { count: experienceYears })}
+        </li>
+        <li>
+          <FontAwesomeIcon icon={faGlobe} aria-hidden="true" />
+          {t('hero.proof.collaboration')}
+        </li>
+        <li>
+          <FontAwesomeIcon icon={faCode} aria-hidden="true" />
+          {t('hero.stack')}
+        </li>
+      </ul>
     </section>
   );
 };

@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
 import ContactForm from '@/components/forms/ContactForm/ContactForm';
+import StudioTitle from '@/components/studio/StudioTitle/StudioTitle';
 import CopyEmailAddress from '@/components/UI/CopyEmailAddress/CopyEmailAddress';
 import DownloadCV from '@/components/UI/DownloadCV/DownloadCV';
 import { EmailAddresses, reneKrajnc } from '@/constants/rene';
@@ -23,8 +24,8 @@ const ContactPage = () => {
     <PageLayout route={Routes.CONTACT}>
       <section className={classes.page}>
         <header className={classes.intro}>
-          <h1>{t('contact.title')}</h1>
-          <p>{t('contact.invitation')}</p>
+          <StudioTitle variant="contact">{t('contact.title')}</StudioTitle>
+          <p data-enter="lead">{t('contact.invitation')}</p>
           <CopyEmailAddress address={EmailAddresses.INFO} className={classes.introEmail} />
         </header>
 
@@ -39,7 +40,7 @@ const ContactPage = () => {
           </div>
 
           <aside className={classes.aside} aria-label={reneKrajnc}>
-            <div className={classes.identity}>
+            <div className={classes.identity} data-enter="profile">
               <Image
                 src="/images/rene-profile.jpg"
                 alt=""
@@ -54,7 +55,7 @@ const ContactPage = () => {
               </div>
             </div>
 
-            <ul className={classes.facts}>
+            <ul className={classes.facts} data-enter="detail">
               <li>{t('contact.aside.place')}</li>
               <li>{t('contact.aside.languages')}</li>
             </ul>

@@ -4,6 +4,7 @@ import { Button, Typography } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Trans, useTranslation } from 'next-i18next';
+import { useEffect, useRef } from 'react';
 
 import { Routes } from '@/constants/routes';
 import { useCookieConsent } from '@/context/CookieConsentContext';
@@ -14,6 +15,34 @@ const CookieConsentBanner = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { mounted, isBannerOpen, accept } = useCookieConsent();
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isBannerOpen && !wasOpenRef.current) {
+      const active = document.activeElement;
+      restoreFocusRef.current =
+        active instanceof HTMLElement &&
+        active !== document.body &&
+        !bannerRef.current?.contains(active)
+          ? active
+          : null;
+    }
+
+    if (!isBannerOpen && wasOpenRef.current) {
+      const target = restoreFocusRef.current;
+      restoreFocusRef.current = null;
+
+      if (target && document.contains(target)) {
+        target.focus();
+      } else {
+        document.getElementById('main')?.focus();
+      }
+    }
+
+    wasOpenRef.current = isBannerOpen;
+  }, [isBannerOpen]);
 
   if (!mounted || !isBannerOpen) {
     return null;
@@ -21,6 +50,7 @@ const CookieConsentBanner = () => {
 
   return (
     <div
+      ref={bannerRef}
       className={classes.wrapper}
       role="dialog"
       aria-modal="false"

@@ -1,0 +1,65 @@
+.title {
+  margin: 0;
+  max-width: 100%;
+  color: var(--studio-text);
+  font-family: var(--studio-font);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.name {
+  font-size: min(17.1cqi, 6.7rem);
+  line-height: var(--studio-leading-display);
+  letter-spacing: -0.066em;
+  white-space: nowrap;
+}
+
+.statement {
+  margin: 18px 0;
+  max-width: 17ch;
+  font-size: clamp(2.2rem, 4.7vw, 4.45rem);
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--studio-accent);
+}
+
+.contact {
+  font-size: clamp(2.85rem, 7vw, 6rem);
+}
+
+.contact .rise::after {
+  content: '';
+  display: inline-block;
+  width: 0.125em;
+  height: 0.125em;
+  margin-left: 0.06em;
+  background: var(--studio-accent);
+  clip-path: polygon(32% 0, 100% 0, 100% 68%, 68% 100%, 0 100%, 0 32%);
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.22em 0;
+  margin: -0.08em -0.06em -0.22em 0;
+}
+
+.rise {
+  display: block;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: studioTitleRise var(--studio-duration-rise) var(--studio-ease) backwards;
+  }
+}
+
+@keyframes studioTitleRise {
+  from {
+    transform: translateY(min(110%, 1.3em));
+    opacity: 0.15;
+  }
+}

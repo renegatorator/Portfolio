@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { MouseEvent, useEffect, useRef, useState } from 'react';
 
 import LanguageSwitcher from '@/components/UI/LanguageSwitcher/LanguageSwitcher';
 import Logo from '@/components/UI/Logo/Logo';
@@ -35,8 +35,6 @@ const StickyHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const desktopNavRef = useRef<HTMLElement>(null);
-  const [indicator, setIndicator] = useState({ x: 0, width: 0, visible: false });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -147,29 +145,7 @@ const StickyHeader = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const isActiveLink = (route: string) => route !== '' && router.pathname === route;
-
-  useLayoutEffect(() => {
-    const nav = desktopNavRef.current;
-    if (!nav) {
-      return;
-    }
-
-    const place = () => {
-      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
-      if (!active) {
-        setIndicator((current) => ({ ...current, visible: false }));
-        return;
-      }
-      const navBox = nav.getBoundingClientRect();
-      const box = active.getBoundingClientRect();
-      setIndicator({ x: box.left - navBox.left, width: box.width, visible: true });
-    };
-
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, [router.asPath, router.locale]);
+  const isActiveLink = (route: string) => router.pathname === route;
 
   return (
     <>
@@ -181,16 +157,7 @@ const StickyHeader = () => {
             </Link>
           </div>
 
-          <nav className={classes.desktopNav} aria-label={t('nav.menu')} ref={desktopNavRef}>
-            <span
-              className={classes.navIndicator}
-              style={{
-                transform: `translateX(${indicator.x}px)`,
-                width: indicator.width,
-                opacity: indicator.visible ? 1 : 0,
-              }}
-              aria-hidden="true"
-            />
+          <nav className={classes.desktopNav} aria-label={t('nav.menu')}>
             {navigationLinks.map((link) => (
               <Link
                 key={link.href}

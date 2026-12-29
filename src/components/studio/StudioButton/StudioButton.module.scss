@@ -1,0 +1,137 @@
+@use '@/styles' as *;
+
+.motion {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--studio-touch);
+  min-width: var(--studio-touch);
+  padding: 14px 22px;
+  @media (max-width: 540px) {
+    font-size: 0.92rem;
+    padding: 12px 15px;
+  }
+  border-radius: var(--studio-radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--studio-font);
+  font-size: clamp(0.92rem, 1.2vw, 1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    transform var(--studio-duration-fast) var(--studio-ease),
+    background-color var(--studio-duration-fast) ease,
+    border-color var(--studio-duration-fast) ease,
+    box-shadow var(--studio-duration-fast) var(--studio-ease),
+    color var(--studio-duration-fast) ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+  }
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--studio-focus);
+  outline-offset: 4px;
+}
+
+.primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--studio-cta-bg);
+  color: var(--studio-cta-text);
+  border-color: color-mix(in srgb, var(--studio-cta-text) 16%, transparent);
+  box-shadow:
+    0 10px 22px color-mix(in srgb, #000 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 18%, transparent);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, #000 26%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 22%, transparent);
+}
+
+.secondary {
+  flex-direction: row-reverse;
+  color: var(--studio-text);
+  background: transparent;
+  padding-inline: 4px;
+  svg {
+    color: var(--studio-accent);
+    transition: transform var(--studio-duration-fast) ease;
+  }
+}
+.secondary:hover,
+.secondary:focus-visible {
+  color: var(--studio-accent);
+  svg {
+    transform: translateX(4px);
+  }
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 34%,
+    color-mix(in srgb, var(--studio-cta-text) 42%, transparent) 50%,
+    transparent 66%
+  );
+  transform: translateX(-140%);
+  animation: studioSheen var(--studio-duration-sheen) cubic-bezier(0.4, 0, 0.2, 1) 1;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+@keyframes studioSheen {
+  0%,
+  38% {
+    transform: translateX(-140%);
+  }
+  72%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@include reduced-motion {
+  .button,
+  .primary:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .sheen::after {
+    animation: none;
+    content: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}

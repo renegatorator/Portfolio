@@ -11,17 +11,9 @@
   gap: 12px;
   max-width: 68ch;
 
-  h1 {
-    margin: 0;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: 650;
-  }
-
   p {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--studio-text-muted);
     font-size: 1.05rem;
   }
 }
@@ -52,16 +44,22 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 24px;
+  padding: clamp(20px, 2.4vw, 32px);
   border: 1px solid var(--border-primary);
   border-radius: 18px;
-  background: var(--bg-primary);
+  background:
+    radial-gradient(
+      ellipse at 86% 0,
+      color-mix(in srgb, var(--studio-ring) 15%, transparent),
+      transparent 65%
+    ),
+    var(--bg-primary);
   box-shadow: var(--shadow-panel);
 }
 
 .identity {
   display: flex;
-  gap: 14px;
+  gap: 20px;
   align-items: center;
 
   h2 {
@@ -81,8 +79,11 @@
 }
 
 .portrait {
-  width: 80px;
-  height: 80px;
+  width: clamp(64px, 7vw, 94px);
+  height: clamp(64px, 7vw, 94px);
+  box-shadow:
+    0 0 0 3px var(--studio-bg),
+    0 0 0 4px var(--studio-ring);
   object-fit: cover;
   border-radius: 50%;
   flex: none;
@@ -185,8 +186,12 @@
   }
 }
 
-@media (max-width: 380px) {
-  .intro h1 {
-    font-size: 1.85rem;
+@media (max-width: 480px) {
+  .page {
+    gap: 16px;
+  }
+
+  .intro {
+    gap: 8px;
   }
 }

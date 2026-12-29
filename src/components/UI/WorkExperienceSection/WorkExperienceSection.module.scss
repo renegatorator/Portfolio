@@ -16,8 +16,10 @@
 
   h2 {
     margin: 0;
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    color: var(--studio-text);
+    font-size: var(--studio-title);
     letter-spacing: -0.03em;
+    line-height: var(--studio-leading-title);
   }
 }
 

@@ -1,0 +1,68 @@
+@use '@/styles' as *;
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: clamp(20px, 2vw, 30px);
+  border-radius: var(--studio-radius-card);
+  border: 1px solid var(--studio-border);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--studio-accent) 6%, var(--studio-bg-elevated)),
+    var(--studio-bg-elevated) 78%
+  );
+  opacity: 1;
+  transition: border-color 0.3s ease;
+}
+
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: -8px 6px;
+}
+.study {
+  width: min(60%, 150px);
+  color: var(--studio-accent);
+  transform: perspective(360px) rotateY(calc(var(--px, 0) * 16deg))
+    rotateX(calc(var(--py, 0) * -12deg)) rotateZ(calc((var(--pose, 0.5) - 0.5) * 24deg));
+  transition: scale 0.5s var(--studio-ease);
+}
+.mark {
+  color: var(--studio-accent);
+  font-size: 1.15rem;
+}
+.title {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.body {
+  color: var(--studio-text-muted);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--studio-ring);
+    .study {
+      scale: 1.08;
+    }
+  }
+}
+@include reduced-motion {
+  .card,
+  .study {
+    transition: none;
+  }
+  .study,
+  .card:hover .study {
+    scale: none;
+    transform: none;
+  }
+}

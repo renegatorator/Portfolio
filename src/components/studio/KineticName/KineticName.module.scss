@@ -1,0 +1,24 @@
+.signature {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  width: 3.04em;
+  user-select: text;
+
+  svg {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: -0.176em;
+    color: var(--studio-accent);
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+    width: auto;
+    svg {
+      display: none;
+    }
+  }
+}

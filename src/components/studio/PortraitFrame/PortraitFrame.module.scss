@@ -1,0 +1,140 @@
+@use '@/styles' as *;
+
+.frame {
+  margin: 0;
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  perspective: 850px;
+}
+
+.glow,
+.contour,
+.mount,
+.rail,
+.clip,
+.rim {
+  position: absolute;
+  pointer-events: none;
+}
+
+.glow {
+  inset: -10%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--studio-ring) 36%, transparent),
+    transparent
+  );
+}
+
+.contour {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  color: var(--studio-accent);
+  transform: rotateX(calc(var(--py, 0) * -13deg)) rotateY(calc(var(--px, 0) * 16deg));
+  animation: unfurl 1.1s var(--studio-ease) backwards;
+}
+
+.traces {
+  transform: translate(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -9px))
+    rotate(calc(var(--pose, 0) * -14deg));
+}
+.dial {
+  transform: rotate(calc(var(--pose, 0) * 68deg + var(--px, 0) * 9deg));
+}
+.orbit {
+  transform: rotate(
+    calc(-32deg - var(--pose, 0) * 108deg - var(--px, 0) * 16deg + var(--py, 0) * 8deg)
+  );
+}
+
+.mount {
+  inset: 18.5%;
+  border-radius: 50%;
+  background: var(--studio-bg);
+  box-shadow:
+    var(--studio-shadow),
+    0 0 0 1px var(--studio-border);
+  transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px), 0);
+}
+
+.rail {
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 50%, transparent);
+}
+
+.rim {
+  inset: -4px;
+  border-radius: inherit;
+  background: conic-gradient(from 220deg, transparent 62%, var(--studio-accent), transparent 84%);
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(100% - 5px),
+    black calc(100% - 4px) calc(100% - 3px),
+    transparent calc(100% - 2px)
+  );
+  animation: studioRimPath 3s var(--studio-ease) backwards;
+}
+
+.clip {
+  inset: 5px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  filter: saturate(0.78);
+}
+
+.caption {
+  color: var(--studio-text-muted);
+}
+
+@keyframes studioRimPath {
+  from {
+    transform: rotate(-210deg);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+@keyframes unfurl {
+  from {
+    scale: 0.8;
+    rotate: -25deg;
+    opacity: 0.25;
+  }
+}
+
+@include reduced-motion {
+  .traces,
+  .dial,
+  .orbit,
+  .mount,
+  .contour,
+  .rim {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .glow,
+  .contour,
+  .rail {
+    display: none;
+  }
+}

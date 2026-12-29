@@ -56,9 +56,25 @@ describe('follow-up navigation, timeline, and comparison', () => {
     const pose = read('src/utils/hooks/useViewportPose.ts');
     const assembly = read('src/components/UI/InterfaceAssembly/InterfaceAssembly.tsx');
 
-    assert.equal(hero.includes('registration'), true);
-    assert.equal(hero.includes('edgeLight'), true);
+    assert.equal(hero.includes('PortraitFrame'), true);
+    assert.equal(hero.includes('registration'), false);
+    assert.equal(hero.includes('edgeLight'), false);
     assert.equal(hero.includes('(hover: hover)'), false);
+    assert.equal(
+      read('src/components/studio/PortraitFrame/PortraitFrame.module.scss').includes(
+        'var(--pose, 0)',
+      ),
+      true,
+    );
+    assert.equal(
+      read('src/components/studio/PortraitFrame/PortraitFrame.module.scss').includes(
+        'prefers-reduced-motion',
+      ) ||
+        read('src/components/studio/PortraitFrame/PortraitFrame.module.scss').includes(
+          'reduced-motion',
+        ),
+      true,
+    );
     assert.equal(pose.includes('scroll'), true);
     assert.equal(pose.includes("pointerType === 'touch'"), true);
     assert.equal(assembly.includes('translateZ'), false);

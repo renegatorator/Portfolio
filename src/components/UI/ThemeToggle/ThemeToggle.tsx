@@ -15,20 +15,20 @@ const ThemeToggle = () => {
         onClick={toggleTheme}
         aria-label={label}
         sx={{
-          color: 'var(--text-primary)',
-          backgroundColor: 'var(--bg-primary)',
-          border: '1px solid var(--border-primary)',
+          color: 'var(--studio-text)',
+          backgroundColor: 'var(--studio-bg-elevated)',
+          border: '1px solid var(--studio-border)',
           '&:hover': {
             backgroundColor: 'var(--hover-primary)',
-            borderColor: 'var(--primary)',
-            color: 'var(--primary)',
+            borderColor: 'var(--studio-accent)',
+            color: 'var(--studio-accent)',
           },
           '&:focus': {
             outline: 'none',
           },
           '&:focus-visible': {
-            outline: '2px solid var(--primary)',
-            outlineOffset: '2px',
+            outline: '3px solid var(--studio-focus)',
+            outlineOffset: '4px',
           },
           transition:
             'background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out',
