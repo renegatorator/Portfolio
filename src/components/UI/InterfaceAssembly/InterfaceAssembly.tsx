@@ -1,16 +1,12 @@
-import { RefObject, useRef } from 'react';
+import { useRef } from 'react';
 
 import { useViewportPose } from '@/utils/hooks/useViewportPose';
 
 import classes from './InterfaceAssembly.module.scss';
 
-type InterfaceAssemblyProps = {
-  pointerRoot: RefObject<HTMLElement | null>;
-};
-
-const InterfaceAssembly = ({ pointerRoot }: InterfaceAssemblyProps) => {
+const InterfaceAssembly = () => {
   const stageRef = useRef<HTMLDivElement>(null);
-  useViewportPose(stageRef, { pointerRoot, range: 220 });
+  useViewportPose(stageRef);
 
   return (
     <div className={classes.slot}>
@@ -53,6 +49,7 @@ const InterfaceAssembly = ({ pointerRoot }: InterfaceAssemblyProps) => {
                 <svg viewBox="0 0 180 110" className={classes.chart} aria-hidden="true">
                   <path
                     d="M8 86 C32 86 40 64 62 60 S104 40 124 44 158 22 172 18"
+                    pathLength="1"
                     className={classes.chartLine}
                   />
                   <path

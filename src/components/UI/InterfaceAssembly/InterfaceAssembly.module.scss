@@ -207,3 +207,37 @@
     );
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slot {
+    animation: assemble 900ms var(--studio-ease) backwards;
+  }
+
+  .chartLine {
+    stroke-dasharray: 1;
+    animation: trace 1.65s 320ms var(--studio-ease) backwards;
+  }
+
+  .chartFill {
+    animation: fillChart 1.25s 800ms ease-out backwards;
+  }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0.3;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fillChart {
+  from {
+    opacity: 0;
+  }
+}

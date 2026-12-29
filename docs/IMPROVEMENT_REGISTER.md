@@ -4,6 +4,16 @@
 
 **Priorities.** P0 means potential confidentiality exposure requiring immediate review. P1 covers inquiry defects, high-value positioning and release checks. P2 supports the next design or engineering decision. P3 is optional. Deferred work needs a new justification. Estimates are focused engineering or editorial hours, including scoped checks, excluding external review, waiting and translation sign-off. Overlapping items should be estimated together.
 
+## Phase 07 review · 29 December 2026
+
+The entries below describe the audit baseline. See the [remaining plan](REMAINING_IMPLEMENTATION_PLAN.md) and [project state](PROJECT_STATE.md) for the current review.
+
+- **IMP-02–04 and IMP-07.** #181 repaired the inquiry path and #187 reduced first-visit obstruction. Keep Experience in page content. Check page-only navigation, example disclosures and inquiry context together.
+- **IMP-05–06, IMP-09, IMP-11–13 and IMP-16.** The current change applies the approved role, introduction, linked retry example and social preview. The example is still a simulation. Verify the CV and public email separately.
+- **IMP-14–15.** Studio foundations, homepage and Motion are on the base in #184–186. Measure performance under comparable conditions before drawing conclusions about the new artwork.
+- **Still open.** Confidentiality and public commitments require owner review (IMP-01 and IMP-08). Dormant code and technology specialization stay outside this change (IMP-17 and IMP-18).
+- **IMP-10.** D27–28 replace the published pricing catalog with a collaboration page, update Terms and remove priced structured data. Older links retain the contact intent.
+
 ## Review and early release candidates
 
 ### IMP-01 · P0 · Confidentiality · Before publication · 0.5–1.5 h for triage

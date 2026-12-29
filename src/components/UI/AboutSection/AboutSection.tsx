@@ -10,7 +10,9 @@ const AboutSection = () => {
   return (
     <section className={classes.aboutSection} id="about" aria-labelledby="about-title">
       <div className={classes.aboutCopy}>
-        <h2 id="about-title">{t('about.title')}</h2>
+        <h2 data-enter="section" id="about-title">
+          {t('about.title')}
+        </h2>
         <div className={classes.copy}>
           <p>{t('about.military')}</p>
           <p>{t('about.description')}</p>

@@ -1,14 +1,14 @@
 {
-  "role": "Senior Frontend Engineer · neodvisni svetovalec",
+  "role": "Senior Software Engineer · neodvisni svetovalec",
   "availability": "Odprt sem za nova sodelovanja.",
   "availabilityShort": "Odprt sem za nova sodelovanja.",
   "hero": {
-    "headline": "Skrbim za zasnovo in razvoj zahtevnih spletnih aplikacij.",
-    "support": "Za ameriško tehnološko podjetje razvijam uporabniške vmesnike več aplikacij. Ekipam pomagam posodabljati obstoječo kodo in hkrati razvijati nove funkcije v Reactu in Next.js.",
+    "headline": "Za frontend skrbim od zasnove arhitekture do objave.",
+    "support": "Skupaj s produktnimi ekipami posodabljam aplikacije v Reactu in Next.js ter hkrati razvijam nove funkcije.",
     "cta": {
       "contact": "Pogovorimo se o sodelovanju",
       "projects": "Ogled izbranega dela",
-      "services": "Oglejte si storitve"
+      "services": "Kako delam"
     },
     "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Portret Rene Krajnca",
@@ -26,7 +26,7 @@
     "openMenu": "Odpri meni",
     "closeMenu": "Zapri meni",
     "menu": "Meni",
-    "services": "Storitve",
+    "services": "Sodelovanje",
     "home": "Domov"
   },
   "theme": {
@@ -34,7 +34,7 @@
     "switchToDark": "Temna tema"
   },
   "landingPage": {
-    "title": "Rene Krajnc | Senior Frontend Engineer",
+    "title": "Rene Krajnc | Senior Software Engineer",
     "description": "Ekipam pomagam pri razvoju in posodobitvah spletnih aplikacij v Reactu in Next.js. Pregledam dostopnost in hitrost ter po dogovoru izvedem popravke."
   },
   "about": {
@@ -43,13 +43,20 @@
     "description": "Danes sodelujem z ekipami v Evropi in ZDA. Delam v slovenščini, angleščini in nemščini. Večje spremembe razdelim na manjše korake, da lahko ekipa sproti preverja rezultate.",
     "military": "Preden sem se poklicno posvetil razvoju programske opreme, sem služil v vojski. Tam sem se naučil jasno komunicirati in mirno ukrepati tudi pod pritiskom.",
     "methodology": "Pri delu uporabljam tudi orodja z umetno inteligenco, med njimi Cursor in ChatGPT. Upoštevam pravila naročnika, vsako spremembo pa pregledam in preverim sam.",
-    "techStack": "Tehnologije in orodja",
-    "skillGroups": {
-      "core": "Razvoj",
-      "ui": "Uporabniški vmesniki",
-      "integration": "Podatki in povezave",
-      "delivery": "Razvojni proces",
-      "supporting": "Podporna orodja"
+    "practiceTitle": "Inženirska praksa",
+    "practice": {
+      "systems": {
+        "title": "Oblikovni sistemi",
+        "description": "Iz ponavljajočih se vzorcev vmesnika razvijam dostopne komponente, ki jih ekipe lahko uporabijo v več izdelkih."
+      },
+      "data": {
+        "title": "Vizualizacija podatkov",
+        "description": "Z interaktivnimi grafi in tabelami uporabnikom pomagam primerjati rezultate in raziskati podatke, na katerih temeljijo."
+      },
+      "testing": {
+        "title": "Avtomatizirano testiranje",
+        "description": "Pri ključnih opravilih preverim tudi, kaj se zgodi, če se zahteva izteče ali uporabnik dvakrat odda obrazec."
+      }
     },
     "capabilities": {
       "design": {
@@ -65,11 +72,8 @@
         "description": "Ugotovim, zakaj je stran počasna ali težko uporabljiva, in pripravim konkreten popravek."
       }
     },
-    "collaborationLink": "Dolgoročno sodelovanje",
-    "evidence": "Med mojim delom so spletna prodaja vozovnic, prodajni avtomati na železniških postajah in programska oprema za upravljanje paketnikov.",
-    "skillLabels": {
-      "responsive": "odzivno oblikovanje"
-    }
+    "collaborationLink": "Sodelovanje z vašo ekipo",
+    "evidence": "Med mojim delom so spletna prodaja vozovnic, prodajni avtomati na železniških postajah in programska oprema za upravljanje paketnikov."
   },
   "selectedWork": {
     "title": "Izbrano delo"
@@ -244,7 +248,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Povejte, kaj razvijate, kje se zatakne ali kako lahko pomagam vaši ekipi. Odgovorim v dveh delovnih dneh.",
+    "invitation": "Kaj razvija vaša ekipa in kje bi vam prišle prav izkušnje samostojnega razvijalca?",
     "name": "Ime in priimek",
     "email": "E-poštni naslov",
     "message": "Sporočilo",
@@ -269,19 +273,19 @@
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Pišite mi o daljšem sodelovanju, tehničnem pregledu ali popravku. Odgovorim v dveh delovnih dneh."
+      "description": "Pišite Reneju Krajncu glede dolgoročnega sodelovanja, arhitekture uporabniškega vmesnika ali posodobitve obstoječe aplikacije."
     },
-    "homeInvitation": "Iščete pomoč pri razvoju ali želite pregled obstoječe aplikacije? Na kratko mi opišite, kaj potrebujete.",
+    "homeInvitation": "Predstavite mi izdelek in ekipo ter povejte, za kateri del uporabniškega vmesnika bi želeli, da prevzamem odgovornost.",
     "topicLabel": "Kako vam lahko pomagam?",
     "topicPlaceholder": "Izberite temo",
     "topics": {
       "general": "Splošno povpraševanje",
-      "health-check": "Uvodni pregled",
-      "accessibility": "Pregled dostopnosti",
-      "performance": "Pregled hitrosti in odzivnosti",
-      "nextjs": "Načrt nadgradnje Next.js",
-      "implementation": "Izvedba popravkov",
-      "monthly-support": "Mesečna podpora",
+      "health-check": "Arhitektura uporabniškega vmesnika",
+      "accessibility": "Dostopnost",
+      "performance": "Zmogljivost aplikacije",
+      "nextjs": "Posodobitev aplikacije v Reactu ali Next.js",
+      "implementation": "Razvoj izdelka",
+      "monthly-support": "Dolgoročna tehnična podpora",
       "team": "Dolgoročno sodelovanje",
       "other": "Drugo"
     },
@@ -290,21 +294,21 @@
     "websiteHint": "Neobvezno. Zasebno aplikacijo lahko opišete v sporočilu. Gesel ne vpisujte.",
     "helpers": {
       "general": "Na kratko opišite, kako vam lahko pomagam.",
-      "health-check": "Pošljite mi povezavo do spletnega mesta in povejte, kaj bi želeli preveriti ali izboljšati.",
-      "accessibility": "Katere strani ali postopke želite preveriti? Ste pri uporabi spletnega mesta že opazili težave z dostopnostjo?",
-      "performance": "Katere strani se nalagajo počasi oziroma pri katerih dejanjih opažate težave z odzivnostjo?",
-      "nextjs": "Katero različico Next.js uporabljate in kaj želite doseči z nadgradnjo?",
-      "implementation": "Katere težave želite odpraviti? Če že imate poročilo o pregledu, lahko na kratko povzamete ugotovitve.",
-      "monthly-support": "Pri katerih nalogah potrebujete redno pomoč in kakšen obseg sodelovanja predvidevate?",
-      "team": "Kaj razvijate, pri čem potrebujete pomoč in kdaj bi želeli začeti sodelovanje?",
+      "health-check": "Kaj je ob rasti izdelka vse težje vzdrževati?",
+      "accessibility": "Kateri del aplikacije je težko uporabljati in za koga?",
+      "performance": "Kje opažate počasen odziv?",
+      "nextjs": "Kaj želite posodobiti in kaj mora še naprej delovati?",
+      "implementation": "Katero funkcionalnost ali postopek razvija vaša ekipa?",
+      "monthly-support": "Kje vaša ekipa potrebuje dolgoročno podporo?",
+      "team": "Za kaj naj prevzamem odgovornost in s kom bi sodeloval?",
       "other": "Opišite svoje vprašanje ali predlog za sodelovanje."
     },
-    "servicesLink": "Oglejte si storitve in cene",
+    "servicesLink": "Kako delam",
     "copyEmail": "Kopiraj e-poštni naslov",
     "emailCopied": "E-poštni naslov je kopiran.",
     "emailCopyFailed": "Kopiranje ni uspelo. E-poštni naslov lahko označite in kopirate ročno.",
     "aside": {
-      "role": "Senior Frontend Engineer, neodvisni svetovalec",
+      "role": "Senior Software Engineer, neodvisni svetovalec",
       "place": "Maribor, Slovenija · srednjeevropski čas · delo na daljavo",
       "languages": "Sodelujem v slovenščini, angleščini in nemščini.",
       "response": "Odgovorim v dveh delovnih dneh."
@@ -454,7 +458,7 @@
       "privacy": "Politika zasebnosti",
       "contact": "Kontakt",
       "cookies": "Nastavitve piškotkov",
-      "services": "Storitve",
+      "services": "Sodelovanje",
       "legalNotice": "Pravno obvestilo",
       "terms": "Pogoji poslovanja"
     }
@@ -518,210 +522,34 @@
   },
   "services": {
     "seo": {
-      "title": "Svetovanje za frontend in tehnični pregledi | Rene Krajnc",
-      "description": "V ekipo vključite senior frontend inženirja ali naročite pregled dostopnosti, hitrosti ali načrt nadgradnje Next.js po fiksni ceni."
+      "title": "Sodelovanje | Rene Krajnc",
+      "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in vizualizacije podatkov do testiranja in izdaje."
     },
-    "eyebrow": "Frontend svetovanje",
-    "h1": "Frontend razvoj za vašo produktno ekipo",
-    "lead": "Prevzamem odgovornost za arhitekturo, razvoj in testiranje uporabniških vmesnikov v Reactu in Next.js. Vključite me v ekipo za daljše sodelovanje ali začnite z osredotočenim tehničnim pregledom.",
-    "primaryCta": "Pogovorimo se o sodelovanju",
-    "secondaryCta": "Pregledi s fiksno ceno",
-    "example": {
-      "kicker": "Vzorčna ugotovitev",
-      "meta": "Dostopnost · Prijava",
-      "title": "Napaka je vidna, a ni nikoli napovedana.",
-      "fieldLabel": "E-poštni naslov",
-      "fieldValue": "ime@",
-      "error": "Vnesite veljaven e-poštni naslov.",
-      "fixTitle": "Predlog popravka",
-      "fixBody": "Ob ponovni oddaji bralnik zaslona skupaj napove polje in napako.",
-      "caption": ""
-    },
-    "packagesTitle": "Pregledi s fiksno ceno",
-    "currencyName": "Valuta prikazanih cen",
-    "vatNote": "Cene so navedene brez DDV. Plačilo v ameriških dolarjih je po dogovoru mogoče za naročnike zunaj evrskega območja.",
-    "health": {
-      "title": "Uvodni pregled",
-      "audience": "Niste prepričani, kje začeti? Pregledam eno stran in en ključni postopek ter predlagam naslednji korak. Vprašajte prek obrazca. Prejšnji uvodni pogoji za upravičene naročnike še veljajo.",
-      "points": [
-        "Preverim dostopnost in hitrost na izbranem primeru.",
-        "Težave razvrstim po pomembnosti in ocenim obseg dela.",
-        "Izberete lahko 30-minutni pogovor ali posnetek z razlago."
-      ],
-      "regularLabel": "Redna cena",
-      "introLabel": "Za prvih pet strank",
-      "delivery": "Poročilo v 5 delovnih dneh",
-      "credit": "Če v 30 dneh naročite paket, vam plačani znesek v celoti odštejem od cene paketa.",
-      "cta": "Vprašajte o uvodnem pregledu",
-      "scopeTitle": "Kaj vključuje pregled?",
-      "scope": "Na izbranem primeru preizkusim uporabo tipkovnice in bralnika zaslona, opravim samodejni pregled ter preverim kazalnike Core Web Vitals. Pri aplikacijah v Reactu ali Next.js preverim tudi, kaj je mogoče razbrati iz delovanja strani. Za začetek potrebujem povezavo in po potrebi testni račun.",
-      "findings": "V poročilu opišem deset najpomembnejših težav in ocenim obseg dela za vsako."
-    },
-    "scopeLabel": "Obseg pregleda",
-    "audits": {
+    "h1": "Dolgoročno prevzamem skrb za vaš frontend",
+    "lead": "Z razvijalci in oblikovalci sodelujem tudi takrat, ko izdelek raste in se spreminja. Skupaj presodimo, kaj je smiselno izboljšati takoj in kaj lahko počaka do razvoja naslednje funkcionalnosti.",
+    "primaryCta": "Pogovorimo se o vaši ekipi",
+    "experience": "Moje delovne izkušnje",
+    "ownership": "Kaj prevzamem",
+    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniškega vmesnika več aplikacij v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in izdelujem interaktivne grafe za primerjavo podatkov.",
+    "practice": "Ko uporabniki na več zaslonih izvajajo podobno opravilo, najprej preverim, v čem se zahteve razlikujejo. Tako lahko ekipa skupno komponento razširi, ne da bi morala hkrati spreminjati vse zaslone.",
+    "decisions": "Tehnične odločitve",
+    "intro": "Trije primeri iz razvoja aplikacij ponazarjajo, kako bi poiskal vzrok težave in preveril rešitev.",
+    "examples": {
       "accessibility": {
-        "title": "Pregled dostopnosti",
-        "summary": "Ali lahko uporabniki opravijo nakup s tipkovnico ali bralnikom zaslona? Dobite opis ovir in navodila za odpravo.",
-        "days": "10 delovnih dni",
-        "scope": "Po merilih WCAG 2.2 na ravni AA pregledam do deset predlog strani ali en ključni uporabniški postopek. Poleg samodejnih preverjanj opravim tudi ročne preizkuse s tipkovnico in bralnikom zaslona. Za vsako oviro opišem, kako jo ponoviti in odpraviti. V ceno je vključeno eno ponovno preverjanje v 60 dneh.",
-        "inputs": "Potrebujem povezavo do testnega okolja, seznam predlog in testne podatke. Pregled je tehnične narave. Podrobnosti o obsegu in omejitvah najdete med pogostimi vprašanji.",
-        "cta": "Vprašajte o dostopnosti"
+        "title": "Obrazca ni mogoče oddati, razlog pa ni jasen",
+        "approach": "Obrazec bi preizkusil s tipkovnico in bralnikom zaslona. Tudi če je sporočilo o napaki vidno, uporabnik morda ne ve, katero polje mora popraviti.",
+        "check": "Sporočilo bi povezal s poljem in preveril, ali lahko uporabnik napako najde, jo odpravi in odda obrazec brez ponovnega vnašanja drugih podatkov."
       },
       "performance": {
-        "title": "Pregled hitrosti in odzivnosti",
-        "summary": "Ugotovim, zakaj se vsebina nalaga počasi, zakaj se elementi premikajo ali zakaj se stran na klik odzove z zamikom.",
-        "days": "7 delovnih dni",
-        "scope": "Kjer so na voljo podatki dejanskih uporabnikov, preverim kazalnike Core Web Vitals (LCP, INP in CLS). Ločeno predstavim rezultate preizkusov v nadzorovanem okolju. Pregledam izris strani, slike, skripte in osnove tehnične optimizacije za iskalnike, vključno z metapodatki, zemljevidom spletnega mesta in indeksiranjem. Predlagam deset najpomembnejših popravkov in ocenim njihov učinek.",
-        "inputs": "Potrebujem povezavo do strani. Če uporabljate Search Console ali spletno analitiko, mi lahko omogočite vpogled v podatke.",
-        "cta": "Vprašajte o hitrosti"
+        "title": "Nadzorna plošča se odziva prepočasi",
+        "approach": "Spremljal bi dogajanje od izbire filtra do posodobitve grafa. Če se zahteve izvajajo ena za drugo, je rešitev drugačna, kot če se graf na novo izriše ob vsakem pritisku tipke.",
+        "check": "Z istimi podatki bi ponovil preizkus in preveril, ali se tudi ob hitrem spreminjanju filtrov prikaže rezultat zadnje izbire."
       },
       "nextjs": {
-        "title": "Načrt nadgradnje Next.js",
-        "summary": "Pred nadgradnjo preverim odvisnosti in tveganja. Dobite načrt po korakih in ločeno ponudbo za izvedbo.",
-        "days": "7 delovnih dni",
-        "scope": "Pripravim načrt nadgradnje na Next.js 16. Pregledam obstoječe poti v aplikaciji in ocenim, katere spremembe zahteva nadgradnja. Preverim tudi, ali bi bil postopen prehod na App Router za vas smiseln. Za izvedbo pripravim ponudbo s fiksno ceno.",
-        "migration": "Pri aplikaciji z 10 do 15 potmi se cena izvedbe običajno začne pri",
-        "inputs": "Potrebujem dostop do ustrezne veje v repozitoriju z dovoljenjem za branje.",
-        "cta": "Vprašajte o načrtu za Next.js"
-      },
-      "aiSupplement": "Pregledi s fiksno ceno so 15 % dražji in trajajo dlje, če delo poteka brez orodij z umetno inteligenco."
-    },
-    "collaboration": {
-      "title": "Dolgoročno sodelovanje",
-      "teamTitle": "Dolgoročno sodelovanje",
-      "teamBody": "Za daljše sodelovanje vprašam, pri katerih aplikacijah potrebujete pomoč, kaj naj prevzamem in koliko časa ekipa potrebuje. Nato pisno predlagam obseg, razpoložljivost in plačilo. Z zaledjem in produktno ekipo usklajujem vmesnike in sam odgovarjam za frontend.",
-      "teamCta": "Pogovorimo se o sodelovanju",
-      "supportTitle": "Mesečna podpora",
-      "supportBody": "Za manjše stalne izboljšave ponudim tudi mesečno podporo z dogovorjenim obsegom in odzivnim časom.",
-      "hours12": "12 ur na mesec",
-      "hours24": "24 ur na mesec",
-      "supportNote": "Odgovorim v dveh delovnih dneh. Neizkoriščen čas se ne prenaša. Mesečno podporo lahko končate vsak mesec.",
-      "supportMore": "Pogoji mesečne podpore",
-      "supportDetail": "Obseg in odzivni čas sta v ponudbi. Mesečni pregled dostopnosti ali hitrosti je del le posebej dogovorjenega paketa.",
-      "supportCta": "Pogovorimo se o mesečni podpori"
-    },
-    "implementation": {
-      "title": "Izvedba popravkov",
-      "blockTitle": "16 ur za popravke",
-      "blockBody": "Ko je obseg dogovorjen, pripravim spremembe v vašem repozitoriju za pregled. Ekipa jih preveri in objavi. Plačilo predlagam pisno, ko je delo jasno.",
-      "blockCta": "Pogovorimo se o popravkih",
-      "bundleTitle": "Pregled in popravki v paketu",
-      "bundleA11y": "Pregled dostopnosti in 16 ur popravkov",
-      "bundlePerf": "Pregled hitrosti in 16 ur popravkov",
-      "extrasTitle": "Dodatne storitve",
-      "languages": "Večjezično spletno mesto. Nastavitev jezikovnih različic, preusmeritev in oznak hreflang za največ dva jezika in deset strani.",
-      "refactor": "Preureditev obstoječe kode",
-      "perHour": " na uro",
-      "seo": "Tehnični pregled za boljšo vidnost v iskalnikih (SEO)",
-      "aiNote": "Pregledi s fiksno ceno so 15 % dražji in trajajo dlje, če delo poteka brez orodij z umetno inteligenco.",
-      "aiLink": "Kako uporabljam orodja z umetno inteligenco",
-      "capabilities": [
-        "Spremembe, pripravljene v vašem repozitoriju",
-        "Krog pregleda, preden se karkoli združi",
-        "Objavo izvede vaša ekipa"
-      ]
-    },
-    "processTitle": "Kako poteka",
-    "process": [
-      {
-        "title": "Opišete težavo.",
-        "body": "Pošljite mi povezavo in povejte, kaj želite izboljšati. V dveh delovnih dneh vam odgovorim in predlagam naslednji korak."
-      },
-      {
-        "title": "Dogovorimo se o obsegu in ceni.",
-        "body": "Pred plačilom prejmete pisno ponudbo. Po pregledu dobite poročilo s prednostnim vrstnim redom popravkov in oceno potrebnega dela."
-      },
-      {
-        "title": "Izberete, kdo bo izvedel popravke.",
-        "body": "Vaša ekipa jih lahko izvede sama ali pa jih po dogovoru pripravim jaz. Spremembe preverim in pošljem v pregled. Za objavo poskrbi vaša ekipa."
+        "title": "Nadgradnja zavira razvoj novih funkcionalnosti",
+        "approach": "Izbral bi značilno stran, s testi zajel njeno trenutno delovanje in jo najprej nadgradil na novo različico.",
+        "check": "Z ekipo bi preveril navigacijo, shranjene vnose in odziv ob napakah. Tako bi ugotovili, katere korake lahko ponovimo in kje potrebujemo drugačen pristop."
       }
-    ],
-    "proofTitle": "Ustrezne izkušnje",
-    "proofBody": "Razvil sem vmesnike za nakup vozovnic na spletu in na postajah ter orodja za upravljanje paketnikov. Danes za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij.",
-    "proofCta": "Oglejte si moje delovne izkušnje",
-    "faqTitle": "Pogosta vprašanja",
-    "faq": [
-      {
-        "id": "choose",
-        "question": "Kateri pregled naj izberem?",
-        "answer": "Če še ne veste, kaj povzroča težave, predlagam uvodni pregled. Če že veste, da gre za dostopnost, počasno delovanje ali nadgradnjo, lahko takoj izberete podrobnejši pregled."
-      },
-      {
-        "id": "fixes",
-        "question": "Ali lahko popravke izvedete tudi vi?",
-        "answer": "Da. Po pregledu izberemo prednostne naloge in se dogovorimo o obsegu dela. Spremembe pripravim v vašem repozitoriju, vaša ekipa pa jih pregleda in objavi."
-      },
-      {
-        "id": "team",
-        "question": "Se lahko za dlje časa pridružite naši ekipi?",
-        "answer": "O tem se lahko dogovorimo. Opišite mi aplikacijo, sestavo ekipe in naloge, ki bi jih prevzel. Če potrebujete predvsem redne manjše izboljšave, je lahko primernejša mesečna podpora."
-      },
-      {
-        "id": "access",
-        "question": "Kakšen dostop potrebujete?",
-        "answer": "Za pregled strani običajno zadostuje povezava. Če je potrebna prijava, uporabim testni račun. Za oceno nadgradnje potrebujem vpogled v kodo, za izvedbo popravkov pa možnost oddaje sprememb v pregled. Gesel, ključev in podatkov svojih strank mi ne pošiljajte."
-      },
-      {
-        "id": "included",
-        "question": "Kaj je vključeno v ceno in kaj se obračuna posebej?",
-        "answer": "Obseg dela je zapisan v ponudbi. Dodatna dela opravim po vaši pisni potrditvi. Paketi ne vključujejo gostovanja, vzdrževanja strežnikov, dela na zalednih sistemih, varnostnega testiranja ali pravnega svetovanja."
-      },
-      {
-        "id": "deploy",
-        "question": "Kdo poskrbi za objavo sprememb? Ali nudite dežurstvo?",
-        "answer": "Spremembe objavi vaša ekipa. Dežurstva in nujnih posegov ne nudim. Izvedbe še isti dan ne morem zagotoviti."
-      },
-      {
-        "id": "certificate",
-        "question": "Ali s pregledom dostopnosti dobimo potrdilo o skladnosti?",
-        "answer": "Pregled zajema tehnične ugotovitve po merilih WCAG 2.2 na ravni AA in priporočila za odpravo ovir. Ne izdajam certifikatov, izjav o skladnosti z evropskim aktom o dostopnosti ali podpisanih dokumentov VPAT. Za pravno presojo se obrnite na pravnega strokovnjaka."
-      },
-      {
-        "id": "ai",
-        "question": "Ali pri delu uporabljate umetno inteligenco?",
-        "answer": "Pregledi s fiksno ceno so 15 % dražji in trajajo dlje, če delo poteka brez orodij z umetno inteligenco."
-      },
-      {
-        "id": "timezone",
-        "question": "Kdaj ste na voljo za pogovor?",
-        "answer": "Delam v srednjeevropskem časovnem pasu. Večino dela uskladimo pisno. Za pogovore sta vsak teden na voljo dva termina, običajno pozno popoldne ali zvečer po slovenskem času."
-      },
-      {
-        "id": "currency",
-        "question": "V kateri valuti lahko plačamo in kako je z DDV?",
-        "answer": "Cene so navedene v evrih brez DDV. Če imate sedež zunaj evrskega območja, se lahko dogovorimo za plačilo v ameriških dolarjih. V ponudbi navedem končni znesek in morebitni DDV."
-      },
-      {
-        "id": "payment",
-        "question": "Kako poteka plačilo?",
-        "answer": "Uvodni pregled plačate vnaprej. Pri paketih plačate polovico ob naročilu in polovico ob predaji. Mesečno podporo plačate vnaprej za posamezni mesec. Rok za plačilo računa je 14 dni."
-      },
-      {
-        "id": "contract",
-        "question": "S kom sklenemo pogodbo?",
-        "answer": "Pogodbo sklenete z menoj kot samostojnim podjetnikom. Podatke o podjetju najdete v pravnem obvestilu."
-      }
-    ],
-    "faqAnswer": {
-      "payment": "Uvodni pregled plačate vnaprej. Pri paketih plačate polovico ob naročilu in polovico ob predaji. Mesečno podporo plačate vnaprej za posamezni mesec. Rok za plačilo računa je 14 dni. Pravice intelektualne lastnine preidejo na vas po plačilu celotnega zneska. Odgovornost je omejena na znesek, plačan za delo. <termsLink>Pogoji poslovanja</termsLink>.",
-      "contract": "Pogodbo sklenete z menoj kot samostojnim podjetnikom. Podatke o podjetju najdete v <legalLink>pravnem obvestilu</legalLink>."
-    },
-    "ctaTitle": "Pri čem vam lahko pomagam?",
-    "ctaBody": "Pošljite mi povezavo in na kratko opišite težavo. Če iščete dolgoročno pomoč, mi zaupajte, katere naloge bi prevzel v vaši ekipi. Odgovorim v dveh delovnih dneh.",
-    "ctaButton": "Pošljite povpraševanje",
-    "schema": {
-      "healthCheck": "Uvodni pregled",
-      "accessibilityAudit": "Pregled dostopnosti",
-      "coreWebVitalsAudit": "Pregled hitrosti in odzivnosti",
-      "nextJsAssessment": "Načrt nadgradnje Next.js",
-      "fixSprint": "16 ur popravkov",
-      "careMonthly": "Mesečna podpora",
-      "accessibilityBundle": "Pregled dostopnosti in 16 ur popravkov",
-      "coreWebVitalsBundle": "Pregled hitrosti in 16 ur popravkov",
-      "catalog": "Frontend razvoj in tehnični pregledi",
-      "team": "Dolgoročno sodelovanje",
-      "implementation": "Izvedba popravkov",
-      "support": "Mesečna podpora"
     }
   },
   "legalNotice": {
@@ -739,9 +567,12 @@
     "odr": "Evropska komisija je platformo EU za spletno reševanje sporov ukinila 20. julija 2025. Ta stran povezave na platformo ODR ne objavlja."
   },
   "seo": {
-    "imageAlt": "Portret Reneta Krajnca, senior frontend inženirja, ob oznaki RK."
+    "imageAlt": "Portret Reneta Krajnca, višjega programskega inženirja, ob oznaki RK."
   },
   "interfaceLab": {
+    "proofTitle": "Kako ta stran obravnava ponovno pošiljanje",
+    "proofBody": "Če se odgovor izgubi, brskalnik ne ve, ali je sporočilo prispelo. Dokler se prva oddaja obdeluje, se druga z enako vsebino ne izvede. Testi preverijo, ali poznejši poskus uporabi isti ključ. Pošiljanje je simulirano, zato testi ne morejo zagotoviti dostave e-pošte.",
+    "proofLink": "Oglejte si teste na GitHubu",
     "title": "Kaj se zgodi, ko gre kaj narobe?",
     "intro": "Izberite primer in poglejte isto dejanje pred popravkom in po njem.",
     "groupLabel": "Primer",
@@ -750,8 +581,8 @@
     "after": "Po",
     "how": "Kako deluje popravek",
     "simulated": "Simulirani primeri",
-    "nextPrompt": "Se vam v aplikaciji dogaja kaj podobnega?",
-    "nextCta": "Pogovorimo se o popravku",
+    "nextPrompt": "Se tudi vaša ekipa srečuje s podobno težavo?",
+    "nextCta": "Pogovorimo se o izdelku",
     "status": "Pred. {{before}}. Po. {{after}}.",
     "scenarios": {
       "duplicate": {

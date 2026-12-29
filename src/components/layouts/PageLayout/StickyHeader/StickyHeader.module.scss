@@ -7,9 +7,9 @@
   width: 100%;
   background: color-mix(in srgb, var(--studio-bg) 92%, transparent);
   border-bottom: 1px solid var(--studio-border);
-  @include backdrop-blur(10px);
+  @include backdrop-blur(16px);
   z-index: 100;
-  box-shadow: var(--shadow-panel);
+  box-shadow: none;
   padding: 8px 0;
   display: flex;
   justify-content: center;
@@ -22,12 +22,12 @@
 
 .headerContent {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   gap: 12px;
   align-items: center;
   max-width: $container-max-width;
   width: 100%;
-  padding: 0 32px;
+  padding: 0 48px;
 }
 
 .brand {
@@ -60,7 +60,7 @@
   align-items: center;
   justify-self: center;
 
-  @include mq(sm) {
+  @media (max-width: 840px) {
     display: none;
   }
 }
@@ -189,7 +189,7 @@
   align-items: center;
   justify-self: end;
 
-  @include mq(sm) {
+  @media (max-width: 840px) {
     display: none;
   }
 }
@@ -221,18 +221,19 @@
   justify-self: end;
   grid-column: 3;
 
-  @include mq(sm) {
+  @media (max-width: 840px) {
     display: block;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .headerContent {
     padding-inline: 16px;
     gap: 8px;
   }
 
   .desktopNav {
+    font-size: 0.9rem;
     gap: 12px;
   }
 }
@@ -260,7 +261,8 @@
 }
 
 .mobileSidebar {
-  width: 280px;
+  width: min(320px, 94vw);
+  overflow-y: auto;
   height: 100%;
   background: var(--studio-bg-elevated);
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);

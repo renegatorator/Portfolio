@@ -1,18 +1,18 @@
 {
   "seo": {
     "title": "Pogoji | Rene Krajnc",
-    "description": "Pogoji za revizije in popravke po fiksni ceni pri Rene Krajnc s.p. v Mariboru, Slovenija."
+    "description": "Pogoji za pisno dogovorjeni razvoj uporabniških vmesnikov z izvajalcem Rene Krajnc s.p. iz Maribora v Sloveniji."
   },
   "title": "Pogoji",
-  "lead": "Ti pogoji veljajo za pisno dogovorjeno frontend delo po fiksni ceni.",
+  "lead": "Ti pogoji veljajo za pisno dogovorjena dela pri razvoju uporabniških vmesnikov.",
   "sections": {
     "scope": {
-      "title": "Fiksni obseg paketa",
-      "body": "Paket po fiksni ceni zajema samo obseg, ki je zapisan, preden plačate. Delo zunaj tega obsega ni del paketa."
+      "title": "Obseg dela in plačilo",
+      "body": "Pred začetkom dela se pisno dogovorimo o obsegu dela in plačilu."
     },
     "extraWork": {
       "title": "Dodatno delo",
-      "body": "Dodatno delo stane 90 € na uro in se začne šele po vaši pisni odobritvi."
+      "body": "Za dodatna dela in plačilo zanje se pisno dogovorimo pred začetkom teh del."
     },
     "vat": {
       "title": "Cene in DDV",
@@ -20,7 +20,7 @@
     },
     "ai": {
       "title": "Delo z umetno inteligenco",
-      "body": "Privzeto uporabljam kodne pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, velja možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Urna postavka ostane enaka. Fiksni paketi imajo 15-odstotni pribitek in trajajo dlje. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+      "body": "Privzeto uporabljam kodne pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje. Vsako spremembo pregledam in odgovarjam zanjo sam. Če vaša pravila prepovedujejo umetno inteligenco na vaši kodi, velja možnost brez nje: nobeno tako orodje se vaše kode ne dotakne. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
     },
     "access": {
       "title": "Dostop",

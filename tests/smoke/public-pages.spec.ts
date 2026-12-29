@@ -143,12 +143,37 @@ test('public pages load', async ({ page }) => {
   }
 });
 
+test('localized navigation leaves each control clickable at tablet widths', async ({ page }) => {
+  for (const route of ['/', '/de', '/sl']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [769, 840, 841, 961, 1024, 1061]) {
+      await page.setViewportSize({ width, height: 900 });
+      const header = page.getByRole('banner');
+      const controls = header.locator('a:visible, button:visible, [role="combobox"]:visible');
+      const bounds = await controls.evaluateAll((elements) =>
+        elements
+          .map((el) => el.getBoundingClientRect())
+          .sort((a, b) => a.left - b.left)
+          .map(({ left, right }) => ({ left, right })),
+      );
+      expect(bounds.length).toBeGreaterThanOrEqual(2);
+      for (let i = 1; i < bounds.length; i++) {
+        expect(bounds[i].left, `${route} at ${width}px`).toBeGreaterThanOrEqual(
+          bounds[i - 1].right,
+        );
+      }
+    }
+  }
+});
+
 test('header navigation reaches services, contact, and home', async ({ page }) => {
   await rememberCookieChoice(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(Routes.LANDING_PAGE);
 
   const nav = page.getByRole('navigation', { name: en.nav.menu });
+  await expect(nav.locator('a[href*="#"]')).toHaveCount(0);
   await expect(nav.getByRole('link', { name: en.nav.about })).toHaveCount(0);
   await expect(nav.getByRole('link', { name: en.nav.home })).toHaveAttribute(
     'aria-current',
@@ -214,6 +239,7 @@ test('mobile menu opens and closes', async ({ page }) => {
   await page.getByRole('button', { name: en.nav.openMenu }).click();
   const menu = page.getByRole('dialog', { name: en.nav.menu });
   await expect(menu).toBeVisible();
+  await expect(menu.locator('nav a[href*="#"]')).toHaveCount(0);
   await expect(menu.getByRole('link', { name: en.nav.services })).toBeVisible();
   await expect(menu.getByRole('link', { name: en.nav.about })).toHaveCount(0);
 
@@ -240,6 +266,17 @@ test('hero contact action opens the contact page', async ({ page }) => {
   await page.locator('#main').getByRole('link', { name: en.hero.cta.contact }).first().click();
   await expect(page).toHaveURL(/\/contact\?service=team$/);
   await expect(page.getByRole('heading', { level: 1, name: en.contact.title })).toBeVisible();
+});
+
+test('explicit English URLs redirect once and preserve inquiry context', async ({ request }) => {
+  for (const path of ['/', '/services', '/contact?service=team']) {
+    const source = path === '/' ? '/en' : `/en${path}`;
+    const redirect = await request.get(source, { maxRedirects: 0 });
+    expect(redirect.status()).toBe(308);
+    const target = new URL(redirect.headers().location, redirect.url());
+    expect(target.pathname + target.search).toBe(path);
+    expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
+  }
 });
 
 test('hidden projects route returns to experience on the homepage', async ({ page }) => {
@@ -275,4 +312,131 @@ test('empty contact submit does not call the send URL', async ({ page, contactSe
   await expect(page.locator('#contact-email-error')).toHaveCount(0);
   await expect(page.locator('#contact-message-error')).toHaveCount(0);
   expect(contactSends.count).toBe(0);
+});
+
+test('the evidence and experience routes stay accessible with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(Routes.LANDING_PAGE);
+  const proof = page.locator('a[href$="/contact-security/idempotency.test.ts"]');
+  await expect(proof).toBeVisible();
+  const options = page.locator('main button[aria-pressed]');
+  await options.nth(1).click();
+  await expect(proof).toHaveCount(0);
+  await options.first().click();
+  await expect(proof).toBeVisible();
+  await expect(page.locator('[data-portrait="home"] svg')).toHaveCSS('transform', 'none');
+  await expect(page.getByRole('banner').locator('a[href*="#"]')).toHaveCount(0);
+  await page.goto(Routes.SERVICES);
+  await page.locator('main a[href$="#experience"]').click();
+  await expect(page.locator('#experience-title')).toBeInViewport();
+  await expect(page.locator('#experience a[download]')).toBeVisible();
+});
+
+test('primary titles share an entrance and respect the motion preference', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    document.addEventListener('animationstart', (event) => {
+      if (event.target instanceof Element) {
+        const heading = event.target.closest('h1');
+        if (heading) heading.dataset.entrance = event.animationName;
+      }
+    });
+  });
+  await page.goto('/');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toHaveAttribute('data-entrance', /.+/);
+  const entrance = (await title.getAttribute('data-entrance'))!;
+  for (const name of [en.nav.services, en.nav.contact, en.nav.home]) {
+    const nav = page.getByRole('banner').getByRole('navigation');
+    await nav.getByRole('link', { name, exact: true }).click();
+    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await expect(title).toHaveAttribute('data-entrance', entrance);
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/services', '/contact']) {
+    await page.goto(path);
+    await expect(title).toBeVisible();
+    await expect(title).not.toHaveAttribute('data-entrance', /.+/);
+    const moving = await page
+      .locator('h1 *, [data-enter]')
+      .evaluateAll((nodes) =>
+        nodes.some((node) => getComputedStyle(node).animationName !== 'none'),
+      );
+    expect(moving).toBe(false);
+  }
+});
+
+test('artwork follows the viewport and stops when reduced motion is enabled', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const [route, hero, detail] of [
+    [Routes.LANDING_PAGE, '[data-portrait="home"] > div', '[data-study="design"]'],
+    [Routes.SERVICES, '[data-assembly="services"]', '[data-kind="accessibility"]'],
+  ] as const) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(route);
+    for (const selector of [hero, detail]) {
+      const art = page.locator(selector);
+      if (selector === detail) {
+        await art.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      }
+      const value = (name: string) =>
+        art.evaluate((el, key) => Number(getComputedStyle(el).getPropertyValue(key)), name);
+      // The fixed header is outside both the hero and the lower illustrations.
+      await page.mouse.move(20, 20);
+      await expect.poll(() => value('--px')).toBeLessThan(-0.7);
+      await page.mouse.move(1420, 20);
+      await expect.poll(() => value('--px')).toBeGreaterThan(0.7);
+      const start = await value('--pose');
+      await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
+      await expect.poll(() => value('--pose')).toBeGreaterThan(start);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect
+      .poll(() =>
+        page
+          .locator(detail)
+          .evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--px'))),
+      )
+      .toBe(0);
+  }
+});
+
+test('legacy inquiry links remain usable without listing old packages', async ({ page }) => {
+  await page.goto('/contact?service=health-check');
+  const topic = page.locator('#contact-topic');
+  await expect(topic).toHaveValue('health-check');
+  await expect(page.locator('#contact-website')).toBeVisible();
+  await topic.selectOption('team');
+  await expect(page.locator('#contact-website')).toBeHidden();
+  await expect(topic.locator('option[value="health-check"]')).toHaveCount(0);
+});
+
+test('each decision opens its own named example', async ({ page }) => {
+  await page.goto(Routes.SERVICES);
+  const buttons = page.locator('#decisions button[aria-expanded]');
+  await expect(buttons).toHaveCount(3);
+  const ids = await buttons.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute('aria-controls')),
+  );
+  expect(new Set(ids).size).toBe(3);
+  for (const [index, id] of ids.entries()) {
+    expect(id).toBeTruthy();
+    const button = buttons.nth(index);
+    const panel = page.locator(`[id="${id}"]`);
+    if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).toBeVisible();
+    await expect(page.locator('#decisions [role="region"]:visible')).toHaveCount(1);
+    await expect(panel).toHaveAttribute('aria-labelledby', (await button.getAttribute('id'))!);
+    await expect(panel).toHaveAccessibleName(/\S/);
+    await button.click();
+    await expect(panel).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  }
 });

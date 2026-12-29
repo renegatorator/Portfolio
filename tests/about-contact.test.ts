@@ -19,9 +19,10 @@ describe('about block and contact band', () => {
     assert.equal(about.includes('about.methodology'), true);
     assert.equal(about.includes('TechStack'), true);
     assert.equal(about.includes('ContactForm'), false);
-    assert.equal(skills.includes('skillsByGroup'), true);
+    assert.equal(skills.includes('engineeringPractices'), true);
     assert.equal(skills.includes('showMore'), false);
-    assert.equal(skills.includes('component="h4"'), true);
+    assert.match(skills, /<h2\b[^>]*>.*about\.practiceTitle/);
+    assert.equal(skills.includes('<h3>'), true);
     assert.equal(contact.includes('EmailAddresses.INFO'), true);
     assert.equal(contact.includes('Routes.CONTACT'), true);
     assert.equal(contact.includes('DownloadCV'), false);

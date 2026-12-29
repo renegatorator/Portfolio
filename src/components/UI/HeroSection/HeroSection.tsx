@@ -1,4 +1,11 @@
-import { faArrowRight, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowRight,
+  faCode,
+  faEnvelope,
+  faGlobe,
+  faLayerGroup,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
@@ -32,8 +39,12 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
           <>
             <StudioEyebrow>{t('role')}</StudioEyebrow>
             <KineticName givenName={givenName} familyName={familyName} />
-            <p className={classes.headline}>{t('hero.headline')}</p>
-            <p className={classes.support}>{t('hero.support')}</p>
+            <p className={classes.headline} data-enter="lead">
+              {t('hero.headline')}
+            </p>
+            <p className={classes.support} data-enter="detail">
+              {t('hero.support')}
+            </p>
             <div className={classes.actions}>
               <StudioButton
                 href={`${Routes.CONTACT}?service=${InquiryTopics.TEAM}`}
@@ -55,11 +66,6 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
                 {t('hero.cta.services')}
               </StudioButton>
             </div>
-            <ul className={classes.proof}>
-              <li>{t('hero.proof.years', { count: experienceYears })}</li>
-              <li>{t('hero.proof.collaboration')}</li>
-              <li>{t('hero.stack')}</li>
-            </ul>
           </>
         }
         portrait={
@@ -74,6 +80,20 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
           />
         }
       />
+      <ul className={classes.proof} data-enter="proof">
+        <li>
+          <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
+          {t('hero.proof.years', { count: experienceYears })}
+        </li>
+        <li>
+          <FontAwesomeIcon icon={faGlobe} aria-hidden="true" />
+          {t('hero.proof.collaboration')}
+        </li>
+        <li>
+          <FontAwesomeIcon icon={faCode} aria-hidden="true" />
+          {t('hero.stack')}
+        </li>
+      </ul>
     </section>
   );
 };

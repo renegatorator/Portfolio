@@ -1,74 +1,77 @@
 # Remaining implementation plan
 
-**28 December 2026 · Planning only · Updated after Phase 05 foundations.** Start with [project state](PROJECT_STATE.md). This sequence does not authorize copy publication, a new public title, installations, deployment or a homepage restyle.
+Updated 29 December 2026 against `development` at `bb95f77`. This is a review of the local application. The public deployment may differ.
 
-## Already merged
+## What visitors need to learn
 
-- **Phase 00.** Working agreements, positioning facts and privacy boundaries. Accepted by Rene.
-- **Phase 01.** Audit, state, register and guide. Merged in #179 at `4350680`.
-- **Phase 02.** Content strategy. Merged in #180 at `c4aa062`. Candidate copy is still unapproved. The recorded title remains Senior Frontend Engineer · Independent Consultant.
-- **Slice A.** Inquiry-path repairs. Merged in #181 at `5180a32`.
-- **Phase 03.** Visual directions. Merged in #182 at `8968421`. Rene chose Direction A, the cinematic ownership studio.
-- **Phase 04.** Technology recommendation. Merged in #183 at `e358b82`. Keep the current stack.
+A technical founder or engineering lead should be able to tell what Rene owns, see a concrete engineering decision and reach him about a long-term engagement. Make ongoing product work the shortest route. Keep engineering examples easy to inspect and invite a conversation about the team.
 
-## Open owner decisions
+## Where the previous plan ended
 
-These stay with Rene. Listing them grants no implementation authority.
+| Phase | Evidence on development                                        | Status                                                                                          |
+| ----- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 00–01 | Owner agreement and #179, project record and baseline audit    | Established the baseline. Measurements describe the previous build.                             |
+| 02    | #180, content strategy. #181, inquiry journey repairs          | Strategy and first set of fixes merged. Check approved messaging on the redesigned pages in 07. |
+| 03    | #182, visual direction                                         | Cinematic ownership studio selected.                                                            |
+| 04    | #183, architecture                                             | Keep the current Pages Router, React, MUI, Emotion and SCSS stack.                              |
+| 05–06 | #184 and #185, foundation and studio homepage                  | Merged. Review the rendered result as a whole in 07.                                            |
+| 07    | #186, Motion and card polish. #187, compact first-visit notice | Partial. Neither change establishes that the complete journey passed review.                    |
+| 08    | No release evidence in the reviewed base                       | Pending acceptance of 07 and a separate release decision.                                       |
 
-| ID              | Decision                                                                                                                                                | Needed before                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Phase 05 review | Accept, revise or reject the studio tokens and primitives                                                                                               | Phase 06                               |
-| Title and scope | Confirm or reject marketing as Senior Software Engineer. Keep backend, Python and system design labeled as developing expertise unless evidence changes | Any public title or positioning change |
-| D09             | Disclosure, exact public wording and localized copy                                                                                                     | Slice B and any narrative release      |
-| D06             | Keep “Services” or test “Working together” at `/services`                                                                                               | Engagement-page label change           |
-| D10             | Prices, currency display and AI-term prominence                                                                                                         | Any commercial change                  |
-| IMP-01          | Confidentiality disposition for assets and history                                                                                                      | Any public release                     |
-| IMP-08          | Public commitments, reply window, providers and terms                                                                                                   | Related copy or legal release          |
-| IMP-09          | CV titles, dates and public email                                                                                                                       | Recruiter-facing release               |
-| D11 / later     | Implementation scope, installations, deployment, publication                                                                                            | Each later phase                       |
+## Phase 07 — Design and journey review
 
-Keep current prices, terms, URLs, hidden Projects, the anonymous client and the live frontend title until those decisions are recorded. Services may remain. It must not become the main story.
+Work on `feat/P7/interactive-portfolio`, targeting `development`. Keep the existing portrait, warm gold palette and light and dark themes. All customer-facing changes must work in English, Slovenian and German.
 
-## Remaining work, in order
+| Area                   | Finding at the baseline                                                                                                                                              | Proposed change and how to review it                                                                                                                                                                                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First impression       | The name, portrait framing and bold copy competed for attention. The role was easy to miss.                                                                          | Pair custom geometric surname lettering with the first name, put the approved role and message next to the portrait and keep the main contact action reachable on first visit. Read it on a phone with the cookie notice open.                                                           |
+| Art direction          | Nested frames made the portrait feel like another panel. The capability cards were hard to distinguish at a glance.                                                  | Use circuit traces and independently rotating dials around the portrait and distinct line illustrations for the capabilities. Check the static rendering first. Pointer and scroll depth may enhance it without moving text or intercepting controls.                                    |
+| Credibility            | The facts sat apart from the introduction. The double-click simulation did not show how to verify the behavior.                                                      | Group the facts under the introduction, link to Experience from Working together and link the simulated example to the site's retry tests. Ensure the wording distinguishes the simulation from the tested code and makes no delivery guarantee.                                         |
+| Services               | Three review controls pointed assistive technology to the same details. The ongoing engagement needed a clearer lead.                                                | Replace the catalog with collaboration examples. Each example must control its own named panel. Check open, close, selection changes and inquiry context by keyboard and touch.                                                                                                          |
+| Contact and navigation | Experience is a homepage section and should not look like a separate route. In the first revision the theme button covered the German contact link at tablet widths. | Check desktop and mobile links, focus after navigation, contact intent, visible labels, validation and recovery with synthetic input. Never send a real inquiry during local checks.                                                                                                     |
+| Site identity          | Shared metadata and previews needed to agree with the new role. Explicit English URLs returned duplicate pages.                                                      | Check the single redirect from `/en/contact?service=team`, title, canonical URL, language alternatives and social preview on all public pages. Keep unrelated policy text, historical job titles and CV files intact. Verify the hidden projects route through the actual routing layer. |
 
-### 1. Phase 05 close · owner review
+### Feedback on the first revision
 
-Rene reviews [Phase 05](PHASE_05_DESIGN_SYSTEM.md). The foundations keep Next.js, React, MUI, Emotion and SCSS. He accepts, revises or rejects the studio tokens and primitives. He also confirms or rejects the senior-software-engineer title request. Homepage composition stays in Phase 06.
+Rene wanted technical lettering and artwork, motion controlled across the page, and higher-level skills. Verify the surname and descender at small sizes, test pointer movement over the header while the illustrations are visible, and scroll on a touch device. Keep all text stationary. Switching to reduced motion must stop the effects. Check the concrete examples of design systems, data visualization and test coverage beside About in each language.
 
-### 2. Slice B · approved narrative on the current layout
+### Pre-merge revision · 29 December 2026
 
-Start only after copy approval. Apply approved EN/SL/DE wording, the text retry example and any required heading or metadata companions. If the title decision is still open, Slice B keeps the current public title. Keep current prices, terms and layout unless a later decision says otherwise.
+1. Limit desktop and mobile primary navigation to pages. Keep the Experience section accessible from the collaboration page and existing bookmarks.
+2. Replace the sales catalog at /services with “Working together”. Describe the role, give concrete examples of technical decisions and point to relevant experience. Retain the interactive illustrations and reduced-motion behavior.
+3. Align Home, Contact, inquiry choices, translated metadata and structured data. Remove displayed fee schedules, product tiers, duration estimates and AI surcharges. Preserve existing inbound inquiry codes and typed drafts.
+4. Update the approved scope and fee wording in Terms in English, German and Slovenian. Compare unrelated legal sections against the base.
+5. Check every locale in both themes, keyboard and phone navigation, older contact links, reduced motion and rendered markup. Verify no published offers remain. Stop for Rene's review before merge.
 
-Slice B does not wait for the visual redesign. It does wait for approved copy. Unapproved Phase 02 candidate text stays unpublished.
+### Shared page entrances · 29 December 2026
 
-### 3. Phase 05 · design system
+Use one heading component on all three primary routes. Keep the name lettering, reserve the same space before and after the animation and limit travel on longer translations. Sequence supporting text and artwork, keep controls usable immediately and let decorative movement settle. Test normal and reduced motion, narrow translations, navigation between pages and keyboard focus. Preserve a static rendering without browser support.
 
-Foundations are in review. Studio tokens, type, focus, reduced motion, responsive rules and Direction A primitives are recorded in [Phase 05](PHASE_05_DESIGN_SYSTEM.md). Existing pages keep the current composition. Do not restore the constellation, gears or Three.js background. Do not install packages without separate authorization.
+### Implementation choice
 
-### 4. Phase 06 · implementation
+Use the existing Motion dependency for existing transitions and SVG plus CSS perspective for the portrait. A small change in viewpoint supplies the desired depth. The scene can be still when nobody is interacting with it. Keep the portrait readable without motion, on touch devices and in forced colors. Consider a 3D engine only if a future design needs capabilities that justify its download, runtime cost and maintenance.
 
-Implement localized journeys and one evidence-backed demonstration in small reviewed changes. Keep developing expertise labeled. Keep contact delivery on the current server path.
+### Evidence required to close 07
 
-### 5. Phase 07 · verification
+- Compare matched before and after images for Home, Working together and Contact. Cover first and returning visits, light and dark, and all three locales. Check the policy pages for regressions in shared navigation and metadata.
+- Inspect 320, 390, 768 and 1440 pixel widths, plus transitions around the navigation breakpoint. Check reflow, one main heading, images, text wrapping, open overlays and the inquiry action. Confirm that keyboard focus remains visible.
+- Exercise the experience link across routes, each example panel, the double-click comparison and the contact path with synthetic data. Test reduced motion and standard motion. Record automated accessibility findings separately from manual inspection.
+- Run formatting, lint, type checks, the Node suite, a production build and browser tests in an isolated environment. Record any substituted or skipped checks. A static-page harness cannot verify server behavior, redirects or optimized image delivery.
+- Compare production performance against the existing baseline under equivalent conditions. Record browser and device settings, repeated runs, medians, layout stability and any regressions. Avoid claiming performance gains from local screenshots.
+- Review the diff, previews and checks in a feature PR into `development`. Rene decides whether the design and copy meet the goal and merges the PR. Resolve material failures before closing 07.
 
-Verify accessibility, performance, motion, behavior, SEO, CVs and brand consistency. Use isolated checks and synthetic data. Live infrastructure checks stay with Rene.
+### Decisions that remain with Rene
 
-### 6. Phase 08 · release
+- Review confidentiality of the assets and history (IMP-01), public commitments, providers, reply window and terms (IMP-08), and identity across CVs, email and page titles (IMP-09). The website title is approved. The existing CVs remain a separate decision.
+- Keep the client anonymous. Any further disclosure or narrative from Phase 02 still needs approval (D09). Python, backend and system design remain developing skills.
+- Keep the existing address and all non-commercial legal terms intact. D27–28 authorize the collaboration and pricing revision.
 
-Prepare release notes, rollback and owner checks. Deploy or publish only with separate authorization.
+### Evidence on 29 December
 
-## What must not start yet
+The isolated production build and 22 Chromium smoke cases passed. The review covered 144 page states and 72 axe scans. See [project state](PROJECT_STATE.md) for conditions and remaining limits. Prioritize manual contrast and keyboard review, a second browser and comparable performance measurements before closing this phase. Keep release approval separate from design approval.
 
-- Production restyle, new homepage composition or concept implementation.
-- Publishing Senior Software Engineer, or any other new title, on the live site.
-- Slice B copy changes, while candidate wording is unapproved.
-- Phase 06 homepage composition, before the Phase 05 foundations are reviewed.
-- Stack migration or new dependencies.
-- Price, legal, CV or public-profile edits.
-- Restoring Projects as public proof.
-- Restoring the former moving background.
-- Deployment, publication or live inquiry tests.
+## Phase 08 — Release preparation
 
-## Suggested next owner action
+Begin after Rene accepts 07 and confirms the merge. Verify the merged SHA and CI, then check an approved preview against the reviewed pages. Confirm locale routes, the projects redirect, the versioned preview image, sitemap, robots, consent and the contact journey. Keep live mail, rate limits and infrastructure checks under Rene's control.
 
-Review the Phase 05 foundations. Reply with acceptance, requested changes, or a rejection. Confirm or reject the title request. Slice B remains blocked on copy approval. Phase 06 stays closed until the Phase 05 review is recorded.
+Record the candidate SHA, previous known-good deployment, verification results and any open risks. Prepare rollback to that known-good deployment if routing, contact or rendering breaks. Rene authorizes publication separately. After a release, verify public routes and previews before marking 08 complete.

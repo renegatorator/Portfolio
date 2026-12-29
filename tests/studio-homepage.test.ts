@@ -33,8 +33,10 @@ describe('phase 06 studio homepage', () => {
     assert.equal(hero.includes('KineticName'), true);
     const name = read('src/components/studio/KineticName/KineticName.tsx');
     const nameStyles = read('src/components/studio/KineticName/KineticName.module.scss');
-    assert.equal(name.includes('`${givenName} ${familyName}`'), true);
-    assert.equal(nameStyles.includes('padding-bottom: 0.22em'), true);
+    assert.equal(name.includes('{familyName}'), true);
+    assert.equal(name.includes('aria-hidden="true"'), true);
+    assert.equal(nameStyles.includes('Georgia'), false);
+    assert.equal(nameStyles.includes('var(--studio-accent)'), true);
     assert.equal(nameStyles.includes('nth-child(2)'), false);
     assert.equal(hero.includes('PortraitFrame'), true);
     assert.equal(hero.includes('StudioShell'), true);
@@ -80,12 +82,12 @@ describe('phase 06 studio homepage', () => {
     assert.equal(studio.includes('--studio-ground:'), true);
     assert.equal(studio.includes('--studio-duration-sheen: 6.8s;'), true);
     assert.equal(buttonStyles.includes('studioSheen var(--studio-duration-sheen)'), true);
-    assert.equal(frame.includes('classes.plinth'), true);
+    assert.equal(frame.includes('<Contour />'), true);
     assert.equal(frame.includes('classes.mount'), true);
     assert.equal(frame.includes('classes.rail'), true);
     assert.equal(frame.includes('classes.rim'), true);
     assert.equal(frame.includes('classes.marks'), false);
-    assert.equal(frame.includes('classes.orbit'), false);
+    assert.equal(frame.includes('useViewportPose'), true);
     assert.equal(frameStyles.includes('studioRimPath'), true);
     assert.equal(frameStyles.includes('studioRingSpin'), false);
     assert.equal(frameStyles.includes('studioOrbit'), false);
@@ -104,8 +106,8 @@ describe('phase 06 studio homepage', () => {
         hero: { cta: { services: string } };
         interfaceLab: { simulated: string };
       };
-      assert.equal(copy.role.includes('Senior Frontend Engineer'), true);
-      assert.equal(copy.role.includes('Senior Software Engineer'), false);
+      assert.equal(copy.role.includes('Senior Software Engineer'), true);
+      assert.equal(copy.role.includes('Senior Frontend Engineer'), false);
       assert.equal(copy.hero.cta.services.length > 0, true);
       assert.equal(copy.interfaceLab.simulated.length > 0, true);
     }

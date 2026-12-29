@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
 
   trailingSlash: false,
 
+  // The locale redirect in src/middleware.ts compares the original request URL
+  // with the locale-aware nextUrl. Normalizing both loses an explicit /en prefix.
+  skipProxyUrlNormalize: true,
+
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
     locales: [...SUPPORTED_LOCALES],

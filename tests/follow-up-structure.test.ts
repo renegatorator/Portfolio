@@ -62,7 +62,7 @@ describe('follow-up navigation, timeline, and comparison', () => {
     assert.equal(hero.includes('(hover: hover)'), false);
     assert.equal(
       read('src/components/studio/PortraitFrame/PortraitFrame.module.scss').includes(
-        'studioPortraitFloat',
+        'var(--pose, 0)',
       ),
       true,
     );

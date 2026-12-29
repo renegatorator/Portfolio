@@ -29,10 +29,10 @@ describe('homepage hero', () => {
       "t('hero.support')",
       "t('hero.cta.contact')",
       "t('hero.cta.services')",
+      '<PortraitFrame',
       "t('hero.proof.years'",
       "t('hero.proof.collaboration')",
       "t('hero.stack')",
-      '<PortraitFrame',
     ].map((marker) => hero.indexOf(marker));
 
     assert.deepEqual(

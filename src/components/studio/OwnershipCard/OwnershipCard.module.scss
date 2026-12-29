@@ -1,78 +1,68 @@
 @use '@/styles' as *;
-
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--studio-space-sm);
   min-width: 0;
-  padding: var(--studio-space-lg);
-  border: 1px solid color-mix(in srgb, var(--studio-accent) 28%, var(--studio-border));
+  gap: 12px;
+  padding: clamp(20px, 2vw, 30px);
   border-radius: var(--studio-radius-card);
+  border: 1px solid var(--studio-border);
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--studio-bg-elevated) 88%, var(--studio-accent)),
-    var(--studio-bg-elevated) 46%
+    155deg,
+    color-mix(in srgb, var(--studio-accent) 6%, var(--studio-bg-elevated)),
+    var(--studio-bg-elevated) 78%
   );
-  box-shadow:
-    var(--studio-shadow),
-    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 10%, transparent);
-  color: var(--studio-text);
-  font-family: var(--studio-font);
   opacity: 1;
-  transition:
-    border-color var(--studio-duration-fast) var(--studio-ease),
-    box-shadow var(--studio-duration-fast) var(--studio-ease);
+  transition: border-color 0.3s ease;
 }
 
-.card:hover,
-.card:focus-within {
-  border-color: color-mix(in srgb, var(--studio-accent) 58%, var(--studio-border));
-  box-shadow:
-    0 22px 44px color-mix(in srgb, #000 22%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--studio-text) 14%, transparent);
-}
-
-.mark {
-  display: inline-flex;
+.art {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid color-mix(in srgb, var(--studio-accent) 36%, var(--studio-border));
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-bg-elevated));
-  color: var(--studio-accent);
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
+  justify-content: space-between;
+  margin-block: -8px 6px;
 }
-
+.study {
+  width: min(60%, 150px);
+  color: var(--studio-accent);
+  transform: perspective(360px) rotateY(calc(var(--px, 0) * 16deg))
+    rotateX(calc(var(--py, 0) * -12deg)) rotateZ(calc((var(--pose, 0.5) - 0.5) * 24deg));
+  transition: scale 0.5s var(--studio-ease);
+}
+.mark {
+  color: var(--studio-accent);
+  font-size: 1.15rem;
+}
 .title {
   margin: 0;
-  font-size: var(--studio-title);
-  font-weight: 650;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   letter-spacing: -0.03em;
-  line-height: var(--studio-leading-title);
-}
-
-.body {
-  color: var(--studio-text-muted);
-  font-size: var(--studio-body);
-  line-height: var(--studio-leading-body);
+  line-height: 1.18;
+  font-weight: 600;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
-
-@include reduced-motion {
-  .card {
-    transition: none;
+.body {
+  color: var(--studio-text-muted);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--studio-ring);
+    .study {
+      scale: 1.08;
+    }
   }
 }
-
-@media (forced-colors: active) {
+@include reduced-motion {
   .card,
-  .mark {
-    border-color: CanvasText;
+  .study {
+    transition: none;
+  }
+  .study,
+  .card:hover .study {
+    scale: none;
+    transform: none;
   }
 }

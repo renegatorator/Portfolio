@@ -145,7 +145,7 @@ const StickyHeader = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const isActiveLink = (route: string) => route !== '' && router.pathname === route;
+  const isActiveLink = (route: string) => router.pathname === route;
 
   return (
     <>
