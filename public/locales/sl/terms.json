@@ -1,18 +1,18 @@
 {
   "seo": {
-    "title": "Pogoji | Rene Krajnc",
+    "title": "Pogoji poslovanja | Rene Krajnc",
     "description": "Pogoji za pisno dogovorjen razvoj uporabniških vmesnikov z Renetom Krajncem s.p. iz Maribora v Sloveniji."
   },
-  "title": "Pogoji",
-  "lead": "Ti pogoji veljajo za razvoj uporabniških vmesnikov, dogovorjen v pisni obliki.",
+  "title": "Pogoji poslovanja",
+  "lead": "Ti pogoji veljajo za pisno dogovorjene storitve razvoja uporabniških vmesnikov.",
   "sections": {
     "scope": {
       "title": "Obseg dela in plačilo",
-      "body": "Pred začetkom dela se pisno dogovorimo o obsegu dela in plačilu."
+      "body": "Pred začetkom dela se pisno dogovorimo, kaj bom opravil in za kakšno plačilo."
     },
     "extraWork": {
       "title": "Dodatno delo",
-      "body": "Dodatno delo in plačilo zanj pisno dogovorimo, preden se to delo začne."
+      "body": "Preden se lotim dodatnega dela, se pisno dogovorimo o njegovem obsegu in plačilu."
     },
     "vat": {
       "title": "Cene in DDV",
@@ -20,7 +20,7 @@
     },
     "ai": {
       "title": "Delo z umetno inteligenco",
-      "body": "Privzeto uporabljam pomočnike z umetno inteligenco za analizo in osnutke, z nastavitvami, ki vaše kode ne hranijo in je ne uporabljajo za učenje modelov. Vsako spremembo pregledam in zanjo odgovarjam sam. Če vaša pravila umetno inteligenco na vaši kodi prepovedujejo, velja možnost brez nje: nobeno takšno orodje se vaše kode ne dotakne. Lahko določite orodja, ki jih smem uporabiti. Vaša koda ne gre v javne pozive ali primere."
+      "body": "Pri analizi in pripravi osnutkov praviloma uporabljam orodja z umetno inteligenco. Nastavljena so tako, da vaše kode ne shranjujejo in je ne uporabljajo za učenje modelov. Vsako spremembo pregledam in zanjo odgovarjam sam. Če vaša pravila prepovedujejo uporabo umetne inteligence pri delu z vašo kodo, lahko izberete delo brez teh orodij. Določite lahko tudi, katera orodja smem uporabljati. Vaše kode ne vključujem v javne pozive ali primere."
     },
     "access": {
       "title": "Dostop",
@@ -28,11 +28,11 @@
     },
     "limits": {
       "title": "Produkcija in dežurstvo",
-      "body": "Popravke oddam kot zahtevke za združitev, namesti jih vaša ekipa. V produkcijo ne nameščam. Ne ponujam dežurstva, dela še isti dan ali nujnih posegov."
+      "body": "Popravke predložim v pregled v obliki zahtevkov za združitev kode. Za namestitev v produkcijsko okolje poskrbi vaša ekipa. Ne nudim dežurstva, nujnih posegov ali izvedbe še isti dan."
     },
     "audits": {
       "title": "Pregledi",
-      "body": "Pregled je tehnični pregled in, kjer je dogovorjeno, popravki po WCAG 2.2 AA. Ni certifikat, izjava o skladnosti, podpisan VPAT ali pravni nasvet."
+      "body": "Pri tehničnem pregledu preverim skladnost s smernicami WCAG 2.2 AA in po dogovoru odpravim ugotovljene pomanjkljivosti. Pregled ne nadomešča certifikata, izjave o skladnosti, podpisanega dokumenta VPAT ali pravnega nasveta."
     },
     "liability": {
       "title": "Odgovornost",

@@ -44,7 +44,7 @@ describe('public positioning copy', () => {
     assert.equal(english.hero.cta.contact, 'Discuss working together');
     assert.equal(english.hero.cta.services, 'How I work');
     assert.equal(german.role, 'Senior Software Engineer · unabhängiger Berater');
-    assert.equal(german.availability, 'Ich bin offen für neue Zusammenarbeit.');
+    assert.equal(german.availability, 'Ich bin offen für neue Projekte.');
     assert.equal(
       german.hero.headline,
       'Ich verantworte das Frontend von der Architektur bis zum Release.',

@@ -1,0 +1,43 @@
+.disc {
+  transform-origin: center;
+  transform: scale(0.61);
+}
+.shadow {
+  transform: translate(10px, -10px);
+}
+.icon[data-moon='true'] {
+  .disc,
+  .shadow {
+    transform: none;
+  }
+  .ray {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disc,
+  .shadow {
+    transition: transform 280ms var(--studio-ease);
+  }
+  .icon[data-moon='true'] {
+    .disc,
+    .shadow {
+      transition-delay: 150ms;
+    }
+  }
+  .ray {
+    transition:
+      transform 160ms var(--studio-ease),
+      opacity 130ms;
+  }
+  @for $i from 1 through 8 {
+    .icon g:nth-child(#{$i}) > .ray {
+      transition-delay: 110ms + (8 - $i) * 18ms;
+    }
+    .icon[data-moon='true'] g:nth-child(#{$i}) > .ray {
+      transition-delay: ($i - 1) * 18ms;
+    }
+  }
+}

@@ -1,15 +1,16 @@
 # Portfolio project state
 
-**29 December 2026 · Natural Slovenian and German copy, CV flag buttons · In review**
+**30 December 2026 · Localized copy, metadata and interactions · PR #200 in review**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor is the coordinator and the current editor. Rene reviews, merges and separately approves any release.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. Rene assigned Codex the follow-up on the existing PR. Rene reviews, merges and separately approves any release.
 
-- Slovenian and German copy on the public pages read as translated English. This change rewrites that copy so it sounds native, keeps English as the source of meaning, and leaves layout unchanged. CV download buttons now show the language as a flag instead of a language code in the visible label. The work is on `cursor/natural-sl-de-copy-8732` and opens a pull request into `development`. Do not merge or deploy from this handoff.
+- [PR #200](https://github.com/renegatorator/Portfolio/pull/200) uses `cursor/natural-sl-de-copy-8732`. This pass started at `ed6f51d2db2fce421bb9560077aad1cac2b88980` after the initial copy and CV flag changes.
 - Base is `development` at `8c86209eebab4668c77e874e5841837f5d0ac721`. Production header-asset repair from #197 is already on that base.
-- A second copy pass restored more natural Slovenian and German lines on the first screens, contact, headings, terms and confirmation email. Isolated `next start` at `127.0.0.1:4198` rechecked Slovenian and German home and contact on desktop and a 390px width. CV flags still show. `npm test` passed 130.
-- See [positioning](POSITIONING.md), [decisions D23–29](DECISIONS.md), [improvement register](IMPROVEMENT_REGISTER.md), [content strategy](PHASE_02_CONTENT_STRATEGY.md) and [operating guide](../AGENTS.md). The approved website title is Senior Software Engineer · Independent Consultant. Historical job titles, CV files, client anonymity and written fee agreements stay unchanged.
+- Updated `public/locales` and `public/sitemap.xml`. Home descriptions now match the Senior Software Engineer title in all languages. Preserved historical roles, CVs, client anonymity and written fee agreements. See [positioning](POSITIONING.md) and [decisions D23–30](DECISIONS.md).
+- Changed `src/components` and `useContactForm` for accordions, comparison selection, theme, primary actions, timeline, native downloads and confirmed send feedback. A single background pulse settles into scroll-driven motion. Reduced motion keeps the content available. Browsers without intrinsic size transitions keep native disclosure behavior.
+- Compared isolated Webpack production builds on loopback in Chrome 159 at 1440px EN dark, 390px SL light, 768px DE dark and 320px DE dark with reduced motion. The German contact CV button clipped its flag despite the document fitting the viewport. The fix and a regression check in `tests/smoke/public-pages.spec.ts` cover component bounds. Verified keyboard, emulated touch, PDF downloads and synthetic send outcomes. No live inquiries. 130 Node and 24 browser tests passed. Local Turbopack was unable to create a Windows junction.
 
 ## Merged redesign
 
@@ -21,4 +22,4 @@ Projects stays hidden. Preview-host checks, screen-reader speech, NVDA, zoom, fo
 
 ## Next review
 
-Rene reviews this pull request. Do not merge, deploy or publish from this handoff.
+Rene reviews PR #200, especially localized terms and interaction timing on a phone. Check CI before merging. Do not merge, deploy or publish from this handoff.

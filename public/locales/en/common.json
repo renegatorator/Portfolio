@@ -35,13 +35,13 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "I help product teams modernize React and Next.js applications, improve accessibility and performance, and ship new features."
+    "description": "Rene Krajnc, Senior Software Engineer and independent consultant. I help product teams build and modernize React and Next.js applications."
   },
   "about": {
     "title": "About me",
     "capabilitiesTitle": "How I can help",
     "description": "Today I work with teams in Europe and the US. I work in Slovenian, English, and German. I break larger changes into smaller steps so the team can check the result as we go.",
-    "military": "Before I worked professionally in software, I served in the army. There I learned to communicate clearly and to act calmly under pressure.",
+    "military": "Before I became a software engineer, I served in the army. That’s where I learned to communicate clearly and stay calm under pressure.",
     "methodology": "I also use AI tools in the work, including Cursor and ChatGPT. I follow the client’s rules, and I review and check every change myself.",
     "practiceTitle": "Engineering practice",
     "practice": {
@@ -248,7 +248,7 @@
   },
   "contact": {
     "title": "Contact",
-    "invitation": "What is your team building, and where would you like an experienced engineer to take responsibility?",
+    "invitation": "What’s your team building, and where could I help?",
     "name": "Full name",
     "email": "Email address",
     "message": "Message",
@@ -589,7 +589,7 @@
       "duplicate": {
         "label": "Double click",
         "event": "A customer clicks Send twice before the first request finishes.",
-        "explanation": "The button locks immediately, and the service keeps one record for a stable operation ID. A lock in the interface alone cannot guarantee uniqueness.",
+        "explanation": "The button is disabled after the first click. If two requests still reach the server with the same operation ID, it records a single inquiry.",
         "beforeTitle": "2 inquiries",
         "afterTitle": "1 inquiry",
         "beforeConsequence": "Two teammates could contact the same customer.",
@@ -599,7 +599,7 @@
       },
       "offline": {
         "label": "Lost connection",
-        "event": "The connection drops while a written message is being sent.",
+        "event": "The connection drops while a customer is sending a message.",
         "explanation": "The draft stays in memory until the send is confirmed. If the response never arrives, the retry uses the same operation ID. The draft is not stored permanently.",
         "beforeTitle": "Draft lost",
         "afterTitle": "Draft kept",
@@ -611,12 +611,12 @@
       },
       "search": {
         "label": "Slow search",
-        "event": "The selection moves from April to May. May returns first, then April.",
-        "explanation": "A response for an older month is ignored, so the report stays on the month that is selected.",
+        "event": "A customer selects April, then quickly switches to May. The May report arrives first.",
+        "explanation": "The app only uses the response to the most recent request. May stays on screen even when the April report arrives later.",
         "beforeTitle": "April report",
         "afterTitle": "May report",
-        "beforeConsequence": "The late April response replaced the month that was selected.",
-        "afterConsequence": "The outdated April response is ignored.",
+        "beforeConsequence": "April replaces May even though May is still selected.",
+        "afterConsequence": "The customer still sees the May report.",
         "april": "April report",
         "may": "May report",
         "selected": "Selected month: May",

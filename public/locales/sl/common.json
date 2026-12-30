@@ -4,7 +4,7 @@
   "availabilityShort": "Na voljo sem za nova sodelovanja.",
   "hero": {
     "headline": "Za frontend skrbim od arhitekture do izdaje.",
-    "support": "S produktnimi ekipami posodabljam aplikacije v Reactu in Next.js ter ob tem razvijam nove funkcije.",
+    "support": "S produktnimi ekipami razvijam nove funkcije in hkrati posodabljam obstoječe aplikacije v Reactu in Next.js.",
     "cta": {
       "contact": "Pogovorimo se o sodelovanju",
       "projects": "Izbrano delo",
@@ -35,45 +35,45 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "S produktnimi ekipami posodabljam aplikacije v Reactu in Next.js, izboljšujem dostopnost in hitrost ter razvijam nove funkcije."
+    "description": "Rene Krajnc, Senior Software Engineer in neodvisni svetovalec. S produktnimi ekipami razvijam in posodabljam spletne aplikacije v Reactu in Next.js."
   },
   "about": {
     "title": "O meni",
     "capabilitiesTitle": "Kako lahko pomagam",
-    "description": "Sodelujem z ekipami v Evropi in ZDA. Delam v slovenščini, angleščini in nemščini. Večje spremembe razdelim na manjše korake, da lahko ekipa sproti preveri rezultat.",
-    "military": "Pred poklicnim delom v razvoju programske opreme sem služil vojaški rok. Tam sem se naučil jasno komunicirati in ostati miren tudi pod pritiskom.",
-    "methodology": "Pri delu uporabljam tudi orodja z umetno inteligenco, med njimi Cursor in ChatGPT. Držim se pravil naročnika, vsako spremembo pa pregledam in preverim sam.",
-    "practiceTitle": "Kako delam pri razvoju",
+    "description": "Z ekipami v Evropi in ZDA sodelujem v slovenščini, angleščini in nemščini. Večje spremembe razdelim na manjše korake, da lahko sproti preverjamo, kaj deluje.",
+    "military": "Preden sem se posvetil razvoju programske opreme, sem bil poklicni vojak. V vojski sem se naučil jasno komunicirati in ohraniti mirno kri tudi pod pritiskom.",
+    "methodology": "Pri delu uporabljam tudi Cursor in ChatGPT. Upoštevam naročnikova pravila glede uporabe umetne inteligence in vsako spremembo preverim sam.",
+    "practiceTitle": "Moje delo v praksi",
     "practice": {
       "systems": {
         "title": "Oblikovni sistemi",
-        "description": "Ponavljajoče se vzorce vmesnika pretvorim v dostopne komponente, ki jih ekipe lahko uporabijo v več izdelkih."
+        "description": "Iz elementov, ki se v vmesniku ponavljajo, izdelam dostopne komponente, ki jih lahko ekipa uporabi v več aplikacijah."
       },
       "data": {
         "title": "Prikaz podatkov",
-        "description": "Izdelam interaktivne grafe in tabele, da lahko ljudje primerjajo rezultate in pregledajo podatke, na katerih temeljijo."
+        "description": "Z interaktivnimi grafi in tabelami uporabnikom olajšam primerjavo rezultatov in pregled podatkov, na katerih ti temeljijo."
       },
       "testing": {
-        "title": "Samodejno testiranje",
-        "description": "Pri ključnih opravilih preverim tudi, kaj se zgodi, če zahteva poteče ali nekdo obrazec odda dvakrat."
+        "title": "Avtomatizirani testi",
+        "description": "S testi preverim, kaj se pri ključnih opravilih zgodi, če strežnik ne odgovori pravočasno ali če uporabnik dvakrat odda obrazec."
       }
     },
     "capabilities": {
       "design": {
         "title": "Arhitektura uporabniškega vmesnika",
-        "description": "Odločim, kako je vmesnik sestavljen, kako se povezuje z zaledjem in katere dele lahko ekipa znova uporabi."
+        "description": "Zasnujem vmesnik, določim, kako bo komuniciral z zaledjem, in poiščem dele, ki jih lahko uporabimo na več mestih."
       },
       "modernization": {
-        "title": "Postopna posodobitev",
-        "description": "Starejšo kodo v Reactu in Next.js zamenjujem v majhnih izdajah, medtem ko ekipa še naprej izdaja nove funkcije."
+        "title": "Postopno posodabljanje",
+        "description": "Starejšo kodo v Reactu in Next.js posodabljam po delih, da lahko ekipa nemoteno razvija in uvaja nove funkcije."
       },
       "quality": {
         "title": "Hitrost in dostopnost",
-        "description": "Ugotovim, zakaj je stran počasna ali težko uporabljiva, in pripravim konkreten popravek, ki ga ekipa lahko izda."
+        "description": "Poiščem vzrok za počasno delovanje ali težave pri uporabi strani in pripravim popravek, ki ga ekipa lahko vključi v naslednjo izdajo."
       }
     },
     "collaborationLink": "Sodelovanje z vašo ekipo",
-    "evidence": "Delal sem na spletni prodaji vozovnic, avtomatih za vozovnice na železniških postajah in programski opremi za upravljanje paketnikov."
+    "evidence": "Razvijal sem spletne aplikacije za nakup vozovnic, vmesnike za kartomate na železniških postajah in sisteme za upravljanje paketnikov."
   },
   "selectedWork": {
     "title": "Izbrano delo"
@@ -248,13 +248,13 @@
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Kaj razvija vaša ekipa in kje bi potrebovali izkušenega inženirja?",
+    "invitation": "Kaj razvijate in pri čem bi vaši ekipi lahko pomagal?",
     "name": "Ime in priimek",
     "email": "E-poštni naslov",
     "message": "Sporočilo",
     "namePlaceholder": "Janez Novak",
     "emailPlaceholder": "janez.novak@example.com",
-    "messagePlaceholder": "Na kratko opišite izdelek in kako vam lahko pomagam.",
+    "messagePlaceholder": "Na kratko opišite, kaj razvijate in pri čem potrebujete pomoč.",
     "recaptchaNotice": "To spletno mesto ščiti reCAPTCHA. Veljajo Googlova <privacyLink>politika zasebnosti</privacyLink> in <tosLink>pogoji storitve</tosLink>.",
     "send": "Pošlji sporočilo",
     "validation": {
@@ -267,15 +267,15 @@
     "captchaVerifyError": "Preverjanje CAPTCHA ni uspelo. Poskusite znova.",
     "captchaLoadError": "CAPTCHA ni bilo mogoče naložiti. Poskusite znova pozneje.",
     "sending": "Pošiljam …",
-    "sendSuccess": "Hvala za sporočilo. Odgovorim v dveh delovnih dneh.",
+    "sendSuccess": "Hvala za sporočilo. Odgovoril vam bom v dveh delovnih dneh.",
     "sendError": "Sporočila ni bilo mogoče poslati. Poskusite znova ali mi pišite po e-pošti.",
     "rateLimitError": "Preveč zahtevkov. Poskusite znova pozneje.",
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Pišite Renetu Krajncu o dolgoročnem sodelovanju, arhitekturi uporabniškega vmesnika ali posodobitvi obstoječe aplikacije."
+      "description": "Pišite mi, če za dolgoročno sodelovanje iščete izkušenega programskega inženirja za razvoj ali posodobitev spletne aplikacije."
     },
-    "homeInvitation": "Povejte mi, kaj razvijate, s kom delate in kateri del uporabniškega vmesnika naj prevzamem.",
+    "homeInvitation": "Predstavite mi svojo ekipo in izdelek. Kateri del razvoja uporabniškega vmesnika bi mi radi zaupali?",
     "topicLabel": "Kako vam lahko pomagam?",
     "topicPlaceholder": "Izberite temo",
     "topics": {
@@ -294,9 +294,9 @@
     "websiteHint": "Neobvezno. Zasebno aplikacijo lahko opišete v sporočilu. Gesel ne vpisujte.",
     "helpers": {
       "general": "Na kratko opišite, kako vam lahko pomagam.",
-      "health-check": "Kaj je ob rasti izdelka vse težje vzdrževati?",
+      "health-check": "Katere dele aplikacije je z vsako novo funkcijo težje vzdrževati?",
       "accessibility": "Kateri del aplikacije je težko uporabljati in za koga?",
-      "performance": "Kje se vmesnik zdi počasen?",
+      "performance": "Pri katerem opravilu se aplikacija odziva prepočasi?",
       "nextjs": "Kaj želite posodobiti in kaj mora še naprej delovati?",
       "implementation": "Katero funkcijo ali postopek razvija vaša ekipa?",
       "monthly-support": "Kje bi ekipi koristila stalna tehnična podpora?",
@@ -317,7 +317,7 @@
   "privacy": {
     "chip": "Osebni podatki",
     "title": "Politika zasebnosti",
-    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, v razumljivem jeziku.",
+    "lead": "Kako na tej strani zbiramo, uporabljamo in varujemo vaše osebne podatke.",
     "lastUpdated": "Zadnja posodobitev: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Na tej strani",
@@ -484,9 +484,9 @@
         "role": "Senior Frontend Engineer",
         "location": "na daljavo",
         "highlights": [
-          "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij v Reactu in Next.js ter funkcije peljem skozi pregled do izdaje.",
-          "Izdelujem interaktivne grafe za primerjavo podatkov in se z razvijalci zaledja dogovorim o vmesnikih API.",
-          "Obstoječo kodo posodabljam v majhnih korakih in uvedem skupna pravila za komponente, tipe in teste."
+          "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij v Reactu in Next.js. Nove funkcije spremljam od razvoja do pregleda kode in izdaje.",
+          "Razvijam interaktivne grafe za primerjavo podatkov in z razvijalci zaledja usklajujem delovanje vmesnikov API.",
+          "Obstoječo kodo posodabljam postopoma in uvajam skupna pravila za pisanje komponent, tipov in testov."
         ]
       },
       "equaleyes": {
@@ -504,9 +504,9 @@
         "role": "Programski inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
-          "Razvil sem vmesnike za nakup vozovnic na spletu in na železniških postajah po Sloveniji.",
-          "Izdelal sem vmesnike za avtomate za prodajo vozovnic na teh postajah.",
-          "Aplikacije sem prek vmesnikov API povezal s sistemi prevoznikov, med njimi Slovenske železnice, Arriva, Nomago in Marprom."
+          "Razvil sem spletne vmesnike za nakup vozovnic.",
+          "Izdelal sem uporabniške vmesnike za kartomate na železniških postajah po Sloveniji.",
+          "Aplikacije sem prek API-jev povezal s sistemi Slovenskih železnic, Arrive, Nomaga in Marproma."
         ]
       },
       "direct4me": {
@@ -526,15 +526,15 @@
       "title": "Sodelovanje | Rene Krajnc",
       "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in prikaza podatkov do testiranja in izdaje."
     },
-    "h1": "Dolgoročno prevzamem skrb za vaš frontend",
-    "lead": "Z razvijalci in oblikovalci sodelujem tudi takrat, ko izdelek raste. Skupaj presodimo, kaj je smiselno izboljšati zdaj in kaj lahko počaka do naslednje funkcije.",
+    "h1": "Dolgoročno skrbim za vaš frontend",
+    "lead": "Z vašimi razvijalci in oblikovalci se sproti dogovarjam, kaj je smiselno izboljšati takoj in kaj lahko počaka, dokler se ne lotimo naslednje funkcije.",
     "primaryCta": "Povejte mi o svoji ekipi",
     "experience": "Moje delovne izkušnje",
     "ownership": "Kaj prevzamem",
-    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniškega vmesnika več aplikacij v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in izdelujem interaktivne grafe za primerjavo podatkov.",
-    "practice": "Ko več zaslonov potrebuje isto opravilo, najprej preverim, v čem se zahteve razlikujejo. Ekipa tako dobi vzorec, ki ga lahko razširi, ne da bi morala hkrati spreminjati vse zaslone.",
+    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov v več aplikacijah v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in razvijam interaktivne grafe za primerjavo podatkov.",
+    "practice": "Če uporabniki na več straneh opravljajo podobno nalogo, najprej preverim, v čem se postopki razlikujejo. Tako lahko pripravim skupno rešitev, ki jo ekipa po potrebi prilagodi posamezni strani.",
     "decisions": "Tehnične odločitve",
-    "intro": "Trije primeri, s katerimi se ekipe pogosto srečajo. Pri vsakem povem, kaj bi preveril in kako bi potrdil rešitev.",
+    "intro": "Na treh primerih pokažem, kako bi poiskal vzrok težave in preveril, ali jo je popravek odpravil.",
     "examples": {
       "accessibility": {
         "title": "Obrazca ni mogoče oddati, razlog pa ni jasen",
@@ -543,12 +543,12 @@
       },
       "performance": {
         "title": "Nadzorna plošča se odziva prepočasi",
-        "approach": "Spremljal bi pot od izbire filtra do posodobitve grafa. Če se zahteve izvajajo druga za drugo, je rešitev drugačna kot pri grafu, ki se znova izriše ob vsakem pritisku tipke.",
+        "approach": "Izmeril bi, koliko časa mine od izbire filtra do posodobitve grafa. Če aplikacija pošilja zahtevke drugega za drugim, je rešitev drugačna, kot če ob vsakem pritisku tipke znova izriše graf.",
         "check": "Z istimi podatki bi ponovil preizkus in preveril, ali se tudi ob hitrem menjavanju filtrov prikaže rezultat zadnje izbire."
       },
       "nextjs": {
         "title": "Nadgradnja ovira razvoj novih funkcij",
-        "approach": "Izbral bi značilno stran, s testi zajel njeno trenutno delovanje in jo najprej prestavil na novo različico, preden bi se lotil preostale aplikacije.",
+        "approach": "Za začetek bi izbral eno od značilnih strani in napisal teste za njeno trenutno delovanje. Nato bi nadgradnjo najprej preizkusil na tej strani.",
         "check": "Z ekipo bi preveril navigacijo, shranjene vnose in odziv ob napakah. Tako bi ugotovili, katere korake lahko ponovimo in kje potrebujemo drugačen pristop."
       }
     }
@@ -571,16 +571,16 @@
     "imageAlt": "Portret Reneta Krajnca, Senior Software Engineer, ob oznaki RK."
   },
   "interfaceLab": {
-    "proofTitle": "Kako ta stran obravnava ponovno pošiljanje",
-    "proofBody": "Če se odgovor izgubi, brskalnik ne ve, ali je sporočilo prispelo. Dokler prva oddaja še poteka, stran drugega enakega sporočila ne sprejme. Testi preverijo, ali poznejši poskus uporabi isti ključ. Pošiljanje je simulirano, zato testi ne morejo zagotoviti, da e-pošta prispe.",
+    "proofTitle": "Kaj se zgodi, če sporočilo pošljete še enkrat?",
+    "proofBody": "Če brskalnik ne dobi odgovora, ne ve, ali je bilo sporočilo poslano. Dokler strežnik obdeluje prvi zahtevek, drugega z enako vsebino zavrne. S testi preverjam, ali se ob ponovnem poskusu uporabi isti ključ. Pošiljanje v testih je simulirano, zato z njimi ne morem potrditi dostave e-pošte.",
     "proofLink": "Oglejte si teste na GitHubu",
     "title": "Kaj se zgodi, ko gre kaj narobe?",
-    "intro": "Izberite primer in poglejte isto dejanje pred popravkom in po njem.",
+    "intro": "Izberite primer in primerjajte, kako se aplikacija odzove pred popravkom in po njem.",
     "groupLabel": "Primer",
     "replay": "Ponovi",
     "before": "Pred",
     "after": "Po",
-    "how": "Kako deluje popravek",
+    "how": "Kako deluje popravek?",
     "simulated": "Simulirani primeri",
     "nextPrompt": "Se tudi vaša ekipa srečuje s podobno težavo?",
     "nextCta": "Pogovorimo se o izdelku",
@@ -588,38 +588,38 @@
     "scenarios": {
       "duplicate": {
         "label": "Dvojni klik",
-        "event": "Stranka dvakrat klikne Pošlji, preden se prvi zahtevek zaključi.",
-        "explanation": "Gumb se takoj zaklene, storitev pa shrani en zapis za stabilen ID postopka. Sam zaklep v vmesniku ne zagotovi enega samega zapisa.",
+        "event": "Stranka dvakrat klikne »Pošlji«, še preden strežnik odgovori na prvi zahtevek.",
+        "explanation": "Po prvem kliku se gumb onemogoči. Če strežnik kljub temu prejme dva zahtevka z isto oznako, shrani le eno povpraševanje.",
         "beforeTitle": "2 povpraševanji",
         "afterTitle": "1 povpraševanje",
         "beforeConsequence": "Dva sodelavca bi lahko kontaktirala isto stranko.",
-        "afterConsequence": "Ekipa ima eno povpraševanje za nadaljnje delo.",
+        "afterConsequence": "Ekipa prejme samo eno povpraševanje.",
         "record": "Povpraševanje",
         "ignored": "Prezrto"
       },
       "offline": {
         "label": "Prekinjena povezava",
-        "event": "Povezava se prekine, medtem ko se napisano sporočilo pošilja.",
-        "explanation": "Osnutek ostane v pomnilniku, dokler pošiljanje ni potrjeno. Če odgovor ne pride, ponovitev uporabi isti ID postopka. Osnutek se ne shrani trajno.",
+        "event": "Med pošiljanjem sporočila se povezava prekine.",
+        "explanation": "Osnutek ostane v pomnilniku do potrditve pošiljanja. Če potrditve ni, aplikacija ob ponovnem poskusu uporabi isto oznako zahtevka. Osnutka ne shrani trajno.",
         "beforeTitle": "Osnutek izgubljen",
         "afterTitle": "Osnutek ohranjen",
         "beforeConsequence": "Sporočilo je izginilo in ga je treba napisati znova.",
-        "afterConsequence": "Izvirno besedilo je pripravljeno za ponovni poskus.",
+        "afterConsequence": "Sporočilo lahko takoj pošljete znova.",
         "draft": "Pred petkom potrebujemo pregled prijavnega postopka.",
         "empty": "Prazen osnutek",
-        "ready": "Pripravljeno na ponovitev"
+        "ready": "Pripravljeno za ponovno pošiljanje"
       },
       "search": {
         "label": "Počasno iskanje",
-        "event": "Izbor se premakne z aprila na maj. Maj prispe prvi, nato april.",
-        "explanation": "Odgovor za starejši mesec se prezre, zato poročilo ostane pri izbranem mesecu.",
+        "event": "Uporabnik najprej izbere april in takoj zatem maj. Majsko poročilo se naloži pred aprilskim.",
+        "explanation": "Aplikacija upošteva le odgovor na zadnjo poizvedbo. Čeprav aprilsko poročilo prispe pozneje, ostane prikazano majsko.",
         "beforeTitle": "Aprilsko poročilo",
         "afterTitle": "Majsko poročilo",
-        "beforeConsequence": "Pozen aprilski odgovor je zamenjal izbrani mesec.",
-        "afterConsequence": "Zastarel aprilski odgovor je prezrt.",
+        "beforeConsequence": "Aprilsko poročilo prepiše majsko, čeprav je izbran maj.",
+        "afterConsequence": "Uporabnik še vedno vidi poročilo za maj.",
         "april": "Aprilsko poročilo",
         "may": "Majsko poročilo",
-        "selected": "Izbran mesec: maj",
+        "selected": "Izbrani mesec je maj",
         "mismatch": "Ne ustreza izbranemu mesecu.",
         "match": "Ustreza izbranemu mesecu."
       }

@@ -4,15 +4,15 @@
     "description": "Bedingungen für schriftlich vereinbarte Frontend-Entwicklung mit Rene Krajnc s.p. in Maribor, Slowenien."
   },
   "title": "Bedingungen",
-  "lead": "Diese Bedingungen gelten für Frontend-Arbeit, die schriftlich vereinbart wird.",
+  "lead": "Diese Bedingungen gelten für schriftlich vereinbarte Leistungen in der Frontend-Entwicklung.",
   "sections": {
     "scope": {
       "title": "Leistungsumfang und Vergütung",
       "body": "Leistungsumfang und Vergütung vereinbaren wir schriftlich, bevor die Arbeit beginnt."
     },
     "extraWork": {
-      "title": "Zusätzliche Arbeit",
-      "body": "Zusätzliche Leistungen und deren Vergütung vereinbaren wir schriftlich, bevor diese Arbeit beginnt."
+      "title": "Zusätzliche Leistungen",
+      "body": "Bevor ich zusätzliche Aufgaben übernehme, vereinbaren wir schriftlich, welche Leistungen ich erbringe und wie sie vergütet werden."
     },
     "vat": {
       "title": "Preise und Umsatzsteuer",
@@ -20,7 +20,7 @@
     },
     "ai": {
       "title": "Arbeit mit KI",
-      "body": "Standardmäßig nutze ich KI-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training von Modellen verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Vorgaben KI an Ihrem Code untersagen, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Sie können festlegen, welche Werkzeuge ich verwenden darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+      "body": "Für Analysen und Entwürfe nutze ich standardmäßig KI-Assistenten. Sie sind so eingestellt, dass Ihr Code weder gespeichert noch für das Training von Modellen verwendet wird. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien den Einsatz von KI für Ihren Code untersagen, können Sie die Arbeit ohne KI vereinbaren. Sie können auch festlegen, welche Tools ich verwenden darf. Ihren Code verwende ich weder in öffentlichen Prompts noch in öffentlichen Beispielen."
     },
     "access": {
       "title": "Zugang",
@@ -28,11 +28,11 @@
     },
     "limits": {
       "title": "Produktion und Bereitschaft",
-      "body": "Korrekturen kommen als Änderungsanfragen, Ihr Team spielt sie ein. Ich spiele nichts in die Produktion ein. Bereitschaftsdienst, Arbeit am selben Tag oder eilige Einsätze biete ich nicht an."
+      "body": "Ich reiche Korrekturen als Pull Requests ein. Die Bereitstellung in der Produktivumgebung übernimmt ausschließlich Ihr Team. Bereitschaftsdienst, Eilaufträge und die Erledigung am selben Tag biete ich nicht an."
     },
     "audits": {
       "title": "Prüfungen",
-      "body": "Eine Prüfung ist eine technische Durchsicht und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Sie ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
+      "body": "Ein Audit umfasst eine technische Prüfung anhand der WCAG 2.2 AA und, sofern vereinbart, entsprechende Korrekturen. Es ersetzt weder eine Zertifizierung noch eine Konformitätserklärung, ein unterzeichnetes VPAT oder eine Rechtsberatung."
     },
     "liability": {
       "title": "Haftung",

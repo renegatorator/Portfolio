@@ -2,6 +2,27 @@
 
 .btn {
   @include pill-button;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:is(:hover, :focus-visible, :active) :global(.MuiButton-startIcon) {
+    animation: download 460ms var(--studio-ease);
+  }
+}
+
+@keyframes download {
+  40% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  41% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 .flag {

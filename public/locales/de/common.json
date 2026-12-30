@@ -1,7 +1,7 @@
 {
   "role": "Senior Software Engineer · unabhängiger Berater",
-  "availability": "Ich bin offen für neue Zusammenarbeit.",
-  "availabilityShort": "Ich bin offen für neue Zusammenarbeit.",
+  "availability": "Ich bin offen für neue Projekte.",
+  "availabilityShort": "Ich bin offen für neue Projekte.",
   "hero": {
     "headline": "Ich verantworte das Frontend von der Architektur bis zum Release.",
     "support": "Mit Produktteams modernisiere ich React- und Next.js-Anwendungen und entwickle parallel neue Funktionen.",
@@ -35,19 +35,19 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Ich helfe Produktteams, React- und Next.js-Anwendungen zu modernisieren, Barrierefreiheit und Performance zu verbessern und neue Funktionen auszuliefern."
+    "description": "Rene Krajnc, Senior Software Engineer und unabhängiger Berater. Ich entwickle und modernisiere React- und Next.js-Anwendungen mit Ihrem Team."
   },
   "about": {
     "title": "Über mich",
     "capabilitiesTitle": "Wie ich helfen kann",
-    "description": "Ich arbeite mit Teams in Europa und den USA, und zwar auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleinere Schritte auf, damit das Team das Ergebnis laufend prüfen kann.",
-    "military": "Bevor ich beruflich Software entwickelt habe, habe ich Wehrdienst geleistet. Dort habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu bleiben.",
-    "methodology": "In der Arbeit nutze ich auch KI-Werkzeuge, darunter Cursor und ChatGPT. Ich halte mich an die Vorgaben des Auftraggebers und prüfe jede Änderung selbst.",
-    "practiceTitle": "Arbeitsweise",
+    "description": "Mit Teams in Europa und den USA arbeite ich auf Slowenisch, Englisch und Deutsch. Größere Änderungen teile ich in kleine Schritte auf, damit wir die Ergebnisse laufend prüfen können.",
+    "military": "Vor meinem Einstieg in die Softwareentwicklung war ich Soldat. In der Armee habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu bleiben.",
+    "methodology": "Bei meiner Arbeit nutze ich auch KI-Tools wie Cursor und ChatGPT. Dabei halte ich mich an die Vorgaben meiner Auftraggeber und prüfe jede Änderung selbst.",
+    "practiceTitle": "Einblicke in meine Arbeit",
     "practice": {
       "systems": {
         "title": "Designsysteme",
-        "description": "Wiederkehrende Oberflächenmuster überführe ich in barrierefreie Komponenten, die Teams in mehreren Produkten einsetzen können."
+        "description": "Aus wiederkehrenden Elementen der Benutzeroberfläche entwickle ich barrierefreie Komponenten, die Teams in mehreren Produkten einsetzen können."
       },
       "data": {
         "title": "Datenvisualisierung",
@@ -69,11 +69,11 @@
       },
       "quality": {
         "title": "Performance und Barrierefreiheit",
-        "description": "Ich kläre, warum eine Seite langsam oder schwer zu bedienen ist, und hinterlasse eine konkrete Korrektur, die das Team ausliefern kann."
+        "description": "Ich finde heraus, warum eine Seite langsam oder schwer zu bedienen ist, und bereite eine Korrektur für das nächste Release vor."
       }
     },
     "collaborationLink": "Zusammenarbeit mit Ihrem Team",
-    "evidence": "Zu meiner Arbeit gehören der Online-Fahrkartenverkauf, Fahrkartenautomaten an Bahnhöfen und Software für die Verwaltung von Paketstationen."
+    "evidence": "Ich habe Software für den Online-Fahrkartenverkauf, für Fahrkartenautomaten an Bahnhöfen und für die Verwaltung von Paketstationen entwickelt."
   },
   "selectedWork": {
     "title": "Ausgewählte Arbeiten"
@@ -248,7 +248,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Woran arbeitet Ihr Team, und wo soll ein erfahrener Softwareentwickler Verantwortung übernehmen?",
+    "invitation": "Woran arbeitet Ihr Team und wo kann ich Sie unterstützen?",
     "name": "Vor- und Nachname",
     "email": "E-Mail-Adresse",
     "message": "Nachricht",
@@ -273,9 +273,9 @@
     "formTitle": "Schreiben Sie mir",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Schreiben Sie Rene Krajnc zu einer langfristigen Zusammenarbeit, zur Frontend-Architektur oder zur Modernisierung einer bestehenden Anwendung."
+      "description": "Sie suchen einen erfahrenen Softwareentwickler für Ihr Team? Schreiben Sie mir, wenn Sie eine Webanwendung entwickeln oder modernisieren möchten."
     },
-    "homeInvitation": "Erzählen Sie mir von Ihrem Produkt, Ihrem Team und dem Teil des Frontends, den ich übernehmen soll.",
+    "homeInvitation": "Erzählen Sie mir von Ihrem Produkt und Ihrem Team. Welche Aufgaben im Frontend möchten Sie mir anvertrauen?",
     "topicLabel": "Wie kann ich helfen?",
     "topicPlaceholder": "Thema wählen",
     "topics": {
@@ -309,7 +309,7 @@
     "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und selbst kopieren.",
     "aside": {
       "role": "Senior Software Engineer, unabhängiger Berater",
-      "place": "Maribor, Slowenien · mitteleuropäische Zeit · Zusammenarbeit auf Distanz",
+      "place": "Maribor, Slowenien · Mitteleuropäische Zeit · Remote",
       "languages": "Ich arbeite auf Slowenisch, Englisch und Deutsch.",
       "response": "Ich antworte innerhalb von zwei Werktagen."
     }
@@ -482,9 +482,9 @@
       "consulting": {
         "company": "Selbstständige Beratung",
         "role": "Senior Frontend Engineer",
-        "location": "auf Distanz",
+        "location": "Remote",
         "highlights": [
-          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer Anwendungen in React und Next.js und begleite Funktionen durch Prüfung und Auslieferung.",
+          "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Ich begleite neue Funktionen von der Entwicklung über das Code-Review bis zum Release.",
           "Ich entwickle interaktive Diagramme zum Vergleich von Daten und stimme Schnittstellen mit den Backend-Entwicklern ab.",
           "Bestehenden Code modernisiere ich in kleinen Schritten und führe gemeinsame Regeln für Komponenten, Typen und Tests ein."
         ]
@@ -504,8 +504,8 @@
         "role": "Software Engineer",
         "location": "Maribor, Slowenien",
         "highlights": [
-          "Ich habe Oberflächen für den Fahrkartenkauf im Web und an Bahnhöfen in ganz Slowenien entwickelt.",
-          "Ich habe Oberflächen für Fahrkartenautomaten an diesen Bahnhöfen gebaut.",
+          "Ich habe die Benutzeroberfläche für den Online-Fahrkartenverkauf entwickelt.",
+          "Auch die Bedienoberflächen der Fahrkartenautomaten an Bahnhöfen in ganz Slowenien habe ich entwickelt.",
           "Die Anwendungen habe ich über APIs mit den Systemen der Verkehrsunternehmen verbunden, darunter Slovenske železnice, Arriva, Nomago und Marprom."
         ]
       },
@@ -527,17 +527,17 @@
       "description": "So arbeite ich mit Produktteams an React- und Next.js-Anwendungen, von der Frontend-Architektur über Datenvisualisierung und Tests bis zum Release."
     },
     "h1": "Langfristige Verantwortung für Ihr Frontend",
-    "lead": "Ich arbeite mit Entwicklung und Design zusammen und übernehme Verantwortung für das Frontend, während Ihr Produkt wächst. Gemeinsam entscheiden wir, was wir jetzt verbessern und was warten kann, bis die nächste Funktion es braucht.",
+    "lead": "Gemeinsam mit Ihren Entwicklern und Designern entscheide ich, welche Verbesserungen jetzt sinnvoll sind und welche wir angehen, sobald die nächste Funktion sie erfordert.",
     "primaryCta": "Erzählen Sie mir von Ihrem Team",
     "experience": "Zur Berufserfahrung",
     "ownership": "Was ich übernehme",
     "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit den Backend-Entwicklern stimme ich die Schnittstellen ab und entwickle interaktive Diagramme zum Vergleich von Daten.",
     "practice": "Wenn mehrere Ansichten dieselbe Interaktion brauchen, prüfe ich zuerst, wo sich die Anforderungen unterscheiden. So entsteht ein gemeinsames Muster, das das Team erweitern kann, ohne alle Ansichten gleichzeitig anzupassen.",
     "decisions": "Technische Entscheidungen",
-    "intro": "Drei Situationen, mit denen Teams oft zu mir kommen. Zu jeder beschreibe ich, was ich prüfen würde und wie ich das Ergebnis absichere.",
+    "intro": "An drei Beispielen zeige ich, wie ich der Ursache eines Problems auf den Grund gehe und anschließend die Lösung überprüfe.",
     "examples": {
       "accessibility": {
-        "title": "Ein Formular schlägt fehl, ohne den Grund zu nennen",
+        "title": "Ein Formular lässt sich nicht absenden und der Grund bleibt unklar",
         "approach": "Ich würde das Formular mit Tastatur und Screenreader bedienen. Auch wenn die Fehlermeldung sichtbar ist, bleibt oft unklar, welches Feld gemeint ist.",
         "check": "Ich würde die Meldung mit dem Feld verknüpfen und prüfen, ob sich der Fehler finden und beheben lässt, ohne die übrigen Angaben erneut einzugeben."
       },
@@ -547,7 +547,7 @@
         "check": "Ich würde denselben Vorgang mit denselben Daten wiederholen und prüfen, ob auch nach schnellen Filterwechseln das zuletzt gewählte Ergebnis erscheint."
       },
       "nextjs": {
-        "title": "Eine Aktualisierung konkurriert mit neuen Funktionen",
+        "title": "Ein Upgrade bremst die Entwicklung neuer Funktionen",
         "approach": "Ich würde eine typische Seite auswählen, ihr bisheriges Verhalten mit Tests festhalten und sie zuerst auf die neue Version umstellen, bevor der Rest der Anwendung folgt.",
         "check": "Mit dem Team würde ich Navigation, gespeicherte Eingaben und Fehlerfälle prüfen. Danach wissen wir, welche Schritte wir wiederholen können und wo wir anders vorgehen müssen."
       }
@@ -589,17 +589,17 @@
       "duplicate": {
         "label": "Doppelklick",
         "event": "Ein Kunde klickt zweimal auf Senden, bevor die erste Anfrage abgeschlossen ist.",
-        "explanation": "Die Schaltfläche sperrt sofort, und der Dienst speichert einen Datensatz für eine stabile Vorgangs-ID. Eine Sperre in der Oberfläche allein garantiert keine Eindeutigkeit.",
+        "explanation": "Nach dem ersten Klick wird die Schaltfläche deaktiviert. Erreichen trotzdem zwei Anfragen mit derselben Vorgangs-ID den Server, speichert er nur eine davon.",
         "beforeTitle": "2 Anfragen",
         "afterTitle": "1 Anfrage",
         "beforeConsequence": "Zwei Teammitglieder könnten denselben Kunden kontaktieren.",
-        "afterConsequence": "Das Team hat eine Anfrage zur weiteren Bearbeitung.",
+        "afterConsequence": "Das Team muss nur eine Anfrage bearbeiten.",
         "record": "Anfrage",
         "ignored": "Ignoriert"
       },
       "offline": {
         "label": "Verbindungsabbruch",
-        "event": "Die Verbindung bricht ab, während eine geschriebene Nachricht gesendet wird.",
+        "event": "Beim Senden der Nachricht bricht die Verbindung ab.",
         "explanation": "Der Entwurf bleibt im Speicher, bis der Versand bestätigt ist. Fehlt die Antwort, verwendet der erneute Versuch dieselbe Vorgangs-ID. Der Entwurf wird nicht dauerhaft gespeichert.",
         "beforeTitle": "Entwurf verloren",
         "afterTitle": "Entwurf erhalten",
@@ -611,12 +611,12 @@
       },
       "search": {
         "label": "Langsame Suche",
-        "event": "Die Auswahl wechselt von April zu Mai. Mai trifft zuerst ein, danach April.",
-        "explanation": "Eine Antwort für einen älteren Monat wird verworfen. So bleibt der Bericht beim ausgewählten Monat.",
+        "event": "Ein Nutzer wählt erst April und gleich darauf Mai. Der Bericht für Mai kommt zuerst an.",
+        "explanation": "Nur die Antwort auf die letzte Anfrage zählt. Der Maibericht bleibt sichtbar, auch wenn der Aprilbericht später eintrifft.",
         "beforeTitle": "Aprilbericht",
         "afterTitle": "Maibericht",
-        "beforeConsequence": "Die verspätete April-Antwort hat den ausgewählten Monat ersetzt.",
-        "afterConsequence": "Die veraltete April-Antwort wird ignoriert.",
+        "beforeConsequence": "Der Aprilbericht ersetzt den Maibericht, obwohl Mai ausgewählt ist.",
+        "afterConsequence": "Der Bericht für Mai bleibt sichtbar.",
         "april": "Aprilbericht",
         "may": "Maibericht",
         "selected": "Ausgewählter Monat: Mai",
