@@ -60,11 +60,18 @@
     background: linear-gradient(
       45deg,
       transparent 30%,
-      rgba(0, 150, 255, 0.05) 50%,
+      color-mix(in srgb, var(--studio-accent, var(--primary)) 8%, transparent) 50%,
       transparent 70%
     );
-    animation: wave 8s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: wave 8s ease-in-out infinite;
+    }
   }
+}
+
+:global(html[data-motion-paused]) .gradient:before {
+  animation-play-state: paused;
 }
 
 @keyframes wave {
@@ -74,5 +81,11 @@
   }
   50% {
     transform: translateX(100%);
+  }
+}
+
+@include reduced-motion {
+  .gradient:before {
+    animation: none;
   }
 }

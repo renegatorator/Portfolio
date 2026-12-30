@@ -35,25 +35,42 @@ describe('alive premium motion', () => {
     const card = read('src/components/studio/OwnershipCard/OwnershipCard.tsx');
     const contact = read('src/components/UI/ContactBand/ContactBand.module.scss');
 
-    assert.equal(study.includes('studyMotion'), true);
+    assert.equal(study.includes('ArchitectureArt'), true);
+    assert.equal(study.includes('ModernizationArt'), true);
+    assert.equal(study.includes('QualityArt'), true);
+    assert.equal(study.includes('studyTwist'), false);
     assert.equal(card.includes('data-inview'), true);
-    assert.equal(cardStyles.includes('studyStack'), true);
-    assert.equal(cardStyles.includes('studyTwist'), true);
-    assert.equal(cardStyles.includes('studyWave'), true);
+    assert.equal(cardStyles.includes('archAssemble'), true);
+    assert.equal(cardStyles.includes('legacyFade'), true);
+    assert.equal(cardStyles.includes('signalSettle'), true);
+    assert.equal(cardStyles.includes('signalFlow'), true);
+    assert.equal(cardStyles.includes('studyTwist'), false);
+    assert.equal(cardStyles.includes('overflow: visible'), true);
     assert.equal(cardStyles.includes('data-inview'), true);
+    assert.equal(cardStyles.includes('rotate(360'), false);
     assert.equal(contact.includes('pulse-rings'), true);
     assert.equal(contact.includes('data-motion-paused'), true);
+
+    const privacy = read('src/components/layouts/PrivacyPage/PrivacyPage.module.scss');
+    const projects = read('src/components/layouts/ProjectsPage/ProjectsPage.module.scss');
+    assert.equal(privacy.includes('data-motion-paused'), true);
+    assert.equal(projects.includes('data-motion-paused'), true);
   });
 
-  test('leans magnetic primary actions toward the page cursor with distance falloff', () => {
+  test('leans magnetic actions toward the page cursor across the full viewport', () => {
     const button = read('src/components/studio/StudioButton/StudioButton.tsx');
     const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
     const magnetic = read('src/utils/hooks/useMagneticField.ts');
+    const theme = read('src/components/UI/ThemeToggle/ThemeToggle.tsx');
+    const contactBand = read('src/components/UI/ContactBand/ContactBand.module.scss');
+    const contactPage = read('src/components/layouts/ContactPage/ContactPage.tsx');
 
     assert.equal(button.includes('useMagneticField'), true);
     assert.equal(button.includes('followPointer'), false);
     assert.equal(button.includes('onPointerMove'), false);
-    assert.equal(magnetic.includes('INFLUENCE_RADIUS'), true);
+    assert.equal(magnetic.includes('influenceRadius'), true);
+    assert.equal(magnetic.includes('clientX'), true);
+    assert.equal(magnetic.includes('capture: true'), true);
     assert.equal(magnetic.includes('requestAnimationFrame'), true);
     assert.equal(magnetic.includes("pointerType !== 'mouse'"), true);
     assert.equal(magnetic.includes('pointer: fine'), true);
@@ -61,6 +78,13 @@ describe('alive premium motion', () => {
     assert.equal(buttonStyles.includes('var(--pull-x'), true);
     assert.equal(buttonStyles.includes('.primary:hover:not(:focus-visible)'), false);
     assert.equal(buttonStyles.includes('.primary:not(:focus-visible)'), true);
+    assert.equal(buttonStyles.includes('.secondary:not(:focus-visible)'), true);
+    assert.equal(theme.includes('useMagneticField'), true);
+    assert.equal(theme.includes('aria-pressed'), true);
+    assert.equal(contactBand.includes('sweep-rings'), true);
+    assert.equal(contactBand.includes('pulse-rings'), true);
+    assert.equal(contactPage.includes('StudioButton'), true);
+    assert.equal(contactPage.includes("t('contact.servicesLink')"), true);
   });
 
   test('shows a form-error sketch and localizes the illustration labels', () => {

@@ -1,43 +1,132 @@
+@use '@/styles' as *;
+
+.toggle {
+  --pull-x: 0px;
+  --pull-y: 0px;
+  box-sizing: border-box;
+  width: var(--studio-touch);
+  height: var(--studio-touch);
+  min-width: var(--studio-touch);
+  min-height: var(--studio-touch);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-bg-elevated);
+  color: var(--studio-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--studio-ease);
+
+  &:hover {
+    background: var(--hover-primary);
+    border-color: var(--studio-accent);
+    color: var(--studio-accent);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--studio-focus);
+    outline-offset: 4px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .toggle:not(:focus-visible) {
+    transform: translate(var(--pull-x), var(--pull-y));
+  }
+}
+
+.icon {
+  display: block;
+  overflow: visible;
+}
+
 .disc {
   transform-origin: center;
-  transform: scale(0.61);
+  transform: scale(0.58);
 }
+
 .shadow {
-  transform: translate(10px, -10px);
+  transform-origin: center;
+  transform: translate(11px, -11px);
 }
-.icon[data-moon='true'] {
+
+.ray {
+  transform-origin: 12px 2.6px;
+}
+
+.core {
+  transform-origin: 12px 12px;
+}
+
+/* Sun → moon: disc grows, crescent mask slides in, rays retract and fade. */
+.moon {
   .disc,
   .shadow {
     transform: none;
   }
+
   .ray {
-    transform: translateY(4px);
     opacity: 0;
+    transform: translateY(5px) scaleY(0.3);
+  }
+
+  .core {
+    transform: rotate(-16deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .disc,
-  .shadow {
-    transition: transform 280ms var(--studio-ease);
+  .shadow,
+  .core {
+    transition: transform 420ms var(--studio-ease);
   }
-  .icon[data-moon='true'] {
-    .disc,
-    .shadow {
-      transition-delay: 150ms;
-    }
-  }
+
   .ray {
     transition:
-      transform 160ms var(--studio-ease),
-      opacity 130ms;
+      transform 280ms var(--studio-ease),
+      opacity 220ms ease;
   }
+
+  .moon {
+    .disc,
+    .shadow,
+    .core {
+      transition-delay: 90ms;
+    }
+  }
+
   @for $i from 1 through 8 {
-    .icon g:nth-child(#{$i}) > .ray {
-      transition-delay: 110ms + (8 - $i) * 18ms;
+    .rays > g:nth-child(#{$i}) > .ray {
+      transition-delay: 40ms + (8 - $i) * 22ms;
     }
-    .icon[data-moon='true'] g:nth-child(#{$i}) > .ray {
-      transition-delay: ($i - 1) * 18ms;
+
+    .moon .rays > g:nth-child(#{$i}) > .ray {
+      transition-delay: ($i - 1) * 22ms;
     }
+  }
+}
+
+@include reduced-motion {
+  .toggle,
+  .disc,
+  .shadow,
+  .core,
+  .ray {
+    transition: none;
+  }
+
+  .toggle:not(:focus-visible) {
+    transform: none;
   }
 }

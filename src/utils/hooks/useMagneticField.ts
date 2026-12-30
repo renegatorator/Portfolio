@@ -10,9 +10,8 @@ type MagneticState = {
 
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-const INFLUENCE_RADIUS = 640;
-const MAX_PULL_X = 7;
-const MAX_PULL_Y = 5;
+const MAX_PULL_X = 8;
+const MAX_PULL_Y = 6;
 const LERP = 0.18;
 const REST_EPSILON = 0.02;
 
@@ -27,6 +26,14 @@ let reducedQuery: MediaQueryList | undefined;
 
 const canTrack = () =>
   Boolean(fineQuery?.matches) && !Boolean(reducedQuery?.matches) && !document.hidden;
+
+/** Cover the full viewport so side gutters still lean buttons in the content column. */
+const influenceRadius = () => {
+  if (typeof window === 'undefined') {
+    return 1600;
+  }
+  return Math.hypot(window.innerWidth, window.innerHeight) * 0.72;
+};
 
 const writePull = (target: MagneticState) => {
   target.element.style.setProperty('--pull-x', `${target.x.toFixed(2)}px`);
@@ -60,8 +67,10 @@ const aimTarget = (target: MagneticState) => {
   const offsetX = pointerX - centerX;
   const offsetY = pointerY - centerY;
   const distance = Math.hypot(offsetX, offsetY);
-  const falloff = Math.max(0, 1 - distance / INFLUENCE_RADIUS);
-  const strength = falloff * falloff;
+  const radius = influenceRadius();
+  const falloff = Math.max(0, 1 - distance / radius);
+  // Gentler than squared so distant gutters still produce a readable lean.
+  const strength = falloff * Math.sqrt(falloff);
   const ratioX = Math.max(-1, Math.min(1, offsetX / Math.max(rect.width * 0.5, 1)));
   const ratioY = Math.max(-1, Math.min(1, offsetY / Math.max(rect.height * 0.5, 1)));
 
@@ -111,18 +120,28 @@ const onPointerMove = (event: PointerEvent) => {
     return;
   }
   pointerActive = true;
+  // Viewport coordinates — independent of any content-column wrapper.
   pointerX = event.clientX;
   pointerY = event.clientY;
   schedule();
 };
 
-const onPointerLeave = () => {
+const onPointerLeaveWindow = (event: PointerEvent) => {
+  // Only clear when the pointer truly leaves the window, not a child subtree.
+  if (event.relatedTarget === null) {
+    pointerActive = false;
+    schedule();
+  }
+};
+
+const onBlur = () => {
   pointerActive = false;
   schedule();
 };
 
 const onVisibility = () => {
   if (!canTrack()) {
+    pointerActive = false;
     targets.forEach(resetTarget);
   }
   schedule();
@@ -135,9 +154,10 @@ const ensureListeners = () => {
 
   fineQuery ??= window.matchMedia(FINE_POINTER_QUERY);
   reducedQuery ??= window.matchMedia(REDUCED_MOTION_QUERY);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('blur', onPointerLeave);
-  document.documentElement.addEventListener('pointerleave', onPointerLeave);
+  // Capture on window so gutters, header, and footer always update aim.
+  window.addEventListener('pointermove', onPointerMove, { passive: true, capture: true });
+  window.addEventListener('pointerout', onPointerLeaveWindow, { capture: true });
+  window.addEventListener('blur', onBlur);
   document.addEventListener('visibilitychange', onVisibility);
   fineQuery.addEventListener('change', onVisibility);
   reducedQuery.addEventListener('change', onVisibility);
@@ -149,9 +169,9 @@ const releaseListeners = () => {
     return;
   }
 
-  window.removeEventListener('pointermove', onPointerMove);
-  window.removeEventListener('blur', onPointerLeave);
-  document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+  window.removeEventListener('pointermove', onPointerMove, { capture: true });
+  window.removeEventListener('pointerout', onPointerLeaveWindow, { capture: true });
+  window.removeEventListener('blur', onBlur);
   document.removeEventListener('visibilitychange', onVisibility);
   fineQuery?.removeEventListener('change', onVisibility);
   reducedQuery?.removeEventListener('change', onVisibility);
@@ -177,7 +197,7 @@ const registerMagneticElement = (element: HTMLElement) => {
 
 /**
  * Soft magnetic lean toward the page cursor for fine pointers.
- * Strength falls off with distance so several controls can share one aim point.
+ * Aim uses viewport coordinates from a window-level listener so side gutters count.
  */
 export const useMagneticField = (element: HTMLElement | null, enabled: boolean) => {
   useEffect(() => {
