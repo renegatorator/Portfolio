@@ -28,7 +28,7 @@ describe('alive premium motion', () => {
       true,
     );
     assert.equal(app.includes('<TechBackground />'), false);
-    assert.equal(tokens.includes('--studio-magnetic-radius'), true);
+    assert.equal(tokens.includes('--studio-magnetic-pull-far'), true);
     assert.equal(tokens.includes('--studio-duration-ambient'), true);
   });
 
@@ -60,7 +60,7 @@ describe('alive premium motion', () => {
     assert.equal(projects.includes('data-motion-paused'), true);
   });
 
-  test('limits magnetic lean to nearby primary CTAs with shared studio tokens', () => {
+  test('leans primary CTAs across the full viewport with shared studio tokens', () => {
     const button = read('src/components/studio/StudioButton/StudioButton.tsx');
     const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
     const magnetic = read('src/utils/hooks/useMagneticField.ts');
@@ -73,13 +73,17 @@ describe('alive premium motion', () => {
     assert.equal(button.includes("variant === 'primary'"), true);
     assert.equal(button.includes('followPointer'), false);
     assert.equal(button.includes('onPointerMove'), false);
-    assert.equal(magnetic.includes('--studio-magnetic-radius'), true);
-    assert.equal(magnetic.includes('smoothstep') || magnetic.includes('3 - 2 * falloff'), true);
+    assert.equal(magnetic.includes('--studio-magnetic-pull-far'), true);
+    assert.equal(magnetic.includes('innerWidth'), true);
+    assert.equal(magnetic.includes('isOnscreen'), true);
+    assert.equal(magnetic.includes('proximity * proximity * proximity'), true);
     assert.equal(magnetic.includes('requestAnimationFrame'), true);
     assert.equal(magnetic.includes("pointerType !== 'mouse'"), true);
     assert.equal(magnetic.includes('pointer: fine'), true);
     assert.equal(magnetic.includes('prefers-reduced-motion'), true);
-    assert.equal(tokens.includes('--studio-magnetic-pull-x: 2.5'), true);
+    assert.equal(tokens.includes('--studio-magnetic-pull-far: 1.5'), true);
+    assert.equal(tokens.includes('--studio-magnetic-pull-x: 5.5'), true);
+    assert.equal(tokens.includes('--studio-magnetic-radius'), false);
     assert.equal(buttonStyles.includes('var(--pull-x'), true);
     assert.equal(buttonStyles.includes('.primary:not(:focus-visible)'), true);
     assert.equal(buttonStyles.includes('.secondary:not(:focus-visible)'), false);

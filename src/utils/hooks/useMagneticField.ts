@@ -11,7 +11,7 @@ type MagneticState = {
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-/** Proximity-only. Read from studio tokens when available; fall back to calm defaults. */
+/** Read unitless studio tokens (px magnitudes stored without units). */
 const readTokenPx = (name: string, fallback: number) => {
   if (typeof window === 'undefined') {
     return fallback;
@@ -21,8 +21,9 @@ const readTokenPx = (name: string, fallback: number) => {
   return Number.isFinite(value) ? value : fallback;
 };
 
-const LERP = 0.22;
-const REST_EPSILON = 0.015;
+const LERP = 0.18;
+const REST_EPSILON = 0.02;
+const OFFSCREEN_PAD = 48;
 
 const targets = new Set<MagneticState>();
 let frame = 0;
@@ -49,6 +50,17 @@ const resetTarget = (target: MagneticState) => {
   writePull(target);
 };
 
+const isOnscreen = (rect: DOMRect) =>
+  rect.bottom > -OFFSCREEN_PAD &&
+  rect.top < window.innerHeight + OFFSCREEN_PAD &&
+  rect.right > -OFFSCREEN_PAD &&
+  rect.left < window.innerWidth + OFFSCREEN_PAD;
+
+/**
+ * Map pointer distance to pull strength across the full viewport.
+ * Far corners still lean ~far px; over the control it reaches ~near px.
+ * Uses a soft ease so gutters feel present without snapping.
+ */
 const aimTarget = (target: MagneticState) => {
   if (!pointerActive || !canTrack()) {
     target.goalX = 0;
@@ -57,35 +69,38 @@ const aimTarget = (target: MagneticState) => {
   }
 
   const rect = target.element.getBoundingClientRect();
-  if (rect.width < 1 || rect.height < 1) {
+  if (rect.width < 1 || rect.height < 1 || !isOnscreen(rect)) {
     target.goalX = 0;
     target.goalY = 0;
     return;
   }
 
-  const radius = readTokenPx('--studio-magnetic-radius', 140);
-  const maxPullX = readTokenPx('--studio-magnetic-pull-x', 2.5);
-  const maxPullY = readTokenPx('--studio-magnetic-pull-y', 2);
+  const farPull = readTokenPx('--studio-magnetic-pull-far', 1.5);
+  const maxPullX = readTokenPx('--studio-magnetic-pull-x', 5.5);
+  const maxPullY = readTokenPx('--studio-magnetic-pull-y', 5);
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
   const offsetX = pointerX - centerX;
   const offsetY = pointerY - centerY;
   const distance = Math.hypot(offsetX, offsetY);
+  // Diagonal of the viewport is the farthest meaningful pointer distance.
+  const reach = Math.hypot(window.innerWidth, window.innerHeight) || 1;
+  const proximity = 1 - Math.min(1, distance / reach);
+  // Cubic falloff: gutters stay near the far pull (~1–2px); over the control reaches near.
+  const curve = proximity * proximity * proximity;
+  const pullX = farPull + (maxPullX - farPull) * curve;
+  const pullY = farPull + (maxPullY - farPull) * curve;
 
-  if (distance >= radius) {
+  if (distance < 0.5) {
     target.goalX = 0;
     target.goalY = 0;
     return;
   }
 
-  const falloff = 1 - distance / radius;
-  // Smoothstep keeps the near-field lean gentle and kills hard edges.
-  const strength = falloff * falloff * (3 - 2 * falloff);
-  const ratioX = Math.max(-1, Math.min(1, offsetX / Math.max(rect.width * 0.5, 1)));
-  const ratioY = Math.max(-1, Math.min(1, offsetY / Math.max(rect.height * 0.5, 1)));
-
-  target.goalX = ratioX * maxPullX * strength;
-  target.goalY = ratioY * maxPullY * strength;
+  const dirX = offsetX / distance;
+  const dirY = offsetY / distance;
+  target.goalX = dirX * pullX;
+  target.goalY = dirY * pullY;
 };
 
 const tick = () => {
@@ -203,8 +218,9 @@ const registerMagneticElement = (element: HTMLElement) => {
 };
 
 /**
- * Subtle proximity magnetic lean for primary CTAs only.
- * Short radius, few-pixel pull, smooth return — not page-wide chasing.
+ * Viewport-wide magnetic lean for primary CTAs.
+ * Far gutters still produce a calm 1–2px lean; near the control it reaches ~5–6px.
+ * Utility and secondary controls must not call this hook.
  */
 export const useMagneticField = (element: HTMLElement | null, enabled: boolean) => {
   useEffect(() => {

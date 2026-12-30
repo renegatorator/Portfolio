@@ -3,6 +3,7 @@ import type { DocumentContext, DocumentInitialProps } from 'next/document';
 import { Head, Html, Main, NextScript } from 'next/document';
 import React from 'react';
 
+import { cookieConsentInitScript } from '@/utils/cookieConsentUtils';
 import createEmotionCache from '@/utils/createEmotionCache';
 import { themeInitScript } from '@/utils/themeUtils';
 
@@ -11,6 +12,7 @@ const Document = ({ locale }: { locale: string }) => {
     <Html lang={locale || 'en'} data-theme="dark">
       <Head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: cookieConsentInitScript }} />
       </Head>
       <body>
         <Main />
@@ -32,9 +34,7 @@ Document.getInitialProps = async (
   // during this SSR pass — required for extractCriticalToChunks to work.
   ctx.renderPage = () =>
     originalRenderPage({
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       enhanceApp: (App: any) =>
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         function EnhancedApp(props: any) {
           return <App emotionCache={cache} {...props} />;
         },
@@ -47,7 +47,6 @@ Document.getInitialProps = async (
     <style
       data-emotion={`${style.key} ${style.ids.join(' ')}`}
       key={style.key}
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: style.css }}
     />
   ));

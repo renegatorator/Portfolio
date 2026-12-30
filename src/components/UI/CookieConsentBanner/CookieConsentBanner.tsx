@@ -14,7 +14,7 @@ import classes from './CookieConsentBanner.module.scss';
 const CookieConsentBanner = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { mounted, isBannerOpen, accept } = useCookieConsent();
+  const { isBannerOpen, accept } = useCookieConsent();
   const bannerRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
@@ -44,7 +44,7 @@ const CookieConsentBanner = () => {
     wasOpenRef.current = isBannerOpen;
   }, [isBannerOpen]);
 
-  if (!mounted || !isBannerOpen) {
+  if (!isBannerOpen) {
     return null;
   }
 
@@ -52,6 +52,7 @@ const CookieConsentBanner = () => {
     <div
       ref={bannerRef}
       className={classes.wrapper}
+      data-cookie-banner=""
       role="dialog"
       aria-modal="false"
       aria-label={t('cookies.banner.ariaLabel')}
