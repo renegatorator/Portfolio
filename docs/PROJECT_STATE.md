@@ -1,15 +1,16 @@
 # Portfolio project state
 
-**30 December 2026 · Alive premium motion · PR pending review**
+**30 December 2026 · Alive premium motion and Google site name · PR #202 in review**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass adds tasteful ambient and interaction motion across the public site without new dependencies or a restored Three.js canvas.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass adds tasteful ambient and interaction motion across the public site without new dependencies or a restored Three.js canvas, and strengthens the Google Search site-name preference.
 
 - Feature branch: `cursor/alive-premium-motion-f801` from `development` at `017157bf6366bcbbe05efc24ad09f930db5af7b8`.
-- Base for the PR is `development`. Do not merge into `main`.
+- Base for the PR is `development`. Do not merge into `main`. PR: [#202](https://github.com/renegatorator/Portfolio/pull/202).
 - Ambient soft-light field mounts from `PageLayout` on every page. Capability studies loop while in view. Contact rings pulse. Primary studio buttons lean toward the page cursor with distance falloff. Engineering decision sketches now show a form error, request waterfall and route upgrade in EN, SL and DE.
 - Decorative motion pauses when the tab is hidden and respects `prefers-reduced-motion`. TechBackground stays unmounted.
+- Locale home pages emit `WebSite` JSON-LD with `name` “Rene Krajnc”, `alternateName` backups, and `url` `https://renekrajnc.com/`. `og:site_name` and `application-name` match. Favicon-96 remains 96×96. Google may take days to weeks after recrawl to change the SERP site name.
 
 ## Merged redesign
 

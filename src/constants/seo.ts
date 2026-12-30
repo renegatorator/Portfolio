@@ -1,4 +1,5 @@
-import { DEFAULT_LOCALE, Locale } from '@/constants/locales';
+import { DEFAULT_LOCALE, Locale, SUPPORTED_LOCALES } from '@/constants/locales';
+import { reneKrajnc } from '@/constants/rene';
 import { legalNoticePath, Routes } from '@/constants/routes';
 
 export const OG_LOCALE: Record<Locale, string> = {
@@ -14,6 +15,15 @@ export const OG_IMAGE_TYPE = 'image/jpeg';
 
 export const PROFILE_IMAGE_PATH = '/images/rene-profile.jpg';
 
+/** Preferred Google Search site name. Keep this identical to og:site_name. */
+export const SITE_NAME = reneKrajnc;
+
+/**
+ * Optional backups for Google's site-name system, preferred first.
+ * The bare domain is last so Google can fall back without inventing another label.
+ */
+export const SITE_NAME_ALTERNATES = ['RK', 'renekrajnc.com'] as const;
+
 // Build a locale-prefixed absolute URL. The default locale is served unprefixed
 // (mirrors the Next.js i18n routing + the canonical redirect middleware).
 export const buildLocalisedUrl = (baseUrl: string, locale: Locale, routePath: string): string => {
@@ -23,9 +33,26 @@ export const buildLocalisedUrl = (baseUrl: string, locale: Locale, routePath: st
   return `${baseUrl}/${locale}${path}`;
 };
 
-export const personId = (baseUrl: string): string => `${baseUrl}/#person`;
+/** Domain-level home URL Google expects for WebSite.url (trailing slash). */
+export const siteHomeUrl = (baseUrl: string): string => {
+  const trimmed = baseUrl.replace(/\/+$/, '');
+  return `${trimmed}/`;
+};
 
-export const websiteId = (baseUrl: string): string => `${baseUrl}/#website`;
+export const personId = (baseUrl: string): string => `${baseUrl.replace(/\/+$/, '')}/#person`;
+
+export const websiteId = (baseUrl: string): string => `${baseUrl.replace(/\/+$/, '')}/#website`;
+
+export const buildWebsiteSchema = (baseUrl: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': websiteId(baseUrl),
+  name: SITE_NAME,
+  alternateName: [...SITE_NAME_ALTERNATES],
+  url: siteHomeUrl(baseUrl),
+  inLanguage: [...SUPPORTED_LOCALES],
+  publisher: { '@id': personId(baseUrl) },
+});
 
 export const buildServiceSchema = (input: {
   pageUrl: string;
