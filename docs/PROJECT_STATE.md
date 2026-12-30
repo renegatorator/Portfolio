@@ -1,16 +1,16 @@
 # Portfolio project state
 
-**29 December 2026 · Production logo, portrait, favicon, and language menu · Fix in review**
+**30 December 2026 · Localized copy, metadata and interactions · PR #200 in review**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor is the coordinator and the current editor. Rene reviews, merges and separately approves any release.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. Rene assigned Codex the follow-up on the existing PR. Rene reviews, merges and separately approves any release.
 
-- Production Slovenian pages on https://renekrajnc.com still return 200, but the header logo, hero portrait, favicon, and other unprefixed public files 308 to themselves. The language menu also needed a clearer flag-and-label layout. The repair is on `cursor/fix-production-header-assets-4d90` and must land on `development` first. Do not merge, deploy or open a pull request into `master` from this handoff.
-- `development` and `master` are both at `388940f6ab82cbf04c6e529d8671d6a02a9453a1` after #195. The English redirect repair from #192 is on both branches. Production still loops `/` and every unprefixed file.
-- Cause: #192 moved the public `/en` redirect into `vercel.json` `/en/:path*`. Vercel rewrites default-locale pages and public files onto `/en` before that rule runs, so `/`, `/images/*`, `/favicon.ico` and `/favicon-96.png` bounce back to themselves. Locale-prefixed files such as `/sl/favicon-96.png` still return 200. Isolated `next start` does not apply that Vercel rewrite.
-- Isolated after, `127.0.0.1:4193`: `/` 200, `/en` 308 `/`, `/sl` 200, logo and portrait images 200, `/favicon.ico` 200, `/favicon-96.png` 200. The language list shows each flag beside its label, with a 3px focus ring. `npm test` passed 129. Production stays broken until this change is reviewed, merged through `development`, and released.
-- See [positioning](POSITIONING.md), [decisions D23–29](DECISIONS.md), [improvement register](IMPROVEMENT_REGISTER.md), [content strategy](PHASE_02_CONTENT_STRATEGY.md) and [operating guide](../AGENTS.md). The approved website title is Senior Software Engineer · Independent Consultant. Historical job titles, CV files, client anonymity and written fee agreements stay unchanged.
+- [PR #200](https://github.com/renegatorator/Portfolio/pull/200) uses `cursor/natural-sl-de-copy-8732`. This pass started at `ed6f51d2db2fce421bb9560077aad1cac2b88980` after the initial copy and CV flag changes.
+- Base is `development` at `8c86209eebab4668c77e874e5841837f5d0ac721`. Production header-asset repair from #197 is already on that base.
+- Updated `public/locales` and `public/sitemap.xml`. Home descriptions now match the Senior Software Engineer title in all languages. Preserved historical roles, CVs, client anonymity and written fee agreements. See [positioning](POSITIONING.md) and [decisions D23–30](DECISIONS.md).
+- Changed `src/components` and `useContactForm` for accordions, comparison selection, theme, primary actions, timeline, native downloads and confirmed send feedback. A single background pulse settles into scroll-driven motion. Reduced motion keeps the content available. Browsers without intrinsic size transitions keep native disclosure behavior.
+- Compared isolated Webpack production builds on loopback in Chrome 159 at 1440px EN dark, 390px SL light, 768px DE dark and 320px DE dark with reduced motion. The German contact CV button clipped its flag despite the document fitting the viewport. The fix and a regression check in `tests/smoke/public-pages.spec.ts` cover component bounds. Verified keyboard, emulated touch, PDF downloads and synthetic send outcomes. No live inquiries. 130 Node and 24 browser tests passed. Local Turbopack was unable to create a Windows junction.
 
 ## Merged redesign
 
@@ -18,8 +18,8 @@ Show international product teams what Rene can own over a sustained engagement. 
 
 ## Remaining limits and owner checks
 
-The Vercel rewrite itself cannot be reproduced with isolated `next start`. Preview-host checks, screen-reader speech, NVDA, zoom, forced colors, a Gecko browser, field Core Web Vitals and social-scraper crops were not verified. IMP-01 confidentiality, IMP-08 public commitments and IMP-09 email/CV identity remain with Rene. No deployment was made.
+Projects stays hidden. Preview-host checks, screen-reader speech, NVDA, zoom, forced colors, a Gecko browser, field Core Web Vitals and social-scraper crops were not verified. IMP-01 confidentiality, IMP-08 public commitments and IMP-09 email/CV identity remain with Rene. No deployment was made.
 
 ## Next review
 
-Rene reviews this pull request. Do not merge, deploy or publish from this handoff.
+Rene reviews PR #200, especially localized terms and interaction timing on a phone. Check CI before merging. Do not merge, deploy or publish from this handoff.

@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import { m } from 'motion/react';
 import Link from 'next/link';
-import { ButtonHTMLAttributes, ReactNode, useSyncExternalStore } from 'react';
+import { ButtonHTMLAttributes, PointerEvent, ReactNode, useSyncExternalStore } from 'react';
 
 import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 
@@ -24,6 +24,19 @@ type StudioButtonProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>;
 
 const subscribeToNothing = () => () => undefined;
+
+// Measure the stationary link. Only its interior moves, keeping the hit area stable.
+const followPointer = ({
+  currentTarget,
+  pointerType,
+  clientX,
+  clientY,
+}: PointerEvent<HTMLAnchorElement>) => {
+  if (pointerType !== 'mouse') return;
+  const { left, top, width, height } = currentTarget.getBoundingClientRect();
+  currentTarget.style.setProperty('--pull-x', `${((clientX - left) / width - 0.5) * 6}px`);
+  currentTarget.style.setProperty('--pull-y', `${((clientY - top) / height - 0.5) * 4}px`);
+};
 
 const StudioButton = ({
   children,
@@ -52,20 +65,29 @@ const StudioButton = ({
     className,
   );
 
-  const content = (
+  const label = (
     <>
       {icon ? <FontAwesomeIcon icon={icon} aria-hidden="true" /> : null}
       {children}
     </>
   );
+  const onPointerMove = variant === 'primary' && !prefersReducedMotion ? followPointer : undefined;
+  const content =
+    variant === 'primary' ? (
+      <span className={classes.surface}>
+        <span className={classes.label}>{label}</span>
+      </span>
+    ) : (
+      label
+    );
 
   const control = href ? (
     locale ? (
-      <Link className={sharedClassName} href={href} locale={locale}>
+      <Link className={sharedClassName} href={href} locale={locale} onPointerMove={onPointerMove}>
         {content}
       </Link>
     ) : (
-      <a className={sharedClassName} href={href}>
+      <a className={sharedClassName} href={href} onPointerMove={onPointerMove}>
         {content}
       </a>
     )

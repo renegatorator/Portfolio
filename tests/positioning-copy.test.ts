@@ -44,13 +44,13 @@ describe('public positioning copy', () => {
     assert.equal(english.hero.cta.contact, 'Discuss working together');
     assert.equal(english.hero.cta.services, 'How I work');
     assert.equal(german.role, 'Senior Software Engineer · unabhängiger Berater');
-    assert.equal(german.availability, 'Für neue Projekte bin ich nach Absprache verfügbar.');
+    assert.equal(german.availability, 'Ich bin offen für neue Projekte.');
     assert.equal(
       german.hero.headline,
       'Ich verantworte das Frontend von der Architektur bis zum Release.',
     );
     assert.equal(slovenian.role, 'Senior Software Engineer · neodvisni svetovalec');
-    assert.equal(slovenian.hero.headline, 'Za frontend skrbim od zasnove arhitekture do objave.');
+    assert.equal(slovenian.hero.headline, 'Za frontend skrbim od arhitekture do izdaje.');
   });
 
   test('keeps AI out of the hero lines and translates the capability titles', () => {

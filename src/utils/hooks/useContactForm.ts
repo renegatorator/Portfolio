@@ -122,7 +122,14 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
     };
   }, [getValues]);
 
+  const startNewDraft = () => {
+    succeededRef.current = false;
+    setSubmitSuccess(false);
+  };
+
   const onInvalid = (formErrors: FieldErrors<ContactFormData>) => {
+    startNewDraft();
+    setSubmitError(null);
     const parts: string[] = [];
 
     if (formErrors.name) {
@@ -213,6 +220,7 @@ export const useContactForm = ({ getCaptchaToken, clearCaptchaError }: UseContac
     onInvalid,
     onSubmit,
     register,
+    startNewDraft,
     submitError,
     submitSuccess,
     topic,

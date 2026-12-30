@@ -63,6 +63,10 @@ These entries record Phase 02 recommendations. They are not approved.
 - **D28 · Approved by Rene, 2026-12-29.** Move fees and scope to written agreements in all three languages, including extra work and AI-related pricing. Preserve VAT, liability, access, tool restrictions and other provisions. This authorizes the site copy change only.
 - **D29 · Requested by Rene, 2026-12-29.** Align the three primary titles and extend entrance motion. Use brief, finite illustration movement so the page settles while visitors read or type. Keep static and reduced-motion versions complete.
 
+## Portfolio review · 2026-12-30
+
+- **D30 · Requested by Rene, PR #200.** Extend the existing localization branch to review copy, Senior Software Engineer metadata and interaction feedback. Keep D23, D26 and D28. Improve discovery without changing the employment history, claiming backend expertise or hiding skills behind an autoplay carousel. Preserve native PDF links. Browser-managed downloads do not expose save completion to the page. Use a short arrow animation and reserve the flight animation for a successful contact response. Final copy, visuals and release remain with Rene.
+
 ## Proposed sequence
 
 Each step depends on the preceding evidence unless marked optional. The numbers below refer to this redesign only. The sequence is a planning aid, never a current-task pointer.

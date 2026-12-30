@@ -113,12 +113,14 @@ const ServicesPage = () => {
                     id={panel}
                     role="region"
                     aria-labelledby={panel + '-title'}
-                    hidden={!expanded}
+                    inert={!expanded}
                     className={classes.answer}
                   >
-                    <p>{t(`services.examples.${key}.approach`)}</p>
-                    <ReviewSketch kind={key} playing={expanded} />
-                    <p>{t(`services.examples.${key}.check`)}</p>
+                    <div className={classes.content}>
+                      <p>{t(`services.examples.${key}.approach`)}</p>
+                      <ReviewSketch kind={key} playing={expanded} />
+                      <p>{t(`services.examples.${key}.check`)}</p>
+                    </div>
                   </div>
                 </div>
               );

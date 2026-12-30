@@ -10,6 +10,48 @@
   flex-direction: column;
 }
 
+// One soft pulse on arrival. After that only scrolling moves the light.
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .container::before {
+    content: '';
+    position: fixed;
+    pointer-events: none;
+    width: min(94vw, 840px);
+    height: min(86vh, 760px);
+    top: 4vh;
+    right: -14vw;
+    opacity: 0.36;
+    background: radial-gradient(
+      ellipse,
+      color-mix(in srgb, var(--studio-ring) 14%, transparent),
+      transparent 70%
+    );
+    animation: glow 4.2s ease-in-out;
+    @supports (animation-timeline: scroll()) {
+      animation:
+        glow 4.2s ease-in-out,
+        drift linear both;
+      animation-timeline: auto, scroll(root);
+    }
+  }
+}
+
+@keyframes glow {
+  45% {
+    opacity: 0.94;
+    scale: 1.1;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translate(-75vw, 10vh);
+  }
+  100% {
+    transform: translate(-10vw, 20vh);
+  }
+}
+
 .skipLink {
   position: absolute;
   left: -999px;

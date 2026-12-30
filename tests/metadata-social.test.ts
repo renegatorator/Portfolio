@@ -13,7 +13,10 @@ const readCommon = (locale: string) =>
   JSON.parse(
     readFileSync(path.join(repoRoot, 'public', 'locales', locale, 'common.json'), 'utf8'),
   ) as {
+    role: string;
+    seo: { imageAlt: string };
     landingPage: { title: string; description: string };
+    services: { seo: { title: string; description: string } };
     projects: { seo: { title: string; description: string } };
     contact: { seo: { title: string; description: string } };
     privacy: { seo: { title: string; description: string } };
@@ -42,12 +45,17 @@ describe('metadata and social profiles', () => {
       const common = readCommon(locale);
       const pages = [
         common.landingPage,
+        common.services.seo,
         common.projects.seo,
         common.contact.seo,
         common.privacy.seo,
       ];
       assert.equal(common.landingPage.title, 'Rene Krajnc | Senior Software Engineer');
+      assert.match(common.landingPage.description, /Senior Software Engineer/);
+      assert.match(common.role, /^Senior Software Engineer · /);
+      assert.match(common.seo.imageAlt, /Senior Software Engineer/i);
       for (const page of pages) {
+        assert.doesNotMatch(`${page.title} ${page.description}`, /senior frontend engineer/i);
         rejectsStaleLocation(page.description);
       }
     }

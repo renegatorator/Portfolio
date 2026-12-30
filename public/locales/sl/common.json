@@ -1,19 +1,19 @@
 {
   "role": "Senior Software Engineer · neodvisni svetovalec",
-  "availability": "Odprt sem za nova sodelovanja.",
-  "availabilityShort": "Odprt sem za nova sodelovanja.",
+  "availability": "Na voljo sem za nova sodelovanja.",
+  "availabilityShort": "Na voljo sem za nova sodelovanja.",
   "hero": {
-    "headline": "Za frontend skrbim od zasnove arhitekture do objave.",
-    "support": "Skupaj s produktnimi ekipami posodabljam aplikacije v Reactu in Next.js ter hkrati razvijam nove funkcije.",
+    "headline": "Za frontend skrbim od arhitekture do izdaje.",
+    "support": "S produktnimi ekipami razvijam nove funkcije in hkrati posodabljam obstoječe aplikacije v Reactu in Next.js.",
     "cta": {
       "contact": "Pogovorimo se o sodelovanju",
-      "projects": "Ogled izbranega dela",
+      "projects": "Izbrano delo",
       "services": "Kako delam"
     },
     "stack": "React · Next.js · TypeScript",
-    "portraitAlt": "Portret Rene Krajnca",
+    "portraitAlt": "Portret Reneta Krajnca",
     "proof": {
-      "years": "{{count}}+ let razvoja uporabniških vmesnikov",
+      "years": "{{count}}+ let izkušenj z razvojem uporabniških vmesnikov",
       "collaboration": "Ekipe v Evropi in ZDA"
     }
   },
@@ -35,45 +35,45 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Ekipam pomagam pri razvoju in posodobitvah spletnih aplikacij v Reactu in Next.js. Pregledam dostopnost in hitrost ter po dogovoru izvedem popravke."
+    "description": "Rene Krajnc, Senior Software Engineer in neodvisni svetovalec. S produktnimi ekipami razvijam in posodabljam spletne aplikacije v Reactu in Next.js."
   },
   "about": {
     "title": "O meni",
     "capabilitiesTitle": "Kako lahko pomagam",
-    "description": "Danes sodelujem z ekipami v Evropi in ZDA. Delam v slovenščini, angleščini in nemščini. Večje spremembe razdelim na manjše korake, da lahko ekipa sproti preverja rezultate.",
-    "military": "Preden sem se poklicno posvetil razvoju programske opreme, sem služil v vojski. Tam sem se naučil jasno komunicirati in mirno ukrepati tudi pod pritiskom.",
-    "methodology": "Pri delu uporabljam tudi orodja z umetno inteligenco, med njimi Cursor in ChatGPT. Upoštevam pravila naročnika, vsako spremembo pa pregledam in preverim sam.",
-    "practiceTitle": "Inženirska praksa",
+    "description": "Z ekipami v Evropi in ZDA sodelujem v slovenščini, angleščini in nemščini. Večje spremembe razdelim na manjše korake, da lahko sproti preverjamo, kaj deluje.",
+    "military": "Preden sem se posvetil razvoju programske opreme, sem bil poklicni vojak. V vojski sem se naučil jasno komunicirati in ohraniti mirno kri tudi pod pritiskom.",
+    "methodology": "Pri delu uporabljam tudi Cursor in ChatGPT. Upoštevam naročnikova pravila glede uporabe umetne inteligence in vsako spremembo preverim sam.",
+    "practiceTitle": "Moje delo v praksi",
     "practice": {
       "systems": {
         "title": "Oblikovni sistemi",
-        "description": "Iz ponavljajočih se vzorcev vmesnika razvijam dostopne komponente, ki jih ekipe lahko uporabijo v več izdelkih."
+        "description": "Iz elementov, ki se v vmesniku ponavljajo, izdelam dostopne komponente, ki jih lahko ekipa uporabi v več aplikacijah."
       },
       "data": {
-        "title": "Vizualizacija podatkov",
-        "description": "Z interaktivnimi grafi in tabelami uporabnikom pomagam primerjati rezultate in raziskati podatke, na katerih temeljijo."
+        "title": "Prikaz podatkov",
+        "description": "Z interaktivnimi grafi in tabelami uporabnikom olajšam primerjavo rezultatov in pregled podatkov, na katerih ti temeljijo."
       },
       "testing": {
-        "title": "Avtomatizirano testiranje",
-        "description": "Pri ključnih opravilih preverim tudi, kaj se zgodi, če se zahteva izteče ali uporabnik dvakrat odda obrazec."
+        "title": "Avtomatizirani testi",
+        "description": "S testi preverim, kaj se pri ključnih opravilih zgodi, če strežnik ne odgovori pravočasno ali če uporabnik dvakrat odda obrazec."
       }
     },
     "capabilities": {
       "design": {
         "title": "Arhitektura uporabniškega vmesnika",
-        "description": "Odločim, kako je vmesnik sestavljen, kako se pogovarja z zaledjem in katere dele lahko ekipa ponovno uporabi."
+        "description": "Zasnujem vmesnik, določim, kako bo komuniciral z zaledjem, in poiščem dele, ki jih lahko uporabimo na več mestih."
       },
       "modernization": {
-        "title": "Postopna posodobitev",
-        "description": "Starejšo kodo v Reactu in Next.js zamenjujem v majhnih izdajah, medtem ko izdelek še naprej dobiva funkcije."
+        "title": "Postopno posodabljanje",
+        "description": "Starejšo kodo v Reactu in Next.js posodabljam po delih, da lahko ekipa nemoteno razvija in uvaja nove funkcije."
       },
       "quality": {
         "title": "Hitrost in dostopnost",
-        "description": "Ugotovim, zakaj je stran počasna ali težko uporabljiva, in pripravim konkreten popravek."
+        "description": "Poiščem vzrok za počasno delovanje ali težave pri uporabi strani in pripravim popravek, ki ga ekipa lahko vključi v naslednjo izdajo."
       }
     },
     "collaborationLink": "Sodelovanje z vašo ekipo",
-    "evidence": "Med mojim delom so spletna prodaja vozovnic, prodajni avtomati na železniških postajah in programska oprema za upravljanje paketnikov."
+    "evidence": "Razvijal sem spletne aplikacije za nakup vozovnic, vmesnike za kartomate na železniških postajah in sisteme za upravljanje paketnikov."
   },
   "selectedWork": {
     "title": "Izbrano delo"
@@ -82,51 +82,51 @@
     "title": "Projekti",
     "data": {
       "opsTracker": {
-        "tagline": "Demonstracijski sledilnik težav, ki pokaže Next.js arhitekturo s Supabase, nadzorom dostopa na osnovi vlog in inženirskimi vzorci, uporabljenimi pri izdelavi.",
+        "tagline": "Demonstracijski sledilnik nalog v Next.js in Supabase, z dostopom glede na vloge in vzorci, s katerimi je aplikacija sestavljena.",
         "keyProps": [
-          "Strežniške komponente + React Query hibridni podatkovni model",
-          "RBAC uveljavljen na ravni baze prek Supabase RLS",
-          "Gladko delovanje pri velikih podatkovnih nizih z TanStack Virtual"
+          "Hibridni podatkovni model: strežniške komponente in React Query",
+          "Dostop glede na vloge v bazi prek Supabase RLS",
+          "Veliki seznami z TanStack Virtual"
         ],
-        "description": "Ops Tracker je <highlight>demonstracijski</highlight> sledilnik težav. Pokaže <highlight>full-stack</highlight> frontend delo na bazi <highlight>Supabase</highlight> (PostgreSQL), vključno z avtentikacijo, <highlight>nadzorom dostopa na osnovi vlog</highlight>, <highlight>Kanban tablami</highlight>, projektno usmerjenimi težavami, <highlight>revizijskimi dnevniki</highlight>, <highlight>transakcijsko e-pošto</highlight> in <highlight>internacionalizacijo</highlight> v angleščini, nemščini in slovenščini. To je osebna demonstracija in ne izdelek s strankami.",
+        "description": "Ops Tracker je <highlight>demonstracijski</highlight> sledilnik nalog. Pokaže delo na uporabniškem vmesniku in zaledju na bazi <highlight>Supabase</highlight> (PostgreSQL), vključno s prijavo, <highlight>dostopom glede na vloge</highlight>, <highlight>tablami Kanban</highlight>, nalogami po projektih, <highlight>dnevniki sprememb</highlight>, <highlight>transakcijsko e-pošto</highlight> in <highlight>večjezičnostjo</highlight> v angleščini, nemščini in slovenščini. To je osebna demonstracija, ne izdelek s strankami.",
         "highlights": [
           {
             "title": "Next.js 16 App Router",
-            "description": "Strežniške komponente, strežniške akcije in proxy posrednik poganjajo tako avtentikacijo kot i18n od konca do konca."
+            "description": "Strežniške komponente, strežniške akcije in posredniška plast vodijo prijavo in večjezičnost od začetka do konca."
           },
           {
-            "title": "Row Level Security v bazi",
-            "description": "Supabase RLS uveljavlja vsako branje in pisanje na ravni baze podatkov — privzeto brez zaupanja."
+            "title": "Varnost na ravni vrstic v bazi",
+            "description": "Supabase RLS preveri vsako branje in pisanje v bazi. Odjemalcu pri nadzoru dostopa ne zaupam."
           },
           {
-            "title": "Tristopenjski RBAC",
-            "description": "Vloge Uporabnik, Admin in Super Admin so shranjene kot tipizirani Postgres app_role enum in preverjene na strežniku."
+            "title": "Tri vloge dostopa",
+            "description": "Vloge uporabnik, skrbnik in glavni skrbnik so shranjene kot tipiziran enum app_role v PostgreSQL in preverjene na strežniku."
           },
           {
-            "title": "Virtualizirana tabela težav",
-            "description": "TanStack Table v8 v paru z @tanstack/react-virtual ohranja velike sezname težav gladke pri kateremkoli številu vrstic."
+            "title": "Tabela nalog z navideznim izrisom",
+            "description": "TanStack Table v8 skupaj z @tanstack/react-virtual ohranja velike sezname nalog uporabne, ko število vrstic raste."
           },
           {
-            "title": "Playwright E2E pokritost",
-            "description": "Kritične poti avtentikacije in upravljanja težav varujejo end-to-end Playwright testi."
+            "title": "Pokritost s testi Playwright",
+            "description": "Ključne poti prijave in dela z nalogami pokrivajo testi Playwright od začetka do konca."
           }
         ],
         "architectureSnapshot": [
           {
-            "title": "Moduli na osnovi funkcij",
-            "description": "Vsaka domena živi v src/features/<domena>/ s svojimi komponentami, hooks, akcijami, storitvijo in Zod shemami na enem mestu."
+            "title": "Moduli po funkcionalnostih",
+            "description": "Vsaka domena je v src/features/<domena>/, skupaj s komponentami, hooki, akcijami, storitvijo in shemami Zod."
           },
           {
-            "title": "Strežniško usmerjena pridobitev podatkov",
-            "description": "Strežniške komponente poskrbijo za prvi prikaz; TanStack Query nato prevzame na odjemalcu za sezname, filtre in optimistične mutacije."
+            "title": "Podatki najprej s strežnika",
+            "description": "Strežniške komponente poskrbijo za prvi prikaz. TanStack Query nato na odjemalcu prevzame sezname, filtre in optimistične posodobitve."
           },
           {
-            "title": "Obramba v globino",
-            "description": "Supabase RLS in preverjanje vlog v strežniških akcijah uveljavljata pravice dvakrat — odjemalec nikoli ne dobi avtorizacijskega zaupanja."
+            "title": "Dvojni nadzor dostopa",
+            "description": "Supabase RLS in preverjanje vlog v strežniških akcijah pravice preverita dvakrat. Odjemalec za avtorizacijo ni merodajen."
           },
           {
-            "title": "Samo-pripenjajoči revizijski dnevnik",
-            "description": "Vsaka mutacija se zapiše v PostgreSQL audit_logs s tipiziranimi ključi akcij, akterjem, entiteto in metapodatki."
+            "title": "Dnevnik, v katerega se samo dodaja",
+            "description": "Vsaka sprememba se zapiše v tabelo audit_logs v PostgreSQL, s tipiziranimi ključi dejanj, izvajalcem, entiteto in metapodatki."
           }
         ],
         "stats": {
@@ -135,89 +135,89 @@
             "label": "3 jeziki — EN · DE · SL"
           },
           "rbac": {
-            "value": "Tristopenjski RBAC",
-            "label": "Uporabnik · Admin · Super Admin"
+            "value": "Tri vloge dostopa",
+            "label": "Uporabnik · skrbnik · glavni skrbnik"
           },
           "defenseInDepth": {
-            "value": "Obramba v globino",
-            "label": "RLS v bazi + preverjanje v strežniških akcijah"
+            "value": "Dvojni nadzor",
+            "label": "RLS v bazi in preverjanje v strežniških akcijah"
           },
           "e2e": {
-            "value": "End-to-end testirano",
-            "label": "Playwright pokriva kritične poti"
+            "value": "Testirano od začetka do konca",
+            "label": "Playwright pokriva ključne poti"
           }
         },
         "decisions": {
           "rlsAtDb": {
             "challengeShort": "Avtorizacija na odjemalcu je krhka",
-            "challenge": "Avtorizacija na strani odjemalca je krhka — vsak ukraden žeton ali ročno sestavljena zahteva lahko zaobide UI varovala.",
-            "solution": "Avtorizacija je potisnjena navzdol v PostgreSQL prek Supabase Row Level Security; strežniške akcije pred vsako mutacijo izvedejo še drugo preverjanje vlog.",
-            "tradeoff": "RLS pravila je težje razhroščevati kot `if` stavke in vsaka tabela potrebuje izrecno pokritost — a sistem je privzeto brez zaupanja in odjemalec nikoli ne dobi pravic."
+            "challenge": "Avtorizacija na odjemalcu je krhka. Ukraden žeton ali ročno sestavljena zahteva lahko obide zaščito v vmesniku.",
+            "solution": "Avtorizacijo sem prestavil v PostgreSQL prek Supabase Row Level Security. Strežniške akcije pred vsako spremembo še enkrat preverijo vlogo.",
+            "tradeoff": "Pravila RLS je težje razhroščevati kot stavke `if`, vsaka tabela pa potrebuje izrecno pokritost. Odjemalec pravic nikoli ne dobi."
           },
           "rscVsClient": {
-            "challengeShort": "Hitrost strežnika proti interaktivnosti odjemalca",
-            "challenge": "Strežniške komponente prinesejo hiter, SEO-prijazen prvi prikaz, a seznami, filtri in urejanje na mestu potrebujejo pravo interaktivnost.",
-            "solution": "Hibridni model: strežniške komponente vnaprej naložijo podatke in jih dehidrirajo v HydrationBoundary, nato TanStack Query prevzame na odjemalcu za filtriranje, sortiranje in optimistične posodobitve.",
-            "tradeoff": "Dve podatkovni plasti zvišata miselni preskok — vsaka funkcija mora premisliti, kje živijo njeni podatki — a prvi prikaz ostane hiter in vmesnik nikoli ni statičen."
+            "challengeShort": "Hitrost strežnika in interaktivnost odjemalca",
+            "challenge": "Strežniške komponente dajo hiter prvi prikaz, primeren za iskalnike. Seznami, filtri in urejanje na mestu pa potrebujejo pravo interaktivnost.",
+            "solution": "Hibridni model: strežniške komponente vnaprej naložijo podatke in jih predajo v HydrationBoundary. TanStack Query nato na odjemalcu prevzame filtriranje, razvrščanje in optimistične posodobitve.",
+            "tradeoff": "Dve plasti podatkov povečata zahtevnost. Pri vsaki funkciji je treba določiti, kje živijo njeni podatki. Prvi prikaz ostane hiter, vmesnik pa ni statičen."
           },
           "auditLog": {
-            "challengeShort": "Sled sprememb brez sklapljanja",
-            "challenge": "Sled, kdo je kaj spremenil, kdaj in na kateri entiteti, mora ostati ločena od funkcijske kode.",
-            "solution": "Samo-pripenjajoča PostgreSQL audit_logs tabela se piše iz ene same, tipizirane revizijske storitve. Ključi akcij so literalna unija, zato mora vsaka mutacija svoj namen napovedati na ravni tipov.",
-            "tradeoff": "Pomnoževanje pisanj in rast pomnilnika sta resnična, a revizijski dnevnik podpira razhroščevanje in časovnice aktivnosti v aplikaciji."
+            "challengeShort": "Sled sprememb brez vezave na funkcije",
+            "challenge": "Sled, kdo je kaj spremenil, kdaj in na kateri entiteti, mora ostati ločena od kode posameznih funkcij.",
+            "solution": "Tabela audit_logs v PostgreSQL, v katero se samo dodaja, se piše iz ene tipizirane revizijske storitve. Ključi dejanj so literalna unija, zato mora vsaka sprememba svoj namen določiti že na ravni tipov.",
+            "tradeoff": "Pisanje se podvoji in shramba raste. Dnevnik pa pomaga pri razhroščevanju in pri časovnicah dejavnosti v aplikaciji."
           },
           "monorepoFeatures": {
-            "challengeShort": "Ploska struktura se zlomi pri rasti",
-            "challenge": "Plosko src/components + src/hooks ogrodje se zruši pod lastno težo, ko ima projekt več domen.",
-            "solution": "Koda je organizirana po funkcijah (src/features/<domena>/), s komponentami, hooks, strežniškimi akcijami, storitvami in shemami zraven domene, ki ji pripadajo.",
-            "tradeoff": "Ponovna uporaba med funkcijami zahteva premišljeno povišanje v shared/, a lastništvo je očitno in refaktor ene domene redko poseže izven svoje mape."
+            "challengeShort": "Ploska struktura map pri rasti odpove",
+            "challenge": "Ploska razporeditev src/components in src/hooks postane nepregledna, ko ima projekt več ločenih domen.",
+            "solution": "Koda je urejena po funkcionalnostih (src/features/<domena>/). Komponente, hooki, strežniške akcije, storitve in sheme so ob domeni, ki ji pripadajo.",
+            "tradeoff": "Ponovna uporaba med funkcionalnostmi zahteva premišljen premik v shared/. Lastništvo je jasno, preureditev ene domene pa redko poseže zunaj njene mape."
           }
         },
         "techCategories": {
-          "frontend": "Vmesnik",
-          "dataState": "Podatki & Stanje",
-          "backendDb": "Zaledni del & BP",
+          "frontend": "Uporabniški vmesnik",
+          "dataState": "Podatki in stanje",
+          "backendDb": "Zaledje in baza",
           "infrastructure": "Infrastruktura"
         },
         "features": {
           "kanbanBoard": {
-            "label": "Kanban tabla z vlečenjem in spuščanjem",
-            "description": "Projektna Kanban tabla z @dnd-kit s stolpci, ki jih poganjajo nastavljivi statusi delovnega toka."
+            "label": "Tabla Kanban z vlečenjem",
+            "description": "Tabla Kanban za vsak projekt, z @dnd-kit. Stolpce določajo nastavljivi statusi poteka dela."
           },
           "rbac": {
-            "label": "Nadzor dostopa na osnovi vlog",
-            "description": "Tristopenjski RBAC — Uporabnik, Admin, Super Admin — uveljavljen na ravni baze prek Supabase RLS."
+            "label": "Dostop glede na vloge",
+            "description": "Tri vloge — uporabnik, skrbnik in glavni skrbnik — uveljavljene v bazi prek Supabase RLS."
           },
           "virtualTable": {
-            "label": "Virtualizirana tabela težav",
-            "description": "Veliki seznami težav z TanStack Table v8 in @tanstack/react-virtual za gladko delovanje pri velikih podatkovnih nizih."
+            "label": "Tabela nalog z navideznim izrisom",
+            "description": "Veliki seznami nalog z TanStack Table v8 in @tanstack/react-virtual, da tabela ostane uporabna, ko seznam raste."
           },
           "auditTrail": {
-            "label": "Popolni revizijski dnevnik",
-            "description": "Vsaka sprememba je zabeležena v PostgreSQL audit_logs z barvno kodiranimi znački in smiselnimi povzetki."
+            "label": "Celoten dnevnik sprememb",
+            "description": "Vsaka sprememba se zabeleži v PostgreSQL audit_logs, z barvnimi oznakami dejanj in razumljivimi povzetki."
           },
           "i18n": {
-            "label": "Internacionalizacija",
-            "description": "Celotna i18n prek next-intl za angleščino, nemščino in slovenščino, vključno z vsemi sporočili o napakah."
+            "label": "Večjezičnost",
+            "description": "Celotna večjezičnost z next-intl v angleščini, nemščini in slovenščini, vključno z vsemi sporočili o napakah."
           },
           "adminPanel": {
-            "label": "Administratorska nadzorna plošča",
-            "description": "Namensko področje /admin za upravljanje vlog, CRUD statusov težav, globalni revizijski dnevnik in nastavitve super-admina."
+            "label": "Skrbniška plošča",
+            "description": "Ločen del /admin za upravljanje vlog, statusov nalog, skupni dnevnik sprememb in nastavitve glavnega skrbnika."
           }
         }
       }
     },
     "page": {
-      "description": "Izbor frontend in full-stack dela, vključno z demonstracijskim sledilnikom težav.",
+      "description": "Izbor dela na uporabniških vmesnikih in zaledju, vključno z demonstracijskim sledilnikom nalog.",
       "viewOnGithub": "Poglej na GitHubu",
-      "liveDemo": "Demo",
-      "openSource": "Odprtokodna",
-      "engineeringHighlights": "Inženirski poudarki",
-      "architectureSnapshot": "Arhitekturni pregled",
-      "decisionsTitle": "Izzivi & odločitve",
-      "decisionsSubtitle": "Ključni arhitekturni izzivi, kompromisi in odločitve, sprejete pri gradnji projekta {{project}}.",
-      "ctaTrust": "Vključuje end-to-end teste in Supabase zaledje. To je demonstracija, ne izdelek s strankami.",
-      "techStack": "Tech Stack",
+      "liveDemo": "Predstavitev",
+      "openSource": "Odprta koda",
+      "engineeringHighlights": "Tehnični poudarki",
+      "architectureSnapshot": "Pregled arhitekture",
+      "decisionsTitle": "Izzivi in odločitve",
+      "decisionsSubtitle": "Ključni arhitekturni izzivi, kompromisi in odločitve pri izdelavi projekta {{project}}.",
+      "ctaTrust": "Vključuje teste od začetka do konca in zaledje Supabase. To je demonstracija, ne izdelek s strankami.",
+      "techStack": "Tehnologije",
       "decision": {
         "challenge": "Izziv",
         "solution": "Rešitev",
@@ -230,7 +230,7 @@
       },
       "carousel": {
         "galleryLabel": "Galerija posnetkov zaslona",
-        "navigationLabel": "Navigacija po posnetkih zaslona",
+        "navigationLabel": "Pomikanje po posnetkih zaslona",
         "slideLabel": "posnetek zaslona {{current}} od {{total}}",
         "goToLabel": "Pojdi na posnetek zaslona {{index}}",
         "openLightboxLabel": "Prikaži {{caption}} čez cel zaslon",
@@ -242,20 +242,20 @@
     },
     "seo": {
       "title": "Projekti | Rene Krajnc",
-      "description": "Izbrano delo s področja senior frontend razvoja in neodvisnega svetovanja. Mednarodno sodelovanje z React, Next.js in TypeScript."
+      "description": "Izbrano delo s področja razvoja programske opreme in neodvisnega svetovanja. Mednarodno sodelovanje z Reactom, Next.js in TypeScriptom."
     },
-    "servicesLine": "Potrebujete takšno delo na svojem spletišču? <servicesLink>Oglejte si storitve</servicesLink>"
+    "servicesLine": "Potrebujete takšno delo na svojem spletišču? <servicesLink>Kako delam</servicesLink>"
   },
   "contact": {
     "title": "Kontakt",
-    "invitation": "Kaj razvija vaša ekipa in kje bi vam prišle prav izkušnje samostojnega razvijalca?",
+    "invitation": "Kaj razvijate in pri čem bi vaši ekipi lahko pomagal?",
     "name": "Ime in priimek",
     "email": "E-poštni naslov",
     "message": "Sporočilo",
     "namePlaceholder": "Janez Novak",
     "emailPlaceholder": "janez.novak@example.com",
-    "messagePlaceholder": "Vaše sporočilo tukaj...",
-    "recaptchaNotice": "To spletno mesto je zaščiteno s storitvijo reCAPTCHA. Veljajo Googlovi <tosLink>pogoji storitve</tosLink> in Googlova <privacyLink>politika zasebnosti</privacyLink>.",
+    "messagePlaceholder": "Na kratko opišite, kaj razvijate in pri čem potrebujete pomoč.",
+    "recaptchaNotice": "To spletno mesto ščiti reCAPTCHA. Veljajo Googlova <privacyLink>politika zasebnosti</privacyLink> in <tosLink>pogoji storitve</tosLink>.",
     "send": "Pošlji sporočilo",
     "validation": {
       "nameRequired": "Vnesite ime in priimek.",
@@ -264,44 +264,44 @@
       "messageRequired": "Na kratko opišite, kako vam lahko pomagam.",
       "websiteInvalid": "Vnesite celoten naslov, ki se začne s https:// ali http://."
     },
-    "captchaVerifyError": "CAPTCHA preverjanje ni uspelo. Poskusite znova.",
-    "captchaLoadError": "CAPTCHA ni bilo mogoče naložiti. Poskusite znova kasneje.",
+    "captchaVerifyError": "Preverjanje CAPTCHA ni uspelo. Poskusite znova.",
+    "captchaLoadError": "CAPTCHA ni bilo mogoče naložiti. Poskusite znova pozneje.",
     "sending": "Pošiljam …",
-    "sendSuccess": "Hvala za sporočilo. Odgovorim v dveh delovnih dneh.",
+    "sendSuccess": "Hvala za sporočilo. Odgovoril vam bom v dveh delovnih dneh.",
     "sendError": "Sporočila ni bilo mogoče poslati. Poskusite znova ali mi pišite po e-pošti.",
     "rateLimitError": "Preveč zahtevkov. Poskusite znova pozneje.",
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Pišite Reneju Krajncu glede dolgoročnega sodelovanja, arhitekture uporabniškega vmesnika ali posodobitve obstoječe aplikacije."
+      "description": "Pišite mi, če za dolgoročno sodelovanje iščete izkušenega programskega inženirja za razvoj ali posodobitev spletne aplikacije."
     },
-    "homeInvitation": "Predstavite mi izdelek in ekipo ter povejte, za kateri del uporabniškega vmesnika bi želeli, da prevzamem odgovornost.",
+    "homeInvitation": "Predstavite mi svojo ekipo in izdelek. Kateri del razvoja uporabniškega vmesnika bi mi radi zaupali?",
     "topicLabel": "Kako vam lahko pomagam?",
     "topicPlaceholder": "Izberite temo",
     "topics": {
       "general": "Splošno povpraševanje",
       "health-check": "Arhitektura uporabniškega vmesnika",
       "accessibility": "Dostopnost",
-      "performance": "Zmogljivost aplikacije",
+      "performance": "Hitrost aplikacije",
       "nextjs": "Posodobitev aplikacije v Reactu ali Next.js",
       "implementation": "Razvoj izdelka",
-      "monthly-support": "Dolgoročna tehnična podpora",
+      "monthly-support": "Stalna tehnična podpora",
       "team": "Dolgoročno sodelovanje",
       "other": "Drugo"
     },
-    "website": "URL spletnega mesta ali aplikacije (neobvezno)",
+    "website": "Naslov spletnega mesta ali aplikacije (neobvezno)",
     "websitePlaceholder": "https://",
     "websiteHint": "Neobvezno. Zasebno aplikacijo lahko opišete v sporočilu. Gesel ne vpisujte.",
     "helpers": {
       "general": "Na kratko opišite, kako vam lahko pomagam.",
-      "health-check": "Kaj je ob rasti izdelka vse težje vzdrževati?",
+      "health-check": "Katere dele aplikacije je z vsako novo funkcijo težje vzdrževati?",
       "accessibility": "Kateri del aplikacije je težko uporabljati in za koga?",
-      "performance": "Kje opažate počasen odziv?",
+      "performance": "Pri katerem opravilu se aplikacija odziva prepočasi?",
       "nextjs": "Kaj želite posodobiti in kaj mora še naprej delovati?",
-      "implementation": "Katero funkcionalnost ali postopek razvija vaša ekipa?",
-      "monthly-support": "Kje vaša ekipa potrebuje dolgoročno podporo?",
-      "team": "Za kaj naj prevzamem odgovornost in s kom bi sodeloval?",
-      "other": "Opišite svoje vprašanje ali predlog za sodelovanje."
+      "implementation": "Katero funkcijo ali postopek razvija vaša ekipa?",
+      "monthly-support": "Kje bi ekipi koristila stalna tehnična podpora?",
+      "team": "Kaj naj prevzamem in s kom bi sodeloval?",
+      "other": "Opišite vprašanje ali predlog za sodelovanje."
     },
     "servicesLink": "Kako delam",
     "copyEmail": "Kopiraj e-poštni naslov",
@@ -310,14 +310,14 @@
     "aside": {
       "role": "Senior Software Engineer, neodvisni svetovalec",
       "place": "Maribor, Slovenija · srednjeevropski čas · delo na daljavo",
-      "languages": "Sodelujem v slovenščini, angleščini in nemščini.",
+      "languages": "Delam v slovenščini, angleščini in nemščini.",
       "response": "Odgovorim v dveh delovnih dneh."
     }
   },
   "privacy": {
     "chip": "Osebni podatki",
     "title": "Politika zasebnosti",
-    "lead": "Kako ta stran zbira, uporablja in varuje vaše osebne podatke, v razumljivem jeziku.",
+    "lead": "Kako na tej strani zbiramo, uporabljamo in varujemo vaše osebne podatke.",
     "lastUpdated": "Zadnja posodobitev: {{date}}",
     "contactEmail": "info@renekrajnc.com",
     "tocTitle": "Na tej strani",
@@ -325,130 +325,130 @@
     "summary": {
       "collect": {
         "title": "Kaj zbiramo",
-        "body": "Samo to, kar pošljete v obrazcu: ime, e-pošta, sporočilo, izbrana tema in neobvezni naslov spletnega mesta ali aplikacije. Poleg tega minimalni tehnični podatki za varnost."
+        "body": "Samo tisto, kar pošljete v kontaktnem obrazcu: ime, e-pošto, sporočilo, izbrano temo in neobvezni naslov spletnega mesta ali aplikacije. Poleg tega minimalne tehnične podatke za varnost."
       },
       "share": {
-        "title": "Komu posredujemo",
-        "body": "Le manjšemu naboru zaupanja vrednih obdelovalcev: Resend za e-pošto, Vercel za gostovanje in Google reCAPTCHA za zaščito pred spamom."
+        "title": "Komu jih posredujemo",
+        "body": "Le ozkemu krogu obdelovalcev: Resend za e-pošto, Vercel za gostovanje in Google reCAPTCHA za zaščito pred neželenimi sporočili."
       },
       "rights": {
         "title": "Vaše pravice",
-        "body": "Dostop, popravek, izbris, prenosljivost ali omejitev vaših podatkov — kadarkoli lahko prekličete soglasje ali vložite pritožbo pri nadzornem organu."
+        "body": "Do podatkov lahko dostopate, jih popravite, izbrišete, prenesete ali omejite njihovo obdelavo. Soglasje lahko kadar koli prekličete ali vložite pritožbo pri nadzornem organu."
       }
     },
     "sections": {
       "intro": {
         "title": "Uvod",
-        "body": "Ta politika zasebnosti pojasnjuje, kako se obdelujejo osebni podatki ob obisku spletne strani <strong>renekrajnc.com</strong> (»spletna stran«). Spletno stran upravlja Rene Krajnc s.p. s sedežem v Mariboru, Slovenija. Spoštujemo vašo zasebnost in obdelujemo le tiste osebne podatke, ki so nujno potrebni za delovanje strani, odgovor na vaša povpraševanja in zagotavljanje varnosti. Z uporabo strani potrjujete, da ste prebrali to politiko. Če se z njo ne strinjate, strani ne uporabljajte."
+        "body": "Ta politika zasebnosti pojasnjuje, kako se obdelujejo osebni podatki ob obisku spletne strani <strong>renekrajnc.com</strong> (»spletna stran«). Spletno stran upravlja Rene Krajnc s.p. s sedežem v Mariboru v Sloveniji. Obdelujemo le tiste osebne podatke, ki so potrebni za delovanje strani, odgovor na vaša povpraševanja in varnost strani. Z uporabo strani potrjujete, da ste to politiko prebrali. Če se z njo ne strinjate, strani ne uporabljajte."
       },
       "controller": {
-        "title": "Kdo je odgovoren (upravljavec podatkov)",
-        "body": "Upravljavec osebnih podatkov v smislu GDPR je <strong>Rene Krajnc s.p.</strong>, s sedežem v <strong>Mariboru, Slovenija</strong>. Podatki o podjetju so na strani <legalNoticeLink>pravno obvestilo</legalNoticeLink>. Za vsa vprašanja, zahteve ali pritožbe, povezane z zasebnostjo, nas lahko kontaktirate na <mailLink>info@renekrajnc.com</mailLink>. Na potrjene zahteve bomo odgovorili brez nepotrebnega odlašanja, najpozneje v 30 dneh, kot to določa 12. člen (3. odstavek) GDPR."
+        "title": "Kdo je odgovoren (upravljavec)",
+        "body": "Upravljavec osebnih podatkov po GDPR je <strong>Rene Krajnc s.p.</strong> s sedežem v <strong>Mariboru v Sloveniji</strong>. Podatki o podjetju so v <legalNoticeLink>pravnem obvestilu</legalNoticeLink>. Za vprašanja, zahteve ali pritožbe glede zasebnosti pišite na <mailLink>info@renekrajnc.com</mailLink>. Na potrjene zahteve odgovorimo brez nepotrebnega odlašanja, najpozneje v 30 dneh, kot določa 12. člen (3. odstavek) GDPR."
       },
       "data-we-collect": {
         "title": "Osebni podatki, ki jih zbiramo",
-        "body": "Zbiramo le podatke, ki so potrebni za delovanje strani in odgovor na vaše povpraševanje. Konkretno:",
+        "body": "Zbiramo le podatke, ki jih potrebujemo za delovanje strani in odgovor na vaše povpraševanje. To so:",
         "bullets": [
-          "Podatki iz obrazca: ime, e-poštni naslov, sporočilo, izbrana tema in neobvezni URL spletnega mesta ali aplikacije.",
-          "Vsebina komunikacije: nadaljnja korespondenca, ki nam jo posredujete po e-pošti.",
-          "Tehnični podatki: IP-naslov, uporabniški agent, referer in časovni žigi, zabeleženi v dnevnikih dostopa in varnostnih dnevnikih našega ponudnika gostovanja.",
-          "Signali proti zlorabam: žeton reCAPTCHA v3, ki ga strežnik pri oddaji kontaktnega obrazca preveri pri Googlu, preden pošlje katero koli e-pošto.",
-          "Zapisi proti zlorabam: zgoščen naslov IP in števci zahtevkov v Upstash Redis, da obrazec omeji pogostost pošiljanja. Ti zapisi ne vsebujejo vašega sporočila.",
-          "Nastavitve: izbrana tema (svetla ali temna), shranjena lokalno v vašem brskalniku; ta podatek nikoli ne zapusti vaše naprave."
+          "Podatki iz obrazca: ime, e-poštni naslov, sporočilo, izbrana tema in neobvezni naslov spletnega mesta ali aplikacije.",
+          "Vsebina komunikacije: nadaljnja sporočila, ki nam jih pošljete po e-pošti.",
+          "Tehnični podatki: naslov IP, uporabniški agent, napotitelj in časovni žigi v dnevnikih dostopa in varnosti pri ponudniku gostovanja.",
+          "Signali za preprečevanje zlorab: žeton reCAPTCHA v3, ki ga strežnik ob oddaji kontaktnega obrazca preveri pri Googlu, preden pošlje katero koli e-pošto.",
+          "Zapisi za preprečevanje zlorab: zgoščen naslov IP in števci zahtevkov v Upstash Redis, da obrazec omeji pogostost pošiljanja. Ti zapisi ne vsebujejo vašega sporočila.",
+          "Nastavitve: izbrana tema (svetla ali temna), shranjena lokalno v brskalniku. Ta podatek naprave ne zapusti."
         ]
       },
       "purposes-and-legal-bases": {
         "title": "Nameni in pravne podlage",
-        "body": "Vaše osebne podatke obdelujemo le za jasno opredeljene namene in samo, kadar imamo veljavno pravno podlago po 6. členu (1. odstavek) GDPR:",
+        "body": "Osebne podatke obdelujemo le za jasno določene namene in le, kadar imamo veljavno pravno podlago po 6. členu (1. odstavek) GDPR:",
         "bullets": [
-          "Za odgovor na vaše povpraševanje, poslano prek kontaktnega obrazca, in za pošiljanje potrditvenega e-sporočila na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo. Ne vključuje vašega imena ali sporočila in ne pomeni, da imate dostop do tega naslova — pravna podlaga: izvedba predpogodbenih ali pogodbenih ukrepov ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
-          "Za zaščito kontaktnega obrazca pred spamom in zlorabami. Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana — pravna podlaga: naš zakoniti interes za varnost kontaktnega obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
-          "Za zagotavljanje dostopnosti in varnosti strani (strežniški dnevniki) — pravna podlaga: naš zakoniti interes za delovanje varne storitve (6(1)(f) GDPR).",
-          "Za pomnjenje vaše izbrane teme — ta podatek je shranjen lokalno in z vidika GDPR ne pomeni obdelave osebnih podatkov pri nas, temveč temelji na nujno potrebnem tehničnem mehanizmu.",
-          "Za izpolnjevanje pravnih obveznosti, kot je odziv na potrjene zahteve posameznikov ali zakonite zahteve organov — pravna podlaga: pravna obveznost (6(1)(c) GDPR)."
+          "Za odgovor na povpraševanje iz kontaktnega obrazca in za potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditev ima vnaprej določeno besedilo. Ne vsebuje vašega imena ali sporočila in ne dokazuje, da imate dostop do tega naslova. Pravna podlaga: predpogodbeni ali pogodbeni ukrepi ter naš zakoniti interes za odgovarjanje na sporočila (6(1)(b) in (f) GDPR).",
+          "Za zaščito kontaktnega obrazca pred neželenimi sporočili in zlorabami. Strežnik ob oddaji preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana. Pravna podlaga: naš zakoniti interes za varnost obrazca in preprečevanje samodejnih zlorab (6(1)(f) GDPR).",
+          "Za dostopnost in varnost strani (strežniški dnevniki). Pravna podlaga: naš zakoniti interes za varno delovanje storitve (6(1)(f) GDPR).",
+          "Za pomnjenje izbrane teme. Ta podatek je shranjen lokalno. Z vidika GDPR pri nas ne gre za obdelavo osebnih podatkov, temveč za nujno potreben tehnični mehanizem.",
+          "Za izpolnjevanje pravnih obveznosti, na primer odziv na potrjene zahteve posameznikov ali zakonite zahteve organov. Pravna podlaga: pravna obveznost (6(1)(c) GDPR)."
         ]
       },
       "cookies": {
         "title": "Piškotki in podobne tehnologije",
-        "body": "Stran shrani izbrano temo in zapis obvestila o piškotkih v localStorage. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
+        "body": "Stran shrani izbrano temo in zapis o obvestilu o piškotkih v localStorage. Ne uporabljamo oglaševalskih piškotkov, sledenja med stranmi ali vedenjskega profiliranja.",
         "bullets": [
-          "Nujno potrebni: vrednost »theme«, shranjena v localStorage brskalnika, da si stran zapomni vašo izbiro svetle/temne teme. Za to soglasje ni potrebno, ker je nujno za izvedbo zahtevane storitve.",
-          "Varnost: Google reCAPTCHA v3 se naloži, ko fokusirate ali tipkate v kontaktni obrazec, ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
-          "Zapis obvestila: majhen vnos »cookie-consent-v1« v localStorage brskalnika zabeleži, da ste obvestilo o piškotkih potrdili. Povezava »Nastavitve piškotkov« v nogi strani to obvestilo znova odpre. Obvestilo ne nalaga in ne blokira skript."
+          "Nujno potrebni: vrednost »theme« v localStorage brskalnika, da si stran zapomni izbiro svetle ali temne teme. Soglasje za to ni potrebno, ker je shranjevanje nujno za storitev, ki ste jo zahtevali.",
+          "Varnost: Google reCAPTCHA v3 se naloži, ko kontaktni obrazec izberete ali vanj tipkate, ne glede na to, ali ste obvestilo o piškotkih potrdili. Obvestilo tega nalaganja ne vklopi in ne izklopi.",
+          "Zapis obvestila: v localStorage brskalnika se shrani kratek vnos »cookie-consent-v1«, ko obvestilo potrdite. Povezava »Nastavitve piškotkov« v nogi strani obvestilo znova odpre. Obvestilo skript ne nalaga in ne blokira."
         ]
       },
       "third-parties": {
         "title": "Ponudniki storitev in prejemniki",
-        "body": "Osebnih podatkov nikoli ne prodajamo. Delimo jih le z manjšim naborom zaupanja vrednih ponudnikov storitev, ki delujejo kot obdelovalci podatkov v našem imenu in so vezani z ustrezno pogodbo o obdelavi podatkov:",
+        "body": "Osebnih podatkov ne prodajamo. Posredujemo jih le ozkemu krogu ponudnikov, ki jih obdelujejo v našem imenu in so vezani z ustrezno pogodbo o obdelavi podatkov:",
         "bullets": [
-          "Resend (Resend, Inc., ZDA) — dostavi povpraševanje iz kontaktnega obrazca lastniku strani in potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditveno sporočilo ima vnaprej določeno besedilo in ne vključuje vašega imena ali sporočila. Več: <resendLink>Resendova politika zasebnosti</resendLink>.",
+          "Resend (Resend, Inc., ZDA) — dostavi povpraševanje iz kontaktnega obrazca lastniku strani in potrditveno e-sporočilo na naslov, ki ste ga navedli. Potrditev ima vnaprej določeno besedilo in ne vsebuje vašega imena ali sporočila. Več: <resendLink>politika zasebnosti Resend</resendLink>.",
           "Google reCAPTCHA (Google Ireland Ltd / Google LLC, ZDA) — zaščita pred boti in zlorabami, ko uporabite kontaktni obrazec. Več: <googleLink>Googlova politika zasebnosti</googleLink>.",
-          "Vercel (Vercel Inc., ZDA) — gostovanje, dostava vsebin in strežniško beleženje. Več: <vercelLink>Vercelova politika zasebnosti</vercelLink>."
+          "Vercel (Vercel Inc., ZDA) — gostovanje, dostava vsebin in strežniško beleženje. Več: <vercelLink>politika zasebnosti Vercel</vercelLink>."
         ]
       },
       "international-transfers": {
         "title": "Mednarodni prenosi podatkov",
-        "body": "Nekateri zgoraj navedeni obdelovalci imajo sedež v Združenih državah Amerike. Kadar se osebni podatki prenašajo izven Evropskega gospodarskega prostora, je prenos zavarovan z ustreznimi zaščitnimi ukrepi po V. poglavju GDPR — praviloma s standardnimi pogodbenimi klavzulami Evropske komisije in, kjer je to mogoče, z okvirom EU–ZDA za varstvo podatkov (Data Privacy Framework). Kopijo veljavnih zaščitnih ukrepov lahko zahtevate pisno na <mailLink>info@renekrajnc.com</mailLink>."
+        "body": "Nekateri zgoraj navedeni obdelovalci imajo sedež v Združenih državah Amerike. Kadar se osebni podatki prenesejo zunaj Evropskega gospodarskega prostora, prenos varujejo ustrezni zaščitni ukrepi po V. poglavju GDPR — praviloma standardne pogodbene klavzule Evropske komisije in, kjer je to mogoče, okvir EU–ZDA za varstvo podatkov (Data Privacy Framework). Kopijo veljavnih ukrepov lahko zahtevate na <mailLink>info@renekrajnc.com</mailLink>."
       },
       "retention": {
         "title": "Kako dolgo hranimo podatke",
-        "body": "Osebne podatke hranimo le toliko časa, kolikor je potrebno za namen, za katerega so bili zbrani, oziroma kolikor to zahteva zakon:",
+        "body": "Osebne podatke hranimo le toliko časa, kolikor je potrebno za namen zbiranja, ali kolikor to zahteva zakon:",
         "bullets": [
-          "Sporočila iz kontaktnega obrazca in povezana e-poštna korespondenca: do 12 mesecev po zadnji izmenjavi, razen če trajajoče poslovno razmerje ali pravna obveznost zahteva daljše hranjenje.",
-          "Strežniški dostopovni in varnostni dnevniki: do 30 dni, nato jih ponudnik gostovanja izbriše ali anonimizira.",
-          "Analize reCAPTCHA: Google jih hrani v skladu s svojo politiko zasebnosti; mi po preverbi surovega žetona ne shranjujemo.",
-          "Zapis obvestila o piškotkih: shranjen lokalno v vašem brskalniku, dokler ga ne počistite."
+          "Sporočila iz kontaktnega obrazca in povezana e-pošta: do 12 mesecev po zadnji izmenjavi, razen če trajajoče poslovno razmerje ali pravna obveznost zahteva daljše hranjenje.",
+          "Strežniški dnevniki dostopa in varnosti: do 30 dni, nato jih ponudnik gostovanja izbriše ali anonimizira.",
+          "Ocene reCAPTCHA: Google jih hrani v skladu s svojo politiko zasebnosti. Surovega žetona po preverjanju ne shranjujemo.",
+          "Zapis obvestila o piškotkih: shranjen lokalno v brskalniku, dokler ga ne počistite."
         ]
       },
       "your-rights": {
         "title": "Vaše pravice po GDPR",
-        "body": "Pod pogoji iz GDPR imate glede svojih osebnih podatkov naslednje pravice:",
+        "body": "Pod pogoji iz GDPR imate glede svojih osebnih podatkov te pravice:",
         "bullets": [
-          "Pravica do dostopa (15. člen) — potrditev, ali obdelujemo vaše podatke, in pravica do kopije.",
+          "Pravica do dostopa (15. člen) — potrditev, ali obdelujemo vaše podatke, in kopija teh podatkov.",
           "Pravica do popravka (16. člen) — popravek netočnih ali nepopolnih podatkov.",
-          "Pravica do izbrisa (17. člen) — zahteva za izbris podatkov, kadar pravni razlog za obdelavo več ne obstaja.",
-          "Pravica do omejitve obdelave (18. člen) — omejitev obdelave v določenih primerih, npr. dokler izpodbijate točnost podatkov.",
-          "Pravica do prenosljivosti podatkov (20. člen) — pridobitev podatkov, ki ste nam jih posredovali, v strukturirani, splošno uporabljeni in strojno berljivi obliki.",
-          "Pravica do ugovora (21. člen) — ugovor obdelavi, ki temelji na zakonitih interesih, vključno z neposrednim kontaktiranjem.",
-          "Pravica do preklica soglasja (7(3) člen) — kadarkoli lahko prekličete dano soglasje, ne da bi to vplivalo na zakonitost obdelave pred preklicem.",
-          "Pravica do pritožbe — pritožbo lahko vložite pri nadzornem organu, zlasti pri Informacijskem pooblaščencu (<dpaLink>Informacijski pooblaščenec</dpaLink>) ali pri organu v vaši državi EU prebivanja."
+          "Pravica do izbrisa (17. člen) — zahteva za izbris, kadar pravna podlaga za obdelavo ne velja več.",
+          "Pravica do omejitve obdelave (18. člen) — omejitev v določenih primerih, na primer dokler izpodbijate točnost podatkov.",
+          "Pravica do prenosljivosti (20. člen) — podatki, ki ste nam jih posredovali, v strukturirani, splošno uporabljani in strojno berljivi obliki.",
+          "Pravica do ugovora (21. člen) — ugovor obdelavi na podlagi zakonitih interesov, vključno z neposrednim nagovarjanjem.",
+          "Pravica do preklica soglasja (7. člen, 3. odstavek) — soglasje lahko kadar koli prekličete, ne da bi to vplivalo na zakonitost obdelave pred preklicem.",
+          "Pravica do pritožbe — pritožbo lahko vložite pri nadzornem organu, zlasti pri Informacijskem pooblaščencu (<dpaLink>Informacijski pooblaščenec</dpaLink>) ali pri organu v državi EU, kjer prebivate."
         ]
       },
       "security": {
         "title": "Kako varujemo podatke",
-        "body": "Uporabljamo industrijske standarde za zaščito podatkov v prenosu in pri shranjevanju:",
+        "body": "Za zaščito podatkov med prenosom in pri hrambi uporabljamo uveljavljene ukrepe:",
         "bullets": [
-          "Ves promet do strani je šifriran prek TLS (HTTPS).",
+          "Ves promet do strani je šifriran s TLS (HTTPS).",
           "Na ravni ogrodja so nastavljeni stroga politika varnosti vsebin (CSP), HSTS in druge varnostne glave.",
-          "Skrivnosti, kot so API-ključi, so shranjene v okoljskih spremenljivkah na platformi za gostovanje in nikoli niso izpostavljene brskalniku.",
-          "Strežnik pri oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana.",
-          "Prek strani ne zbiramo plačilnih podatkov, podatkov posebnih kategorij ali državnih identifikatorjev."
+          "Skrivnosti, kot so ključi API, so shranjene v okoljskih spremenljivkah na platformi za gostovanje in brskalniku niso dostopne.",
+          "Strežnik ob oddaji kontaktnega obrazca preveri žeton Google reCAPTCHA v3, preden pošlje katero koli e-pošto. Če preverjanje ne uspe, e-pošta ni poslana.",
+          "Prek strani ne zbiramo plačilnih podatkov, podatkov posebnih vrst ali državnih identifikatorjev."
         ]
       },
       "children": {
         "title": "Zasebnost otrok",
-        "body": "Stran je namenjena splošnemu poslovnemu občinstvu in ni namenjena otrokom, mlajšim od 16 let. Zavestno ne zbiramo osebnih podatkov otrok. Če menite, da je otrok prek strani posredoval osebne podatke, nas kontaktirajte na <mailLink>info@renekrajnc.com</mailLink> in podatke bomo brez nepotrebnega odlašanja izbrisali."
+        "body": "Stran je namenjena poslovnemu občinstvu in ni namenjena otrokom, mlajšim od 16 let. Zavestno ne zbiramo osebnih podatkov otrok. Če menite, da je otrok prek strani posredoval osebne podatke, nam pišite na <mailLink>info@renekrajnc.com</mailLink>. Podatke bomo izbrisali brez nepotrebnega odlašanja."
       },
       "changes": {
         "title": "Spremembe te politike",
-        "body": "Politiko zasebnosti lahko občasno posodobimo zaradi sprememb v naših praksah, storitvah tretjih oseb ali pravnih zahtev. Trenutna različica je vedno na voljo na tej strani, datum <strong>Zadnja posodobitev</strong> na vrhu pa je veljavni označevalec različice. Pomembne spremembe bodo izpostavljene na strani pred začetkom veljavnosti."
+        "body": "Politiko zasebnosti lahko občasno posodobimo zaradi sprememb v našem ravnanju, storitvah tretjih oseb ali pravnih zahtevah. Veljavna različica je vedno na tej strani. Datum <strong>Zadnja posodobitev</strong> na vrhu strani označuje veljavno različico. Pomembne spremembe na strani izpostavimo, preden začnejo veljati."
       },
       "contact": {
-        "title": "Kontaktirajte nas",
-        "body": "Če imate vprašanje glede te politike zasebnosti, želite uveljaviti pravico posameznika ali izraziti pomislek, nas kontaktirajte na <mailLink>info@renekrajnc.com</mailLink> ali prek <contactLink>kontaktne strani</contactLink>. Na vse potrjene zahteve odgovorimo v 30 dneh, kot to določa 12. člen (3. odstavek) GDPR."
+        "title": "Kontakt",
+        "body": "Če imate vprašanje o tej politiki zasebnosti, želite uveljaviti pravico posameznika ali izraziti pomislek, nam pišite na <mailLink>info@renekrajnc.com</mailLink> ali prek <contactLink>kontaktne strani</contactLink>. Na potrjene zahteve odgovorimo v 30 dneh, kot določa 12. člen (3. odstavek) GDPR."
       }
     },
     "seo": {
       "title": "Politika zasebnosti | Rene Krajnc",
-      "description": "Politika zasebnosti za renekrajnc.com. Senior frontend razvoj in neodvisno svetovanje za mednarodne ekipe, z React, Next.js in TypeScript. Kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
+      "description": "Politika zasebnosti za renekrajnc.com. Kateri osebni podatki se zbirajo, zakaj in komu se posredujejo."
     }
   },
   "cookies": {
     "banner": {
-      "title": "Cenimo vašo zasebnost",
-      "body": "Za shranjevanje nastavitev uporabljam nujne piškotke. Ko uporabite kontaktni obrazec, se za zaščito pred neželenimi sporočili naloži Google reCAPTCHA. Več o tem preberite v <privacyLink>politiki zasebnosti</privacyLink>.",
+      "title": "Piškotki na tej strani",
+      "body": "Za shranjevanje nastavitev uporabljam nujne piškotke. Ko uporabite kontaktni obrazec, se za zaščito pred neželenimi sporočili naloži Google reCAPTCHA. Več o tem je v <privacyLink>politiki zasebnosti</privacyLink>.",
       "accept": "Razumem",
-      "ariaLabel": "Soglasje za piškotke"
+      "ariaLabel": "Obvestilo o piškotkih"
     }
   },
   "footer": {
@@ -474,18 +474,19 @@
   },
   "workExperience": {
     "title": "Delovne izkušnje",
-    "subtitle": "Delo na uporabniških vmesnikih za produktne ekipe.",
+    "subtitle": "Razvoj uporabniških vmesnikov za produktne ekipe.",
     "present": "danes",
-    "downloadCv": "Prenesite življenjepis (PDF, SL)",
+    "downloadCv": "Prenesite življenjepis (PDF)",
+    "downloadCvLabel": "Prenesite življenjepis (PDF, slovenščina)",
     "experiences": {
       "consulting": {
         "company": "Samostojno svetovanje",
         "role": "Senior Frontend Engineer",
         "location": "na daljavo",
         "highlights": [
-          "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij v Reactu in Next.js ter peljem funkcije skozi pregled do priprave na objavo.",
-          "Razvijam interaktivne prikaze za primerjavo podatkov in se z razvijalci zaledja dogovorim o vmesnikih.",
-          "Obstoječo kodo posodabljam v majhnih korakih in uvedem skupna pravila za komponente, tipe in teste."
+          "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij v Reactu in Next.js. Nove funkcije spremljam od razvoja do pregleda kode in izdaje.",
+          "Razvijam interaktivne grafe za primerjavo podatkov in z razvijalci zaledja usklajujem delovanje vmesnikov API.",
+          "Obstoječo kodo posodabljam postopoma in uvajam skupna pravila za pisanje komponent, tipov in testov."
         ]
       },
       "equaleyes": {
@@ -493,8 +494,8 @@
         "role": "Senior Frontend Engineer",
         "location": "Maribor, Slovenija",
         "highlights": [
-          "Razvijal sem spletne aplikacije z orodji React, Next.js, TypeScript in React Query.",
-          "Sodeloval sem pri zasnovi aplikacij z velikim številom uporabnikov.",
+          "Razvijal sem spletne aplikacije z Reactom, Next.js, TypeScriptom in React Query.",
+          "Sodeloval sem pri zasnovi aplikacij, ki jih uporablja veliko ljudi.",
           "Mentoriral sem pripravnika, ki je po diplomi ostal pri podjetju Equaleyes."
         ]
       },
@@ -503,9 +504,9 @@
         "role": "Programski inženir",
         "location": "Maribor, Slovenija",
         "highlights": [
-          "Razvil sem vmesnike za nakup vozovnic na spletu in na železniških postajah po Sloveniji.",
-          "Izdelal sem uporabniške vmesnike za avtomate za prodajo vozovnic na železniških postajah po Sloveniji.",
-          "Aplikacije sem prek vmesnikov API povezal z zalednimi sistemi prevoznikov, med njimi Slovenske železnice, Arriva, Nomago in Marprom."
+          "Razvil sem spletne vmesnike za nakup vozovnic.",
+          "Izdelal sem uporabniške vmesnike za kartomate na železniških postajah po Sloveniji.",
+          "Aplikacije sem prek API-jev povezal s sistemi Slovenskih železnic, Arrive, Nomaga in Marproma."
         ]
       },
       "direct4me": {
@@ -514,8 +515,8 @@
         "location": "Maribor, Slovenija",
         "highlights": [
           "Razvijal sem spletne portale za dostavo paketov in vmesnike za upravljanje uporabnikov, podjetij in paketnikov.",
-          "Povezoval sem aplikacije z vmesniki API in izdeloval komponente za večkratno uporabo v sistemu DotNetNuke.",
-          "Sodeloval sem z mednarodno ekipo pri razvoju logističnih rešitev za več trgov."
+          "Aplikacije sem povezoval z vmesniki API in izdeloval komponente za večkratno uporabo v sistemu DotNetNuke.",
+          "Z mednarodno ekipo sem delal na logističnih rešitvah za več trgov."
         ]
       }
     }
@@ -523,31 +524,31 @@
   "services": {
     "seo": {
       "title": "Sodelovanje | Rene Krajnc",
-      "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in vizualizacije podatkov do testiranja in izdaje."
+      "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in prikaza podatkov do testiranja in izdaje."
     },
-    "h1": "Dolgoročno prevzamem skrb za vaš frontend",
-    "lead": "Z razvijalci in oblikovalci sodelujem tudi takrat, ko izdelek raste in se spreminja. Skupaj presodimo, kaj je smiselno izboljšati takoj in kaj lahko počaka do razvoja naslednje funkcionalnosti.",
-    "primaryCta": "Pogovorimo se o vaši ekipi",
+    "h1": "Dolgoročno skrbim za vaš frontend",
+    "lead": "Z vašimi razvijalci in oblikovalci se sproti dogovarjam, kaj je smiselno izboljšati takoj in kaj lahko počaka, dokler se ne lotimo naslednje funkcije.",
+    "primaryCta": "Povejte mi o svoji ekipi",
     "experience": "Moje delovne izkušnje",
     "ownership": "Kaj prevzamem",
-    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniškega vmesnika več aplikacij v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in izdelujem interaktivne grafe za primerjavo podatkov.",
-    "practice": "Ko uporabniki na več zaslonih izvajajo podobno opravilo, najprej preverim, v čem se zahteve razlikujejo. Tako lahko ekipa skupno komponento razširi, ne da bi morala hkrati spreminjati vse zaslone.",
+    "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov v več aplikacijah v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in razvijam interaktivne grafe za primerjavo podatkov.",
+    "practice": "Če uporabniki na več straneh opravljajo podobno nalogo, najprej preverim, v čem se postopki razlikujejo. Tako lahko pripravim skupno rešitev, ki jo ekipa po potrebi prilagodi posamezni strani.",
     "decisions": "Tehnične odločitve",
-    "intro": "Trije primeri iz razvoja aplikacij ponazarjajo, kako bi poiskal vzrok težave in preveril rešitev.",
+    "intro": "Na treh primerih pokažem, kako bi poiskal vzrok težave in preveril, ali jo je popravek odpravil.",
     "examples": {
       "accessibility": {
         "title": "Obrazca ni mogoče oddati, razlog pa ni jasen",
-        "approach": "Obrazec bi preizkusil s tipkovnico in bralnikom zaslona. Tudi če je sporočilo o napaki vidno, uporabnik morda ne ve, katero polje mora popraviti.",
-        "check": "Sporočilo bi povezal s poljem in preveril, ali lahko uporabnik napako najde, jo odpravi in odda obrazec brez ponovnega vnašanja drugih podatkov."
+        "approach": "Obrazec bi preizkusil s tipkovnico in bralnikom zaslona. Tudi če je napaka vidna, uporabnik morda ne ve, katero polje mora popraviti.",
+        "check": "Sporočilo bi povezal s poljem in preveril, ali lahko uporabnik napako najde, jo odpravi in obrazec odda, ne da bi znova vnašal ostale podatke."
       },
       "performance": {
         "title": "Nadzorna plošča se odziva prepočasi",
-        "approach": "Spremljal bi dogajanje od izbire filtra do posodobitve grafa. Če se zahteve izvajajo ena za drugo, je rešitev drugačna, kot če se graf na novo izriše ob vsakem pritisku tipke.",
-        "check": "Z istimi podatki bi ponovil preizkus in preveril, ali se tudi ob hitrem spreminjanju filtrov prikaže rezultat zadnje izbire."
+        "approach": "Izmeril bi, koliko časa mine od izbire filtra do posodobitve grafa. Če aplikacija pošilja zahtevke drugega za drugim, je rešitev drugačna, kot če ob vsakem pritisku tipke znova izriše graf.",
+        "check": "Z istimi podatki bi ponovil preizkus in preveril, ali se tudi ob hitrem menjavanju filtrov prikaže rezultat zadnje izbire."
       },
       "nextjs": {
-        "title": "Nadgradnja zavira razvoj novih funkcionalnosti",
-        "approach": "Izbral bi značilno stran, s testi zajel njeno trenutno delovanje in jo najprej nadgradil na novo različico.",
+        "title": "Nadgradnja ovira razvoj novih funkcij",
+        "approach": "Za začetek bi izbral eno od značilnih strani in napisal teste za njeno trenutno delovanje. Nato bi nadgradnjo najprej preizkusil na tej strani.",
         "check": "Z ekipo bi preveril navigacijo, shranjene vnose in odziv ob napakah. Tako bi ugotovili, katere korake lahko ponovimo in kje potrebujemo drugačen pristop."
       }
     }
@@ -558,7 +559,7 @@
       "description": "Pravno obvestilo za renekrajnc.com. Rene Krajnc s.p., Maribor, Slovenija."
     },
     "title": "Pravno obvestilo",
-    "intro": "Rene Krajnc s.p. upravlja to spletno stran iz Maribora v Sloveniji.",
+    "intro": "To spletno stran upravlja Rene Krajnc s.p. iz Maribora v Sloveniji.",
     "businessLabel": "Podjetje",
     "placeLabel": "Kraj",
     "place": "Maribor, Slovenija",
@@ -567,19 +568,19 @@
     "odr": "Evropska komisija je platformo EU za spletno reševanje sporov ukinila 20. julija 2025. Ta stran povezave na platformo ODR ne objavlja."
   },
   "seo": {
-    "imageAlt": "Portret Reneta Krajnca, višjega programskega inženirja, ob oznaki RK."
+    "imageAlt": "Portret Reneta Krajnca, Senior Software Engineer, ob oznaki RK."
   },
   "interfaceLab": {
-    "proofTitle": "Kako ta stran obravnava ponovno pošiljanje",
-    "proofBody": "Če se odgovor izgubi, brskalnik ne ve, ali je sporočilo prispelo. Dokler se prva oddaja obdeluje, se druga z enako vsebino ne izvede. Testi preverijo, ali poznejši poskus uporabi isti ključ. Pošiljanje je simulirano, zato testi ne morejo zagotoviti dostave e-pošte.",
+    "proofTitle": "Kaj se zgodi, če sporočilo pošljete še enkrat?",
+    "proofBody": "Če brskalnik ne dobi odgovora, ne ve, ali je bilo sporočilo poslano. Dokler strežnik obdeluje prvi zahtevek, drugega z enako vsebino zavrne. S testi preverjam, ali se ob ponovnem poskusu uporabi isti ključ. Pošiljanje v testih je simulirano, zato z njimi ne morem potrditi dostave e-pošte.",
     "proofLink": "Oglejte si teste na GitHubu",
     "title": "Kaj se zgodi, ko gre kaj narobe?",
-    "intro": "Izberite primer in poglejte isto dejanje pred popravkom in po njem.",
+    "intro": "Izberite primer in primerjajte, kako se aplikacija odzove pred popravkom in po njem.",
     "groupLabel": "Primer",
     "replay": "Ponovi",
     "before": "Pred",
     "after": "Po",
-    "how": "Kako deluje popravek",
+    "how": "Kako deluje popravek?",
     "simulated": "Simulirani primeri",
     "nextPrompt": "Se tudi vaša ekipa srečuje s podobno težavo?",
     "nextCta": "Pogovorimo se o izdelku",
@@ -587,38 +588,38 @@
     "scenarios": {
       "duplicate": {
         "label": "Dvojni klik",
-        "event": "Stranka dvakrat klikne Pošlji, preden se prvi zahtevek zaključi.",
-        "explanation": "Gumb se takoj zaklene, storitev pa shrani en zapis za stabilen ID postopka. Samo zaklep v vmesniku ne zagotovi enega samega zapisa.",
+        "event": "Stranka dvakrat klikne »Pošlji«, še preden strežnik odgovori na prvi zahtevek.",
+        "explanation": "Po prvem kliku se gumb onemogoči. Če strežnik kljub temu prejme dva zahtevka z isto oznako, shrani le eno povpraševanje.",
         "beforeTitle": "2 povpraševanji",
         "afterTitle": "1 povpraševanje",
         "beforeConsequence": "Dva sodelavca bi lahko kontaktirala isto stranko.",
-        "afterConsequence": "Ekipa ima eno povpraševanje za nadaljnje delo.",
+        "afterConsequence": "Ekipa prejme samo eno povpraševanje.",
         "record": "Povpraševanje",
-        "ignored": "Prezrt"
+        "ignored": "Prezrto"
       },
       "offline": {
         "label": "Prekinjena povezava",
-        "event": "Povezava se prekine, medtem ko se napisano sporočilo pošilja.",
-        "explanation": "Osnutek ostane v pomnilniku, dokler pošiljanje ni potrjeno. Če odgovor izgine, ponovitev uporabi isti ID postopka. Osnutek se ne shrani trajno.",
+        "event": "Med pošiljanjem sporočila se povezava prekine.",
+        "explanation": "Osnutek ostane v pomnilniku do potrditve pošiljanja. Če potrditve ni, aplikacija ob ponovnem poskusu uporabi isto oznako zahtevka. Osnutka ne shrani trajno.",
         "beforeTitle": "Osnutek izgubljen",
         "afterTitle": "Osnutek ohranjen",
         "beforeConsequence": "Sporočilo je izginilo in ga je treba napisati znova.",
-        "afterConsequence": "Izvirno besedilo je pripravljeno za ponovni poskus.",
+        "afterConsequence": "Sporočilo lahko takoj pošljete znova.",
         "draft": "Pred petkom potrebujemo pregled prijavnega postopka.",
         "empty": "Prazen osnutek",
-        "ready": "Pripravljeno na ponovitev"
+        "ready": "Pripravljeno za ponovno pošiljanje"
       },
       "search": {
         "label": "Počasno iskanje",
-        "event": "Izbor se premakne z aprila na maj. Maj prispe prvi, nato april.",
-        "explanation": "Zastarel odgovor se prezre, zato rezultat ostane pri izbranem mesecu.",
+        "event": "Uporabnik najprej izbere april in takoj zatem maj. Majsko poročilo se naloži pred aprilskim.",
+        "explanation": "Aplikacija upošteva le odgovor na zadnjo poizvedbo. Čeprav aprilsko poročilo prispe pozneje, ostane prikazano majsko.",
         "beforeTitle": "Aprilsko poročilo",
         "afterTitle": "Majsko poročilo",
-        "beforeConsequence": "Pozen aprilski odgovor je zamenjal izbrani mesec.",
-        "afterConsequence": "Zastarel aprilski odgovor je prezrt.",
+        "beforeConsequence": "Aprilsko poročilo prepiše majsko, čeprav je izbran maj.",
+        "afterConsequence": "Uporabnik še vedno vidi poročilo za maj.",
         "april": "Aprilsko poročilo",
         "may": "Majsko poročilo",
-        "selected": "Izbran mesec: maj",
+        "selected": "Izbrani mesec je maj",
         "mismatch": "Ne ustreza izbranemu mesecu.",
         "match": "Ustreza izbranemu mesecu."
       }

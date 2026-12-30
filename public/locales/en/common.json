@@ -35,13 +35,13 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "I help product teams modernize React and Next.js applications, improve accessibility and performance, and ship new features with confidence."
+    "description": "Rene Krajnc, Senior Software Engineer and independent consultant. I help product teams build and modernize React and Next.js applications."
   },
   "about": {
     "title": "About me",
     "capabilitiesTitle": "How I can help",
     "description": "Today I work with teams in Europe and the US. I work in Slovenian, English, and German. I break larger changes into smaller steps so the team can check the result as we go.",
-    "military": "Before I worked professionally in software, I served in the army. There I learned to communicate clearly and to act calmly under pressure.",
+    "military": "Before I became a software engineer, I served in the army. That’s where I learned to communicate clearly and stay calm under pressure.",
     "methodology": "I also use AI tools in the work, including Cursor and ChatGPT. I follow the client’s rules, and I review and check every change myself.",
     "practiceTitle": "Engineering practice",
     "practice": {
@@ -82,7 +82,7 @@
     "title": "Projects",
     "data": {
       "opsTracker": {
-        "tagline": "A demonstration issue tracker that shows Next.js architecture with Supabase, role-based access, and the engineering patterns used to build it.",
+        "tagline": "A demonstration issue tracker built with Next.js and Supabase, including role-based access and the patterns used to structure the app.",
         "keyProps": [
           "Server Components + React Query hybrid data model",
           "RBAC enforced at DB level via Supabase RLS",
@@ -96,7 +96,7 @@
           },
           {
             "title": "Row Level Security at the DB",
-            "description": "Supabase RLS enforces every read and write at the database layer — zero-trust by default."
+            "description": "Supabase RLS checks every read and write in the database. The client is not trusted to enforce access."
           },
           {
             "title": "Three-Tier RBAC",
@@ -104,7 +104,7 @@
           },
           {
             "title": "Virtualised Issue Table",
-            "description": "TanStack Table v8 paired with @tanstack/react-virtual keeps large issue lists smooth at any row count."
+            "description": "TanStack Table v8 with @tanstack/react-virtual keeps large issue lists usable as the row count grows."
           },
           {
             "title": "Playwright E2E Coverage",
@@ -152,7 +152,7 @@
             "challengeShort": "Client-side authorization is fragile",
             "challenge": "Client-side authorization is fragile — any leaked token or hand-crafted request can bypass UI guards.",
             "solution": "Authorization was pushed down into PostgreSQL via Supabase Row Level Security, with Server Actions performing a second role check before any mutation runs.",
-            "tradeoff": "RLS policies are harder to debug than `if` statements and every table needs explicit coverage — but the system is zero-trust by default and the client is never trusted with permissions."
+            "tradeoff": "RLS policies are harder to debug than `if` statements, and every table needs explicit coverage. The client is never trusted with permissions."
           },
           "rscVsClient": {
             "challengeShort": "Server speed vs client interactivity",
@@ -190,7 +190,7 @@
           },
           "virtualTable": {
             "label": "Virtualised Issue Table",
-            "description": "Large issue lists rendered with TanStack Table v8 and @tanstack/react-virtual for smooth performance at scale."
+            "description": "Large issue lists rendered with TanStack Table v8 and @tanstack/react-virtual so the table stays usable as the list grows."
           },
           "auditTrail": {
             "label": "Full Audit Trail",
@@ -242,19 +242,19 @@
     },
     "seo": {
       "title": "Projects | Rene Krajnc",
-      "description": "Selected work from senior frontend engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
+      "description": "Selected work from senior software engineering and independent consulting. International collaboration with React, Next.js, and TypeScript."
     },
     "servicesLine": "Need this kind of work on your site? <servicesLink>See services</servicesLink>"
   },
   "contact": {
     "title": "Contact",
-    "invitation": "What is your team building, and where would you like an experienced engineer to take responsibility?",
+    "invitation": "What’s your team building, and where could I help?",
     "name": "Full name",
     "email": "Email address",
     "message": "Message",
     "namePlaceholder": "Janez Novak",
     "emailPlaceholder": "janez.novak@example.com",
-    "messagePlaceholder": "Your message here...",
+    "messagePlaceholder": "Tell me about your product and how I can help.",
     "recaptchaNotice": "This site is protected by reCAPTCHA. The Google <privacyLink>Privacy Policy</privacyLink> and <tosLink>Terms of Service</tosLink> apply.",
     "send": "Send message",
     "validation": {
@@ -440,12 +440,12 @@
     },
     "seo": {
       "title": "Privacy Policy | Rene Krajnc",
-      "description": "Privacy policy for renekrajnc.com. Senior frontend engineering and independent consulting for international teams, with React, Next.js, and TypeScript. What personal data is collected, why, and who it is shared with."
+      "description": "Privacy policy for renekrajnc.com. What personal data is collected, why, and who it is shared with."
     }
   },
   "cookies": {
     "banner": {
-      "title": "We value your privacy",
+      "title": "Cookies on this site",
       "body": "I use necessary cookies to remember settings. When you use the contact form, Google reCAPTCHA loads to reduce unwanted messages. Read more in the <privacyLink>privacy policy</privacyLink>.",
       "accept": "Got it",
       "ariaLabel": "Cookie consent"
@@ -476,7 +476,8 @@
     "title": "Work experience",
     "subtitle": "Frontend work for product teams.",
     "present": "Present",
-    "downloadCv": "Download CV (PDF, EN)",
+    "downloadCv": "Download CV (PDF)",
+    "downloadCvLabel": "Download CV (PDF, English)",
     "experiences": {
       "consulting": {
         "company": "Independent consulting",
@@ -503,8 +504,8 @@
         "role": "Software Engineer",
         "location": "Maribor, Slovenia",
         "highlights": [
-          "I built ticketing interfaces for passengers online and at railway stations across Slovenia.",
-          "I built interfaces for ticket vending machines at railway stations across Slovenia.",
+          "I built passenger ticketing interfaces for the web and for railway stations across Slovenia.",
+          "I built interfaces for ticket vending machines at those stations.",
           "I connected the applications to carrier systems through APIs. The operators included Slovenske železnice, Arriva, Nomago, and Marprom."
         ]
       },
@@ -588,7 +589,7 @@
       "duplicate": {
         "label": "Double click",
         "event": "A customer clicks Send twice before the first request finishes.",
-        "explanation": "The button locks immediately, and the service keeps one record for a stable operation ID. A lock in the interface alone cannot guarantee uniqueness.",
+        "explanation": "The button is disabled after the first click. If two requests still reach the server with the same operation ID, it records a single inquiry.",
         "beforeTitle": "2 inquiries",
         "afterTitle": "1 inquiry",
         "beforeConsequence": "Two teammates could contact the same customer.",
@@ -598,7 +599,7 @@
       },
       "offline": {
         "label": "Lost connection",
-        "event": "The connection drops while a written message is being sent.",
+        "event": "The connection drops while a customer is sending a message.",
         "explanation": "The draft stays in memory until the send is confirmed. If the response never arrives, the retry uses the same operation ID. The draft is not stored permanently.",
         "beforeTitle": "Draft lost",
         "afterTitle": "Draft kept",
@@ -610,12 +611,12 @@
       },
       "search": {
         "label": "Slow search",
-        "event": "The selection moves from April to May. May returns first, then April.",
-        "explanation": "A response for an older month is ignored, so the report stays on the month that is selected.",
+        "event": "A customer selects April, then quickly switches to May. The May report arrives first.",
+        "explanation": "The app only uses the response to the most recent request. May stays on screen even when the April report arrives later.",
         "beforeTitle": "April report",
         "afterTitle": "May report",
-        "beforeConsequence": "The late April response replaced the month that was selected.",
-        "afterConsequence": "The outdated April response is ignored.",
+        "beforeConsequence": "April replaces May even though May is still selected.",
+        "afterConsequence": "The customer still sees the May report.",
         "april": "April report",
         "may": "May report",
         "selected": "Selected month: May",

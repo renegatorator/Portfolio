@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
-import { useEffect, useId, useRef, useState } from 'react';
+import { CSSProperties, useEffect, useId, useRef, useState } from 'react';
 
 import { InquiryTopics } from '@/constants/inquiryTopics';
 import { Routes } from '@/constants/routes';
@@ -263,7 +263,12 @@ const InterfaceLab = () => {
       </header>
 
       <div className={classes.toolbar}>
-        <div role="group" aria-labelledby={groupId} className={classes.options}>
+        <div
+          role="group"
+          aria-labelledby={groupId}
+          className={classes.options}
+          style={{ '--selected': scenarioOrder.indexOf(scenario) } as CSSProperties}
+        >
           <p id={groupId} className="visually-hidden">
             {t('interfaceLab.groupLabel')}
           </p>
