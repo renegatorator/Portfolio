@@ -5,7 +5,7 @@
       rotateX(calc((var(--pose, 0.5) - 0.5) * 15deg - var(--py, 0) * 5deg));
   }
   width: 100%;
-  aspect-ratio: 280 / 150;
+  aspect-ratio: 280 / 175;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -36,13 +36,8 @@
   border: 1px solid color-mix(in srgb, #b42318 45%, var(--border-primary));
   color: color-mix(in srgb, #b42318 72%, var(--text-primary));
   transition:
-    opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.errorBanner[data-linked='true'] {
-  opacity: 0.35;
-  transform: translateY(-2px);
+    opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .field {
@@ -57,11 +52,6 @@
   transition:
     border-color 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.field[data-invalid='true'] {
-  border-color: color-mix(in srgb, #b42318 70%, var(--border-primary));
-  box-shadow: 0 0 0 3px color-mix(in srgb, #b42318 18%, transparent);
 }
 
 .fieldLabel {
@@ -80,6 +70,13 @@
   font-size: 0.68rem;
   font-weight: 600;
   color: color-mix(in srgb, #b42318 78%, var(--text-primary));
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin-top 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .submit {
@@ -98,10 +95,13 @@
   left: 18px;
   top: 34px;
   width: 2px;
-  height: 28px;
+  height: 0;
   border-radius: 2px;
   background: color-mix(in srgb, #b42318 70%, transparent);
-  animation: linkPulse 1.6s ease-in-out infinite;
+  opacity: 0;
+  transition:
+    height 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .dashboardScene {
@@ -111,6 +111,8 @@
 .dashboardHead {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
+  min-height: 26px;
 }
 
 .chip {
@@ -123,24 +125,20 @@
   border: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
+.chip[data-state='ready'] {
+  display: none;
+}
+
 .requestRow {
   display: grid;
   gap: 6px;
 }
 
-.requestRow[data-mode='serial'] .requestBar {
-  width: 58%;
-  margin-left: calc(var(--i) * 12%);
-}
-
-.requestRow[data-mode='parallel'] .requestBar {
-  width: 72%;
-  margin-left: 0;
-}
-
 .requestBar {
   position: relative;
   height: 10px;
+  width: 58%;
+  margin-left: calc(var(--i) * 12%);
   border-radius: 999px;
   background: color-mix(in srgb, var(--link) 70%, var(--text-primary));
   opacity: calc(1 - (var(--i) * 0.14));
@@ -180,8 +178,23 @@
   transition: height 640ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.sketch[data-playing='true'] .chartBar {
-  height: calc(55% - (var(--i) * 6%));
+.sketch[data-playing='true'][data-kind='performance'] {
+  .chip[data-state='slow'] {
+    display: none;
+  }
+
+  .chip[data-state='ready'] {
+    display: inline-flex;
+  }
+
+  .requestBar {
+    width: 72%;
+    margin-left: 0;
+  }
+
+  .chartBar {
+    height: calc(55% - (var(--i) * 6%));
+  }
 }
 
 .upgradeScene {
@@ -207,13 +220,8 @@
     opacity 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.routeCard[data-state='waiting'] {
+.routeCard[data-state='next'] {
   opacity: 0.55;
-}
-
-.routeCard[data-state='upgraded'] {
-  border-color: var(--link);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 18%, transparent);
 }
 
 .routeTag {
@@ -234,6 +242,11 @@
   border-radius: 50%;
   background: var(--link);
   box-shadow: inset 0 0 0 2px var(--bg-primary);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .routeArrow {
@@ -241,6 +254,7 @@
   height: 2px;
   background: color-mix(in srgb, var(--text-secondary) 55%, transparent);
   position: relative;
+  transition: background 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .routeArrow::after {
@@ -253,14 +267,28 @@
   border-right: 2px solid color-mix(in srgb, var(--text-secondary) 55%, transparent);
   border-top: 2px solid color-mix(in srgb, var(--text-secondary) 55%, transparent);
   transform: translateY(-50%) rotate(45deg);
+  transition: border-color 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.routeArrow[data-complete='true'] {
-  background: var(--link);
-}
+.sketch[data-playing='true'][data-kind='nextjs'] {
+  .routeCard[data-state='next'] {
+    opacity: 1;
+    border-color: var(--link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 18%, transparent);
+  }
 
-.routeArrow[data-complete='true']::after {
-  border-color: var(--link);
+  .routeArrow {
+    background: var(--link);
+  }
+
+  .routeArrow::after {
+    border-color: var(--link);
+  }
+
+  .routeCheck {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes linkPulse {
@@ -273,34 +301,129 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .errorBanner,
-  .field,
-  .requestBar,
-  .chartBar,
-  .routeCard,
-  .errorLink {
-    transition: none;
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .sketch[data-playing='true'][data-kind='accessibility'] .errorBanner {
+    animation: formBanner 5.2s ease-in-out infinite;
   }
 
-  .errorBanner[data-linked='true'] {
+  .sketch[data-playing='true'][data-kind='accessibility'] .field {
+    animation: formField 5.2s ease-in-out infinite;
+  }
+
+  .sketch[data-playing='true'][data-kind='accessibility'] .fieldMessage {
+    animation: formMessage 5.2s ease-in-out infinite;
+  }
+
+  .sketch[data-playing='true'][data-kind='accessibility'] .errorLink {
+    animation:
+      formLink 5.2s ease-in-out infinite,
+      linkPulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes formBanner {
+  0%,
+  38% {
     opacity: 1;
     transform: none;
   }
-
-  .requestRow[data-mode='parallel'] .requestBar,
-  .requestRow[data-mode='serial'] .requestBar {
-    width: 58%;
-    margin-left: calc(var(--i) * 12%);
+  50%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(-2px);
   }
+}
 
-  .sketch[data-playing='true'] .chartBar {
-    height: calc(38% + (var(--i) * 14%));
-  }
-
-  .routeCard[data-state='upgraded'] {
-    border-color: color-mix(in srgb, var(--text-primary) 18%, var(--border-primary));
+@keyframes formField {
+  0%,
+  38% {
+    border-color: color-mix(in srgb, var(--text-primary) 22%, var(--border-primary));
     box-shadow: none;
+  }
+  50%,
+  100% {
+    border-color: color-mix(in srgb, #b42318 70%, var(--border-primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, #b42318 18%, transparent);
+  }
+}
+
+@keyframes formMessage {
+  0%,
+  38% {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+  50%,
+  100% {
+    max-height: 2.4em;
+    opacity: 1;
+    margin-top: 2px;
+  }
+}
+
+@keyframes formLink {
+  0%,
+  38% {
+    height: 0;
+    opacity: 0;
+  }
+  50%,
+  100% {
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .errorBanner,
+  .field,
+  .fieldMessage,
+  .requestBar,
+  .chartBar,
+  .routeCard,
+  .routeCheck,
+  .routeArrow,
+  .errorLink {
+    transition: none;
+    animation: none !important;
+  }
+
+  .sketch[data-playing='true'][data-kind='accessibility'] {
+    .errorBanner {
+      opacity: 0.28;
+    }
+
+    .field {
+      border-color: color-mix(in srgb, #b42318 70%, var(--border-primary));
+      box-shadow: 0 0 0 3px color-mix(in srgb, #b42318 18%, transparent);
+    }
+
+    .fieldMessage {
+      max-height: 2.4em;
+      opacity: 1;
+      margin-top: 2px;
+    }
+
+    .errorLink {
+      height: 28px;
+      opacity: 1;
+    }
+  }
+
+  .sketch[data-playing='true'][data-kind='performance'] {
+    .requestBar {
+      width: 72%;
+      margin-left: 0;
+    }
+  }
+}
+
+:global(html[data-motion-paused]) {
+  .sketch[data-playing='true'][data-kind='accessibility'],
+  .sketch[data-playing='true'][data-kind='accessibility'] .errorBanner,
+  .sketch[data-playing='true'][data-kind='accessibility'] .field,
+  .sketch[data-playing='true'][data-kind='accessibility'] .fieldMessage,
+  .sketch[data-playing='true'][data-kind='accessibility'] .errorLink {
+    animation-play-state: paused;
   }
 }

@@ -36,39 +36,41 @@ const ReviewSketch = ({ kind, playing, copy }: ReviewSketchProps) => {
       data-playing={playing ? 'true' : 'false'}
       aria-hidden="true"
     >
-      {kind === 'accessibility' ? <AccessibilityArt playing={playing} copy={copy} /> : null}
-      {kind === 'performance' ? <PerformanceArt playing={playing} copy={copy} /> : null}
-      {kind === 'nextjs' ? <UpgradeArt playing={playing} copy={copy} /> : null}
+      {kind === 'accessibility' ? <AccessibilityArt copy={copy} /> : null}
+      {kind === 'performance' ? <PerformanceArt copy={copy} /> : null}
+      {kind === 'nextjs' ? <UpgradeArt copy={copy} /> : null}
     </div>
   );
 };
 
 type ArtProps = {
-  playing: boolean;
   copy: ReviewSketchCopy;
 };
 
-const AccessibilityArt = ({ playing, copy }: ArtProps) => (
+const AccessibilityArt = ({ copy }: ArtProps) => (
   <div className={classes.formScene}>
-    <p className={classes.errorBanner} data-linked={playing ? 'true' : 'false'}>
-      {playing ? copy.fieldError : copy.vagueError}
-    </p>
-    <div className={classes.field} data-invalid={playing ? 'true' : 'false'}>
+    <p className={classes.errorBanner}>{copy.vagueError}</p>
+    <div className={classes.field}>
       <span className={classes.fieldLabel}>{copy.emailLabel}</span>
       <span className={classes.fieldInput}>{copy.emailValue}</span>
-      {playing ? <span className={classes.fieldMessage}>{copy.fieldError}</span> : null}
+      <span className={classes.fieldMessage}>{copy.fieldError}</span>
     </div>
     <span className={classes.submit}>{copy.submit}</span>
-    {playing ? <span className={classes.errorLink} /> : null}
+    <span className={classes.errorLink} />
   </div>
 );
 
-const PerformanceArt = ({ playing, copy }: ArtProps) => (
+const PerformanceArt = ({ copy }: ArtProps) => (
   <div className={classes.dashboardScene}>
     <div className={classes.dashboardHead}>
-      <span className={classes.chip}>{playing ? copy.readyLabel : copy.slowLabel}</span>
+      <span className={classes.chip} data-state="slow">
+        {copy.slowLabel}
+      </span>
+      <span className={classes.chip} data-state="ready">
+        {copy.readyLabel}
+      </span>
     </div>
-    <div className={classes.requestRow} data-mode={playing ? 'parallel' : 'serial'}>
+    <div className={classes.requestRow}>
       {[0, 1, 2].map((index) => (
         <span
           key={index}
@@ -86,17 +88,17 @@ const PerformanceArt = ({ playing, copy }: ArtProps) => (
   </div>
 );
 
-const UpgradeArt = ({ playing, copy }: ArtProps) => (
+const UpgradeArt = ({ copy }: ArtProps) => (
   <div className={classes.upgradeScene}>
     <div className={classes.routeCard} data-state="current">
       <span className={classes.routeTag}>{copy.currentLabel}</span>
       <span className={classes.routePath}>/dashboard</span>
     </div>
-    <span className={classes.routeArrow} data-complete={playing ? 'true' : 'false'} />
-    <div className={classes.routeCard} data-state={playing ? 'upgraded' : 'waiting'}>
+    <span className={classes.routeArrow} />
+    <div className={classes.routeCard} data-state="next">
       <span className={classes.routeTag}>{copy.upgradedLabel}</span>
       <span className={classes.routePath}>/dashboard</span>
-      {playing ? <span className={classes.routeCheck} /> : null}
+      <span className={classes.routeCheck} />
     </div>
   </div>
 );
