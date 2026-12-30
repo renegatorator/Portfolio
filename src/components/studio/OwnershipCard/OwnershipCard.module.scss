@@ -1,4 +1,5 @@
 @use '@/styles' as *;
+
 .card {
   display: flex;
   flex-direction: column;
@@ -21,36 +22,119 @@
   align-items: center;
   justify-content: space-between;
   margin-block: -8px 6px;
+  overflow: visible;
+  min-height: 88px;
 }
+
 .study {
-  width: min(60%, 150px);
+  width: min(64%, 168px);
+  height: 88px;
+  overflow: visible;
   color: var(--studio-accent);
-  transform: perspective(360px) rotateY(calc(var(--px, 0) * 16deg))
-    rotateX(calc(var(--py, 0) * -12deg)) rotateZ(calc((var(--pose, 0.5) - 0.5) * 24deg));
+  transform: perspective(420px) rotateY(calc(var(--px, 0) * 10deg))
+    rotateX(calc(var(--py, 0) * -8deg));
   transition: scale 0.5s var(--studio-ease);
 }
 
-.studyMotion {
+.architecture,
+.modernization,
+.quality,
+.archLayer,
+.archBrace,
+.modernStep,
+.signalGroup,
+.signalRough,
+.signalSmooth,
+.signalFlow,
+.legacyBlock,
+.nextBlock,
+.nextNode,
+.stepArrow,
+.archSpine {
   transform-box: fill-box;
   transform-origin: center;
 }
 
+.legacyBlock,
+.nextBlock {
+  fill: none;
+}
+
+.nextNode {
+  opacity: 0.85;
+}
+
+.stepArrow {
+  stroke-dasharray: 10;
+}
+
+.signalFlow {
+  fill: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .art[data-inview] .study[data-kind='design'] .studyMotion {
-    animation: studyStack 6.2s ease-in-out infinite;
-  }
+  .art[data-inview] {
+    .archLayer {
+      animation: archAssemble 6s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 140ms);
+    }
 
-  .art[data-inview] .study[data-kind='modernization'] .studyMotion {
-    animation: studyTwist 18s linear infinite;
-  }
+    .archSpine {
+      animation: archPulse 6s ease-in-out infinite;
+    }
 
-  .art[data-inview] .study[data-kind='quality'] .studyMotion {
-    animation: studyWave 7.2s ease-in-out infinite;
+    .archBrace {
+      animation: archBrace 6s ease-in-out infinite;
+    }
+
+    .legacyBlock {
+      animation: legacyFade 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .nextBlock {
+      animation: nextArrive 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .nextNode {
+      animation: nextGlow 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .stepArrow {
+      animation: arrowPulse 6.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .signalRough {
+      animation: signalSettle 5.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    .signalSmooth {
+      animation: signalRise 5.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    .signalFlow {
+      stroke-dasharray: 16 12;
+      animation: signalFlow 3.4s linear infinite;
+    }
   }
 }
 
 :global(html[data-motion-paused]) {
-  .studyMotion {
+  .archLayer,
+  .archSpine,
+  .archBrace,
+  .legacyBlock,
+  .nextBlock,
+  .nextNode,
+  .stepArrow,
+  .signalRough,
+  .signalSmooth,
+  .signalFlow {
     animation-play-state: paused;
   }
 }
@@ -59,6 +143,7 @@
   color: var(--studio-accent);
   font-size: 1.15rem;
 }
+
 .title {
   margin: 0;
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
@@ -68,59 +153,224 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+
 .body {
   color: var(--studio-text-muted);
   line-height: 1.6;
   font-size: 1rem;
 }
+
 @media (hover: hover) {
   .card:hover {
     border-color: var(--studio-ring);
+
     .study {
-      scale: 1.08;
+      scale: 1.04;
     }
   }
 }
+
 @include reduced-motion {
   .card,
   .study {
     transition: none;
   }
+
   .study,
   .card:hover .study {
     scale: none;
     transform: none;
   }
-  .studyMotion {
+
+  .archLayer,
+  .archSpine,
+  .archBrace,
+  .legacyBlock,
+  .nextBlock,
+  .nextNode,
+  .stepArrow,
+  .signalRough,
+  .signalSmooth,
+  .signalFlow {
     animation: none;
   }
+
+  .signalRough {
+    opacity: 0.22;
+  }
+
+  .signalSmooth {
+    opacity: 1;
+  }
+
+  .legacyBlock {
+    opacity: 0.28;
+  }
+
+  .nextBlock,
+  .nextNode {
+    opacity: 1;
+  }
 }
 
-@keyframes studyStack {
+@keyframes archAssemble {
+  0%,
+  6% {
+    transform: translateY(-12px) scale(0.92);
+    opacity: 0.12;
+  }
+  20%,
+  68% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translateY(calc((2 - var(--i)) * 0.6px)) scale(1);
+    opacity: 0.94;
+  }
+}
+
+@keyframes archPulse {
   0%,
   100% {
-    transform: translateY(0) scale(1);
+    opacity: 0.16;
+    stroke-dasharray: 2 6;
+    stroke-dashoffset: 8;
   }
   50% {
-    transform: translateY(-3px) scale(1.04);
+    opacity: 0.42;
+    stroke-dasharray: 6 2;
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes studyTwist {
+@keyframes archBrace {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scaleX(0.92);
+  }
+  45%,
+  55% {
+    opacity: 0.55;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes legacyFade {
+  0%,
+  14% {
+    opacity: 0.88;
+    transform: translateX(0);
+  }
+  30%,
+  62% {
+    opacity: 0.14;
+    transform: translateX(-7px);
+  }
+  78%,
+  100% {
+    opacity: 0.88;
+    transform: translateX(0);
+  }
+}
+
+@keyframes nextArrive {
+  0%,
+  14% {
+    opacity: 0.16;
+    transform: translateX(10px);
+  }
+  30%,
+  62% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  78%,
+  100% {
+    opacity: 0.16;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes nextGlow {
+  0%,
+  14% {
+    opacity: 0.12;
+    transform: scale(0.55);
+  }
+  30%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.55);
+  }
+}
+
+@keyframes arrowPulse {
+  0%,
+  14% {
+    opacity: 0.16;
+    stroke-dashoffset: 10;
+  }
+  30%,
+  62% {
+    opacity: 0.75;
+    stroke-dashoffset: 0;
+  }
+  78%,
+  100% {
+    opacity: 0.16;
+    stroke-dashoffset: 10;
+  }
+}
+
+@keyframes signalSettle {
+  0%,
+  18% {
+    opacity: 0.9;
+    transform: scaleY(1.05) translateY(0);
+  }
+  42%,
+  68% {
+    opacity: 0.08;
+    transform: scaleY(0.35) translateY(2px);
+  }
+  86%,
+  100% {
+    opacity: 0.9;
+    transform: scaleY(1.05) translateY(0);
+  }
+}
+
+@keyframes signalRise {
+  0%,
+  18% {
+    opacity: 0.08;
+    transform: scaleY(0.55) translateY(1px);
+  }
+  42%,
+  68% {
+    opacity: 0.96;
+    transform: scaleY(1) translateY(0);
+  }
+  86%,
+  100% {
+    opacity: 0.08;
+    transform: scaleY(0.55) translateY(1px);
+  }
+}
+
+@keyframes signalFlow {
   from {
-    transform: rotate(0deg);
+    stroke-dashoffset: 56;
   }
   to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes studyWave {
-  0%,
-  100% {
-    transform: translateX(0) scaleY(1);
-  }
-  50% {
-    transform: translateX(4px) scaleY(1.06);
+    stroke-dashoffset: 0;
   }
 }

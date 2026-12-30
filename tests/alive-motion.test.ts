@@ -35,14 +35,26 @@ describe('alive premium motion', () => {
     const card = read('src/components/studio/OwnershipCard/OwnershipCard.tsx');
     const contact = read('src/components/UI/ContactBand/ContactBand.module.scss');
 
-    assert.equal(study.includes('studyMotion'), true);
+    assert.equal(study.includes('ArchitectureArt'), true);
+    assert.equal(study.includes('ModernizationArt'), true);
+    assert.equal(study.includes('QualityArt'), true);
+    assert.equal(study.includes('studyTwist'), false);
     assert.equal(card.includes('data-inview'), true);
-    assert.equal(cardStyles.includes('studyStack'), true);
-    assert.equal(cardStyles.includes('studyTwist'), true);
-    assert.equal(cardStyles.includes('studyWave'), true);
+    assert.equal(cardStyles.includes('archAssemble'), true);
+    assert.equal(cardStyles.includes('legacyFade'), true);
+    assert.equal(cardStyles.includes('signalSettle'), true);
+    assert.equal(cardStyles.includes('signalFlow'), true);
+    assert.equal(cardStyles.includes('studyTwist'), false);
+    assert.equal(cardStyles.includes('overflow: visible'), true);
     assert.equal(cardStyles.includes('data-inview'), true);
+    assert.equal(cardStyles.includes('rotate(360'), false);
     assert.equal(contact.includes('pulse-rings'), true);
     assert.equal(contact.includes('data-motion-paused'), true);
+
+    const privacy = read('src/components/layouts/PrivacyPage/PrivacyPage.module.scss');
+    const projects = read('src/components/layouts/ProjectsPage/ProjectsPage.module.scss');
+    assert.equal(privacy.includes('data-motion-paused'), true);
+    assert.equal(projects.includes('data-motion-paused'), true);
   });
 
   test('leans magnetic primary actions toward the page cursor with distance falloff', () => {

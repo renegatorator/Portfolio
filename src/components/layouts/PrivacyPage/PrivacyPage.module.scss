@@ -338,6 +338,13 @@
 @include orb-drift(privacyDrift, -32px, 22px);
 @include orb-drift(privacyDriftAlt, 28px, -18px);
 
+:global(html[data-motion-paused]) {
+  .orbs::before,
+  .orbs::after {
+    animation-play-state: paused;
+  }
+}
+
 @include reduced-motion {
   .orbs::before,
   .orbs::after {

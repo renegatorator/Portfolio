@@ -69,12 +69,12 @@
 @keyframes pulse-rings {
   0%,
   100% {
-    opacity: calc(var(--ring-opacity) * 0.72);
-    transform: scale(0.96);
+    opacity: calc(var(--ring-opacity) * 0.78);
+    transform: scale(0.985);
   }
   50% {
     opacity: var(--ring-opacity);
-    transform: scale(1.04);
+    transform: scale(1.015);
   }
 }
 
