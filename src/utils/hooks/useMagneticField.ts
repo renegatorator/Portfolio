@@ -10,10 +10,19 @@ type MagneticState = {
 
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-const MAX_PULL_X = 8;
-const MAX_PULL_Y = 6;
-const LERP = 0.18;
-const REST_EPSILON = 0.02;
+
+/** Proximity-only. Read from studio tokens when available; fall back to calm defaults. */
+const readTokenPx = (name: string, fallback: number) => {
+  if (typeof window === 'undefined') {
+    return fallback;
+  }
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const value = Number.parseFloat(raw);
+  return Number.isFinite(value) ? value : fallback;
+};
+
+const LERP = 0.22;
+const REST_EPSILON = 0.015;
 
 const targets = new Set<MagneticState>();
 let frame = 0;
@@ -26,14 +35,6 @@ let reducedQuery: MediaQueryList | undefined;
 
 const canTrack = () =>
   Boolean(fineQuery?.matches) && !Boolean(reducedQuery?.matches) && !document.hidden;
-
-/** Cover the full viewport so side gutters still lean buttons in the content column. */
-const influenceRadius = () => {
-  if (typeof window === 'undefined') {
-    return 1600;
-  }
-  return Math.hypot(window.innerWidth, window.innerHeight) * 0.72;
-};
 
 const writePull = (target: MagneticState) => {
   target.element.style.setProperty('--pull-x', `${target.x.toFixed(2)}px`);
@@ -62,20 +63,29 @@ const aimTarget = (target: MagneticState) => {
     return;
   }
 
+  const radius = readTokenPx('--studio-magnetic-radius', 140);
+  const maxPullX = readTokenPx('--studio-magnetic-pull-x', 2.5);
+  const maxPullY = readTokenPx('--studio-magnetic-pull-y', 2);
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
   const offsetX = pointerX - centerX;
   const offsetY = pointerY - centerY;
   const distance = Math.hypot(offsetX, offsetY);
-  const radius = influenceRadius();
-  const falloff = Math.max(0, 1 - distance / radius);
-  // Gentler than squared so distant gutters still produce a readable lean.
-  const strength = falloff * Math.sqrt(falloff);
+
+  if (distance >= radius) {
+    target.goalX = 0;
+    target.goalY = 0;
+    return;
+  }
+
+  const falloff = 1 - distance / radius;
+  // Smoothstep keeps the near-field lean gentle and kills hard edges.
+  const strength = falloff * falloff * (3 - 2 * falloff);
   const ratioX = Math.max(-1, Math.min(1, offsetX / Math.max(rect.width * 0.5, 1)));
   const ratioY = Math.max(-1, Math.min(1, offsetY / Math.max(rect.height * 0.5, 1)));
 
-  target.goalX = ratioX * MAX_PULL_X * strength;
-  target.goalY = ratioY * MAX_PULL_Y * strength;
+  target.goalX = ratioX * maxPullX * strength;
+  target.goalY = ratioY * maxPullY * strength;
 };
 
 const tick = () => {
@@ -120,14 +130,12 @@ const onPointerMove = (event: PointerEvent) => {
     return;
   }
   pointerActive = true;
-  // Viewport coordinates — independent of any content-column wrapper.
   pointerX = event.clientX;
   pointerY = event.clientY;
   schedule();
 };
 
 const onPointerLeaveWindow = (event: PointerEvent) => {
-  // Only clear when the pointer truly leaves the window, not a child subtree.
   if (event.relatedTarget === null) {
     pointerActive = false;
     schedule();
@@ -154,7 +162,6 @@ const ensureListeners = () => {
 
   fineQuery ??= window.matchMedia(FINE_POINTER_QUERY);
   reducedQuery ??= window.matchMedia(REDUCED_MOTION_QUERY);
-  // Capture on window so gutters, header, and footer always update aim.
   window.addEventListener('pointermove', onPointerMove, { passive: true, capture: true });
   window.addEventListener('pointerout', onPointerLeaveWindow, { capture: true });
   window.addEventListener('blur', onBlur);
@@ -196,8 +203,8 @@ const registerMagneticElement = (element: HTMLElement) => {
 };
 
 /**
- * Soft magnetic lean toward the page cursor for fine pointers.
- * Aim uses viewport coordinates from a window-level listener so side gutters count.
+ * Subtle proximity magnetic lean for primary CTAs only.
+ * Short radius, few-pixel pull, smooth return — not page-wide chasing.
  */
 export const useMagneticField = (element: HTMLElement | null, enabled: boolean) => {
   useEffect(() => {

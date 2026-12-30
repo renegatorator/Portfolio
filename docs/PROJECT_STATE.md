@@ -1,28 +1,26 @@
 # Portfolio project state
 
-**30 December 2026 · Premium capability motion · PR #203 in review**
+**30 December 2026 · Pre-release motion restraint · PR pending review**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. PR #203 rebuilds the How I can help studies and addresses owner follow-ups on magnetic tracking, theme toggle, contact rings and the contact-page services CTA.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass restrains magnetism and ambient motion before `development` ships to main, after #203.
 
-- Feature branch: `cursor/premium-capability-motion-f801` from `development` at `cc46dca5c80dfd7aa011d70f2c9dacb3bf4d4897` (after #202).
+- Feature branch: `cursor/pre-release-motion-restraint-f801` from `development` at `7f5d4b32d23a87c736824c348ac76943760f4aab`.
 - Base for the PR is `development`. Do not merge into `main`.
-- Capability studies: architecture layers assemble, modernization steps replace legacy blocks, performance signals settle and flow.
-- Theme toggle is magnetic with a refined sun→moon morph; accessible name and pressed state remain.
-- Contact band rings pulse and sweep more visibly in both themes.
-- Contact “How I work” is a studio secondary CTA card; homepage collaboration link matches.
-- Magnetic aim uses window capture listeners and a viewport-sized influence radius so side gutters count.
-- Decorative motion still respects `prefers-reduced-motion` and `data-motion-paused`.
+- Magnetic lean is proximity-only on primary StudioButtons (~140px, ≤2.5px). Theme toggle and secondary CTAs do not chase the cursor.
+- Shared studio motion tokens cover magnetic radius/pull and ambient/study durations.
+- Ambient orbs, contact rings and capability studies stay, with calmer amplitudes.
+- How I work card CTA and rebuilt studies remain.
 
 ## Merged redesign
 
-#188 centers the three primary routes on long-term frontend ownership. #202 added ambient field motion, page-wide magnetic buttons, contact ring pulse, clearer decision sketches and Google site-name signals. Navigation is Home, Working together and Contact. Experience remains a homepage section.
+#188 centers the three primary routes on long-term frontend ownership. #202–#203 added ambient field motion, capability studies, contact ring motion, Google site-name signals and the contact-page services CTA. Navigation is Home, Working together and Contact. Experience remains a homepage section.
 
 ## Remaining limits and owner checks
 
-Projects stays hidden. Google site-name SERP updates wait on production deploy and recrawl. Preview-host checks, screen-reader speech, NVDA, zoom, forced colors, a Gecko browser, field Core Web Vitals and social-scraper crops were not verified in this pass. Next.js build and Lighthouse were not run in the working checkout. No deployment was made.
+Projects stays hidden. Google site-name SERP updates wait on production deploy and recrawl. Preview-host checks, screen-reader speech, NVDA, zoom, forced colors, a Gecko browser, field Core Web Vitals and social-scraper crops were not verified in this pass. Next.js build and Lighthouse in the working checkout stay blocked by credential isolation; isolated preview checks may still run. No deployment was made.
 
 ## Next review
 
-Rene reviews PR #203 into `development`, especially theme toggle, contact rings, the services CTA and magnetic lean from the side gutters on a wide monitor. Check CI before merging. Do not merge, deploy or publish from this handoff.
+Rene reviews the pre-release restraint PR into `development`, then decides whether `development` is ready for main. Check CI before merging. Do not merge, deploy or publish from this handoff.

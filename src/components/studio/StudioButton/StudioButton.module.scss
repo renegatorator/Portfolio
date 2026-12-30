@@ -95,10 +95,6 @@
       transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
     }
   }
-
-  .secondary:not(:focus-visible) {
-    transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -108,8 +104,6 @@
 }
 
 .secondary {
-  --pull-x: 0px;
-  --pull-y: 0px;
   flex-direction: row-reverse;
   color: var(--studio-text);
   background: color-mix(in srgb, var(--studio-bg) 55%, var(--studio-bg-elevated));
@@ -117,7 +111,7 @@
   padding: 12px 18px;
   svg {
     color: var(--studio-accent);
-    transition: transform var(--studio-duration-fast) ease;
+    transition: transform var(--studio-duration-fast) var(--studio-ease);
   }
 }
 .secondary:hover,
@@ -126,7 +120,7 @@
   border-color: var(--studio-ring);
   background: color-mix(in srgb, var(--studio-accent) 10%, var(--studio-bg-elevated));
   svg {
-    transform: translateX(4px);
+    transform: translateX(2px);
   }
 }
 

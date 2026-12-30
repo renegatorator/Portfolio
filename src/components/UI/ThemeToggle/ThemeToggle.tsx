@@ -1,10 +1,8 @@
 import { Tooltip } from '@mui/material';
 import classNames from 'classnames';
 import { useTranslation } from 'next-i18next';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 
-import { useMagneticField } from '@/utils/hooks/useMagneticField';
-import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 import { useTheme } from '@/utils/hooks/useTheme';
 
 import classes from './ThemeToggle.module.scss';
@@ -14,14 +12,10 @@ const ThemeToggle = () => {
   const { isDark, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const label = isDark ? t('theme.switchToLight') : t('theme.switchToDark');
-  const prefersReducedMotion = useReducedMotion();
-  const [node, setNode] = useState<HTMLButtonElement | null>(null);
-  useMagneticField(node, !prefersReducedMotion);
 
   return (
     <Tooltip title={label} describeChild={false}>
       <button
-        ref={setNode}
         type="button"
         className={classes.toggle}
         onClick={toggleTheme}

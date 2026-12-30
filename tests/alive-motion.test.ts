@@ -14,6 +14,7 @@ describe('alive premium motion', () => {
     const ambientStyles = read('src/components/UI/AmbientField/AmbientField.module.scss');
     const pause = read('src/utils/hooks/useDocumentMotionPause.ts');
     const app = read('src/pages/_app.tsx');
+    const tokens = read('src/styles/studio.css');
 
     assert.equal(layout.includes('<AmbientField'), true);
     assert.equal(ambient.includes('aria-hidden="true"'), true);
@@ -27,6 +28,8 @@ describe('alive premium motion', () => {
       true,
     );
     assert.equal(app.includes('<TechBackground />'), false);
+    assert.equal(tokens.includes('--studio-magnetic-radius'), true);
+    assert.equal(tokens.includes('--studio-duration-ambient'), true);
   });
 
   test('animates capability studies and the contact ring without hover', () => {
@@ -57,32 +60,32 @@ describe('alive premium motion', () => {
     assert.equal(projects.includes('data-motion-paused'), true);
   });
 
-  test('leans magnetic actions toward the page cursor across the full viewport', () => {
+  test('limits magnetic lean to nearby primary CTAs with shared studio tokens', () => {
     const button = read('src/components/studio/StudioButton/StudioButton.tsx');
     const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
     const magnetic = read('src/utils/hooks/useMagneticField.ts');
     const theme = read('src/components/UI/ThemeToggle/ThemeToggle.tsx');
-    const contactBand = read('src/components/UI/ContactBand/ContactBand.module.scss');
+    const themeStyles = read('src/components/UI/ThemeToggle/ThemeToggle.module.scss');
+    const tokens = read('src/styles/studio.css');
     const contactPage = read('src/components/layouts/ContactPage/ContactPage.tsx');
 
     assert.equal(button.includes('useMagneticField'), true);
+    assert.equal(button.includes("variant === 'primary'"), true);
     assert.equal(button.includes('followPointer'), false);
     assert.equal(button.includes('onPointerMove'), false);
-    assert.equal(magnetic.includes('influenceRadius'), true);
-    assert.equal(magnetic.includes('clientX'), true);
-    assert.equal(magnetic.includes('capture: true'), true);
+    assert.equal(magnetic.includes('--studio-magnetic-radius'), true);
+    assert.equal(magnetic.includes('smoothstep') || magnetic.includes('3 - 2 * falloff'), true);
     assert.equal(magnetic.includes('requestAnimationFrame'), true);
     assert.equal(magnetic.includes("pointerType !== 'mouse'"), true);
     assert.equal(magnetic.includes('pointer: fine'), true);
     assert.equal(magnetic.includes('prefers-reduced-motion'), true);
+    assert.equal(tokens.includes('--studio-magnetic-pull-x: 2.5'), true);
     assert.equal(buttonStyles.includes('var(--pull-x'), true);
-    assert.equal(buttonStyles.includes('.primary:hover:not(:focus-visible)'), false);
     assert.equal(buttonStyles.includes('.primary:not(:focus-visible)'), true);
-    assert.equal(buttonStyles.includes('.secondary:not(:focus-visible)'), true);
-    assert.equal(theme.includes('useMagneticField'), true);
+    assert.equal(buttonStyles.includes('.secondary:not(:focus-visible)'), false);
+    assert.equal(theme.includes('useMagneticField'), false);
     assert.equal(theme.includes('aria-pressed'), true);
-    assert.equal(contactBand.includes('sweep-rings'), true);
-    assert.equal(contactBand.includes('pulse-rings'), true);
+    assert.equal(themeStyles.includes('--pull-x'), false);
     assert.equal(contactPage.includes('StudioButton'), true);
     assert.equal(contactPage.includes("t('contact.servicesLink')"), true);
   });

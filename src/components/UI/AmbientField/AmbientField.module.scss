@@ -11,66 +11,66 @@
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(8px);
+  filter: blur(10px);
   will-change: transform, opacity;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--studio-ring) 28%, transparent),
-    transparent 70%
-  );
-}
-
-.orbA {
-  width: min(72vw, 640px);
-  height: min(72vw, 640px);
-  top: -12vh;
-  right: -18vw;
-  opacity: 0.42;
-}
-
-.orbB {
-  width: min(54vw, 460px);
-  height: min(54vw, 460px);
-  bottom: 8vh;
-  left: -16vw;
-  opacity: 0.28;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--studio-accent) 22%, transparent),
+    color-mix(in srgb, var(--studio-ring) 18%, transparent),
     transparent 72%
   );
 }
 
-.orbC {
-  width: min(38vw, 320px);
-  height: min(38vw, 320px);
-  top: 42vh;
-  left: 48vw;
+.orbA {
+  width: min(68vw, 560px);
+  height: min(68vw, 560px);
+  top: -14vh;
+  right: -20vw;
+  opacity: 0.28;
+}
+
+.orbB {
+  width: min(50vw, 420px);
+  height: min(50vw, 420px);
+  bottom: 10vh;
+  left: -18vw;
   opacity: 0.18;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--studio-focus) 18%, transparent),
-    transparent 68%
+    color-mix(in srgb, var(--studio-accent) 14%, transparent),
+    transparent 74%
+  );
+}
+
+.orbC {
+  width: min(34vw, 280px);
+  height: min(34vw, 280px);
+  top: 44vh;
+  left: 50vw;
+  opacity: 0.12;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--studio-focus) 12%, transparent),
+    transparent 70%
   );
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .orbA {
     animation:
-      ambientBreatheA 11s ease-in-out infinite,
-      ambientDriftA 28s ease-in-out infinite;
+      ambientBreatheA var(--studio-duration-ambient) ease-in-out infinite,
+      ambientDriftA calc(var(--studio-duration-ambient) * 1.15) ease-in-out infinite;
   }
 
   .orbB {
     animation:
-      ambientBreatheB 14s ease-in-out infinite,
-      ambientDriftB 34s ease-in-out infinite;
+      ambientBreatheB calc(var(--studio-duration-ambient) * 1.1) ease-in-out infinite,
+      ambientDriftB calc(var(--studio-duration-ambient) * 1.25) ease-in-out infinite;
   }
 
   .orbC {
     animation:
-      ambientBreatheC 16s ease-in-out infinite,
-      ambientDriftC 40s ease-in-out infinite;
+      ambientBreatheC calc(var(--studio-duration-ambient) * 1.2) ease-in-out infinite,
+      ambientDriftC calc(var(--studio-duration-ambient) * 1.35) ease-in-out infinite;
   }
 }
 
@@ -85,7 +85,7 @@
 @include reduced-motion {
   .orb {
     animation: none !important;
-    opacity: 0.16;
+    opacity: 0.12;
   }
 }
 
@@ -98,36 +98,36 @@
 @keyframes ambientBreatheA {
   0%,
   100% {
-    opacity: 0.3;
+    opacity: 0.22;
     transform: scale(1);
   }
   50% {
-    opacity: 0.58;
-    transform: scale(1.08);
+    opacity: 0.34;
+    transform: scale(1.03);
   }
 }
 
 @keyframes ambientBreatheB {
   0%,
   100% {
-    opacity: 0.18;
+    opacity: 0.14;
     transform: scale(1);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(1.12);
+    opacity: 0.24;
+    transform: scale(1.04);
   }
 }
 
 @keyframes ambientBreatheC {
   0%,
   100% {
-    opacity: 0.1;
-    transform: scale(0.94);
+    opacity: 0.08;
+    transform: scale(0.98);
   }
   50% {
-    opacity: 0.26;
-    transform: scale(1.1);
+    opacity: 0.16;
+    transform: scale(1.03);
   }
 }
 
@@ -137,7 +137,7 @@
     translate: 0 0;
   }
   50% {
-    translate: -18vw 12vh;
+    translate: -4vw 3vh;
   }
 }
 
@@ -147,7 +147,7 @@
     translate: 0 0;
   }
   50% {
-    translate: 22vw -10vh;
+    translate: 5vw -3vh;
   }
 }
 
@@ -157,6 +157,6 @@
     translate: 0 0;
   }
   50% {
-    translate: -10vw 8vh;
+    translate: -3vw 2vh;
   }
 }
