@@ -4,12 +4,12 @@ import {
   faMagnifyingGlass,
   faSitemap,
 } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 
 import OwnershipCard from '@/components/studio/OwnershipCard/OwnershipCard';
+import StudioButton from '@/components/studio/StudioButton/StudioButton';
+import { Routes } from '@/constants/routes';
 
 import classes from './CapabilitySection.module.scss';
 
@@ -29,10 +29,15 @@ const CapabilitySection = () => {
         <h2 data-enter="section" id="capabilities-title">
           {t('about.capabilitiesTitle')}
         </h2>
-        <Link href="/services#collaboration" locale={router.locale} className={classes.more}>
+        <StudioButton
+          href={`${Routes.SERVICES}#collaboration`}
+          locale={router.locale}
+          variant="secondary"
+          icon={faArrowRight}
+          className={classes.more}
+        >
           {t('about.collaborationLink')}
-          <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-        </Link>
+        </StudioButton>
       </div>
       <div className={classes.grid}>
         {capabilityCards.map((card, index) => (

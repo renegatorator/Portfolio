@@ -41,7 +41,7 @@ const StudioButton = ({
 }: StudioButtonProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [magneticNode, setMagneticNode] = useState<HTMLElement | null>(null);
-  const magnetic = variant === 'primary' && !prefersReducedMotion;
+  const magnetic = !prefersReducedMotion;
   useMagneticField(magneticNode, magnetic);
   const canAnimate = useSyncExternalStore(
     subscribeToNothing,

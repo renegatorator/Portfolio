@@ -1,15 +1,18 @@
 # Portfolio project state
 
-**30 December 2026 · Premium capability motion · PR pending review**
+**30 December 2026 · Premium capability motion · PR #203 in review**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass replaces the weak How I can help studies with clearer, non-clipping continuous motion and softens a few related decorative loops.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. PR #203 rebuilds the How I can help studies and addresses owner follow-ups on magnetic tracking, theme toggle, contact rings and the contact-page services CTA.
 
 - Feature branch: `cursor/premium-capability-motion-f801` from `development` at `cc46dca5c80dfd7aa011d70f2c9dacb3bf4d4897` (after #202).
 - Base for the PR is `development`. Do not merge into `main`.
-- Capability studies are rebuilt: architecture layers assemble, modernization steps replace legacy blocks, performance signals settle and flow. Overflow stays visible; whole-shape spinning is gone.
-- Contact ring pulse amplitude is reduced. Availability dots pause when the tab is hidden.
+- Capability studies: architecture layers assemble, modernization steps replace legacy blocks, performance signals settle and flow.
+- Theme toggle is magnetic with a refined sun→moon morph; accessible name and pressed state remain.
+- Contact band rings pulse and sweep more visibly in both themes.
+- Contact “How I work” is a studio secondary CTA card; homepage collaboration link matches.
+- Magnetic aim uses window capture listeners and a viewport-sized influence radius so side gutters count.
 - Decorative motion still respects `prefers-reduced-motion` and `data-motion-paused`.
 
 ## Merged redesign
@@ -22,4 +25,4 @@ Projects stays hidden. Google site-name SERP updates wait on production deploy a
 
 ## Next review
 
-Rene reviews the capability-motion PR into `development`, especially the three card loops on a phone. Check CI before merging. Do not merge, deploy or publish from this handoff.
+Rene reviews PR #203 into `development`, especially theme toggle, contact rings, the services CTA and magnetic lean from the side gutters on a wide monitor. Check CI before merging. Do not merge, deploy or publish from this handoff.
