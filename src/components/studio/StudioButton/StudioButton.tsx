@@ -3,8 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import { m } from 'motion/react';
 import Link from 'next/link';
-import { ButtonHTMLAttributes, PointerEvent, ReactNode, useSyncExternalStore } from 'react';
+import { ButtonHTMLAttributes, ReactNode, useState, useSyncExternalStore } from 'react';
 
+import { useMagneticField } from '@/utils/hooks/useMagneticField';
 import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 
 import classes from './StudioButton.module.scss';
@@ -25,19 +26,6 @@ type StudioButtonProps = {
 
 const subscribeToNothing = () => () => undefined;
 
-// Measure the stationary link. Only its interior moves, keeping the hit area stable.
-const followPointer = ({
-  currentTarget,
-  pointerType,
-  clientX,
-  clientY,
-}: PointerEvent<HTMLAnchorElement>) => {
-  if (pointerType !== 'mouse') return;
-  const { left, top, width, height } = currentTarget.getBoundingClientRect();
-  currentTarget.style.setProperty('--pull-x', `${((clientX - left) / width - 0.5) * 6}px`);
-  currentTarget.style.setProperty('--pull-y', `${((clientY - top) / height - 0.5) * 4}px`);
-};
-
 const StudioButton = ({
   children,
   href,
@@ -52,6 +40,9 @@ const StudioButton = ({
   ...buttonProps
 }: StudioButtonProps) => {
   const prefersReducedMotion = useReducedMotion();
+  const [magneticNode, setMagneticNode] = useState<HTMLElement | null>(null);
+  const magnetic = variant === 'primary' && !prefersReducedMotion;
+  useMagneticField(magneticNode, magnetic);
   const canAnimate = useSyncExternalStore(
     subscribeToNothing,
     () => true,
@@ -71,7 +62,6 @@ const StudioButton = ({
       {children}
     </>
   );
-  const onPointerMove = variant === 'primary' && !prefersReducedMotion ? followPointer : undefined;
   const content =
     variant === 'primary' ? (
       <span className={classes.surface}>
@@ -83,16 +73,16 @@ const StudioButton = ({
 
   const control = href ? (
     locale ? (
-      <Link className={sharedClassName} href={href} locale={locale} onPointerMove={onPointerMove}>
+      <Link className={sharedClassName} href={href} locale={locale} ref={setMagneticNode}>
         {content}
       </Link>
     ) : (
-      <a className={sharedClassName} href={href} onPointerMove={onPointerMove}>
+      <a className={sharedClassName} href={href} ref={setMagneticNode}>
         {content}
       </a>
     )
   ) : (
-    <button className={sharedClassName} type={type} {...buttonProps}>
+    <button className={sharedClassName} type={type} ref={setMagneticNode} {...buttonProps}>
       {content}
     </button>
   );

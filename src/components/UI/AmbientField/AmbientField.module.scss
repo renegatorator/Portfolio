@@ -1,0 +1,162 @@
+@use '@/styles' as *;
+
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--studio-ring) 28%, transparent),
+    transparent 70%
+  );
+}
+
+.orbA {
+  width: min(72vw, 640px);
+  height: min(72vw, 640px);
+  top: -12vh;
+  right: -18vw;
+  opacity: 0.42;
+}
+
+.orbB {
+  width: min(54vw, 460px);
+  height: min(54vw, 460px);
+  bottom: 8vh;
+  left: -16vw;
+  opacity: 0.28;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--studio-accent) 22%, transparent),
+    transparent 72%
+  );
+}
+
+.orbC {
+  width: min(38vw, 320px);
+  height: min(38vw, 320px);
+  top: 42vh;
+  left: 48vw;
+  opacity: 0.18;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--studio-focus) 18%, transparent),
+    transparent 68%
+  );
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .orbA {
+    animation:
+      ambientBreatheA 11s ease-in-out infinite,
+      ambientDriftA 28s ease-in-out infinite;
+  }
+
+  .orbB {
+    animation:
+      ambientBreatheB 14s ease-in-out infinite,
+      ambientDriftB 34s ease-in-out infinite;
+  }
+
+  .orbC {
+    animation:
+      ambientBreatheC 16s ease-in-out infinite,
+      ambientDriftC 40s ease-in-out infinite;
+  }
+}
+
+:global(html[data-motion-paused]) {
+  .orbA,
+  .orbB,
+  .orbC {
+    animation-play-state: paused;
+  }
+}
+
+@include reduced-motion {
+  .orb {
+    animation: none !important;
+    opacity: 0.16;
+  }
+}
+
+@media (forced-colors: active) {
+  .field {
+    display: none;
+  }
+}
+
+@keyframes ambientBreatheA {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ambientBreatheB {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ambientBreatheC {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.26;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ambientDriftA {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -18vw 12vh;
+  }
+}
+
+@keyframes ambientDriftB {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 22vw -10vh;
+  }
+}
+
+@keyframes ambientDriftC {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -10vw 8vh;
+  }
+}

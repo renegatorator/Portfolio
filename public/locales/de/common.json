@@ -551,6 +551,18 @@
         "approach": "Ich würde eine typische Seite auswählen, ihr bisheriges Verhalten mit Tests festhalten und sie zuerst auf die neue Version umstellen, bevor der Rest der Anwendung folgt.",
         "check": "Mit dem Team würde ich Navigation, gespeicherte Eingaben und Fehlerfälle prüfen. Danach wissen wir, welche Schritte wir wiederholen können und wo wir anders vorgehen müssen."
       }
+    },
+    "sketch": {
+      "emailLabel": "E-Mail",
+      "emailValue": "team@",
+      "vagueError": "Etwas ist schiefgelaufen.",
+      "fieldError": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "submit": "Senden",
+      "requestLabel": "Anfrage",
+      "slowLabel": "Warten …",
+      "readyLabel": "Aktualisiert",
+      "currentLabel": "Aktuelle Route",
+      "upgradedLabel": "Aktualisierte Route"
     }
   },
   "legalNotice": {

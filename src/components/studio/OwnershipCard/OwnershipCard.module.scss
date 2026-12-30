@@ -29,6 +29,32 @@
     rotateX(calc(var(--py, 0) * -12deg)) rotateZ(calc((var(--pose, 0.5) - 0.5) * 24deg));
   transition: scale 0.5s var(--studio-ease);
 }
+
+.studyMotion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-inview] .study[data-kind='design'] .studyMotion {
+    animation: studyStack 6.2s ease-in-out infinite;
+  }
+
+  .art[data-inview] .study[data-kind='modernization'] .studyMotion {
+    animation: studyTwist 18s linear infinite;
+  }
+
+  .art[data-inview] .study[data-kind='quality'] .studyMotion {
+    animation: studyWave 7.2s ease-in-out infinite;
+  }
+}
+
+:global(html[data-motion-paused]) {
+  .studyMotion {
+    animation-play-state: paused;
+  }
+}
+
 .mark {
   color: var(--studio-accent);
   font-size: 1.15rem;
@@ -64,5 +90,37 @@
   .card:hover .study {
     scale: none;
     transform: none;
+  }
+  .studyMotion {
+    animation: none;
+  }
+}
+
+@keyframes studyStack {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+@keyframes studyTwist {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes studyWave {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(4px) scaleY(1.06);
   }
 }

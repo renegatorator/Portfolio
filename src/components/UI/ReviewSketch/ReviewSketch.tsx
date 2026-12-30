@@ -6,12 +6,26 @@ import classes from './ReviewSketch.module.scss';
 
 type ReviewKind = 'accessibility' | 'performance' | 'nextjs';
 
+export type ReviewSketchCopy = {
+  emailLabel: string;
+  emailValue: string;
+  vagueError: string;
+  fieldError: string;
+  submit: string;
+  requestLabel: string;
+  slowLabel: string;
+  readyLabel: string;
+  currentLabel: string;
+  upgradedLabel: string;
+};
+
 type ReviewSketchProps = {
   kind: ReviewKind;
   playing: boolean;
+  copy: ReviewSketchCopy;
 };
 
-const ReviewSketch = ({ kind, playing }: ReviewSketchProps) => {
+const ReviewSketch = ({ kind, playing, copy }: ReviewSketchProps) => {
   const ref = useRef<HTMLDivElement>(null);
   useViewportPose(ref);
   return (
@@ -22,57 +36,69 @@ const ReviewSketch = ({ kind, playing }: ReviewSketchProps) => {
       data-playing={playing ? 'true' : 'false'}
       aria-hidden="true"
     >
-      {kind === 'accessibility' ? <AccessibilityArt /> : null}
-      {kind === 'performance' ? <PerformanceArt /> : null}
-      {kind === 'nextjs' ? <UpgradeArt /> : null}
+      {kind === 'accessibility' ? <AccessibilityArt playing={playing} copy={copy} /> : null}
+      {kind === 'performance' ? <PerformanceArt playing={playing} copy={copy} /> : null}
+      {kind === 'nextjs' ? <UpgradeArt playing={playing} copy={copy} /> : null}
     </div>
   );
 };
 
-const AccessibilityArt = () => (
-  <>
-    <svg viewBox="0 0 280 150" className={classes.base}>
-      <rect x="18" y="28" width="64" height="34" rx="8" className={classes.control} />
-      <rect x="108" y="28" width="64" height="34" rx="8" className={classes.control} />
-      <rect x="198" y="28" width="64" height="34" rx="8" className={classes.control} />
-      <rect x="108" y="104" width="64" height="28" rx="6" className={classes.keyWell} />
-    </svg>
-    <span className={classes.focusRing} />
-    <span className={classes.keyCap} />
-  </>
+type ArtProps = {
+  playing: boolean;
+  copy: ReviewSketchCopy;
+};
+
+const AccessibilityArt = ({ playing, copy }: ArtProps) => (
+  <div className={classes.formScene}>
+    <p className={classes.errorBanner} data-linked={playing ? 'true' : 'false'}>
+      {playing ? copy.fieldError : copy.vagueError}
+    </p>
+    <div className={classes.field} data-invalid={playing ? 'true' : 'false'}>
+      <span className={classes.fieldLabel}>{copy.emailLabel}</span>
+      <span className={classes.fieldInput}>{copy.emailValue}</span>
+      {playing ? <span className={classes.fieldMessage}>{copy.fieldError}</span> : null}
+    </div>
+    <span className={classes.submit}>{copy.submit}</span>
+    {playing ? <span className={classes.errorLink} /> : null}
+  </div>
 );
 
-const PerformanceArt = () => (
-  <>
-    <svg viewBox="0 0 280 150" className={classes.base}>
-      {[0, 1, 2, 3, 4, 5].map((column) => (
-        <line
-          key={column}
-          x1={28 + column * 42}
-          y1="18"
-          x2={28 + column * 42}
-          y2="132"
-          className={classes.gridLine}
+const PerformanceArt = ({ playing, copy }: ArtProps) => (
+  <div className={classes.dashboardScene}>
+    <div className={classes.dashboardHead}>
+      <span className={classes.chip}>{playing ? copy.readyLabel : copy.slowLabel}</span>
+    </div>
+    <div className={classes.requestRow} data-mode={playing ? 'parallel' : 'serial'}>
+      {[0, 1, 2].map((index) => (
+        <span
+          key={index}
+          className={classes.requestBar}
+          style={{ ['--i' as string]: index }}
+          data-label={copy.requestLabel}
         />
       ))}
-    </svg>
-    {[0, 1, 2, 3].map((index) => (
-      <span key={index} className={classes.bar} style={{ ['--i' as string]: index }} />
-    ))}
-  </>
+    </div>
+    <div className={classes.chart}>
+      {[0, 1, 2, 3].map((index) => (
+        <span key={index} className={classes.chartBar} style={{ ['--i' as string]: index }} />
+      ))}
+    </div>
+  </div>
 );
 
-const UpgradeArt = () => (
-  <>
-    <svg viewBox="0 0 280 150" className={classes.base}>
-      <path d="M48 96 H132" className={classes.faintPath} />
-      <path d="M48 96 C90 96 110 54 168 48 H228" className={classes.faintRoute} />
-      <path d="M48 96 C90 96 110 54 168 48 H228" className={classes.route} />
-      <circle cx="48" cy="96" r="5" className={classes.node} />
-      <circle cx="228" cy="48" r="5" className={classes.node} />
-    </svg>
-    <span className={classes.module} />
-  </>
+const UpgradeArt = ({ playing, copy }: ArtProps) => (
+  <div className={classes.upgradeScene}>
+    <div className={classes.routeCard} data-state="current">
+      <span className={classes.routeTag}>{copy.currentLabel}</span>
+      <span className={classes.routePath}>/dashboard</span>
+    </div>
+    <span className={classes.routeArrow} data-complete={playing ? 'true' : 'false'} />
+    <div className={classes.routeCard} data-state={playing ? 'upgraded' : 'waiting'}>
+      <span className={classes.routeTag}>{copy.upgradedLabel}</span>
+      <span className={classes.routePath}>/dashboard</span>
+      {playing ? <span className={classes.routeCheck} /> : null}
+    </div>
+  </div>
 );
 
 export default ReviewSketch;

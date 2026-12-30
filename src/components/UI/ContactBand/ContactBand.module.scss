@@ -1,4 +1,5 @@
 .band {
+  --ring-opacity: 0.52;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -22,21 +23,28 @@
       transparent 10px 12px
     );
     mask-image: linear-gradient(to left, #000, transparent);
-    opacity: 0.52;
+    opacity: var(--ring-opacity);
+    transform-origin: bottom right;
+    will-change: transform, opacity;
     @media (prefers-reduced-motion: no-preference) {
+      animation: pulse-rings 7.5s ease-in-out infinite;
       @supports (animation-timeline: view()) {
-        animation: draw-rings linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-        transform-origin: bottom right;
+        animation:
+          draw-rings linear backwards,
+          pulse-rings 7.5s ease-in-out infinite;
+        animation-timeline: view(), auto;
+        animation-range:
+          entry 0% cover 30%,
+          normal;
       }
-    }
-    @media (max-width: 800px) {
-      opacity: 0.14;
     }
   }
   color: var(--studio-text);
   font-family: var(--studio-font);
+
+  @media (max-width: 800px) {
+    --ring-opacity: 0.14;
+  }
 
   h2 {
     margin: 0;
@@ -55,6 +63,28 @@
 @keyframes draw-rings {
   from {
     transform: scale(0.8);
+  }
+}
+
+@keyframes pulse-rings {
+  0%,
+  100% {
+    opacity: calc(var(--ring-opacity) * 0.72);
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: var(--ring-opacity);
+    transform: scale(1.04);
+  }
+}
+
+:global(html[data-motion-paused]) .band::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band::after {
+    animation: none;
   }
 }
 

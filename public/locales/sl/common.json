@@ -551,6 +551,18 @@
         "approach": "Za začetek bi izbral eno od značilnih strani in napisal teste za njeno trenutno delovanje. Nato bi nadgradnjo najprej preizkusil na tej strani.",
         "check": "Z ekipo bi preveril navigacijo, shranjene vnose in odziv ob napakah. Tako bi ugotovili, katere korake lahko ponovimo in kje potrebujemo drugačen pristop."
       }
+    },
+    "sketch": {
+      "emailLabel": "E-pošta",
+      "emailValue": "ekipa@",
+      "vagueError": "Prišlo je do napake.",
+      "fieldError": "Vnesite veljaven e-poštni naslov.",
+      "submit": "Pošlji",
+      "requestLabel": "Zahtevek",
+      "slowLabel": "Čakam …",
+      "readyLabel": "Posodobljeno",
+      "currentLabel": "Trenutna pot",
+      "upgradedLabel": "Nadgrajena pot"
     }
   },
   "legalNotice": {
