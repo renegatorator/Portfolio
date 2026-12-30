@@ -11,7 +11,7 @@ import StudioEyebrow from '@/components/studio/StudioEyebrow/StudioEyebrow';
 import StudioTitle from '@/components/studio/StudioTitle/StudioTitle';
 import ContactBand from '@/components/UI/ContactBand/ContactBand';
 import InterfaceAssembly from '@/components/UI/InterfaceAssembly/InterfaceAssembly';
-import ReviewSketch from '@/components/UI/ReviewSketch/ReviewSketch';
+import ReviewSketch, { type ReviewSketchCopy } from '@/components/UI/ReviewSketch/ReviewSketch';
 import { InquiryTopics } from '@/constants/inquiryTopics';
 import { DEFAULT_LOCALE, Locale } from '@/constants/locales';
 import { Routes } from '@/constants/routes';
@@ -28,6 +28,18 @@ const ServicesPage = () => {
   const router = useRouter();
   const locale = (router.locale || DEFAULT_LOCALE) as Locale;
   const [active, setActive] = useState<Example | null>('accessibility');
+  const sketchCopy: ReviewSketchCopy = {
+    emailLabel: t('services.sketch.emailLabel'),
+    emailValue: t('services.sketch.emailValue'),
+    vagueError: t('services.sketch.vagueError'),
+    fieldError: t('services.sketch.fieldError'),
+    submit: t('services.sketch.submit'),
+    requestLabel: t('services.sketch.requestLabel'),
+    slowLabel: t('services.sketch.slowLabel'),
+    readyLabel: t('services.sketch.readyLabel'),
+    currentLabel: t('services.sketch.currentLabel'),
+    upgradedLabel: t('services.sketch.upgradedLabel'),
+  };
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
   const schema = buildServiceSchema({
     pageUrl: buildLocalisedUrl(baseUrl, locale, Routes.SERVICES),
@@ -118,7 +130,7 @@ const ServicesPage = () => {
                   >
                     <div className={classes.content}>
                       <p>{t(`services.examples.${key}.approach`)}</p>
-                      <ReviewSketch kind={key} playing={expanded} />
+                      <ReviewSketch kind={key} playing={expanded} copy={sketchCopy} />
                       <p>{t(`services.examples.${key}.check`)}</p>
                     </div>
                   </div>

@@ -2,7 +2,7 @@ import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import { m } from 'motion/react';
-import { ReactNode, useRef, useSyncExternalStore } from 'react';
+import { ReactNode, useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 import { useViewportPose } from '@/utils/hooks/useViewportPose';
@@ -38,6 +38,18 @@ const OwnershipCard = ({
     () => false,
   );
   const animateRise = canAnimate && !prefersReducedMotion;
+
+  useEffect(() => {
+    const target = art.current;
+    if (!target) {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      target.toggleAttribute('data-inview', entry.isIntersecting);
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <m.article

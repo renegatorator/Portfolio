@@ -551,6 +551,18 @@
         "approach": "I’d pick one representative route, capture its current behavior in tests and move it to the new version before committing the rest of the application.",
         "check": "I’d check navigation, saved state and error handling with the team. That first change tells us what we can repeat and where we need a different approach."
       }
+    },
+    "sketch": {
+      "emailLabel": "Email",
+      "emailValue": "team@",
+      "vagueError": "Something went wrong.",
+      "fieldError": "Enter a valid email address.",
+      "submit": "Send",
+      "requestLabel": "Request",
+      "slowLabel": "Waiting…",
+      "readyLabel": "Updated",
+      "currentLabel": "Current route",
+      "upgradedLabel": "Upgraded route"
     }
   },
   "legalNotice": {
