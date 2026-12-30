@@ -41,7 +41,8 @@ const StudioButton = ({
 }: StudioButtonProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [magneticNode, setMagneticNode] = useState<HTMLElement | null>(null);
-  const magnetic = !prefersReducedMotion;
+  // Proximity magnetism is reserved for primary CTAs only.
+  const magnetic = variant === 'primary' && !prefersReducedMotion;
   useMagneticField(magneticNode, magnetic);
   const canAnimate = useSyncExternalStore(
     subscribeToNothing,

@@ -1,9 +1,9 @@
 .band {
-  --ring-opacity: 0.88;
-  --ring-mix: 92%;
-  --ring-scale-min: 0.9;
-  --ring-scale-max: 1.12;
-  --sweep-peak: 0.78;
+  --ring-opacity: 0.72;
+  --ring-mix: 86%;
+  --ring-scale-min: 0.975;
+  --ring-scale-max: 1.035;
+  --sweep-peak: 0.5;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -31,14 +31,14 @@
       transparent 64%,
       transparent 100%
     );
-    opacity: 0.62;
-    transform: translateX(-28%);
+    opacity: 0.4;
+    transform: translateX(-18%);
     transform-origin: center;
     will-change: transform, opacity;
     mask-image: linear-gradient(to left, #000 18%, transparent 88%);
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: sweep-rings 6.2s ease-in-out infinite;
+      animation: sweep-rings 8s ease-in-out infinite;
     }
   }
 
@@ -95,9 +95,9 @@
 }
 
 :global([data-theme='light']) .band {
-  --ring-opacity: 0.72;
-  --ring-mix: 82%;
-  --sweep-peak: 0.68;
+  --ring-opacity: 0.58;
+  --ring-mix: 74%;
+  --sweep-peak: 0.42;
 }
 
 @keyframes draw-rings {
@@ -126,11 +126,11 @@
 @keyframes sweep-rings {
   0%,
   100% {
-    transform: translateX(-34%) translateY(6%);
-    opacity: 0.28;
+    transform: translateX(-18%) translateY(2%);
+    opacity: 0.22;
   }
   50% {
-    transform: translateX(18%) translateY(-4%);
+    transform: translateX(10%) translateY(-2%);
     opacity: var(--sweep-peak);
   }
 }

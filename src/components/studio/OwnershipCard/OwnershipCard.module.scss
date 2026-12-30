@@ -216,8 +216,8 @@
 @keyframes archAssemble {
   0%,
   6% {
-    transform: translateY(-12px) scale(0.92);
-    opacity: 0.12;
+    transform: translateY(-6px) scale(0.96);
+    opacity: 0.28;
   }
   20%,
   68% {
@@ -226,8 +226,8 @@
   }
   82%,
   100% {
-    transform: translateY(calc((2 - var(--i)) * 0.6px)) scale(1);
-    opacity: 0.94;
+    transform: translateY(calc((2 - var(--i)) * 0.35px)) scale(1);
+    opacity: 0.96;
   }
 }
 
@@ -266,8 +266,8 @@
   }
   30%,
   62% {
-    opacity: 0.14;
-    transform: translateX(-7px);
+    opacity: 0.28;
+    transform: translateX(-3px);
   }
   78%,
   100% {
@@ -279,8 +279,8 @@
 @keyframes nextArrive {
   0%,
   14% {
-    opacity: 0.16;
-    transform: translateX(10px);
+    opacity: 0.28;
+    transform: translateX(4px);
   }
   30%,
   62% {
@@ -289,16 +289,16 @@
   }
   78%,
   100% {
-    opacity: 0.16;
-    transform: translateX(10px);
+    opacity: 0.28;
+    transform: translateX(4px);
   }
 }
 
 @keyframes nextGlow {
   0%,
   14% {
-    opacity: 0.12;
-    transform: scale(0.55);
+    opacity: 0.28;
+    transform: scale(0.82);
   }
   30%,
   62% {
@@ -307,8 +307,8 @@
   }
   78%,
   100% {
-    opacity: 0.12;
-    transform: scale(0.55);
+    opacity: 0.28;
+    transform: scale(0.82);
   }
 }
 
@@ -333,36 +333,36 @@
 @keyframes signalSettle {
   0%,
   18% {
-    opacity: 0.9;
-    transform: scaleY(1.05) translateY(0);
+    opacity: 0.85;
+    transform: scaleY(1.02) translateY(0);
   }
   42%,
   68% {
-    opacity: 0.08;
-    transform: scaleY(0.35) translateY(2px);
+    opacity: 0.2;
+    transform: scaleY(0.72) translateY(1px);
   }
   86%,
   100% {
-    opacity: 0.9;
-    transform: scaleY(1.05) translateY(0);
+    opacity: 0.85;
+    transform: scaleY(1.02) translateY(0);
   }
 }
 
 @keyframes signalRise {
   0%,
   18% {
-    opacity: 0.08;
-    transform: scaleY(0.55) translateY(1px);
+    opacity: 0.2;
+    transform: scaleY(0.78) translateY(0.5px);
   }
   42%,
   68% {
-    opacity: 0.96;
+    opacity: 0.95;
     transform: scaleY(1) translateY(0);
   }
   86%,
   100% {
-    opacity: 0.08;
-    transform: scaleY(0.55) translateY(1px);
+    opacity: 0.2;
+    transform: scaleY(0.78) translateY(0.5px);
   }
 }
 

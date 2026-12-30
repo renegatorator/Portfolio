@@ -1,8 +1,6 @@
 @use '@/styles' as *;
 
 .toggle {
-  --pull-x: 0px;
-  --pull-y: 0px;
   box-sizing: border-box;
   width: var(--studio-touch);
   height: var(--studio-touch);
@@ -18,15 +16,19 @@
   justify-content: center;
   cursor: pointer;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    transform 0.22s var(--studio-ease);
+    background-color var(--studio-duration-fast) ease,
+    border-color var(--studio-duration-fast) ease,
+    color var(--studio-duration-fast) ease,
+    transform var(--studio-duration-fast) var(--studio-ease);
 
   &:hover {
     background: var(--hover-primary);
     border-color: var(--studio-accent);
     color: var(--studio-accent);
+  }
+
+  &:active {
+    transform: scale(0.96);
   }
 
   &:focus {
@@ -36,12 +38,6 @@
   &:focus-visible {
     outline: 3px solid var(--studio-focus);
     outline-offset: 4px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .toggle:not(:focus-visible) {
-    transform: translate(var(--pull-x), var(--pull-y));
   }
 }
 
@@ -81,7 +77,7 @@
   }
 
   .core {
-    transform: rotate(-16deg);
+    transform: rotate(-12deg);
   }
 }
 
@@ -89,30 +85,30 @@
   .disc,
   .shadow,
   .core {
-    transition: transform 420ms var(--studio-ease);
+    transition: transform 360ms var(--studio-ease);
   }
 
   .ray {
     transition:
-      transform 280ms var(--studio-ease),
-      opacity 220ms ease;
+      transform 240ms var(--studio-ease),
+      opacity 200ms ease;
   }
 
   .moon {
     .disc,
     .shadow,
     .core {
-      transition-delay: 90ms;
+      transition-delay: 70ms;
     }
   }
 
   @for $i from 1 through 8 {
     .rays > g:nth-child(#{$i}) > .ray {
-      transition-delay: 40ms + (8 - $i) * 22ms;
+      transition-delay: 30ms + (8 - $i) * 18ms;
     }
 
     .moon .rays > g:nth-child(#{$i}) > .ray {
-      transition-delay: ($i - 1) * 22ms;
+      transition-delay: ($i - 1) * 18ms;
     }
   }
 }
@@ -126,7 +122,7 @@
     transition: none;
   }
 
-  .toggle:not(:focus-visible) {
+  .toggle:active {
     transform: none;
   }
 }
