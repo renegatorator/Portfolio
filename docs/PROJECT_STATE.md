@@ -6,14 +6,13 @@
 
 Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass stops the Engineering decisions form illustration from rendering raw `services.sketch.*` key paths.
 
-- Feature branch: `cursor/fix-sketch-i18n-f801` from `development` at `894851c07fb139824fbb6d318e96ab859b9bf186`.
+- Feature branch: `cursor/fix-sketch-i18n-f801`, updated onto `development` after #207 merged.
 - Open PR: [#208](https://github.com/renegatorator/Portfolio/pull/208) into `development`. Do not merge into `main`.
-- Leave `#207` (column outline) as-is.
 - ReviewSketch now resolves sketch copy itself from a shared key list. CI fails if any EN/SL/DE sketch string is missing or equals its key path.
 
 ## Merged redesign
 
-#188 centers the three primary routes on long-term frontend ownership. #202–#205 added alive motion, restrained it, restored viewport magnetism, cut first-visit CLS, and generalised About me AI/language copy. Navigation is Home, Working together and Contact. Experience remains a homepage section.
+#188 centers the three primary routes on long-term frontend ownership. #202–#205 added alive motion, restrained it, restored viewport magnetism, cut first-visit CLS, and generalised About me AI/language copy. #207 removed the load-time main column outline. Navigation is Home, Working together and Contact. Experience remains a homepage section.
 
 ## Remaining limits and owner checks
 
