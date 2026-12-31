@@ -1,13 +1,13 @@
 # Portfolio project state
 
-**31 December 2026 · Fix engineering-decision sketch i18n · PR in progress**
+**31 December 2026 · Fix engineering-decision sketch i18n · #208 open**
 
 ## Objective and current assignment
 
 Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass stops the Engineering decisions form illustration from rendering raw `services.sketch.*` key paths.
 
 - Feature branch: `cursor/fix-sketch-i18n-f801` from `development` at `894851c07fb139824fbb6d318e96ab859b9bf186`.
-- Base for the PR is `development`. Do not merge into `main`.
+- Open PR: [#208](https://github.com/renegatorator/Portfolio/pull/208) into `development`. Do not merge into `main`.
 - Leave `#207` (column outline) as-is.
 - ReviewSketch now resolves sketch copy itself from a shared key list. CI fails if any EN/SL/DE sketch string is missing or equals its key path.
 
