@@ -1,33 +1,24 @@
+import { useTranslation } from 'next-i18next';
 import { useRef } from 'react';
 
+import { readReviewSketchCopy, type ReviewSketchCopy } from '@/constants/reviewSketchCopy';
 import { useViewportPose } from '@/utils/hooks/useViewportPose';
 
 import classes from './ReviewSketch.module.scss';
 
 type ReviewKind = 'accessibility' | 'performance' | 'nextjs';
 
-export type ReviewSketchCopy = {
-  emailLabel: string;
-  emailValue: string;
-  vagueError: string;
-  fieldError: string;
-  submit: string;
-  requestLabel: string;
-  slowLabel: string;
-  readyLabel: string;
-  currentLabel: string;
-  upgradedLabel: string;
-};
-
 type ReviewSketchProps = {
   kind: ReviewKind;
   playing: boolean;
-  copy: ReviewSketchCopy;
 };
 
-const ReviewSketch = ({ kind, playing, copy }: ReviewSketchProps) => {
+const ReviewSketch = ({ kind, playing }: ReviewSketchProps) => {
+  const { t } = useTranslation();
+  const copy = readReviewSketchCopy(t);
   const ref = useRef<HTMLDivElement>(null);
   useViewportPose(ref);
+
   return (
     <div
       ref={ref}
@@ -104,3 +95,4 @@ const UpgradeArt = ({ copy }: ArtProps) => (
 );
 
 export default ReviewSketch;
+export type { ReviewSketchCopy };

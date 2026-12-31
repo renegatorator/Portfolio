@@ -27,6 +27,7 @@ const followUpStructure = path.join(repoRoot, 'tests', 'follow-up-structure.test
 const designFoundations = path.join(repoRoot, 'tests', 'design-foundations.test.ts');
 const studioHomepage = path.join(repoRoot, 'tests', 'studio-homepage.test.ts');
 const aliveMotion = path.join(repoRoot, 'tests', 'alive-motion.test.ts');
+const i18nSketchCopy = path.join(repoRoot, 'tests', 'i18n-sketch-copy.test.ts');
 const defaultLocaleRedirect = path.join(repoRoot, 'tests', 'default-locale-redirect.test.ts');
 
 const allowed = new Set([
@@ -97,6 +98,7 @@ const child = spawn(
     designFoundations,
     studioHomepage,
     aliveMotion,
+    i18nSketchCopy,
     defaultLocaleRedirect,
   ],
   {

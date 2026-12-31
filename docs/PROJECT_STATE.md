@@ -1,19 +1,18 @@
 # Portfolio project state
 
-**31 December 2026 · Fix load-time main column outline · PR in progress**
+**31 December 2026 · Fix engineering-decision sketch i18n · #208 open**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass removes the bright gold vertical rails that appear around the centred content column on load/refresh for returning visitors.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass stops the Engineering decisions form illustration from rendering raw `services.sketch.*` key paths.
 
-- Feature branch: `cursor/fix-column-outline-f801` from `development` at `894851c07fb139824fbb6d318e96ab859b9bf186`.
-- Base for the PR is `development`. Do not merge into `main`.
-- Root cause: cookie-notice hydration closed the SSR-open banner for returning visitors and focused `#main`, and `#main:focus-visible` drew a full-column studio outline.
-- Fix: restore focus only after Accept, and suppress the `#main` outline while keeping control focus rings and skip-link targeting.
+- Feature branch: `cursor/fix-sketch-i18n-f801`, updated onto `development` after #207 merged.
+- Open PR: [#208](https://github.com/renegatorator/Portfolio/pull/208) into `development`. Do not merge into `main`.
+- ReviewSketch now resolves sketch copy itself from a shared key list. CI fails if any EN/SL/DE sketch string is missing or equals its key path.
 
 ## Merged redesign
 
-#188 centers the three primary routes on long-term frontend ownership. #202–#205 added alive motion, restrained it, restored viewport magnetism, cut first-visit CLS, and generalised About me AI/language copy. Navigation is Home, Working together and Contact. Experience remains a homepage section.
+#188 centers the three primary routes on long-term frontend ownership. #202–#205 added alive motion, restrained it, restored viewport magnetism, cut first-visit CLS, and generalised About me AI/language copy. #207 removed the load-time main column outline. Navigation is Home, Working together and Contact. Experience remains a homepage section.
 
 ## Remaining limits and owner checks
 
@@ -21,4 +20,4 @@ Projects stays hidden. Google site-name SERP updates wait on production deploy a
 
 ## Next review
 
-Rene reviews the column-outline fix PR into `development`, then decides whether `development` is ready for main. Check CI before merging. Do not merge, deploy or publish from this handoff.
+Rene reviews the sketch i18n PR into `development`, then decides whether `development` is ready for main. Check CI before merging. Do not merge, deploy or publish from this handoff.
