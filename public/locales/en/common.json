@@ -40,9 +40,9 @@
   "about": {
     "title": "About me",
     "capabilitiesTitle": "How I can help",
-    "description": "Today I work with teams in Europe and the US. I work in Slovenian, English, and German. I break larger changes into smaller steps so the team can check the result as we go.",
+    "description": "Today I work with product teams across Europe and the US, in English, German or Slovenian — whichever your team works in. I break larger changes into small, reviewable steps so the team can check the result as we go.",
     "military": "Before I became a software engineer, I served in the army. That’s where I learned to communicate clearly and stay calm under pressure.",
-    "methodology": "I also use AI tools in the work, including Cursor and ChatGPT. I follow the client’s rules, and I review and check every change myself.",
+    "methodology": "I use AI-assisted engineering daily to move faster without cutting corners. I work within each client’s rules on tools and code, and I review and test every change myself.",
     "practiceTitle": "Engineering practice",
     "practice": {
       "systems": {
