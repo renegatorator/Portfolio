@@ -76,8 +76,15 @@ describe('public positioning copy', () => {
       assert.notEqual(german.about.capabilities[key].title, english.about.capabilities[key].title);
     }
     assert.equal(english.about.military.includes('army'), true);
-    assert.equal(english.about.methodology.includes('Cursor'), true);
-    assert.equal(english.about.methodology.includes('ChatGPT'), true);
+    assert.equal(english.about.description.includes('whichever your team works in'), true);
+    assert.equal(english.about.methodology.includes('AI-assisted engineering'), true);
+    assert.equal(english.about.methodology.includes('Cursor'), false);
+    assert.equal(english.about.methodology.includes('ChatGPT'), false);
+    assert.equal(slovenian.about.methodology.includes('Cursor'), false);
+    assert.equal(slovenian.about.methodology.includes('ChatGPT'), false);
+    assert.equal(german.about.methodology.includes('Cursor'), false);
+    assert.equal(german.about.methodology.includes('ChatGPT'), false);
+    assert.equal(german.about.description.includes('Ihr Team'), true);
     assert.equal(english.contact.invitation.length > 0, true);
   });
 
@@ -90,6 +97,8 @@ describe('public positioning copy', () => {
       for (const phrase of retired) {
         assert.equal(text.includes(phrase), false, `${locale} still contains ${phrase}`);
       }
+      assert.equal(text.includes('Cursor'), false, `${locale} still names Cursor as a tool`);
+      assert.equal(text.includes('ChatGPT'), false, `${locale} still names ChatGPT as a tool`);
     }
   });
 });

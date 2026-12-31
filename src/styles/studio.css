@@ -53,10 +53,10 @@
   --studio-duration-study: 7.2s;
   --studio-duration-ambient: 36s;
   --studio-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* Primary-CTA magnetism only: short radius, few pixels. */
-  --studio-magnetic-radius: 140;
-  --studio-magnetic-pull-x: 2.5;
-  --studio-magnetic-pull-y: 2;
+  /* Primary-CTA magnetism: viewport-wide falloff, refined near/far pulls. */
+  --studio-magnetic-pull-far: 1.5;
+  --studio-magnetic-pull-x: 5.5;
+  --studio-magnetic-pull-y: 5;
 
   --studio-bg: #f6f1e8;
   --studio-bg-elevated: #fffdf8;
@@ -112,7 +112,7 @@
     --studio-duration-ring: 0ms;
     --studio-duration-study: 0ms;
     --studio-duration-ambient: 0ms;
-    --studio-magnetic-radius: 0;
+    --studio-magnetic-pull-far: 0;
     --studio-magnetic-pull-x: 0;
     --studio-magnetic-pull-y: 0;
   }
