@@ -44,13 +44,13 @@ describe('public positioning copy', () => {
     assert.equal(english.hero.cta.contact, 'Discuss working together');
     assert.equal(english.hero.cta.services, 'How I work');
     assert.equal(german.role, 'Senior Software Engineer · unabhängiger Berater');
-    assert.equal(german.availability, 'Für neue Projekte bin ich nach Absprache verfügbar.');
+    assert.equal(german.availability, 'Ich bin offen für neue Projekte.');
     assert.equal(
       german.hero.headline,
       'Ich verantworte das Frontend von der Architektur bis zum Release.',
     );
     assert.equal(slovenian.role, 'Senior Software Engineer · neodvisni svetovalec');
-    assert.equal(slovenian.hero.headline, 'Za frontend skrbim od zasnove arhitekture do objave.');
+    assert.equal(slovenian.hero.headline, 'Za frontend skrbim od arhitekture do izdaje.');
   });
 
   test('keeps AI out of the hero lines and translates the capability titles', () => {
@@ -76,8 +76,15 @@ describe('public positioning copy', () => {
       assert.notEqual(german.about.capabilities[key].title, english.about.capabilities[key].title);
     }
     assert.equal(english.about.military.includes('army'), true);
-    assert.equal(english.about.methodology.includes('Cursor'), true);
-    assert.equal(english.about.methodology.includes('ChatGPT'), true);
+    assert.equal(english.about.description.includes('whichever your team works in'), true);
+    assert.equal(english.about.methodology.includes('AI-assisted engineering'), true);
+    assert.equal(english.about.methodology.includes('Cursor'), false);
+    assert.equal(english.about.methodology.includes('ChatGPT'), false);
+    assert.equal(slovenian.about.methodology.includes('Cursor'), false);
+    assert.equal(slovenian.about.methodology.includes('ChatGPT'), false);
+    assert.equal(german.about.methodology.includes('Cursor'), false);
+    assert.equal(german.about.methodology.includes('ChatGPT'), false);
+    assert.equal(german.about.description.includes('Ihr Team'), true);
     assert.equal(english.contact.invitation.length > 0, true);
   });
 
@@ -90,6 +97,8 @@ describe('public positioning copy', () => {
       for (const phrase of retired) {
         assert.equal(text.includes(phrase), false, `${locale} still contains ${phrase}`);
       }
+      assert.equal(text.includes('Cursor'), false, `${locale} still names Cursor as a tool`);
+      assert.equal(text.includes('ChatGPT'), false, `${locale} still names ChatGPT as a tool`);
     }
   });
 });

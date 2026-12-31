@@ -1,4 +1,5 @@
 @use '@/styles' as *;
+
 .card {
   display: flex;
   flex-direction: column;
@@ -21,18 +22,128 @@
   align-items: center;
   justify-content: space-between;
   margin-block: -8px 6px;
+  overflow: visible;
+  min-height: 88px;
 }
+
 .study {
-  width: min(60%, 150px);
+  width: min(64%, 168px);
+  height: 88px;
+  overflow: visible;
   color: var(--studio-accent);
-  transform: perspective(360px) rotateY(calc(var(--px, 0) * 16deg))
-    rotateX(calc(var(--py, 0) * -12deg)) rotateZ(calc((var(--pose, 0.5) - 0.5) * 24deg));
+  transform: perspective(420px) rotateY(calc(var(--px, 0) * 10deg))
+    rotateX(calc(var(--py, 0) * -8deg));
   transition: scale 0.5s var(--studio-ease);
 }
+
+.architecture,
+.modernization,
+.quality,
+.archLayer,
+.archBrace,
+.modernStep,
+.signalGroup,
+.signalRough,
+.signalSmooth,
+.signalFlow,
+.legacyBlock,
+.nextBlock,
+.nextNode,
+.stepArrow,
+.archSpine {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.legacyBlock,
+.nextBlock {
+  fill: none;
+}
+
+.nextNode {
+  opacity: 0.85;
+}
+
+.stepArrow {
+  stroke-dasharray: 10;
+}
+
+.signalFlow {
+  fill: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-inview] {
+    .archLayer {
+      animation: archAssemble 6s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 140ms);
+    }
+
+    .archSpine {
+      animation: archPulse 6s ease-in-out infinite;
+    }
+
+    .archBrace {
+      animation: archBrace 6s ease-in-out infinite;
+    }
+
+    .legacyBlock {
+      animation: legacyFade 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .nextBlock {
+      animation: nextArrive 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .nextNode {
+      animation: nextGlow 6.8s var(--studio-ease) infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .stepArrow {
+      animation: arrowPulse 6.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 520ms);
+    }
+
+    .signalRough {
+      animation: signalSettle 5.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    .signalSmooth {
+      animation: signalRise 5.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    .signalFlow {
+      stroke-dasharray: 16 12;
+      animation: signalFlow 3.4s linear infinite;
+    }
+  }
+}
+
+:global(html[data-motion-paused]) {
+  .archLayer,
+  .archSpine,
+  .archBrace,
+  .legacyBlock,
+  .nextBlock,
+  .nextNode,
+  .stepArrow,
+  .signalRough,
+  .signalSmooth,
+  .signalFlow {
+    animation-play-state: paused;
+  }
+}
+
 .mark {
   color: var(--studio-accent);
   font-size: 1.15rem;
 }
+
 .title {
   margin: 0;
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
@@ -42,27 +153,224 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+
 .body {
   color: var(--studio-text-muted);
   line-height: 1.6;
   font-size: 1rem;
 }
+
 @media (hover: hover) {
   .card:hover {
     border-color: var(--studio-ring);
+
     .study {
-      scale: 1.08;
+      scale: 1.04;
     }
   }
 }
+
 @include reduced-motion {
   .card,
   .study {
     transition: none;
   }
+
   .study,
   .card:hover .study {
     scale: none;
     transform: none;
+  }
+
+  .archLayer,
+  .archSpine,
+  .archBrace,
+  .legacyBlock,
+  .nextBlock,
+  .nextNode,
+  .stepArrow,
+  .signalRough,
+  .signalSmooth,
+  .signalFlow {
+    animation: none;
+  }
+
+  .signalRough {
+    opacity: 0.22;
+  }
+
+  .signalSmooth {
+    opacity: 1;
+  }
+
+  .legacyBlock {
+    opacity: 0.28;
+  }
+
+  .nextBlock,
+  .nextNode {
+    opacity: 1;
+  }
+}
+
+@keyframes archAssemble {
+  0%,
+  6% {
+    transform: translateY(-6px) scale(0.96);
+    opacity: 0.28;
+  }
+  20%,
+  68% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translateY(calc((2 - var(--i)) * 0.35px)) scale(1);
+    opacity: 0.96;
+  }
+}
+
+@keyframes archPulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    stroke-dasharray: 2 6;
+    stroke-dashoffset: 8;
+  }
+  50% {
+    opacity: 0.42;
+    stroke-dasharray: 6 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes archBrace {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scaleX(0.92);
+  }
+  45%,
+  55% {
+    opacity: 0.55;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes legacyFade {
+  0%,
+  14% {
+    opacity: 0.88;
+    transform: translateX(0);
+  }
+  30%,
+  62% {
+    opacity: 0.28;
+    transform: translateX(-3px);
+  }
+  78%,
+  100% {
+    opacity: 0.88;
+    transform: translateX(0);
+  }
+}
+
+@keyframes nextArrive {
+  0%,
+  14% {
+    opacity: 0.28;
+    transform: translateX(4px);
+  }
+  30%,
+  62% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  78%,
+  100% {
+    opacity: 0.28;
+    transform: translateX(4px);
+  }
+}
+
+@keyframes nextGlow {
+  0%,
+  14% {
+    opacity: 0.28;
+    transform: scale(0.82);
+  }
+  30%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes arrowPulse {
+  0%,
+  14% {
+    opacity: 0.16;
+    stroke-dashoffset: 10;
+  }
+  30%,
+  62% {
+    opacity: 0.75;
+    stroke-dashoffset: 0;
+  }
+  78%,
+  100% {
+    opacity: 0.16;
+    stroke-dashoffset: 10;
+  }
+}
+
+@keyframes signalSettle {
+  0%,
+  18% {
+    opacity: 0.85;
+    transform: scaleY(1.02) translateY(0);
+  }
+  42%,
+  68% {
+    opacity: 0.2;
+    transform: scaleY(0.72) translateY(1px);
+  }
+  86%,
+  100% {
+    opacity: 0.85;
+    transform: scaleY(1.02) translateY(0);
+  }
+}
+
+@keyframes signalRise {
+  0%,
+  18% {
+    opacity: 0.2;
+    transform: scaleY(0.78) translateY(0.5px);
+  }
+  42%,
+  68% {
+    opacity: 0.95;
+    transform: scaleY(1) translateY(0);
+  }
+  86%,
+  100% {
+    opacity: 0.2;
+    transform: scaleY(0.78) translateY(0.5px);
+  }
+}
+
+@keyframes signalFlow {
+  from {
+    stroke-dashoffset: 56;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }

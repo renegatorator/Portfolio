@@ -125,6 +125,9 @@
     span {
       font-variant-numeric: tabular-nums;
     }
+    svg {
+      transition: transform var(--studio-duration-fast) var(--studio-ease);
+    }
     &:hover {
       color: var(--studio-accent);
     }
@@ -138,9 +141,28 @@
   }
 }
 .answer {
-  padding-bottom: 24px;
+  display: grid;
+  grid-template-rows: 1fr;
+  &[inert] {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      grid-template-rows 300ms var(--studio-ease),
+      opacity 200ms ease,
+      visibility 300ms;
+  }
+}
+.content {
+  min-height: 0;
+  overflow: hidden;
   p {
     font-size: 1rem;
+    &:last-child {
+      padding-bottom: 24px;
+    }
   }
   [data-kind] {
     max-width: 290px;

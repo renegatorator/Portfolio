@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 
+import { COOKIE_CONSENT_DATA_ATTR, COOKIE_CONSENT_STORAGE_KEY } from '@/utils/cookieConsentUtils';
 import { createLocalStorageStore } from '@/utils/createLocalStorageStore';
 
 // "rejected" is a stored choice from the earlier essential-only button.
@@ -20,7 +21,11 @@ export const CookieConsentStates = {
 
 export type CookieConsentState = (typeof CookieConsentStates)[keyof typeof CookieConsentStates];
 
-export const COOKIE_CONSENT_STORAGE_KEY = 'cookie-consent-v1';
+export {
+  COOKIE_CONSENT_DATA_ATTR,
+  COOKIE_CONSENT_STORAGE_KEY,
+  cookieConsentInitScript,
+} from '@/utils/cookieConsentUtils';
 
 interface CookieConsentContextValue {
   consent: CookieConsentState;
@@ -45,12 +50,24 @@ const isCookieConsentState = (value: unknown): value is CookieConsentState =>
   value === CookieConsentStates.REJECTED ||
   value === CookieConsentStates.UNSET;
 
+const applyCookieConsentAttr = (value: CookieConsentState) => {
+  if (typeof document === 'undefined') {
+    return;
+  }
+  if (value === CookieConsentStates.UNSET) {
+    document.documentElement.removeAttribute(COOKIE_CONSENT_DATA_ATTR);
+    return;
+  }
+  document.documentElement.setAttribute(COOKIE_CONSENT_DATA_ATTR, value);
+};
+
 // Keeps the previously cached value when a cross-tab event carries an invalid/cleared value,
 // so clearing the key elsewhere does not silently reset an explicit choice.
 const consentStore = createLocalStorageStore<CookieConsentState>({
   key: COOKIE_CONSENT_STORAGE_KEY,
   serverValue: CookieConsentStates.UNSET,
   parse: (raw, fallback) => (isCookieConsentState(raw) ? raw : fallback),
+  onChange: applyCookieConsentAttr,
 });
 
 interface CookieConsentProviderProps {
@@ -70,7 +87,10 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderProps) 
   );
   const [manualOpen, setManualOpen] = useState(false);
 
-  const isBannerOpen = mounted && (consent === CookieConsentStates.UNSET || manualOpen);
+  // SSR and hydration use the server snapshot (UNSET), so the notice is present in HTML
+  // for first visits and does not pop in after mount. Returning visitors hide it pre-paint
+  // via cookieConsentInitScript + CSS, then React removes it after hydration.
+  const isBannerOpen = consent === CookieConsentStates.UNSET || manualOpen;
 
   const accept = useCallback(() => {
     consentStore.write(CookieConsentStates.ACCEPTED);

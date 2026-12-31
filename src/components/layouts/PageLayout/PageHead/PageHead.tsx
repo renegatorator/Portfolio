@@ -7,6 +7,7 @@ import { Route, Routes } from '@/constants/routes';
 import {
   buildLocalisedUrl,
   buildProfilePageSchema,
+  buildWebsiteSchema,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
   OG_IMAGE_TYPE,
@@ -14,7 +15,8 @@ import {
   OG_LOCALE,
   personId,
   PROFILE_IMAGE_PATH,
-  websiteId,
+  SITE_NAME,
+  siteHomeUrl,
 } from '@/constants/seo';
 import { SITE_URL } from '@/constants/site';
 import { SOCIAL_PROFILE_URLS } from '@/constants/social';
@@ -42,48 +44,46 @@ const PageHead = ({
   const routePath = route || Routes.LANDING_PAGE;
   const currentLocale = (i18n.language as Locale) || DEFAULT_LOCALE;
   const pageUrl = buildLocalisedUrl(baseUrl, currentLocale, routePath);
+  const homeUrl = siteHomeUrl(baseUrl);
   const imageUrl = `${baseUrl}${OG_IMAGE_PATH}`;
   const profileImageUrl = `${baseUrl}${PROFILE_IMAGE_PATH}`;
   const personNodeId = personId(baseUrl);
   const imageAlt = t('seo.imageAlt');
+  const isHomePage = routePath === Routes.LANDING_PAGE;
 
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': personNodeId,
     name: reneKrajnc,
-    url: baseUrl,
+    url: homeUrl,
     image: profileImageUrl,
     jobTitle: t('role'),
     email: `mailto:${EmailAddresses.INFO}`,
     sameAs: SOCIAL_PROFILE_URLS,
   };
 
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': websiteId(baseUrl),
-    name: reneKrajnc,
-    url: baseUrl,
-    inLanguage: [...SUPPORTED_LOCALES],
-    author: { '@id': personNodeId },
-  };
+  // Google reads WebSite.name from the domain home page (and locale home duplicates).
+  const websiteSchema = isHomePage ? buildWebsiteSchema(baseUrl) : null;
 
   return (
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
+      <meta name="application-name" content={SITE_NAME} />
       {unlisted && <meta name="robots" content="noindex" />}
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      {!unlisted && route === Routes.LANDING_PAGE && (
+      {websiteSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+      ) : null}
+      {!unlisted && isHomePage && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -93,7 +93,7 @@ const PageHead = ({
       )}
 
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content={reneKrajnc} />
+      <meta property="og:site_name" content={SITE_NAME} />
       {!unlisted && <meta property="og:url" content={pageUrl} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

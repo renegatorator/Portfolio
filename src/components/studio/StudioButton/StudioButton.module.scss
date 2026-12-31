@@ -14,10 +14,8 @@
   max-width: 100%;
   min-height: var(--studio-touch);
   min-width: var(--studio-touch);
-  padding: 14px 22px;
   @media (max-width: 540px) {
     font-size: 0.92rem;
-    padding: 12px 15px;
   }
   border-radius: var(--studio-radius-pill);
   border: 1px solid transparent;
@@ -50,42 +48,83 @@
 }
 
 .primary {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-cta-text);
+}
+
+.label,
+.surface {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.surface {
   position: relative;
   overflow: hidden;
+  min-height: inherit;
+  padding: 14px 22px;
+  border-radius: inherit;
+  transition:
+    scale var(--studio-duration-fast) var(--studio-ease),
+    box-shadow var(--studio-duration-fast) var(--studio-ease);
+  @media (max-width: 540px) {
+    padding: 12px 15px;
+  }
   background: var(--studio-cta-bg);
-  color: var(--studio-cta-text);
-  border-color: color-mix(in srgb, var(--studio-cta-text) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--studio-cta-text) 16%, transparent);
   box-shadow:
     0 10px 22px color-mix(in srgb, #000 20%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 18%, transparent);
 }
 
-.primary:hover {
-  transform: translateY(-1px);
+.primary:hover .surface {
   box-shadow:
     0 14px 28px color-mix(in srgb, #000 26%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--studio-cta-text) 22%, transparent);
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .primary:not(:focus-visible) {
+    .surface,
+    .label {
+      transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary:active .surface {
+    scale: 0.98;
+  }
+}
+
 .secondary {
   flex-direction: row-reverse;
   color: var(--studio-text);
-  background: transparent;
-  padding-inline: 4px;
+  background: color-mix(in srgb, var(--studio-bg) 55%, var(--studio-bg-elevated));
+  border-color: var(--studio-border);
+  padding: 12px 18px;
   svg {
     color: var(--studio-accent);
-    transition: transform var(--studio-duration-fast) ease;
+    transition: transform var(--studio-duration-fast) var(--studio-ease);
   }
 }
 .secondary:hover,
 .secondary:focus-visible {
   color: var(--studio-accent);
+  border-color: var(--studio-ring);
+  background: color-mix(in srgb, var(--studio-accent) 10%, var(--studio-bg-elevated));
   svg {
-    transform: translateX(4px);
+    transform: translateX(2px);
   }
 }
 
-.sheen::after {
+.sheen .surface::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -119,12 +158,15 @@
 
 @include reduced-motion {
   .button,
-  .primary:hover {
+  .surface,
+  .label,
+  .secondary,
+  .secondary:is(:hover, :focus-visible) svg {
     transition: none;
     transform: none;
   }
 
-  .sheen::after {
+  .sheen .surface::after {
     animation: none;
     content: none;
   }

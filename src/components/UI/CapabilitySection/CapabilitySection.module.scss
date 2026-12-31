@@ -7,30 +7,7 @@
 }
 
 .more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--studio-accent);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    transition: transform var(--studio-duration-fast) var(--studio-ease);
-  }
-}
-
-.more:hover svg,
-.more:focus-visible svg {
-  transform: translateX(3px);
-}
-
-.more:focus-visible {
-  outline: 3px solid var(--studio-focus);
-  outline-offset: 4px;
-  border-radius: 4px;
+  flex-shrink: 0;
 }
 
 .heading {
@@ -66,11 +43,5 @@
   .grid {
     display: flex;
     flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .more svg {
-    transition: none;
   }
 }

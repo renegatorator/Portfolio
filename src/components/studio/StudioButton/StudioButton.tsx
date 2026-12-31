@@ -3,8 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import { m } from 'motion/react';
 import Link from 'next/link';
-import { ButtonHTMLAttributes, ReactNode, useSyncExternalStore } from 'react';
+import { ButtonHTMLAttributes, ReactNode, useState, useSyncExternalStore } from 'react';
 
+import { useMagneticField } from '@/utils/hooks/useMagneticField';
 import { useReducedMotion } from '@/utils/hooks/useReducedMotion';
 
 import classes from './StudioButton.module.scss';
@@ -39,6 +40,10 @@ const StudioButton = ({
   ...buttonProps
 }: StudioButtonProps) => {
   const prefersReducedMotion = useReducedMotion();
+  const [magneticNode, setMagneticNode] = useState<HTMLElement | null>(null);
+  // Proximity magnetism is reserved for primary CTAs only.
+  const magnetic = variant === 'primary' && !prefersReducedMotion;
+  useMagneticField(magneticNode, magnetic);
   const canAnimate = useSyncExternalStore(
     subscribeToNothing,
     () => true,
@@ -52,25 +57,33 @@ const StudioButton = ({
     className,
   );
 
-  const content = (
+  const label = (
     <>
       {icon ? <FontAwesomeIcon icon={icon} aria-hidden="true" /> : null}
       {children}
     </>
   );
+  const content =
+    variant === 'primary' ? (
+      <span className={classes.surface}>
+        <span className={classes.label}>{label}</span>
+      </span>
+    ) : (
+      label
+    );
 
   const control = href ? (
     locale ? (
-      <Link className={sharedClassName} href={href} locale={locale}>
+      <Link className={sharedClassName} href={href} locale={locale} ref={setMagneticNode}>
         {content}
       </Link>
     ) : (
-      <a className={sharedClassName} href={href}>
+      <a className={sharedClassName} href={href} ref={setMagneticNode}>
         {content}
       </a>
     )
   ) : (
-    <button className={sharedClassName} type={type} {...buttonProps}>
+    <button className={sharedClassName} type={type} ref={setMagneticNode} {...buttonProps}>
       {content}
     </button>
   );

@@ -64,8 +64,7 @@ const WorkExperienceCard = ({ experience }: WorkExperienceCardProps) => {
               </span>
             ) : null}
             <span className={classes.titleText}>
-              {companyLabel}
-              <span className={classes.role}> · {role}</span>
+              {companyLabel} <span className={classes.role}>{role}</span>
             </span>
           </h3>
           <ul>

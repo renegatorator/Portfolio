@@ -32,6 +32,12 @@
 
 @include orb-drift(orbDrift, -28px, 20px);
 
+:global(html[data-motion-paused]) {
+  .pageShell::before {
+    animation-play-state: paused;
+  }
+}
+
 @include reduced-motion {
   .pageShell::before {
     animation: none;

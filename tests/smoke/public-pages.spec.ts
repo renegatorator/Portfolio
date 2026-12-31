@@ -209,6 +209,25 @@ test('English, Slovenian, and German home pages load', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
     await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
     await expect(page.getByText(locale.copy.role)).toBeVisible();
+    await expect(page).toHaveTitle('Rene Krajnc | Senior Software Engineer');
+    for (const selector of [
+      '[name="description"]',
+      '[property="og:description"]',
+      '[name="twitter:description"]',
+    ]) {
+      await expect(page.locator(`meta${selector}`)).toHaveAttribute(
+        'content',
+        /Senior Software Engineer/,
+      );
+    }
+    const person = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) =>
+        scripts
+          .map((script) => JSON.parse(script.textContent ?? '{}'))
+          .find((schema) => schema['@type'] === 'Person'),
+      );
+    expect(person?.jobTitle).toBe(locale.copy.role);
     await expect(
       page.getByRole('combobox', { name: locale.copy.nav.languageSelector }),
     ).toBeVisible();
@@ -255,6 +274,33 @@ test('pages do not overflow at 320 and 390', async ({ page }) => {
       await page.goto(entry.path);
       await expect(page.getByRole('heading', { level: 1, name: entry.heading })).toBeVisible();
       await expectNoHorizontalOverflow(page);
+    }
+  }
+});
+
+test('localized CV links fit their containers even when the page clips overflow', async ({
+  page,
+}) => {
+  await rememberCookieChoice(page);
+  for (const prefix of ['', '/sl', '/de']) {
+    for (const path of ['/', '/contact']) {
+      await page.goto(prefix + path);
+      const cv = page.locator('main a[download]');
+      await expect(cv).toBeVisible();
+      for (const width of [320, 390, 920]) {
+        await page.setViewportSize({ width, height: 800 });
+        const fits = await cv.evaluate((link) => {
+          const parent = link.parentElement?.getBoundingClientRect();
+          const bounds = link.getBoundingClientRect();
+          return (
+            parent &&
+            bounds.left >= parent.left - 1 &&
+            bounds.right <= parent.right + 1 &&
+            link.scrollWidth <= link.clientWidth + 1
+          );
+        });
+        expect(fits, `${prefix}${path} at ${width}px`).toBe(true);
+      }
     }
   }
 });
@@ -316,6 +362,44 @@ test('empty contact submit does not call the send URL', async ({ page, contactSe
   await expect(page.locator('#contact-email-error')).toHaveCount(0);
   await expect(page.locator('#contact-message-error')).toHaveCount(0);
   expect(contactSends.count).toBe(0);
+});
+
+test('only a successful submission launches the plane and a new draft clears it', async ({
+  page,
+}) => {
+  await rememberCookieChoice(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.route('**/api/recaptcha/site-key', (route) =>
+    route.fulfill({ json: { siteKey: 'test' } }),
+  );
+  await page.route('https://www.google.com/recaptcha/api.js*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: 'window.grecaptcha = { ready: fn => fn(), execute: async () => "synthetic" };',
+    }),
+  );
+  let success = false;
+  await page.route('**/api/contact/send', (route) => route.fulfill({ json: { success } }));
+  await page.goto('/contact');
+  await page.locator('#contact-name').fill('Ada');
+  await page.locator('#contact-email').fill('ada@example.test');
+  const message = page.locator('#contact-message');
+  await message.fill('Test message');
+  const send = page.locator('form button[type="submit"]');
+  await send.click();
+  await expect(page.locator('form [role="alert"]').filter({ hasText: /@/ })).toBeVisible();
+  await expect(send).toHaveAttribute('data-sent', 'false');
+  await expect(message).toHaveValue('Test message');
+  success = true;
+  await send.click();
+  await expect(send).toHaveAttribute('data-sent', 'true');
+  await expect(send.locator('svg')).not.toHaveCSS('animation-name', 'none');
+  await expect(message).toHaveValue('');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(send.locator('svg')).toHaveCSS('animation-name', 'none');
+  await message.fill('Another draft');
+  await expect(send).toHaveAttribute('data-sent', 'false');
+  await expect(page.locator('form [role="status"]')).toHaveCount(0);
 });
 
 test('the evidence and experience routes stay accessible with reduced motion', async ({ page }) => {
@@ -435,11 +519,13 @@ test('each decision opens its own named example', async ({ page }) => {
     const panel = page.locator(`[id="${id}"]`);
     if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).not.toHaveAttribute('inert');
     await expect(panel).toBeVisible();
     await expect(page.locator('#decisions [role="region"]:visible')).toHaveCount(1);
     await expect(panel).toHaveAttribute('aria-labelledby', (await button.getAttribute('id'))!);
     await expect(panel).toHaveAccessibleName(/\S/);
     await button.click();
+    await expect(panel).toHaveAttribute('inert');
     await expect(panel).toBeHidden();
     await expect(button).toHaveAttribute('aria-expanded', 'false');
   }

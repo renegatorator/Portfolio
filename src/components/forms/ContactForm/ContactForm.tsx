@@ -42,6 +42,7 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
     onInvalid,
     onSubmit,
     register,
+    startNewDraft,
     submitError,
     submitSuccess,
     topic,
@@ -61,7 +62,10 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
     <form
       onSubmit={handleSubmit(onSubmit, onInvalid)}
       onFocusCapture={activate}
-      onChange={activate}
+      onChange={() => {
+        if (submitSuccess) startNewDraft();
+        activate();
+      }}
       className={classNames(classes.form, className)}
       noValidate
     >
@@ -206,8 +210,13 @@ const ContactForm = ({ title, className }: ContactFormProps) => {
         </p>
       )}
 
-      <button type="submit" className={classes.submit} disabled={isSubmitting}>
-        {isSubmitting ? null : <FontAwesomeIcon icon={faPaperPlane} aria-hidden="true" />}
+      <button
+        type="submit"
+        className={classes.submit}
+        disabled={isSubmitting}
+        data-sent={submitSuccess}
+      >
+        <FontAwesomeIcon icon={faPaperPlane} aria-hidden="true" />
         {isSubmitting ? t('contact.sending') : t('contact.send')}
       </button>
 

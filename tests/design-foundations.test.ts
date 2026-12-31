@@ -114,7 +114,8 @@ describe('phase 05 design foundations', () => {
     assert.equal(card.includes('useReducedMotion'), true);
     assert.equal(cardStyles.includes('reduced-motion'), true);
     assert.equal(cardStyles.includes('opacity: 1'), true);
-    assert.equal(cardStyles.includes('opacity: 0'), false);
+    // Card chrome stays visible; study keyframes may use fractional opacities like 0.12.
+    assert.equal(/\bopacity:\s*0\s*;/.test(cardStyles), false);
     assert.equal(eyebrowStyles.includes('overflow-wrap: anywhere'), true);
     assert.equal(shellStyles.includes('grid-template-columns: 1fr'), true);
     assert.equal(shellStyles.includes('order: 2'), true);

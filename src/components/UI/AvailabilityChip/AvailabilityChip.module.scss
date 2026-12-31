@@ -41,13 +41,17 @@
   animation: pulse 2.4s ease-in-out infinite;
 }
 
+:global(html[data-motion-paused]) .dot {
+  animation-play-state: paused;
+}
+
 @keyframes pulse {
   0%,
   100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.14);
+    transform: scale(1.06);
   }
 }
 

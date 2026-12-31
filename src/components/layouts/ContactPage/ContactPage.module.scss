@@ -34,10 +34,43 @@
   min-width: 0;
 }
 
-.servicesLine {
+.servicesCta {
   margin: 22px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--divider);
+  padding: 16px 18px;
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius-card);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--studio-accent) 7%, var(--studio-bg-elevated)),
+    var(--studio-bg-elevated) 78%
+  );
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.servicesMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 28%, transparent);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.servicesButton {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  min-width: min(100%, 12rem);
 }
 
 .aside {
@@ -143,14 +176,13 @@
 }
 
 .social .cv {
-  flex: 0 0 auto;
-  width: max-content !important;
-  min-width: 0 !important;
-  max-width: none;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
   align-self: center;
-  justify-content: flex-start;
+  justify-content: center;
   margin: 0 !important;
-  padding: 0 14px !important;
+  padding: 6px 14px !important;
   border-radius: 12px !important;
   border: 1px solid var(--border-secondary) !important;
   background: var(--bg-tertiary) !important;
@@ -187,6 +219,16 @@
 }
 
 @media (max-width: 480px) {
+  .social a {
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .socialPrimary,
+  .socialSecondary {
+    padding-inline: 8px;
+  }
+
   .page {
     gap: 16px;
   }

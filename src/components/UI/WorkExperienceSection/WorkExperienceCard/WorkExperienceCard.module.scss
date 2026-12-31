@@ -84,6 +84,23 @@
   height: 40px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .logoSlot {
+      animation: mark-arrival linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes mark-arrival {
+  from {
+    transform: translateY(8px) scale(0.86);
+    opacity: 0.6;
+  }
+}
+
 .logo {
   width: 40px;
   height: 40px;
@@ -112,6 +129,20 @@
 .role {
   color: var(--text-secondary);
   font-weight: 500;
+  &::before {
+    content: '· ';
+  }
+}
+
+@container role (max-width: 34rem) {
+  .role {
+    display: block;
+    font-size: 1rem;
+    margin-top: 3px;
+    &::before {
+      content: none;
+    }
+  }
 }
 
 @container role (max-width: 40rem) {

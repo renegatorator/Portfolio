@@ -1,4 +1,9 @@
 .band {
+  --ring-opacity: 0.72;
+  --ring-mix: 86%;
+  --ring-scale-min: 0.975;
+  --ring-scale-max: 1.035;
+  --sweep-peak: 0.5;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -10,25 +15,70 @@
   border: 1px solid var(--studio-border);
   border-radius: var(--studio-radius-card);
   background: var(--studio-bg-elevated);
+
+  /* Soft travelling glow across the rings. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% -20% 42%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 36%,
+      color-mix(in srgb, var(--studio-accent) 48%, transparent) 50%,
+      transparent 64%,
+      transparent 100%
+    );
+    opacity: 0.4;
+    transform: translateX(-18%);
+    transform-origin: center;
+    will-change: transform, opacity;
+    mask-image: linear-gradient(to left, #000 18%, transparent 88%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: sweep-rings 8s ease-in-out infinite;
+    }
+  }
+
   &::after {
     content: '';
     position: absolute;
-    inset: 0 0 0 48%;
+    inset: -8% -4% -18% 36%;
     z-index: -1;
+    pointer-events: none;
     background: repeating-radial-gradient(
-      ellipse 66% 120% at 94% 126%,
-      transparent 0 8px,
-      var(--studio-accent) 9px,
-      transparent 10px 12px
+      ellipse 70% 125% at 96% 118%,
+      transparent 0 6px,
+      color-mix(in srgb, var(--studio-accent) var(--ring-mix), transparent) 7px,
+      transparent 9px 12px
     );
-    mask-image: linear-gradient(to left, #000, transparent);
-    opacity: 0.52;
-    @media (max-width: 800px) {
-      opacity: 0.14;
+    mask-image: linear-gradient(to left, #000, transparent 92%);
+    opacity: var(--ring-opacity);
+    transform-origin: 92% 88%;
+    will-change: transform, opacity;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pulse-rings 5.6s ease-in-out infinite;
+      @supports (animation-timeline: view()) {
+        animation:
+          draw-rings linear backwards,
+          pulse-rings 5.6s ease-in-out infinite;
+        animation-timeline: view(), auto;
+        animation-range:
+          entry 0% cover 30%,
+          normal;
+      }
     }
   }
+
   color: var(--studio-text);
   font-family: var(--studio-font);
+
+  @media (max-width: 800px) {
+    --ring-opacity: 0.5;
+  }
 
   h2 {
     margin: 0;
@@ -41,6 +91,64 @@
     margin: 0;
     max-width: 58ch;
     color: var(--studio-text-muted);
+  }
+}
+
+:global([data-theme='light']) .band {
+  --ring-opacity: 0.58;
+  --ring-mix: 74%;
+  --sweep-peak: 0.42;
+}
+
+@keyframes draw-rings {
+  from {
+    transform: scale(0.82);
+    opacity: calc(var(--ring-opacity) * 0.45);
+  }
+}
+
+@keyframes pulse-rings {
+  0%,
+  100% {
+    opacity: calc(var(--ring-opacity) * 0.62);
+    transform: scale(var(--ring-scale-min));
+  }
+  45% {
+    opacity: var(--ring-opacity);
+    transform: scale(var(--ring-scale-max));
+  }
+  70% {
+    opacity: calc(var(--ring-opacity) * 0.9);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes sweep-rings {
+  0%,
+  100% {
+    transform: translateX(-18%) translateY(2%);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateX(10%) translateY(-2%);
+    opacity: var(--sweep-peak);
+  }
+}
+
+:global(html[data-motion-paused]) .band::before,
+:global(html[data-motion-paused]) .band::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band::before,
+  .band::after {
+    animation: none;
+  }
+
+  .band::before {
+    opacity: 0.35;
+    transform: none;
   }
 }
 

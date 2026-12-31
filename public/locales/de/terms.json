@@ -8,31 +8,31 @@
   "sections": {
     "scope": {
       "title": "Leistungsumfang und Vergütung",
-      "body": "Den Leistungsumfang und die Vergütung vereinbaren wir vor Beginn der Arbeiten schriftlich."
+      "body": "Leistungsumfang und Vergütung vereinbaren wir schriftlich, bevor die Arbeit beginnt."
     },
     "extraWork": {
-      "title": "Zusätzliche Arbeit",
-      "body": "Zusätzliche Leistungen und deren Vergütung vereinbaren wir vor ihrer Ausführung schriftlich."
+      "title": "Zusätzliche Leistungen",
+      "body": "Bevor ich zusätzliche Aufgaben übernehme, vereinbaren wir schriftlich, welche Leistungen ich erbringe und wie sie vergütet werden."
     },
     "vat": {
       "title": "Preise und Umsatzsteuer",
-      "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen keine slowenische Umsatzsteuer (Reverse Charge). Kunden außerhalb der EU werden in der Regel ohne slowenische Umsatzsteuer abgerechnet."
+      "body": "Die Preise verstehen sich ohne Umsatzsteuer. Unternehmen in Slowenien zahlen 22 % Umsatzsteuer. Unternehmen in anderen EU-Ländern mit gültiger USt-IdNr. zahlen nach dem Reverse-Charge-Verfahren keine slowenische Umsatzsteuer. Kunden außerhalb der EU erhalten in der Regel eine Rechnung ohne slowenische Umsatzsteuer."
     },
     "ai": {
       "title": "Arbeit mit KI",
-      "body": "Standardmäßig nutze ich KI-Coding-Assistenten für Analyse und Entwürfe, mit Einstellungen, die Ihren Code weder speichern noch zum Training verwenden. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien KI auf Ihrem Code verbieten, gilt die Option ohne KI: Kein KI-Werkzeug berührt Ihren Code. Sie können die Werkzeuge benennen, die ich nutzen darf. Ihr Code gelangt nicht in öffentliche Prompts oder Beispiele."
+      "body": "Für Analysen und Entwürfe nutze ich standardmäßig KI-Assistenten. Sie sind so eingestellt, dass Ihr Code weder gespeichert noch für das Training von Modellen verwendet wird. Jede Änderung prüfe und verantworte ich selbst. Wenn Ihre Richtlinien den Einsatz von KI für Ihren Code untersagen, können Sie die Arbeit ohne KI vereinbaren. Sie können auch festlegen, welche Tools ich verwenden darf. Ihren Code verwende ich weder in öffentlichen Prompts noch in öffentlichen Beispielen."
     },
     "access": {
       "title": "Zugang",
-      "body": "Für Audits brauche ich eine öffentliche oder eine Staging- bzw. Test-URL und bei einem Login ein Testkonto. Für Korrekturen einen Branch in Ihrem Repository und eine Person für das Review. Ich nehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
+      "body": "Für Prüfungen brauche ich eine öffentliche URL oder eine Test-URL und bei einer Anmeldung ein Testkonto. Für Korrekturen brauche ich einen Zweig in Ihrem Repository und eine Person, die die Änderungen prüft. Ich übernehme keinen Admin-Zugang zur Produktivumgebung, keine Zugangsdaten und keine Kundendaten."
     },
     "limits": {
       "title": "Produktion und Bereitschaft",
-      "body": "Korrekturen kommen als Pull Requests, Ihr Team deployt. Ich deploye nicht in die Produktion. Ich biete keinen Bereitschaftsdienst und keine Same-Day- oder Notfalleinsätze."
+      "body": "Ich reiche Korrekturen als Pull Requests ein. Die Bereitstellung in der Produktivumgebung übernimmt ausschließlich Ihr Team. Bereitschaftsdienst, Eilaufträge und die Erledigung am selben Tag biete ich nicht an."
     },
     "audits": {
-      "title": "Audits",
-      "body": "Ein Audit ist eine technische Prüfung und, soweit vereinbart, Korrekturen nach WCAG 2.2 AA. Es ist keine Zertifizierung, keine Konformitätserklärung, kein unterzeichnetes VPAT und keine Rechtsberatung."
+      "title": "Prüfungen",
+      "body": "Ein Audit umfasst eine technische Prüfung anhand der WCAG 2.2 AA und, sofern vereinbart, entsprechende Korrekturen. Es ersetzt weder eine Zertifizierung noch eine Konformitätserklärung, ein unterzeichnetes VPAT oder eine Rechtsberatung."
     },
     "liability": {
       "title": "Haftung",

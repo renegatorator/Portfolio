@@ -69,15 +69,23 @@ describe('accessibility remediation', () => {
 
   test('names the theme control and keeps a visible focus style', () => {
     const theme = read('src/components/UI/ThemeToggle/ThemeToggle.tsx');
+    const themeStyles = read('src/components/UI/ThemeToggle/ThemeToggle.module.scss');
     const globals = read('src/styles/globals.css');
 
     assert.equal(theme.includes("t('theme.switchToLight')"), true);
     assert.equal(theme.includes("t('theme.switchToDark')"), true);
     assert.equal(theme.includes('aria-label={label}'), true);
     assert.equal(theme.includes('Toggle theme'), false);
-    assert.equal(theme.includes('&:focus-visible'), true);
-    assert.equal(theme.includes('prefers-reduced-motion: reduce'), true);
-    assert.equal(theme.includes('width: 44'), true);
+    assert.equal(
+      themeStyles.includes('&:focus-visible') || themeStyles.includes(':focus-visible'),
+      true,
+    );
+    assert.equal(
+      themeStyles.includes('prefers-reduced-motion: reduce') ||
+        themeStyles.includes('@include reduced-motion'),
+      true,
+    );
+    assert.equal(themeStyles.includes('var(--studio-touch)'), true);
     assert.equal(globals.includes('prefers-reduced-motion: reduce'), true);
   });
 
