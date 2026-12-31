@@ -18,6 +18,9 @@ const CookieConsentBanner = () => {
   const bannerRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
+  // Only restore focus after a real user dismiss (Accept). Hydration can close the
+  // SSR-open notice for returning visitors; that must not focus #main on load.
+  const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
     if (isBannerOpen && !wasOpenRef.current) {
@@ -30,19 +33,25 @@ const CookieConsentBanner = () => {
           : null;
     }
 
-    if (!isBannerOpen && wasOpenRef.current) {
+    if (!isBannerOpen && wasOpenRef.current && shouldRestoreFocusRef.current) {
+      shouldRestoreFocusRef.current = false;
       const target = restoreFocusRef.current;
       restoreFocusRef.current = null;
 
       if (target && document.contains(target)) {
-        target.focus();
+        target.focus({ preventScroll: true });
       } else {
-        document.getElementById('main')?.focus();
+        document.getElementById('main')?.focus({ preventScroll: true });
       }
     }
 
     wasOpenRef.current = isBannerOpen;
   }, [isBannerOpen]);
+
+  const handleAccept = () => {
+    shouldRestoreFocusRef.current = true;
+    accept();
+  };
 
   if (!isBannerOpen) {
     return null;
@@ -87,7 +96,7 @@ const CookieConsentBanner = () => {
               variant="contained"
               color="primary"
               size="small"
-              onClick={accept}
+              onClick={handleAccept}
               className={classes.button}
             >
               {t('cookies.banner.accept')}

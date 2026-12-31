@@ -37,14 +37,12 @@
 .main {
   position: relative;
   z-index: 1;
-
-  &:focus {
-    outline: none;
-  }
-
+  // Skip-link and focus-return targets may focus #main (tabIndex=-1). A full-column
+  // outline reads as decorative side rails on wide viewports — suppress it. Interactive
+  // controls keep their own :focus-visible rings.
+  &:focus,
   &:focus-visible {
-    outline: 3px solid var(--studio-focus);
-    outline-offset: 4px;
+    outline: none;
   }
   display: flex;
   flex-direction: column;
