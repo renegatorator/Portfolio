@@ -1,19 +1,19 @@
 # Portfolio project state
 
-**30 December 2026 · Viewport magnetism + CLS · PR in progress**
+**31 December 2026 · Fix load-time main column outline · PR in progress**
 
 ## Objective and current assignment
 
-Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass restores viewport-wide magnetic lean on primary CTAs (gutters included) after #204, and cuts the measured mobile CLS from the first-visit cookie notice.
+Show international product teams what Rene can own over a sustained engagement. Cursor coordinates the project. This pass removes the bright gold vertical rails that appear around the centred content column on load/refresh for returning visitors.
 
-- Feature branch: `cursor/viewport-magnetic-cls-f801` from `development` at `494b361a9ccf3a0e9e2e9e4fac295284062b89ae`.
+- Feature branch: `cursor/fix-column-outline-f801` from `development` at `894851c07fb139824fbb6d318e96ab859b9bf186`.
 - Base for the PR is `development`. Do not merge into `main`.
-- Primary StudioButtons lean from anywhere in the viewport (~1.5px far, ~5.5px near). Theme toggle and secondary CTAs stay non-magnetic.
-- Cookie notice stays in document flow (IMP-02). It SSRs open for first visits and hides pre-paint for returning visitors so CLS stays low (isolated Lighthouse mobile CLS 0.034, was 0.15).
+- Root cause: cookie-notice hydration closed the SSR-open banner for returning visitors and focused `#main`, and `#main:focus-visible` drew a full-column studio outline.
+- Fix: restore focus only after Accept, and suppress the `#main` outline while keeping control focus rings and skip-link targeting.
 
 ## Merged redesign
 
-#188 centers the three primary routes on long-term frontend ownership. #202–#204 added and then restrained ambient field motion, capability studies, contact ring motion, Google site-name signals and the contact-page services CTA. Navigation is Home, Working together and Contact. Experience remains a homepage section.
+#188 centers the three primary routes on long-term frontend ownership. #202–#205 added alive motion, restrained it, restored viewport magnetism, cut first-visit CLS, and generalised About me AI/language copy. Navigation is Home, Working together and Contact. Experience remains a homepage section.
 
 ## Remaining limits and owner checks
 
@@ -21,4 +21,4 @@ Projects stays hidden. Google site-name SERP updates wait on production deploy a
 
 ## Next review
 
-Rene reviews the viewport magnetism and CLS PR into `development`, then decides whether `development` is ready for main. Check CI before merging. Do not merge, deploy or publish from this handoff.
+Rene reviews the column-outline fix PR into `development`, then decides whether `development` is ready for main. Check CI before merging. Do not merge, deploy or publish from this handoff.

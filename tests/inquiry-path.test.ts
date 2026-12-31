@@ -25,6 +25,8 @@ describe('inquiry path repairs', () => {
     assert.equal(banner.includes('min-height: 48px'), true);
     assert.equal(bannerTsx.includes('data-cookie-banner'), true);
     assert.equal(bannerTsx.includes('!mounted || !isBannerOpen'), false);
+    assert.equal(bannerTsx.includes('shouldRestoreFocusRef'), true);
+    assert.equal(bannerTsx.includes('handleAccept'), true);
     assert.equal(context.includes('mounted &&'), false);
     assert.equal(context.includes('COOKIE_CONSENT_DATA_ATTR'), true);
     assert.equal(document.includes('cookieConsentInitScript'), true);
