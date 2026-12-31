@@ -23,6 +23,9 @@ describe('inquiry path repairs', () => {
     assert.equal(banner.includes('background: var(--bg-primary)'), true);
     assert.equal(banner.includes('display: contents'), true);
     assert.equal(banner.includes('min-height: 48px'), true);
+    assert.equal(banner.includes('fadeIn'), false);
+    assert.equal(banner.includes('@keyframes'), false);
+    assert.equal(banner.includes('animation:'), false);
     assert.equal(bannerTsx.includes('data-cookie-banner'), true);
     assert.equal(bannerTsx.includes('!mounted || !isBannerOpen'), false);
     assert.equal(bannerTsx.includes('shouldRestoreFocusRef'), true);
@@ -47,6 +50,27 @@ describe('inquiry path repairs', () => {
     assert.equal(styles.includes('opacity: 1'), true);
     assert.equal(hook.includes('restoreContactForm'), true);
     assert.equal(hook.includes('`${text}.`'), false);
+  });
+
+  test('keeps locale-appropriate contact name and email placeholders', () => {
+    const en = JSON.parse(read('public/locales/en/common.json')) as {
+      contact: { namePlaceholder: string; emailPlaceholder: string };
+    };
+    const de = JSON.parse(read('public/locales/de/common.json')) as {
+      contact: { namePlaceholder: string; emailPlaceholder: string };
+    };
+    const sl = JSON.parse(read('public/locales/sl/common.json')) as {
+      contact: { namePlaceholder: string; emailPlaceholder: string };
+    };
+
+    assert.equal(en.contact.namePlaceholder, 'Jane Smith');
+    assert.equal(en.contact.emailPlaceholder, 'jane.smith@example.com');
+    assert.equal(de.contact.namePlaceholder, 'Max Mustermann');
+    assert.equal(de.contact.emailPlaceholder, 'max.mustermann@example.com');
+    assert.equal(sl.contact.namePlaceholder, 'Janez Novak');
+    assert.equal(sl.contact.emailPlaceholder, 'janez.novak@example.com');
+    assert.equal(en.contact.namePlaceholder.includes('Janez'), false);
+    assert.equal(de.contact.namePlaceholder.includes('Janez'), false);
   });
 
   test('documents that CI does not run the browser suites', () => {

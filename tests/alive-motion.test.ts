@@ -96,6 +96,7 @@ describe('alive premium motion', () => {
 
   test('shows a form-error sketch and localizes the illustration labels', () => {
     const sketch = read('src/components/UI/ReviewSketch/ReviewSketch.tsx');
+    const sketchStyles = read('src/components/UI/ReviewSketch/ReviewSketch.module.scss');
     const services = read('src/components/layouts/ServicesPage/ServicesPage.tsx');
     const helper = read('src/constants/reviewSketchCopy.ts');
 
@@ -107,6 +108,19 @@ describe('alive premium motion', () => {
     assert.equal(sketch.includes('readReviewSketchCopy'), true);
     assert.equal(helper.includes('services.sketch.'), true);
     assert.equal(services.includes('<ReviewSketch kind={key} playing={expanded} />'), true);
+    assert.equal(
+      sketchStyles.includes('color-mix(in srgb, #b42318 60%, var(--text-primary))'),
+      true,
+    );
+    assert.equal(sketchStyles.includes('.errorBanner,\n  .fieldMessage'), true);
+    assert.equal(
+      sketchStyles.includes('color-mix(in srgb, #b42318 78%, var(--text-primary))'),
+      false,
+    );
+    assert.equal(
+      sketchStyles.includes('color-mix(in srgb, #b42318 72%, var(--text-primary))'),
+      false,
+    );
 
     for (const locale of ['en', 'sl', 'de']) {
       const common = JSON.parse(read(`public/locales/${locale}/common.json`)) as {
