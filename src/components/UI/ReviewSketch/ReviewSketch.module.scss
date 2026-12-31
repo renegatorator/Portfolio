@@ -13,6 +13,13 @@
     var(--bg-tertiary);
   color: var(--text-primary);
   font-family: var(--studio-font);
+
+  /* Nested so this beats `.decisions p { color: muted }` from ServicesPage. */
+  .errorBanner,
+  .fieldMessage {
+    /* 60% keeps ≥4.5:1 against the tinted banner and field backgrounds in both themes. */
+    color: color-mix(in srgb, #b42318 60%, var(--text-primary));
+  }
 }
 
 .formScene,
@@ -34,7 +41,6 @@
   font-weight: 600;
   background: color-mix(in srgb, #b42318 16%, var(--bg-primary));
   border: 1px solid color-mix(in srgb, #b42318 45%, var(--border-primary));
-  color: color-mix(in srgb, #b42318 72%, var(--text-primary));
   transition:
     opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -69,7 +75,6 @@
 .fieldMessage {
   font-size: 0.68rem;
   font-weight: 600;
-  color: color-mix(in srgb, #b42318 78%, var(--text-primary));
   max-height: 0;
   opacity: 0;
   overflow: hidden;
