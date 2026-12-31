@@ -31,6 +31,7 @@ describe('accessibility remediation', () => {
     assert.equal(layout.includes('href="#main"'), true);
     assert.equal(layout.includes("t('nav.skip')"), true);
     assert.equal(layout.includes('id="main"'), true);
+    assert.equal(layout.includes('tabIndex={-1}'), true);
     assert.equal(
       layout.includes("aria-current={route === link.current ? 'page' : undefined}"),
       true,
@@ -49,6 +50,29 @@ describe('accessibility remediation', () => {
     assert.equal(header.includes('>Menu<'), false);
     assert.equal(headerStyles.includes('animation: none'), true);
     assert.equal(headerStyles.includes('min-width: 44px'), true);
+  });
+
+  test('does not paint a full-column outline when main is focused', () => {
+    const layoutStyles = read('src/components/layouts/PageLayout/PageLayout.module.scss');
+    const banner = read('src/components/UI/CookieConsentBanner/CookieConsentBanner.tsx');
+    const buttonStyles = read('src/components/studio/StudioButton/StudioButton.module.scss');
+    const mainBlock = layoutStyles.slice(
+      layoutStyles.indexOf('.main {'),
+      layoutStyles.indexOf('.footer {'),
+    );
+
+    // #main remains a skip/focus-return target, but must not draw side rails.
+    assert.equal(mainBlock.includes('&:focus-visible'), true);
+    assert.equal(mainBlock.includes('outline: none'), true);
+    assert.equal(mainBlock.includes('outline: 3px solid'), false);
+    // Skip link and footer controls keep a visible ring elsewhere in the stylesheet.
+    assert.equal(layoutStyles.includes('outline: 3px solid var(--studio-focus)'), true);
+    // Interactive controls still expose a visible keyboard ring.
+    assert.equal(buttonStyles.includes('.button:focus-visible'), true);
+    // Returning-visitor hydration must not focus #main; only Accept restores focus.
+    assert.equal(banner.includes('shouldRestoreFocusRef'), true);
+    assert.equal(banner.includes('handleAccept'), true);
+    assert.equal(banner.includes("getElementById('main')?.focus"), true);
   });
 
   test('keeps the language selector named, keyboard reachable, and visibly focused', () => {
