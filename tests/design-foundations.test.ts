@@ -138,6 +138,6 @@ describe('phase 05 design foundations', () => {
     assert.equal(packages.dependencies['framer-motion'], undefined);
     assert.equal(packages.devDependencies.tailwindcss, undefined);
     assert.equal(app.includes('<TechBackground />'), false);
-    assert.equal(role.role, 'Senior Software Engineer · Independent Consultant');
+    assert.equal(role.role, 'Senior Software Engineer');
   });
 });

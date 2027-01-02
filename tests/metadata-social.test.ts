@@ -8,7 +8,6 @@ import {
   buildProfilePageSchema,
   buildWebsiteSchema,
   SITE_NAME,
-  SITE_NAME_ALTERNATES,
   siteHomeUrl,
 } from '@/constants/seo';
 import { SOCIAL_PROFILE_URLS, SocialUrls } from '@/constants/social';
@@ -54,7 +53,9 @@ describe('metadata and social profiles', () => {
       ];
       assert.equal(common.landingPage.title, 'Rene Krajnc | Senior Software Engineer');
       assert.match(common.landingPage.description, /Senior Software Engineer/);
-      assert.match(common.role, /^Senior Software Engineer · /);
+      assert.equal(common.role, 'Senior Software Engineer');
+      assert.match(common.services.seo.description, /Senior Software Engineer/);
+      assert.match(common.contact.seo.description, /Senior Software Engineer/);
       assert.match(common.seo.imageAlt, /Senior Software Engineer/i);
       for (const page of pages) {
         assert.doesNotMatch(`${page.title} ${page.description}`, /senior frontend engineer/i);
@@ -82,7 +83,7 @@ describe('metadata and social profiles', () => {
     assert.equal(siteHomeUrl('https://renekrajnc.com/'), 'https://renekrajnc.com/');
     assert.equal(schema['@type'], 'WebSite');
     assert.equal(schema.name, 'Rene Krajnc');
-    assert.deepEqual(schema.alternateName, [...SITE_NAME_ALTERNATES]);
+    assert.equal('alternateName' in schema, false);
     assert.equal(schema.url, 'https://renekrajnc.com/');
     assert.equal(schema.publisher['@id'], 'https://renekrajnc.com/#person');
     assert.equal(head.includes('buildWebsiteSchema'), true);

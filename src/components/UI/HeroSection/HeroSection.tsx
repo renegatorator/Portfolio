@@ -1,4 +1,5 @@
 import {
+  faArrowDown,
   faArrowRight,
   faCode,
   faEnvelope,
@@ -37,10 +38,10 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
       <StudioShell
         copy={
           <>
-            <StudioEyebrow>{t('role')}</StudioEyebrow>
+            <StudioEyebrow>{t('consultant')}</StudioEyebrow>
             <KineticName givenName={givenName} familyName={familyName} />
             <p className={classes.headline} data-enter="lead">
-              {t('hero.headline')}
+              {t('role')}
             </p>
             <p className={classes.support} data-enter="detail">
               {t('hero.support')}
@@ -83,7 +84,10 @@ const HeroSection = ({ experienceYears }: HeroSectionProps) => {
       <ul className={classes.proof} data-enter="proof">
         <li>
           <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
-          {t('hero.proof.years', { count: experienceYears })}
+          <a className={classes.experienceLink} href="#experience">
+            {t('hero.proof.years', { count: experienceYears })}
+            <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
+          </a>
         </li>
         <li>
           <FontAwesomeIcon icon={faGlobe} aria-hidden="true" />

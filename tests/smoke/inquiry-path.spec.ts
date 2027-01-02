@@ -199,10 +199,13 @@ test('dismissing the notice returns focus and reopening stays usable', async ({ 
   await expect(page.locator('#main')).toBeFocused();
 
   await page.getByRole('button', { name: copy.footer.links.cookies }).click();
-  await expect(notice).toBeVisible();
+  await expect(notice).toBeInViewport();
+  await expect(notice).toBeFocused();
   await notice.getByRole('button', { name: copy.cookies.banner.accept }).click();
   await expect(notice).toBeHidden();
-  await expect(page.getByRole('button', { name: copy.footer.links.cookies })).toBeFocused();
+  const opener = page.getByRole('button', { name: copy.footer.links.cookies });
+  await expect(opener).toBeFocused();
+  await expect(opener).toBeInViewport();
 });
 
 test('an explicit topic wins over a restored draft and keeps typed fields', async ({

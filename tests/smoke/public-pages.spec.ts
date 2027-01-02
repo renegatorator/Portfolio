@@ -208,7 +208,7 @@ test('English, Slovenian, and German home pages load', async ({ page }) => {
     await page.goto(locale.path);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
     await expect(page.getByRole('heading', { level: 1, name: 'Rene Krajnc' })).toBeVisible();
-    await expect(page.getByText(locale.copy.role)).toBeVisible();
+    await expect(page.locator('main [data-enter="lead"]').first()).toHaveText(locale.copy.role);
     await expect(page).toHaveTitle('Rene Krajnc | Senior Software Engineer');
     for (const selector of [
       '[name="description"]',
@@ -220,17 +220,67 @@ test('English, Slovenian, and German home pages load', async ({ page }) => {
         /Senior Software Engineer/,
       );
     }
-    const person = await page
+    const schemas = await page
       .locator('script[type="application/ld+json"]')
-      .evaluateAll((scripts) =>
-        scripts
-          .map((script) => JSON.parse(script.textContent ?? '{}'))
-          .find((schema) => schema['@type'] === 'Person'),
-      );
-    expect(person?.jobTitle).toBe(locale.copy.role);
+      .evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent ?? '{}')));
+    const websites = schemas.filter((schema) => schema['@type'] === 'WebSite');
+    expect(websites).toHaveLength(1);
+    expect(websites[0]).toMatchObject({ name: 'Rene Krajnc', url: 'https://renekrajnc.com/' });
+    expect(websites[0]).not.toHaveProperty('alternateName');
+    expect(schemas.find((schema) => schema['@type'] === 'Person')?.jobTitle).toBe(locale.copy.role);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+      'content',
+      'Rene Krajnc',
+    );
     await expect(
       page.getByRole('combobox', { name: locale.copy.nav.languageSelector }),
     ).toBeVisible();
+  }
+});
+
+test('capability descriptions align across a shared row', async ({ page }) => {
+  await rememberCookieChoice(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['/', '/sl', '/de']) {
+    await page.goto(prefix);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [900, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tops = await page
+        .locator('[aria-labelledby="capabilities-title"] article h3 + div')
+        .evaluateAll((elements) => elements.map((el) => el.getBoundingClientRect().top));
+      expect(tops).toHaveLength(3);
+      expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
+    }
+  }
+});
+
+test('localized decision illustrations fit even when their parent clips overflow', async ({
+  page,
+}) => {
+  await rememberCookieChoice(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['', '/sl', '/de']) {
+    await page.goto(prefix + '/services');
+    const sketch = page.locator('[data-kind="accessibility"]');
+    await expect(sketch).toBeVisible();
+    for (const width of [320, 390, 1024]) {
+      await page.setViewportSize({ width, height: 760 });
+      const fits = await sketch.evaluate((root) => {
+        const bounds = root.getBoundingClientRect();
+        return [...root.querySelectorAll('span')].every((label) => {
+          const box = label.getBoundingClientRect();
+          return (
+            box.top >= bounds.top &&
+            box.bottom <= bounds.bottom &&
+            box.left >= bounds.left &&
+            box.right <= bounds.right &&
+            label.scrollHeight <= label.clientHeight + 1
+          );
+        });
+      });
+      expect(fits, prefix + ' at ' + width).toBe(true);
+    }
   }
 });
 
@@ -414,6 +464,11 @@ test('the evidence and experience routes stay accessible with reduced motion', a
   await expect(proof).toBeVisible();
   await expect(page.locator('[data-portrait="home"] svg')).toHaveCSS('transform', 'none');
   await expect(page.getByRole('banner').locator('a[href*="#"]')).toHaveCount(0);
+  const experience = page.locator('main a[href="#experience"]');
+  await experience.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#experience-title')).toBeInViewport();
+  await expect(page.locator('#experience')).toBeFocused();
   await page.goto(Routes.SERVICES);
   await page.locator('main a[href$="#experience"]').click();
   await expect(page.locator('#experience-title')).toBeInViewport();

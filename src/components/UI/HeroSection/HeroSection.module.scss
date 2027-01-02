@@ -11,9 +11,8 @@
 }
 
 .headline {
-  max-width: 24ch;
-  font-size: clamp(1.42rem, 5.85cqi, 2.15rem);
-  font-weight: 500;
+  font-size: clamp(1.2rem, 6.7cqi, 2.15rem);
+  font-weight: 600;
   letter-spacing: -0.038em;
   line-height: 1.18;
   text-wrap: balance;
@@ -38,7 +37,7 @@
 .proof {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 22px 0;
+  padding: 14px 0;
   margin-top: clamp(24px, 3.5vw, 52px);
   border-block: 1px solid var(--studio-border);
   color: var(--studio-text-muted);
@@ -63,12 +62,36 @@
   }
 }
 
+.proof .experienceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--studio-ring);
+  text-underline-offset: 0.22em;
+
+  svg {
+    font-size: 0.85rem;
+    width: 1em;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--studio-accent);
+    text-decoration-color: currentColor;
+  }
+}
+
 @media (max-width: 760px) {
   .proof {
     grid-template-columns: 1fr;
     font-size: 0.94rem;
-    gap: 9px;
+    gap: 0;
+    padding-block: 8px 14px;
     li {
+      min-height: 36px;
       justify-content: flex-start;
       padding-inline: 0;
     }
@@ -86,19 +109,10 @@
   .support {
     line-height: 1.42;
   }
-  .headline {
-    max-width: 28ch;
-  }
 }
 
 @media (max-width: 480px) {
-  .heroSection {
-    padding-top: 12px;
-  }
   .actions {
-    gap: 4px 12px;
-  }
-  .headline {
-    font-size: 1.32rem;
+    gap: 10px;
   }
 }

@@ -61,7 +61,8 @@ const ContactPage = () => {
               />
               <div>
                 <h2>{reneKrajnc}</h2>
-                <p className={classes.role}>{t('contact.aside.role')}</p>
+                <p className={classes.role}>{t('role')}</p>
+                <p className={classes.specialty}>{t('contact.aside.specialty')}</p>
               </div>
             </div>
 

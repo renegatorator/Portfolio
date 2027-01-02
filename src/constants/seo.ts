@@ -18,12 +18,6 @@ export const PROFILE_IMAGE_PATH = '/images/rene-profile.jpg';
 /** Preferred Google Search site name. Keep this identical to og:site_name. */
 export const SITE_NAME = reneKrajnc;
 
-/**
- * Optional backups for Google's site-name system, preferred first.
- * The bare domain is last so Google can fall back without inventing another label.
- */
-export const SITE_NAME_ALTERNATES = ['RK', 'renekrajnc.com'] as const;
-
 // Build a locale-prefixed absolute URL. The default locale is served unprefixed
 // (mirrors the Next.js i18n routing + the canonical redirect middleware).
 export const buildLocalisedUrl = (baseUrl: string, locale: Locale, routePath: string): string => {
@@ -48,7 +42,6 @@ export const buildWebsiteSchema = (baseUrl: string) => ({
   '@type': 'WebSite',
   '@id': websiteId(baseUrl),
   name: SITE_NAME,
-  alternateName: [...SITE_NAME_ALTERNATES],
   url: siteHomeUrl(baseUrl),
   inLanguage: [...SUPPORTED_LOCALES],
   publisher: { '@id': personId(baseUrl) },

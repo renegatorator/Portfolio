@@ -1,19 +1,19 @@
 {
-  "role": "Senior Software Engineer · Independent Consultant",
+  "role": "Senior Software Engineer",
+  "consultant": "Independent consultant",
   "availability": "Open to new collaborations.",
   "availabilityShort": "Open to new collaborations.",
   "hero": {
-    "headline": "I own the frontend, from architecture to release.",
-    "support": "I work with product teams to modernize React and Next.js applications while shipping new features.",
+    "support": "I focus on the frontend, from architecture to release. I help product teams modernize React and Next.js applications while shipping new features.",
     "cta": {
-      "contact": "Discuss working together",
+      "contact": "Get in touch",
       "projects": "View selected work",
       "services": "How I work"
     },
     "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Portrait of Rene Krajnc",
     "proof": {
-      "years": "{{count}}+ years in frontend engineering",
+      "years": "{{count}}+ years of experience",
       "collaboration": "Teams in Europe and the US"
     }
   },
@@ -35,14 +35,14 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Rene Krajnc, Senior Software Engineer and independent consultant. I help product teams build and modernize React and Next.js applications."
+    "description": "Rene Krajnc, Senior Software Engineer and independent consultant specializing in frontend architecture, React and Next.js."
   },
   "about": {
     "title": "About me",
     "capabilitiesTitle": "How I can help",
-    "description": "Today I work with product teams across Europe and the US, in English, German or Slovenian — whichever your team works in. I break larger changes into small, reviewable steps so the team can check the result as we go.",
+    "description": "I work with teams in Europe and the US in English, German or Slovenian. I split large changes into small releases so the team can try each one and give feedback.",
     "military": "Before I became a software engineer, I served in the army. That’s where I learned to communicate clearly and stay calm under pressure.",
-    "methodology": "I use AI-assisted engineering daily to move faster without cutting corners. I work within each client’s rules on tools and code, and I review and test every change myself.",
+    "methodology": "I use AI tools within each client’s guidelines. I review the code and test the behavior myself, especially when a request fails or a user tries again.",
     "practiceTitle": "Engineering practice",
     "practice": {
       "systems": {
@@ -273,9 +273,9 @@
     "formTitle": "Send me a message",
     "seo": {
       "title": "Contact | Rene Krajnc",
-      "description": "Contact Rene Krajnc about a long-term engineering role, frontend architecture or an existing product your team is modernizing."
+      "description": "Contact Rene Krajnc, Senior Software Engineer and independent consultant, about joining your team or modernizing an existing application."
     },
-    "homeInvitation": "Tell me about your product, your team and the part of the frontend you’d like me to own.",
+    "homeInvitation": "Tell me what your team is building and where you need another engineer.",
     "topicLabel": "How can I help?",
     "topicPlaceholder": "Choose a topic",
     "topics": {
@@ -308,7 +308,7 @@
     "emailCopied": "Email address copied.",
     "emailCopyFailed": "Copy failed. You can select the email address and copy it manually.",
     "aside": {
-      "role": "Senior Software Engineer, independent consultant",
+      "specialty": "Frontend specialist",
       "place": "Maribor, Slovenia · Central European time · remote collaboration",
       "languages": "I work in Slovenian, English, and German.",
       "response": "I reply within two business days."
@@ -474,14 +474,13 @@
   },
   "workExperience": {
     "title": "Work experience",
-    "subtitle": "Frontend work for product teams.",
     "present": "Present",
     "downloadCv": "Download CV (PDF)",
     "downloadCvLabel": "Download CV (PDF, English)",
     "experiences": {
       "consulting": {
         "company": "Independent consulting",
-        "role": "Senior Frontend Engineer",
+        "role": "Senior Software Engineer",
         "location": "Remote",
         "highlights": [
           "I own the frontend architecture of several React and Next.js applications for a US technology company and take features through review and release.",
@@ -524,12 +523,12 @@
   "services": {
     "seo": {
       "title": "Working together | Rene Krajnc",
-      "description": "How I work with product teams on React and Next.js applications, from frontend architecture and data visualization to testing and release."
+      "description": "Work with Rene Krajnc, Senior Software Engineer, on an existing React or Next.js product. See how I approach accessibility, performance and upgrades."
     },
-    "h1": "A long-term partner for your frontend",
-    "lead": "I work alongside your engineers and designers, taking responsibility for the frontend as your product grows. We decide what to improve now and what can wait until the next feature needs it.",
-    "primaryCta": "Tell me about your team",
-    "experience": "See my experience",
+    "h1": "A long-term partner for your team",
+    "lead": "I work with your engineers and designers to ship new features. I take responsibility for the frontend and help you decide which parts to modernize first.",
+    "primaryCta": "Work with me",
+    "experience": "Experience",
     "ownership": "What I take on",
     "context": "I own the frontend architecture of several React and Next.js applications for a US technology company. I work with backend engineers on API contracts and build interactive charts for comparing data.",
     "practice": "When several screens need the same interaction, I look at where their requirements differ before introducing a shared component. The team gets a pattern it can extend without having to change every screen at once.",

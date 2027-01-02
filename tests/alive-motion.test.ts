@@ -112,7 +112,7 @@ describe('alive premium motion', () => {
       sketchStyles.includes('color-mix(in srgb, #b42318 60%, var(--text-primary))'),
       true,
     );
-    assert.equal(sketchStyles.includes('.errorBanner,\n  .fieldMessage'), true);
+    assert.match(sketchStyles, /\.errorBanner,\s+\.fieldMessage\s*\{/);
     assert.equal(
       sketchStyles.includes('color-mix(in srgb, #b42318 78%, var(--text-primary))'),
       false,

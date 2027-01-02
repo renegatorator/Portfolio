@@ -109,6 +109,9 @@
   background: color-mix(in srgb, var(--studio-bg) 55%, var(--studio-bg-elevated));
   border-color: var(--studio-border);
   padding: 12px 18px;
+  @media (max-width: 540px) {
+    padding-inline: 12px;
+  }
   svg {
     color: var(--studio-accent);
     transition: transform var(--studio-duration-fast) var(--studio-ease);

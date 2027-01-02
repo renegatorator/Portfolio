@@ -1,19 +1,19 @@
 {
-  "role": "Senior Software Engineer · unabhängiger Berater",
+  "role": "Senior Software Engineer",
+  "consultant": "Unabhängiger Berater",
   "availability": "Ich bin offen für neue Projekte.",
   "availabilityShort": "Ich bin offen für neue Projekte.",
   "hero": {
-    "headline": "Ich verantworte das Frontend von der Architektur bis zum Release.",
-    "support": "Mit Produktteams modernisiere ich React- und Next.js-Anwendungen und entwickle parallel neue Funktionen.",
+    "support": "Mein Schwerpunkt ist das Frontend, von der Architektur bis zum Release. Mit Ihrem Team modernisiere ich React- und Next.js-Anwendungen und entwickle neue Funktionen.",
     "cta": {
-      "contact": "Zusammenarbeit besprechen",
+      "contact": "Kontakt",
       "projects": "Ausgewählte Arbeiten",
       "services": "So arbeite ich"
     },
     "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Porträt von Rene Krajnc",
     "proof": {
-      "years": "{{count}}+ Jahre Erfahrung in der Frontend-Entwicklung",
+      "years": "{{count}}+ Jahre Erfahrung",
       "collaboration": "Teams in Europa und den USA"
     }
   },
@@ -35,14 +35,14 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Rene Krajnc, Senior Software Engineer und unabhängiger Berater. Ich entwickle und modernisiere React- und Next.js-Anwendungen mit Ihrem Team."
+    "description": "Rene Krajnc, Senior Software Engineer und unabhängiger Berater mit Schwerpunkt auf Frontend-Architektur, React und Next.js."
   },
   "about": {
     "title": "Über mich",
     "capabilitiesTitle": "Wie ich helfen kann",
-    "description": "Heute arbeite ich mit Produktteams in Europa und den USA — auf Englisch, Deutsch oder Slowenisch, je nachdem, in welcher Sprache Ihr Team arbeitet. Größere Änderungen teile ich in kleine, prüfbare Schritte, damit das Team das Ergebnis laufend kontrollieren kann.",
+    "description": "Mit Teams in Europa und den USA arbeite ich auf Deutsch, Englisch oder Slowenisch. Größere Änderungen teile ich in kleine Schritte auf, damit das Team jeden davon testen und früh Rückmeldung geben kann.",
     "military": "Vor meinem Einstieg in die Softwareentwicklung war ich Soldat. In der Armee habe ich gelernt, klar zu kommunizieren und auch unter Druck ruhig zu bleiben.",
-    "methodology": "KI-gestütztes Engineering nutze ich täglich, um schneller voranzukommen, ohne Abstriche bei der Qualität. Ich halte mich an die Vorgaben jedes Auftraggebers zu Tools und Code und prüfe sowie teste jede Änderung selbst.",
+    "methodology": "Beim Einsatz von KI-Tools halte ich mich an die Vorgaben meiner Auftraggeber. Ich prüfe den Code selbst und teste auch, wie die Anwendung auf fehlgeschlagene oder wiederholte Anfragen reagiert.",
     "practiceTitle": "Einblicke in meine Arbeit",
     "practice": {
       "systems": {
@@ -273,9 +273,9 @@
     "formTitle": "Schreiben Sie mir",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Sie suchen einen erfahrenen Softwareentwickler für Ihr Team? Schreiben Sie mir, wenn Sie eine Webanwendung entwickeln oder modernisieren möchten."
+      "description": "Rene Krajnc, Senior Software Engineer und unabhängiger Berater. Schreiben Sie mir, wenn Sie Ihr Team langfristig verstärken möchten."
     },
-    "homeInvitation": "Erzählen Sie mir von Ihrem Produkt und Ihrem Team. Welche Aufgaben im Frontend möchten Sie mir anvertrauen?",
+    "homeInvitation": "Was entwickelt Ihr Team und wo kann ich Sie unterstützen?",
     "topicLabel": "Wie kann ich helfen?",
     "topicPlaceholder": "Thema wählen",
     "topics": {
@@ -308,7 +308,7 @@
     "emailCopied": "E-Mail-Adresse wurde kopiert.",
     "emailCopyFailed": "Kopieren ist fehlgeschlagen. Sie können die E-Mail-Adresse markieren und selbst kopieren.",
     "aside": {
-      "role": "Senior Software Engineer, unabhängiger Berater",
+      "specialty": "Schwerpunkt Frontend",
       "place": "Maribor, Slowenien · Mitteleuropäische Zeit · Remote",
       "languages": "Ich arbeite auf Slowenisch, Englisch und Deutsch.",
       "response": "Ich antworte innerhalb von zwei Werktagen."
@@ -474,14 +474,13 @@
   },
   "workExperience": {
     "title": "Berufserfahrung",
-    "subtitle": "Frontend-Arbeit für Produktteams.",
     "present": "heute",
     "downloadCv": "Lebenslauf herunterladen (PDF)",
     "downloadCvLabel": "Lebenslauf herunterladen (PDF, Deutsch)",
     "experiences": {
       "consulting": {
         "company": "Selbstständige Beratung",
-        "role": "Senior Frontend Engineer",
+        "role": "Senior Software Engineer",
         "location": "Remote",
         "highlights": [
           "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Ich begleite neue Funktionen von der Entwicklung über das Code-Review bis zum Release.",
@@ -524,12 +523,12 @@
   "services": {
     "seo": {
       "title": "Zusammenarbeit | Rene Krajnc",
-      "description": "So arbeite ich mit Produktteams an React- und Next.js-Anwendungen, von der Frontend-Architektur über Datenvisualisierung und Tests bis zum Release."
+      "description": "Rene Krajnc, Senior Software Engineer. So löse ich mit Ihrem Team Probleme bei Barrierefreiheit, Ladezeiten und Next.js-Upgrades."
     },
-    "h1": "Langfristige Verantwortung für Ihr Frontend",
-    "lead": "Gemeinsam mit Ihren Entwicklern und Designern entscheide ich, welche Verbesserungen jetzt sinnvoll sind und welche wir angehen, sobald die nächste Funktion sie erfordert.",
-    "primaryCta": "Erzählen Sie mir von Ihrem Team",
-    "experience": "Zur Berufserfahrung",
+    "h1": "Langfristig Teil Ihres Teams",
+    "lead": "Ich entwickle gemeinsam mit Ihrem Team neue Funktionen und übernehme die Verantwortung für das Frontend. Wir entscheiden zusammen, was wir zuerst modernisieren.",
+    "primaryCta": "Anfrage stellen",
+    "experience": "Erfahrung",
     "ownership": "Was ich übernehme",
     "context": "Für ein US-Technologieunternehmen verantworte ich die Frontend-Architektur mehrerer React- und Next.js-Anwendungen. Mit den Backend-Entwicklern stimme ich die Schnittstellen ab und entwickle interaktive Diagramme zum Vergleich von Daten.",
     "practice": "Wenn mehrere Ansichten dieselbe Interaktion brauchen, prüfe ich zuerst, wo sich die Anforderungen unterscheiden. So entsteht ein gemeinsames Muster, das das Team erweitern kann, ohne alle Ansichten gleichzeitig anzupassen.",

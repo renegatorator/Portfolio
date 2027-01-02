@@ -15,6 +15,15 @@
   );
   opacity: 1;
   transition: border-color 0.3s ease;
+
+  @media (min-width: 801px) {
+    @supports (grid-template-rows: subgrid) {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 12px;
+    }
+  }
 }
 
 .art {
