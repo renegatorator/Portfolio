@@ -4,9 +4,9 @@ Working reference for copy, design and review. See [decisions](DECISIONS.md) for
 
 ## Identity and audience
 
-**Rene Krajnc — Senior Software Engineer · Independent Consultant**
+**Rene Krajnc — Senior Software Engineer**
 
-Rene approved this website title on 29 December 2026. Lead with React and Next.js frontend ownership from architecture through release. Preserve the actual job titles in the employment history and handle CV updates separately.
+On 2 January 2027 Rene requested a separate, smaller explanation of his frontend focus. Keep independent consulting visible and describe React and Next.js ownership from architecture through release. Use the software engineering title for the current consulting role. Preserve previous employment titles and handle CV updates separately.
 
 The goal is sustained frontend ownership on international product teams, including US startups and established technology companies. Help each reader answer a concrete question.
 

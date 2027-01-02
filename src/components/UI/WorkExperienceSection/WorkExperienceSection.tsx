@@ -20,9 +20,6 @@ const WorkExperienceSection = () => {
         <h2 data-enter="section" id="experience-title">
           {t('workExperience.title')}
         </h2>
-        <a className={`text-link ${classes.aboutLink}`} href="#about">
-          {t('nav.about')}
-        </a>
         <DownloadCV variant="text" />
       </header>
       <div className={classes.timelineWrap}>

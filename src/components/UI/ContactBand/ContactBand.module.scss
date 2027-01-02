@@ -77,7 +77,10 @@
   font-family: var(--studio-font);
 
   @media (max-width: 800px) {
-    --ring-opacity: 0.5;
+    &::before,
+    &::after {
+      mask-image: linear-gradient(to left, #000, transparent 62%);
+    }
   }
 
   h2 {
@@ -90,6 +93,7 @@
   p {
     margin: 0;
     max-width: 58ch;
+    text-wrap: balance;
     color: var(--studio-text-muted);
   }
 }

@@ -25,6 +25,7 @@
 
   h2 {
     margin: 0;
+    text-wrap: balance;
     font-size: var(--studio-title);
     letter-spacing: -0.03em;
     line-height: var(--studio-leading-title);
@@ -173,16 +174,18 @@
 .bridge {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 28px;
+  width: 50%;
+  align-self: center;
+  height: 16px;
   position: relative;
 }
 
 .stem {
   position: absolute;
   top: 0;
-  left: 50%;
+  left: calc(50% - 1px);
   width: 2px;
-  height: 14px;
+  height: 100%;
   border-radius: 2px;
   background: var(--link);
   transform-origin: top;
@@ -196,12 +199,10 @@
 }
 
 .arm:nth-child(2) {
-  margin-right: 8px;
   transform-origin: right center;
 }
 
 .arm:nth-child(3) {
-  margin-left: 8px;
   transform-origin: left center;
 }
 
@@ -446,6 +447,10 @@
 }
 
 @media (max-width: 600px) {
+  .bridge {
+    display: none;
+  }
+
   .options {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;

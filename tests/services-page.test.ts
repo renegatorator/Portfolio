@@ -26,7 +26,7 @@ const hiddenMarkers = ['PLACEHOLDER', 'PLATZHALTER', '[[', 'TODO:', 'CONFIRM'];
 describe('services, legal notice, and terms', () => {
   test('presents long-term collaboration and examples without a public rate card', () => {
     const english = readCommon('en');
-    assert.equal(english.services.h1, 'A long-term partner for your frontend');
+    assert.equal(english.services.h1, 'A long-term partner for your team');
     assert.notEqual(readCommon('de').services.h1, english.services.h1);
     assert.notEqual(readCommon('sl').services.h1, english.services.h1);
     for (const locale of ['en', 'de', 'sl']) {

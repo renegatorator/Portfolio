@@ -8,7 +8,7 @@ type StudioTitleProps =
   | { variant: 'statement' | 'contact'; children: string; className?: string };
 
 const StudioTitle = ({ variant, children, className }: StudioTitleProps) => {
-  // The three localized statements all end in “frontend”.
+  // The last word carries the accent in each localized statement.
   const split = variant === 'statement' ? children.lastIndexOf(' ') + 1 : 0;
   return (
     <h1 className={classNames(classes.title, classes[variant], className)}>

@@ -47,7 +47,8 @@
 }
 .lead,
 .story p,
-.decisions p {
+.decisions > div > p,
+.content > p {
   margin: 0;
   color: var(--studio-text-muted);
   font-size: 1.07rem;
@@ -57,7 +58,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px 18px;
+  gap: 10px clamp(8px, 2vw, 18px);
   flex-wrap: wrap;
   margin-top: 24px;
 }
@@ -158,7 +159,7 @@
 .content {
   min-height: 0;
   overflow: hidden;
-  p {
+  > p {
     font-size: 1rem;
     &:last-child {
       padding-bottom: 24px;
@@ -184,7 +185,8 @@
   }
   .lead,
   .story p,
-  .decisions p {
+  .decisions > div > p,
+  .content > p {
     font-size: 1rem;
   }
 }

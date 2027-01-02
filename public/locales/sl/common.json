@@ -1,19 +1,19 @@
 {
-  "role": "Senior Software Engineer · neodvisni svetovalec",
+  "role": "Senior Software Engineer",
+  "consultant": "Neodvisni svetovalec",
   "availability": "Na voljo sem za nova sodelovanja.",
   "availabilityShort": "Na voljo sem za nova sodelovanja.",
   "hero": {
-    "headline": "Za frontend skrbim od arhitekture do izdaje.",
-    "support": "S produktnimi ekipami razvijam nove funkcije in hkrati posodabljam obstoječe aplikacije v Reactu in Next.js.",
+    "support": "Moja specialnost je razvoj uporabniških vmesnikov. Ekipam pomagam posodabljati aplikacije v Reactu in Next.js ter razvijati nove funkcije.",
     "cta": {
-      "contact": "Pogovorimo se o sodelovanju",
+      "contact": "Pišite mi",
       "projects": "Izbrano delo",
       "services": "Kako delam"
     },
     "stack": "React · Next.js · TypeScript",
     "portraitAlt": "Portret Reneta Krajnca",
     "proof": {
-      "years": "{{count}}+ let izkušenj z razvojem uporabniških vmesnikov",
+      "years": "{{count}}+ let izkušenj",
       "collaboration": "Ekipe v Evropi in ZDA"
     }
   },
@@ -35,14 +35,14 @@
   },
   "landingPage": {
     "title": "Rene Krajnc | Senior Software Engineer",
-    "description": "Rene Krajnc, Senior Software Engineer in neodvisni svetovalec. S produktnimi ekipami razvijam in posodabljam spletne aplikacije v Reactu in Next.js."
+    "description": "Rene Krajnc, Senior Software Engineer in neodvisni svetovalec. Specializiran sem za razvoj uporabniških vmesnikov v Reactu in Next.js."
   },
   "about": {
     "title": "O meni",
     "capabilitiesTitle": "Kako lahko pomagam",
-    "description": "Danes sodelujem s produktnimi ekipami v Evropi in ZDA — v angleščini, nemščini ali slovenščini, odvisno od jezika ekipe. Večje spremembe razdelim na majhne, pregledljive korake, da lahko ekipa sproti preverja rezultat.",
+    "description": "Z ekipami v Evropi in ZDA sodelujem v slovenščini, angleščini ali nemščini. Večje spremembe razdelim na manjše, da jih lahko ekipa sproti preizkusi in predlaga izboljšave.",
     "military": "Preden sem se posvetil razvoju programske opreme, sem bil poklicni vojak. V vojski sem se naučil jasno komunicirati in ohraniti mirno kri tudi pod pritiskom.",
-    "methodology": "Pri delu vsak dan uporabljam inženiring s podporo umetne inteligence, da napredujem hitreje, ne da bi skrajševal poti. Spoštujem naročnikova pravila glede orodij in kode, vsako spremembo pa pregledam in preizkusim sam.",
+    "methodology": "Pri uporabi orodij z umetno inteligenco upoštevam pravila naročnika. Kodo pregledam sam in preverim tudi, kako se aplikacija odzove, če zahteva ne uspe ali jo uporabnik ponovi.",
     "practiceTitle": "Moje delo v praksi",
     "practice": {
       "systems": {
@@ -273,9 +273,9 @@
     "formTitle": "Pošljite mi sporočilo",
     "seo": {
       "title": "Kontakt | Rene Krajnc",
-      "description": "Pišite mi, če za dolgoročno sodelovanje iščete izkušenega programskega inženirja za razvoj ali posodobitev spletne aplikacije."
+      "description": "Rene Krajnc, Senior Software Engineer in neodvisni svetovalec. Pišite mi, če za razvoj ali posodobitev spletne aplikacije iščete dolgoročnega sodelavca."
     },
-    "homeInvitation": "Predstavite mi svojo ekipo in izdelek. Kateri del razvoja uporabniškega vmesnika bi mi radi zaupali?",
+    "homeInvitation": "Kaj razvija vaša ekipa in pri čem bi vam lahko pomagal?",
     "topicLabel": "Kako vam lahko pomagam?",
     "topicPlaceholder": "Izberite temo",
     "topics": {
@@ -308,7 +308,7 @@
     "emailCopied": "E-poštni naslov je kopiran.",
     "emailCopyFailed": "Kopiranje ni uspelo. E-poštni naslov lahko označite in kopirate ročno.",
     "aside": {
-      "role": "Senior Software Engineer, neodvisni svetovalec",
+      "specialty": "Razvoj uporabniških vmesnikov",
       "place": "Maribor, Slovenija · srednjeevropski čas · delo na daljavo",
       "languages": "Delam v slovenščini, angleščini in nemščini.",
       "response": "Odgovorim v dveh delovnih dneh."
@@ -474,14 +474,13 @@
   },
   "workExperience": {
     "title": "Delovne izkušnje",
-    "subtitle": "Razvoj uporabniških vmesnikov za produktne ekipe.",
     "present": "danes",
     "downloadCv": "Prenesite življenjepis (PDF)",
     "downloadCvLabel": "Prenesite življenjepis (PDF, slovenščina)",
     "experiences": {
       "consulting": {
         "company": "Samostojno svetovanje",
-        "role": "Senior Frontend Engineer",
+        "role": "Senior Software Engineer",
         "location": "na daljavo",
         "highlights": [
           "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov več aplikacij v Reactu in Next.js. Nove funkcije spremljam od razvoja do pregleda kode in izdaje.",
@@ -524,12 +523,12 @@
   "services": {
     "seo": {
       "title": "Sodelovanje | Rene Krajnc",
-      "description": "Kako s produktnimi ekipami razvijam aplikacije v Reactu in Next.js, od arhitekture in prikaza podatkov do testiranja in izdaje."
+      "description": "Rene Krajnc, Senior Software Engineer. Na primerih prikazujem, kako se z ekipo lotim izboljšav dostopnosti in hitrosti aplikacije ter nadgradnje Next.js."
     },
-    "h1": "Dolgoročno skrbim za vaš frontend",
-    "lead": "Z vašimi razvijalci in oblikovalci se sproti dogovarjam, kaj je smiselno izboljšati takoj in kaj lahko počaka, dokler se ne lotimo naslednje funkcije.",
-    "primaryCta": "Povejte mi o svoji ekipi",
-    "experience": "Moje delovne izkušnje",
+    "h1": "Dolgoročno sodelovanje z vašo ekipo",
+    "lead": "Z vašimi razvijalci in oblikovalci razvijam nove funkcije. Prevzamem skrb za uporabniški vmesnik in skupaj določimo, kaj je smiselno posodobiti najprej.",
+    "primaryCta": "Sodelujmo",
+    "experience": "Izkušnje",
     "ownership": "Kaj prevzamem",
     "context": "Za ameriško tehnološko podjetje skrbim za arhitekturo uporabniških vmesnikov v več aplikacijah v Reactu in Next.js. Z razvijalci zaledja usklajujem vmesnike API in razvijam interaktivne grafe za primerjavo podatkov.",
     "practice": "Če uporabniki na več straneh opravljajo podobno nalogo, najprej preverim, v čem se postopki razlikujejo. Tako lahko pripravim skupno rešitev, ki jo ekipa po potrebi prilagodi posamezni strani.",
