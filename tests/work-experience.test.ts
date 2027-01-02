@@ -81,7 +81,10 @@ describe('published experience facts', () => {
     assert.deepEqual(Object.keys(english), ['consulting', 'equaleyes', 'margento', 'direct4me']);
     assert.deepEqual(Object.keys(slovenian), Object.keys(english));
     assert.deepEqual(Object.keys(german), Object.keys(english));
-    assert.equal(english.consulting.role, 'Senior Frontend Engineer');
+    for (const experience of [english, slovenian, german]) {
+      assert.equal(experience.consulting.role, 'Senior Software Engineer');
+      assert.equal(experience.equaleyes.role, 'Senior Frontend Engineer');
+    }
     assert.equal(english.consulting.company, 'Independent consulting');
     assert.equal(slovenian.consulting.company, 'Samostojno svetovanje');
     assert.equal(german.consulting.company, 'Selbstständige Beratung');

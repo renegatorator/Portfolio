@@ -42,12 +42,12 @@ const AccessibilityArt = ({ copy }: ArtProps) => (
   <div className={classes.formScene}>
     <p className={classes.errorBanner}>{copy.vagueError}</p>
     <div className={classes.field}>
+      <span className={classes.errorLink} />
       <span className={classes.fieldLabel}>{copy.emailLabel}</span>
       <span className={classes.fieldInput}>{copy.emailValue}</span>
       <span className={classes.fieldMessage}>{copy.fieldError}</span>
     </div>
     <span className={classes.submit}>{copy.submit}</span>
-    <span className={classes.errorLink} />
   </div>
 );
 

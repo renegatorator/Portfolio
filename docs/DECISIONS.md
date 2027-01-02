@@ -67,6 +67,10 @@ These entries record Phase 02 recommendations. They are not approved.
 
 - **D30 · Requested by Rene, PR #200.** Extend the existing localization branch to review copy, Senior Software Engineer metadata and interaction feedback. Keep D23, D26 and D28. Improve discovery without changing the employment history, claiming backend expertise or hiding skills behind an autoplay carousel. Preserve native PDF links. Browser-managed downloads do not expose save completion to the page. Use a short arrow animation and reserve the flight animation for a successful contact response. Final copy, visuals and release remain with Rene.
 
+## Positioning and visual review — 2027-01-02
+
+- **D31 — Requested by Rene.** Lead with Senior Software Engineer. Keep independent consulting and frontend expertise in supporting copy across EN, SL and DE. Retain the titles of past jobs and avoid claims of backend experience. Use Rene Krajnc as the sole site name in WebSite and Open Graph metadata. The domain remains the canonical URL. Google chooses the displayed name.
+
 ## Proposed sequence
 
 Each step depends on the preceding evidence unless marked optional. The numbers below refer to this redesign only. The sequence is a planning aid, never a current-task pointer.

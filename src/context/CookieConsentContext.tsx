@@ -31,6 +31,7 @@ interface CookieConsentContextValue {
   consent: CookieConsentState;
   mounted: boolean;
   isBannerOpen: boolean;
+  manualOpen: boolean;
   accept: () => void;
   openPreferences: () => void;
 }
@@ -39,6 +40,7 @@ const defaultValue: CookieConsentContextValue = {
   consent: CookieConsentStates.UNSET,
   mounted: false,
   isBannerOpen: false,
+  manualOpen: false,
   accept: () => {},
   openPreferences: () => {},
 };
@@ -106,10 +108,11 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderProps) 
       consent,
       mounted,
       isBannerOpen,
+      manualOpen,
       accept,
       openPreferences,
     }),
-    [consent, mounted, isBannerOpen, accept, openPreferences],
+    [consent, mounted, isBannerOpen, manualOpen, accept, openPreferences],
   );
 
   return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;

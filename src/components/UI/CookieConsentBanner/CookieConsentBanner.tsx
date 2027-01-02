@@ -14,7 +14,7 @@ import classes from './CookieConsentBanner.module.scss';
 const CookieConsentBanner = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { isBannerOpen, accept } = useCookieConsent();
+  const { isBannerOpen, manualOpen, accept } = useCookieConsent();
   const bannerRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
@@ -23,7 +23,7 @@ const CookieConsentBanner = () => {
   const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
-    if (isBannerOpen && !wasOpenRef.current) {
+    if (manualOpen) {
       const active = document.activeElement;
       restoreFocusRef.current =
         active instanceof HTMLElement &&
@@ -31,6 +31,7 @@ const CookieConsentBanner = () => {
         !bannerRef.current?.contains(active)
           ? active
           : null;
+      bannerRef.current?.focus();
     }
 
     if (!isBannerOpen && wasOpenRef.current && shouldRestoreFocusRef.current) {
@@ -39,14 +40,14 @@ const CookieConsentBanner = () => {
       restoreFocusRef.current = null;
 
       if (target && document.contains(target)) {
-        target.focus({ preventScroll: true });
+        target.focus();
       } else {
         document.getElementById('main')?.focus({ preventScroll: true });
       }
     }
 
     wasOpenRef.current = isBannerOpen;
-  }, [isBannerOpen]);
+  }, [isBannerOpen, manualOpen]);
 
   const handleAccept = () => {
     shouldRestoreFocusRef.current = true;
@@ -61,7 +62,8 @@ const CookieConsentBanner = () => {
     <div
       ref={bannerRef}
       className={classes.wrapper}
-      data-cookie-banner=""
+      data-cookie-banner={manualOpen ? undefined : ''}
+      tabIndex={-1}
       role="dialog"
       aria-modal="false"
       aria-label={t('cookies.banner.ariaLabel')}

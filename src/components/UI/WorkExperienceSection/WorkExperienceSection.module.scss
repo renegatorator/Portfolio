@@ -71,11 +71,11 @@
   }
 }
 
-.aboutLink {
-  margin-right: auto;
-}
-
 @container experience (max-width: 42rem) {
+  .header {
+    gap: 8px 16px;
+  }
+
   .timeline {
     padding-left: 0;
   }

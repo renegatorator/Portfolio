@@ -25,7 +25,7 @@ describe('homepage hero', () => {
     const order = [
       '<StudioEyebrow>',
       '<KineticName',
-      "t('hero.headline')",
+      "t('role')",
       "t('hero.support')",
       "t('hero.cta.contact')",
       "t('hero.cta.services')",
@@ -51,7 +51,8 @@ describe('homepage hero', () => {
     assert.equal(hero.includes('priority'), true);
     assert.equal(hero.includes('<StudioButton'), true);
     assert.equal(hero.includes('component={Link}'), false);
-    assert.equal(hero.includes("t('role')"), true);
+    assert.equal(hero.includes("t('consultant')"), true);
+    assert.equal(hero.includes('href="#experience"'), true);
     assert.equal(head.includes('rene-anime'), false);
     assert.equal(head.includes('rel="preload"'), false);
   });
@@ -75,6 +76,6 @@ describe('homepage hero', () => {
     assert.equal(english.hero.portraitAlt, 'Portrait of Rene Krajnc');
     assert.equal(english.hero.proof.collaboration, 'Teams in Europe and the US');
     assert.equal(english.hero.stack, 'React · Next.js · TypeScript');
-    assert.equal(english.hero.proof.years, '{{count}}+ years in frontend engineering');
+    assert.equal(english.hero.proof.years, '{{count}}+ years of experience');
   });
 });

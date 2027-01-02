@@ -92,7 +92,7 @@
 
 .identity {
   display: flex;
-  gap: 20px;
+  gap: clamp(14px, 1.6vw, 20px);
   align-items: center;
 
   h2 {
@@ -109,6 +109,16 @@
   color: var(--link);
   font-size: 0.98rem;
   font-weight: 650;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.specialty {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .portrait {
@@ -123,6 +133,7 @@
 }
 
 .facts {
+  text-wrap: pretty;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -135,8 +146,8 @@
 }
 
 .social {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -145,6 +156,7 @@
 .cv {
   display: inline-flex !important;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 46px;
   padding: 0 14px;
@@ -176,6 +188,9 @@
 }
 
 .social .cv {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
   max-width: 100%;
   min-width: 0;
   white-space: normal;
@@ -219,11 +234,6 @@
 }
 
 @media (max-width: 480px) {
-  .social a {
-    flex-grow: 1;
-    justify-content: center;
-  }
-
   .socialPrimary,
   .socialSecondary {
     padding-inline: 8px;

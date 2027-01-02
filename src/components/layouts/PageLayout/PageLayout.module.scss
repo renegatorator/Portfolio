@@ -59,7 +59,7 @@
   }
 
   @include mq(xs) {
-    padding: 8px 16px 48px;
+    padding: 20px 16px 48px;
   }
 
   > * {
@@ -137,6 +137,15 @@
   }
 }
 
+@container footer (max-width: 38rem) {
+  .footerLinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 4px 12px;
+    max-width: 26rem;
+  }
+}
+
 .footerLink,
 .footerLinkButton {
   display: inline-flex;
@@ -173,6 +182,7 @@
   max-width: $container-max-width;
   margin: 0 auto;
   padding-top: 12px;
+  text-wrap: balance;
   border-top: 1px solid color-mix(in srgb, var(--border-primary) 50%, transparent);
   text-align: center;
   color: var(--text-secondary);
